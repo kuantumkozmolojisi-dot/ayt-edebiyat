@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
 import { getPeriod, getPeriodQuestions } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
+import { PeriodAuthorCatalog } from "@/components/period-author-catalog";
 
-type Work = { id: string; title: string; slug: string; genre: string | null; summary: string };
+type Work = { id: string; title: string; slug: string; genre: string | null; summary: string; publish_year: number | null };
 type Author = {
   id: string;
   name: string;
@@ -28,12 +29,21 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
   const [period, periodQuestions] = await Promise.all([getPeriod(params.slug), getPeriodQuestions(params.slug)]);
   if (!period) notFound();
 
-  const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
+  const authorOrder: Record<string, string[]> = {
+    "islamiyet-oncesi": ["Yolluğ Tigin", "Bilge Tonyukuk", "Aprınçur Tigin"],
+    "gecis-donemi": ["Yusuf Has Hacib", "Kaşgarlı Mahmud", "Edip Ahmet Yükneki", "Ahmet Yesevi"]
+  };
+  const preferred = authorOrder[period.slug] ?? [];
+  const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => {
+    const ai = preferred.indexOf(a.name);
+    const bi = preferred.indexOf(b.name);
+    if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    if (a.birth_year && b.birth_year) return a.birth_year - b.birth_year;
+    if (a.birth_year) return -1;
+    if (b.birth_year) return 1;
+    return a.name.localeCompare(b.name, "tr");
+  });
   const topics = [...(period.topics ?? [])].sort((a: any, b: any) => a.title.localeCompare(b.title, "tr"));
-  const featuredNames = ["Şinasi", "Namık Kemal", "Ziya Paşa", "Recaizade Mahmut Ekrem", "Ahmet Mithat Efendi"];
-  const tanzimatOrder = featuredNames.map((name) => authors.find((author) => author.name === name)).filter((author): author is Author => Boolean(author));
-  const featuredIds = new Set(tanzimatOrder.map((author) => author.id));
-  const featuredAuthors = period.slug === "tanzimat" ? [...tanzimatOrder, ...authors.filter((author) => !featuredIds.has(author.id))] : authors;
 
   return (
     <article className="mx-auto max-w-5xl space-y-10">
@@ -116,27 +126,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           <div><p className="text-sm font-semibold text-emerald-800">03 · Ezber tablosu</p><h2 className="text-2xl font-bold">Önemli yazarlar ve eserleri</h2></div>
         </div>
         <p className="text-sm leading-6 text-muted-foreground">Aşağıdaki eserler sitenin mevcut yazar–eser kayıtlarından alınmıştır. Her yazarın kartında kayıtlı eserleri ve türleri listelenir.</p>
-        {featuredAuthors.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {featuredAuthors.map((author, index) => {
-              const accents = ["border-l-cyan-500 bg-cyan-50/60", "border-l-violet-500 bg-violet-50/60", "border-l-amber-500 bg-amber-50/60", "border-l-emerald-500 bg-emerald-50/60", "border-l-rose-500 bg-rose-50/60"];
-              return <div key={author.id} className={`rounded-2xl border border-l-4 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${accents[index % accents.length]}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Yazar / sanatçı</p><Link href={`/yazarlar/${author.slug}`} className="mt-1 inline-block font-bold text-slate-900 underline-offset-4 hover:underline">{author.name}</Link><p className="mt-1 text-xs text-slate-600">{author.birth_year ?? "—"}{author.death_year ? `–${author.death_year}` : ""}</p></div>
-                  <span className="rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-bold text-slate-600">{String(author.works.length).padStart(2, "0")} eser</span>
-                </div>
-                <div className="my-3 h-px bg-slate-300/70" />
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">Öne çıkan eserler</p>
-                <ul className="space-y-2">{author.works.map((work, workIndex) => <li key={work.id} className="flex gap-2 text-sm"><span className="font-bold text-slate-400">{String(workIndex + 1).padStart(2, "0")}</span><span><Link href={`/eserler/${work.slug}`} className="font-semibold text-slate-900 hover:underline">{work.title}</Link><span className="block text-xs text-slate-600">{work.genre ?? "Tür belirtilmemiş"}</span></span></li>)}
-                {author.works.length === 0 && <li className="text-sm text-slate-600">Eser kaydı henüz eklenmemiş.</li>}</ul>
-              </div>;
-            })}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed bg-muted/40 p-6 text-sm leading-6 text-muted-foreground">Bu dönem için yazar kayıtları henüz eklenmedi. İçerik eksikliği nedeniyle tabloyu boş göstermiyoruz; kayıtlar tamamlandığında burada görünecek.</div>
-        )}
-
-        {period.slug === "tanzimat" && featuredAuthors.length < 5 && <p className="text-sm text-amber-800">Not: Tanzimat için öne çıkarılan beş yazarlık tabloyu tamamlamak üzere yönetici panelindeki yazar kayıtlarını gözden geçirmek gerekiyor.</p>}
+        <PeriodAuthorCatalog authors={authors} periodSlug={period.slug} periodName={period.name} />
       </section>
 
       {topics.length > 0 && <section className="space-y-4">
