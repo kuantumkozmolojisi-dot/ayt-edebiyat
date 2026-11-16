@@ -57,7 +57,17 @@ export function VisitorTracker() {
     setConsent(value);
   }
 
-  if (consent !== "unknown") return null;
+  if (consent !== "unknown") {
+    return (
+      <button
+        type="button"
+        onClick={() => setConsent("unknown")}
+        className="fixed bottom-3 left-3 z-[55] rounded-full border border-border bg-background/90 px-3 py-2 text-xs font-medium text-muted-foreground shadow-lg backdrop-blur transition hover:bg-accent"
+      >
+        Gizlilik tercihi
+      </button>
+    );
+  }
 
   return (
     <aside
