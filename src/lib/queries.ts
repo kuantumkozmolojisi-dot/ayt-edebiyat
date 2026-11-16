@@ -49,22 +49,53 @@ export async function getPeriods() {
 
 export async function getPeriod(slug: string) {
   const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
+  const { data: period, error } = await supabase
     .from("periods")
-    .select("id, slug, name, start_year, end_year, summary, topics(id, title, slug, summary, detail, exam_note), authors(id, name, slug, birth_year, death_year, bio, works(id, title, slug, genre, summary))")
-    .eq("topics.published", true)
-    .eq("authors.published", true)
-    .eq("authors.works.published", true)
+    .select("id, slug, name, start_year, end_year, summary")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
 
-  if (error) {
-    console.error("Dönem bilgisi alınamadı:", error.message);
+  if (error || !period) {
+    if (error) console.error("Dönem bilgisi alınamadı:", error.message);
     return null;
   }
 
-  return data;
+  const [{ data: authorRows, error: authorError }, { data: topics, error: topicError }] = await Promise.all([
+    supabase.from("authors")
+      .select("id, name, slug, birth_year, death_year, bio")
+      .eq("period_id", period.id)
+      .eq("published", true),
+    supabase.from("topics")
+      .select("id, title, slug, summary, detail, exam_note")
+      .eq("period_id", period.id)
+      .eq("published", true)
+  ]);
+
+  if (authorError) console.error("Dönem yazarları alınamadı:", authorError.message);
+  if (topicError) console.error("Dönem konu notları alınamadı:", topicError.message);
+
+  const authors = authorRows ?? [];
+  const authorIds = authors.map((author) => author.id);
+  const { data: works, error: workError } = authorIds.length
+    ? await supabase.from("works")
+        .select("id, title, slug, genre, summary, publish_year, author_id")
+        .in("author_id", authorIds)
+        .eq("published", true)
+        .order("publish_year", { ascending: true, nullsFirst: false })
+        .order("title", { ascending: true })
+    : { data: [], error: null };
+
+  if (workError) console.error("Dönem eserleri alınamadı:", workError.message);
+
+  return {
+    ...period,
+    topics: topics ?? [],
+    authors: authors.map((author) => ({
+      ...author,
+      works: (works ?? []).filter((work) => work.author_id === author.id)
+    }))
+  };
 }
 
 export async function getTopics() {
