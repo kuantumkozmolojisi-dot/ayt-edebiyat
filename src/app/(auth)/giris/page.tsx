@@ -58,7 +58,10 @@ export default function LoginPage() {
     });
     setLoading(false);
     if (error) {
-      setError("Doğrulama e-postası gönderilemedi: " + error.message);
+      const rateLimited = error.message.toLowerCase().includes("rate limit") || error.message.toLowerCase().includes("too many requests");
+      setError(rateLimited
+        ? "Supabase e-posta gönderim sınırına ulaşıldı. Bir süre beklemeden tekrar deneme; daha sonra tek seferlik yeniden gönderme yap. Hesabın silinmedi."
+        : "Doğrulama e-postası gönderilemedi: " + error.message);
       return;
     }
     setMessage("Yeni doğrulama e-postası gönderildi. Gelen kutunu ve Spam klasörünü kontrol et.");
