@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { BackButton } from "@/components/back-button";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BackButton />
           {children}
         </main>
+        <Analytics />
       </body>
     </html>
   );
