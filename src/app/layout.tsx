@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { BackButton } from "@/components/back-button";
 import { SiteHeader } from "@/components/site-header";
+import { VisitorTracker } from "@/components/visitor-tracker";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" suppressHydrationWarning>
       <body className={inter.className}>
         <SiteHeader />
+        <VisitorTracker />
         <main className="container min-h-[calc(100vh-4rem)] py-6 sm:py-10">
           <BackButton />
           {children}
