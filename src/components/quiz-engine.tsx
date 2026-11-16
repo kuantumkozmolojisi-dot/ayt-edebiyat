@@ -32,6 +32,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   const [error, setError] = useState("");
   const [result, setResult] = useState<QuizResult | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(quiz.duration_minutes * 60);
+  const startedAt = useRef(Date.now());
   const finishStarted = useRef(false);
 
   async function finishQuiz() {
@@ -40,11 +41,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     setSaving(true);
     setError("");
     try {
-      const saved = await saveQuizAttempt(
-        quiz.id,
-        answers,
-        quiz.duration_minutes * 60 - secondsLeft
+      const elapsedSeconds = Math.min(
+        quiz.duration_minutes * 60,
+        Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000))
       );
+      const saved = await saveQuizAttempt(quiz.id, answers, elapsedSeconds);
       setResult(saved);
       setSubmitted(true);
     } catch (err) {
