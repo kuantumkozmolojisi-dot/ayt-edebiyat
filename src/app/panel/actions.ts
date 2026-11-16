@@ -46,7 +46,7 @@ export async function saveQuizAttempt(
 
   const supabase = createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Test sonucunu kaydetmek için giriş yapmalısın.");
+  // Guests can complete and receive a score; only signed-in users get a saved history entry.
 
   const { data: quiz, error: quizError } = await supabase
     .from("quizzes")
@@ -89,12 +89,29 @@ export async function saveQuizAttempt(
   const net = correct - wrong / 4;
   const duration = Math.max(0, Math.min(quiz.duration_minutes * 60, Math.floor(Number(elapsedSeconds) || 0)));
 
+  if (!user) {
+    return {
+      correct,
+      wrong,
+      blank,
+      net,
+      saved: false,
+      questionResults: Object.fromEntries(questions.map((question: any) => [
+        question.id,
+        { correctOption: question.correct_option, explanation: question.explanation }
+      ]))
+    };
+  }
+
+  const finishedAt = new Date();
+  const startedAt = new Date(finishedAt.getTime() - duration * 1000);
   const { data: attempt, error: attemptError } = await supabase
     .from("attempts")
     .insert({
       user_id: user.id,
       quiz_id: quiz.id,
-      finished_at: new Date().toISOString(),
+      started_at: startedAt.toISOString(),
+      finished_at: finishedAt.toISOString(),
       duration_seconds: duration,
       correct_count: correct,
       wrong_count: wrong,
@@ -121,6 +138,7 @@ export async function saveQuizAttempt(
     wrong,
     blank,
     net,
+    saved: true,
     questionResults: Object.fromEntries(questions.map((question: any) => [
       question.id,
       { correctOption: question.correct_option, explanation: question.explanation }
