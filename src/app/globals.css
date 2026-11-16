@@ -4,52 +4,87 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    --background: 225 40% 98%;
+    --foreground: 229 35% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --card-foreground: 229 35% 14%;
+    --primary: 252 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 60% 96%;
+    --secondary-foreground: 252 45% 30%;
+    --muted: 225 30% 95%;
+    --muted-foreground: 225 12% 43%;
+    --accent: 250 60% 95%;
+    --accent-foreground: 252 55% 35%;
+    --destructive: 0 72% 52%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --border: 225 22% 90%;
+    --input: 225 22% 90%;
+    --ring: 252 75% 58%;
+    --radius: 0.85rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 229 32% 9%;
+    --foreground: 220 25% 96%;
+    --card: 229 28% 12%;
+    --card-foreground: 220 25% 96%;
+    --primary: 250 85% 72%;
+    --primary-foreground: 229 35% 12%;
+    --secondary: 230 24% 18%;
+    --secondary-foreground: 220 25% 94%;
+    --muted: 230 24% 17%;
+    --muted-foreground: 220 12% 68%;
+    --accent: 230 24% 18%;
+    --accent-foreground: 250 85% 82%;
+    --destructive: 0 62% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --border: 230 20% 22%;
+    --input: 230 20% 22%;
+    --ring: 250 85% 72%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; }
+  ::selection { background: hsl(252 80% 88%); color: hsl(252 55% 22%); }
+}
+
+.hero-panel {
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(196, 181, 253, .52), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(186, 230, 253, .48), transparent 38%),
+    linear-gradient(125deg, #f8f7ff 0%, #f1efff 48%, #eef8ff 100%);
+}
+.dark .hero-panel {
+  background:
+    radial-gradient(ellipse at 82% 15%, rgba(124, 58, 237, .23), transparent 38%),
+    radial-gradient(ellipse at 8% 100%, rgba(14, 165, 233, .16), transparent 38%),
+    linear-gradient(125deg, #17172d 0%, #1b1b38 48%, #102333 100%);
+}
+.hero-title-accent {
+  background: linear-gradient(90deg, #7048df, #4b78e8 65%, #1599bd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-orb { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(1px); }
+.hero-orb-one { width: 18rem; height: 18rem; right: -5rem; top: -8rem; background: rgba(167, 139, 250, .16); }
+.hero-orb-two { width: 14rem; height: 14rem; left: 38%; bottom: -11rem; background: rgba(56, 189, 248, .12); }
+.learning-card, .topic-card, .stat-card { border-color: hsl(var(--border)); }
+.learning-card:hover, .topic-card:hover { border-color: rgba(139, 92, 246, .45); }
+.tool-icon-violet { background: #ede9fe; color: #6d45d8; }
+.tool-icon-blue { background: #dbeafe; color: #2563eb; }
+.tool-icon-amber { background: #fef3c7; color: #b45309; }
+.tool-icon-rose { background: #ffe4e6; color: #e11d48; }
+.dark .tool-icon-violet { background: rgba(139, 92, 246, .18); color: #c4b5fd; }
+.dark .tool-icon-blue { background: rgba(59, 130, 246, .18); color: #93c5fd; }
+.dark .tool-icon-amber { background: rgba(245, 158, 11, .16); color: #fcd34d; }
+.dark .tool-icon-rose { background: rgba(244, 63, 94, .16); color: #fda4af; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
