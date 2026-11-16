@@ -14,15 +14,12 @@ export async function updateMemberDisplayName(formData: FormData) {
   }
 
   const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({ display_name: displayName })
-    .eq("id", userId)
-    .select("id")
-    .maybeSingle();
+  const { error } = await supabase.rpc("update_member_display_name", {
+    p_user_id: userId,
+    p_display_name: displayName
+  });
 
   if (error) throw new Error("Üye adı güncellenemedi: " + error.message);
-  if (!data) throw new Error("Üye bulunamadı veya değişiklik yetkisi yok.");
 
   revalidatePath("/admin/uyeler");
   revalidatePath("/panel");
