@@ -33,7 +33,10 @@ export default function RegisterPage() {
 
     setLoading(false);
     if (error) {
-      setError(error.message);
+      const rateLimited = error.message.toLowerCase().includes("rate limit") || error.message.toLowerCase().includes("too many requests");
+      setError(rateLimited
+        ? "E-posta gönderim sınırına ulaşıldı. Hesabın varsa yeniden kayıt olmana gerek yok. Bir süre sonra giriş sayfasından doğrulama e-postasını yeniden iste."
+        : error.message);
       return;
     }
 
