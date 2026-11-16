@@ -134,7 +134,7 @@ export function SiteHeader() {
           <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-sm" })}>
             Test çöz
           </Link>
-          <div className="relative lg:hidden">
+          <div className="lg:hidden">
             <button
               type="button"
               aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
@@ -147,33 +147,35 @@ export function SiteHeader() {
               {menuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
               <span className="hidden sm:inline">Menü</span>
             </button>
-            {menuOpen && (
-              <nav id="mobile-navigation" aria-label="Mobil gezinme" className="absolute right-0 top-12 z-50 max-h-[min(75vh,34rem)] w-[min(88vw,22rem)] overflow-y-auto rounded-2xl border bg-popover p-3 text-popover-foreground shadow-2xl shadow-slate-900/15">
-                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Ana bölümler</p>
-                <div className="grid grid-cols-2 gap-1">
-                  {primaryLinks.map((link) => (
-                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-                  ))}
-                </div>
-                <div className="my-3 border-t" />
-                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Çalışma araçları</p>
-                <div className="grid grid-cols-2 gap-1">
-                  {studyLinks.map((link) => (
-                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-                  ))}
-                </div>
-                <div className="my-3 border-t" />
-                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Hesap</p>
-                <div className="grid grid-cols-2 gap-1">
-                  {accountLinks.map((link) => (
-                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-                  ))}
-                </div>
-              </nav>
-            )}
           </div>
         </div>
       </div>
+      {menuOpen && (
+        <nav id="mobile-navigation" aria-label="Mobil gezinme" className="border-t border-border bg-background text-foreground shadow-lg shadow-slate-900/5 lg:hidden">
+          <div className="container max-h-[calc(100dvh-8rem)] overflow-y-auto py-4">
+            <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Ana bölümler</p>
+            <div className="grid grid-cols-2 gap-1">
+              {primaryLinks.map((link) => (
+                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+              ))}
+            </div>
+            <div className="my-3 border-t" />
+            <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Çalışma araçları</p>
+            <div className="grid grid-cols-2 gap-1">
+              {studyLinks.map((link) => (
+                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+              ))}
+            </div>
+            <div className="my-3 border-t" />
+            <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Hesap</p>
+            <div className="grid grid-cols-2 gap-1">
+              {accountLinks.map((link) => (
+                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+              ))}
+            </div>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
