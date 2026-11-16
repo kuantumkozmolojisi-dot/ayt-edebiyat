@@ -13,6 +13,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function signUp(event: React.FormEvent) {
@@ -21,10 +22,13 @@ export default function RegisterPage() {
     setError("");
 
     const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signUp({
-      email,
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
       password,
-      options: { data: { full_name: fullName } }
+      options: {
+        data: { full_name: fullName.trim() },
+        emailRedirectTo: window.location.origin + "/auth/callback?next=/panel"
+      }
     });
 
     setLoading(false);
@@ -33,8 +37,13 @@ export default function RegisterPage() {
       return;
     }
 
-    router.push("/panel");
-    router.refresh();
+    if (data.session) {
+      router.push("/panel");
+      router.refresh();
+      return;
+    }
+
+    setMessage("Hesabın oluşturuldu. E-posta adresine gönderdiğimiz doğrulama bağlantısına tıkla. Ardından giriş yapabilirsin.");
   }
 
   return (
@@ -48,7 +57,8 @@ export default function RegisterPage() {
           <input className="w-full rounded-md border px-3 py-2" placeholder="Ad Soyad" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
           <input className="w-full rounded-md border px-3 py-2" type="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <input className="w-full rounded-md border px-3 py-2" type="password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          {message && <p role="status" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p>}
           <Button className="w-full" disabled={loading}>{loading ? "Kayıt oluşturuluyor..." : "Kayıt Ol"}</Button>
         </form>
         <p className="mt-4 text-center text-sm text-muted-foreground">
