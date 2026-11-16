@@ -14,7 +14,7 @@ type ChatMessage = {
 };
 
 function initials(name: string) {
-  return (name || "Ü").trim().split(/\\s+/).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase("tr-TR");
+  return (name || "Ü").trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase("tr-TR");
 }
 
 function messageDay(value: string) {
