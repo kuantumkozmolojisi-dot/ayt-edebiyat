@@ -13,10 +13,10 @@ export async function updateProfileName(formData: FormData) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Bu işlem için giriş yapmalısın.");
 
-  const { error } = await supabase
-    .from("profiles")
-    .update({ display_name: displayName })
-    .eq("id", user.id);
+  const { error } = await supabase.rpc("update_member_display_name", {
+    p_user_id: user.id,
+    p_display_name: displayName
+  });
   if (error) throw new Error("Profil bilgisi kaydedilemedi: " + error.message);
 
   revalidatePath("/panel");
