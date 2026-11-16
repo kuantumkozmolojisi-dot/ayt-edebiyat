@@ -11,7 +11,8 @@ const primaryLinks = [
   { href: "/konular", label: "Konular" },
   { href: "/donemler", label: "Dönemler" },
   { href: "/yazarlar", label: "Yazarlar" },
-  { href: "/testler", label: "Testler" }
+  { href: "/testler", label: "Testler" },
+  { href: "/topluluk", label: "Topluluk" }
 ];
 
 const studyLinks = [
