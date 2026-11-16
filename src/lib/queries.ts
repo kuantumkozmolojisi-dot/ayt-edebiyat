@@ -5,10 +5,10 @@ export async function getHomeData() {
 
   const [{ count: topicCount }, { count: authorCount }, { count: workCount }, { count: questionCount }] =
     await Promise.all([
-      supabase.from("topics").select("*", { count: "exact", head: true }),
-      supabase.from("authors").select("*", { count: "exact", head: true }),
-      supabase.from("works").select("*", { count: "exact", head: true }),
-      supabase.from("questions").select("*", { count: "exact", head: true })
+      supabase.from("topics").select("*", { count: "exact", head: true }).eq("published", true),
+      supabase.from("authors").select("*", { count: "exact", head: true }).eq("published", true),
+      supabase.from("works").select("*", { count: "exact", head: true }).eq("published", true),
+      supabase.from("questions").select("*", { count: "exact", head: true }).eq("published", true)
     ]);
 
   const { data: latestTopics } = await supabase
