@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
-import { getPeriod, getPeriods } from "@/lib/queries";
+import { getPeriod, getTopics } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
-  const [period, allPeriods] = await Promise.all([getPeriod(params.slug), getPeriods()]);
+  const [period, allTopics] = await Promise.all([getPeriod(params.slug), getTopics()]);
   if (!period) notFound();
 
   const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
@@ -68,6 +68,16 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
               <h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{body}</p>
             </div>
           ))}
+        </div>
+      </section>}
+
+      {period.slug !== "tanzimat" && <section id="donem-ozellikleri" className="scroll-mt-24 space-y-4">
+        <div className="flex items-center gap-3">
+          <span className="rounded-xl bg-amber-100 p-2 text-amber-900"><BookOpen size={22} /></span>
+          <div><p className="text-sm font-semibold text-amber-800">01 · Büyük resim</p><h2 className="text-2xl font-bold">{period.name} döneminin genel çerçevesi</h2></div>
+        </div>
+        <div className="rounded-2xl border bg-card p-5">
+          <p className="leading-7 text-muted-foreground">{period.summary}</p>
         </div>
       </section>}
 
@@ -137,7 +147,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
       </section>}
 
       <section id="kendini-dene" className="scroll-mt-24">
-        <PeriodQuickCheck periodName={period.name} periodSummary={period.summary} periods={allPeriods.map((item: any) => item.name)} />
+        <PeriodQuickCheck periodName={period.name} topics={allTopics.map((item: any) => ({ title: item.title, summary: item.summary, periodName: item.periods?.name ?? null }))} />
       </section>
 
       <section className="space-y-3 border-t pt-6">
