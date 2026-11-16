@@ -41,6 +41,14 @@ begin
     raise exception 'Mesaj 1–1000 karakter arasında olmalı.';
   end if;
 
+  if exists (
+    select 1 from public.global_chat_messages m
+    where m.user_id = new.user_id
+      and m.created_at > now() - interval '2 seconds'
+  ) then
+    raise exception 'Yeni mesaj göndermeden önce biraz bekle.';
+  end if;
+
   select nullif(btrim(p.display_name), '')
     into profile_name
     from public.profiles p
