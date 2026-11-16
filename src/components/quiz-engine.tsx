@@ -148,6 +148,18 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   {feedback.selectedOption && feedback.selectedOption !== feedback.correctOption && (
                     <p className="text-muted-foreground leading-relaxed">Karşılaştırma: Sorudaki anahtar bilgi, açıklamada belirtilen özellik/kişi/eser ile eşleşir. Seçtiğin seçenek bu eşleşmeyi karşılamadığı için doğru kabul edilmez.</p>
                   )}
+                  {Object.keys(feedback.optionExplanations ?? {}).length > 0 && (
+                    <div className="border-t pt-3">
+                      <p className="mb-2 font-semibold">Tüm seçeneklerin açıklaması</p>
+                      <div className="space-y-2">
+                        {(["A", "B", "C", "D", "E"] as const).map((key) => (
+                          <p key={key} className="leading-relaxed">
+                            <strong>{key})</strong> {feedback.optionExplanations?.[key] ?? "Bu seçenek için ayrıca açıklama girilmemiş."}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </CardContent>
