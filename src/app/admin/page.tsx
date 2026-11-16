@@ -15,7 +15,8 @@ export default async function AdminPage() {
     { href: "/admin/yazarlar", title: "Yazarlar", description: "Yazar biyografilerini yönet." },
     { href: "/admin/eserler", title: "Eserler", description: "Eser bilgilerini yönet." },
     { href: "/admin/sorular", title: "Sorular", description: "Test sorularını yönet." },
-    { href: "/admin/ziyaretciler", title: "Ziyaretçi İstatistikleri", description: "Günlük, haftalık ve aylık ziyaretçi tahminlerini görüntüle." }
+    { href: "/admin/ziyaretciler", title: "Ziyaretçi İstatistikleri", description: "Günlük, haftalık ve aylık ziyaretçi tahminlerini görüntüle." },
+    { href: "/admin/uyeler", title: "Kayıtlı Üyeler", description: "Üyeleri, e-posta doğrulama ve giriş durumlarını görüntüle; görünen adlarını düzenle." }
   ];
 
   return (
