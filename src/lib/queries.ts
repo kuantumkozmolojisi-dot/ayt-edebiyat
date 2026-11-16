@@ -20,9 +20,9 @@ function cachePublicQuery<Args extends unknown[], Result>(
 
 
 function sanitizePublicContent<T>(value: T): T {
-  if (Array.isArray(value)) return value.map((item) => sanitizePublicContent(item)) as T;
+  if (Array.isArray(value)) return value.map((item) => sanitizePublicContent(item)) as unknown as T;
   if (typeof value === "string") {
-    return value.replace(/\s*\[Kontrol Edilmeli\]:[^\n]*/gi, "").trim() as T;
+    return value.replace(/\s*\[Kontrol Edilmeli\]:[^\n]*/gi, "").trim() as unknown as T;
   }
   if (value && typeof value === "object") {
     const source = value as Record<string, unknown>;
@@ -33,7 +33,7 @@ function sanitizePublicContent<T>(value: T): T {
       Object.entries(source).map(([key, item]) => [key, sanitizePublicContent(item)])
     );
     if (editorialReviewPending) cleaned.editorialReviewPending = true;
-    return cleaned as T;
+    return cleaned as unknown as T;
   }
   return value;
 }
