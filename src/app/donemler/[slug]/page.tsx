@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
-import { getPeriod, getTopics } from "@/lib/queries";
+import { getPeriod, getPeriodQuestions, getTopics } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
-  const [period, allTopics] = await Promise.all([getPeriod(params.slug), getTopics()]);
+  const [period, allTopics, periodQuestions] = await Promise.all([getPeriod(params.slug), getTopics(), getPeriodQuestions(params.slug)]);
   if (!period) notFound();
 
   const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
@@ -118,20 +118,25 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           <div><p className="text-sm font-semibold text-emerald-800">03 · Ezber tablosu</p><h2 className="text-2xl font-bold">Önemli yazarlar ve eserleri</h2></div>
         </div>
         <p className="text-sm leading-6 text-muted-foreground">Aşağıdaki eserler sitenin mevcut yazar–eser kayıtlarından alınmıştır. Her yazarın kartında kayıtlı eserleri ve türleri listelenir.</p>
-        <div className="overflow-hidden rounded-2xl border">
-          <div className="hidden grid-cols-[1.1fr_1.8fr] gap-4 bg-slate-100 px-5 py-3 text-xs font-bold uppercase tracking-wide text-slate-600 sm:grid"><span>Yazar</span><span>Öne çıkan eserler · tür</span></div>
-          <div className="divide-y">
-            {featuredAuthors.map((author) => (
-              <div key={author.id} className="grid gap-3 px-5 py-4 sm:grid-cols-[1.1fr_1.8fr] sm:gap-4">
-                <div><Link href={`/yazarlar/${author.slug}`} className="font-semibold text-primary underline-offset-4 hover:underline">{author.name}</Link><p className="mt-1 text-xs text-muted-foreground">{author.birth_year ?? "—"}{author.death_year ? `–${author.death_year}` : ""}</p></div>
-                <ul className="space-y-1.5 text-sm">
-                  {author.works.slice(0, 3).map((work) => <li key={work.id}><Link href={`/eserler/${work.slug}`} className="font-medium hover:underline">{work.title}</Link><span className="text-muted-foreground"> · {work.genre ?? "Tür belirtilmemiş"}</span></li>)}
-                  {author.works.length === 0 && <li className="text-muted-foreground">Eser kaydı henüz eklenmemiş.</li>}
-                </ul>
-              </div>
-            ))}
+        {featuredAuthors.length > 0 ? (
+          <div className="grid gap-3 md:grid-cols-2">
+            {featuredAuthors.map((author, index) => {
+              const accents = ["border-l-cyan-500 bg-cyan-50/60", "border-l-violet-500 bg-violet-50/60", "border-l-amber-500 bg-amber-50/60", "border-l-emerald-500 bg-emerald-50/60", "border-l-rose-500 bg-rose-50/60"];
+              return <div key={author.id} className={`rounded-2xl border border-l-4 p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${accents[index % accents.length]}`}>
+                <div className="flex items-start justify-between gap-3">
+                  <div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">Yazar / sanatçı</p><Link href={`/yazarlar/${author.slug}`} className="mt-1 inline-block font-bold text-slate-900 underline-offset-4 hover:underline">{author.name}</Link><p className="mt-1 text-xs text-slate-600">{author.birth_year ?? "—"}{author.death_year ? `–${author.death_year}` : ""}</p></div>
+                  <span className="rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-bold text-slate-600">{String(author.works.length).padStart(2, "0")} eser</span>
+                </div>
+                <div className="my-3 h-px bg-slate-300/70" />
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">Öne çıkan eserler</p>
+                <ul className="space-y-2">{author.works.slice(0, 4).map((work, workIndex) => <li key={work.id} className="flex gap-2 text-sm"><span className="font-bold text-slate-400">{String(workIndex + 1).padStart(2, "0")}</span><span><Link href={`/eserler/${work.slug}`} className="font-semibold text-slate-900 hover:underline">{work.title}</Link><span className="block text-xs text-slate-600">{work.genre ?? "Tür belirtilmemiş"}</span></span></li>)}
+                {author.works.length === 0 && <li className="text-sm text-slate-600">Eser kaydı henüz eklenmemiş.</li>}</ul>
+              </div>;
+            })}
           </div>
-        </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed bg-muted/40 p-6 text-sm leading-6 text-muted-foreground">Bu dönem için yazar kayıtları henüz eklenmedi. İçerik eksikliği nedeniyle tabloyu boş göstermiyoruz; kayıtlar tamamlandığında burada görünecek.</div>
+        )}
         {otherAuthors.length > 0 && <div className="rounded-2xl border p-5"><h3 className="font-semibold">Dönemin diğer önemli yazarı</h3><div className="mt-3 flex flex-wrap gap-2">{otherAuthors.map((author) => <Link key={author.id} href={`/yazarlar/${author.slug}`} className="rounded-full bg-muted px-3 py-2 text-sm hover:bg-accent">{author.name}</Link>)}</div></div>}
         {period.slug === "tanzimat" && featuredAuthors.length < 5 && <p className="text-sm text-amber-800">Not: Tanzimat için öne çıkarılan beş yazarlık tabloyu tamamlamak üzere yönetici panelindeki yazar kayıtlarını gözden geçirmek gerekiyor.</p>}
       </section>
@@ -148,7 +153,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
       </section>}
 
       <section id="kendini-dene" className="scroll-mt-24">
-        <PeriodQuickCheck periodName={period.name} topics={allTopics.map((item: any) => ({ title: item.title, summary: item.summary, periodName: item.periods?.name ?? null }))} />
+        <PeriodQuickCheck periodName={period.name} periodSlug={period.slug} questions={periodQuestions} />
       </section>
 
       <section className="space-y-3 border-t pt-6">
