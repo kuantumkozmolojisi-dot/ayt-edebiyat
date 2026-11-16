@@ -9,14 +9,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 function getSignupError(error: { message?: string; code?: string; status?: number }) {
   const message = (error.message || "").toLowerCase();
+
   if (error.code === "over_email_send_rate_limit" || error.status === 429 || message.includes("email rate limit")) {
-    if (message.includes("only request this after")) {
-      return "Doğrulama e-postası çok kısa süre önce istendi. Güvenlik nedeniyle yeniden istemeden önce yaklaşık 60 saniye bekle.";
-    }
-    return "E-posta gönderim sınırına ulaşıldı. Biraz bekle ve tekrar dene. Aynı e-posta ile art arda kayıt oluşturma.";
+    return "Kayıt hizmeti şu anda çok fazla istek aldı. Birkaç dakika bekleyip tekrar dene.";
   }
   if (error.code === "email_address_not_authorized" || message.includes("email address not authorized")) {
-    return "E-posta gönderimi herkese açık şekilde yapılandırılmamış. Site yöneticisinin özel e-posta gönderim hizmetini etkinleştirmesi gerekiyor.";
+    return "E-posta gönderim ayarı henüz tamamlanmamış. Site yöneticisinin e-posta ayarlarını kontrol etmesi gerekiyor.";
+  }
+  if (message.includes("user already registered") || message.includes("already been registered")) {
+    return "Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı veya şifreni sıfırlamayı dene.";
   }
   if (message.includes("password") && (message.includes("weak") || message.includes("length"))) {
     return "Şifren en az 8 karakter olmalı ve güvenlik kurallarını karşılamalı.";
@@ -37,6 +38,19 @@ export default function RegisterPage() {
   async function signUp(event: React.FormEvent) {
     event.preventDefault();
     if (loading) return;
+
+    const cleanName = fullName.trim().replace(/\s+/g, " ");
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (cleanName.length < 2) {
+      setError("Lütfen adını ve soyadını gir.");
+      return;
+    }
+    if (password.length < 8) {
+      setError("Şifren en az 8 karakter olmalı.");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setMessage("");
@@ -45,10 +59,10 @@ export default function RegisterPage() {
       const supabase = createSupabaseBrowserClient();
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
       const { data, error: signupError } = await supabase.auth.signUp({
-        email: email.trim().toLowerCase(),
+        email: cleanEmail,
         password,
         options: {
-          data: { full_name: fullName.trim() },
+          data: { full_name: cleanName },
           emailRedirectTo: `${siteUrl}/auth/callback?next=/panel`
         }
       });
@@ -59,17 +73,17 @@ export default function RegisterPage() {
       }
 
       if (data.user && data.user.identities?.length === 0) {
-        setMessage("Bu e-posta adresiyle daha önce hesap oluşturulmuş. Giriş sayfasına geç; doğrulanmamışsa doğrulama e-postasını yeniden isteyebilirsin.");
+        setError("Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı veya şifreni sıfırlamayı dene.");
         return;
       }
 
       if (data.session) {
-        router.push("/panel");
+        router.replace("/panel");
         router.refresh();
         return;
       }
 
-      setMessage("Kayıt isteğin alındı. Gelen kutunu ve Spam klasörünü kontrol et. E-posta ulaşmazsa giriş sayfasından yeniden doğrulama isteyebilirsin.");
+      setError("Hesabın oluşturuldu ancak oturum başlatılamadı. E-posta doğrulama ayarı henüz kapatılmamış olabilir. Birkaç dakika sonra tekrar dene veya site yöneticisine bildir.");
     } catch {
       setError("Sunucuya bağlanırken bir sorun oluştu. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
@@ -81,16 +95,26 @@ export default function RegisterPage() {
     <Card className="mx-auto max-w-md">
       <CardHeader>
         <CardTitle>Kayıt Ol</CardTitle>
-        <CardDescription>Ücretsiz hesap oluştur ve ilerlemeni takip et.</CardDescription>
+        <CardDescription>Ücretsiz hesabını oluştur, test sonuçlarını ve çalışma ilerlemeni kaydet.</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={signUp} className="space-y-4">
-          <input className="w-full rounded-md border px-3 py-2" placeholder="Ad Soyad" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
-          <input className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className="w-full rounded-md border px-3 py-2" type="password" autoComplete="new-password" placeholder="Şifre (en az 8 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          <div className="space-y-1">
+            <label htmlFor="register-name" className="text-sm font-medium">Ad Soyad</label>
+            <input id="register-name" className="w-full rounded-md border px-3 py-2" placeholder="Adın ve soyadın" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={2} maxLength={80} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="register-email" className="text-sm font-medium">E-posta</label>
+            <input id="register-email" className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="ornek@eposta.com" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={254} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="register-password" className="text-sm font-medium">Şifre</label>
+            <input id="register-password" className="w-full rounded-md border px-3 py-2" type="password" autoComplete="new-password" placeholder="En az 8 karakter" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} maxLength={128} />
+            <p className="text-xs text-muted-foreground">Şifreni başka sitelerde kullandığın şifrelerden farklı seç.</p>
+          </div>
+          {error && <p role="alert" aria-live="polite" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
           {message && <p role="status" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p>}
-          <Button className="w-full" disabled={loading}>{loading ? "Kayıt oluşturuluyor..." : "Kayıt Ol"}</Button>
+          <Button className="w-full" disabled={loading}>{loading ? "Hesabın oluşturuluyor..." : "Ücretsiz Hesap Oluştur"}</Button>
         </form>
         <p className="mt-4 text-center text-sm text-muted-foreground">
           Hesabın var mı? <Link className="underline" href="/giris">Giriş yap</Link>
