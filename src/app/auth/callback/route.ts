@@ -6,9 +6,20 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const requestedNext = searchParams.get("next") ?? "/panel";
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//")
-    ? requestedNext
-    : "/panel";
+  let next = "/panel";
+  try {
+    const candidate = new URL(requestedNext, origin);
+    if (
+      candidate.origin === origin &&
+      requestedNext.startsWith("/") &&
+      !requestedNext.startsWith("//") &&
+      !requestedNext.includes("\\\\")
+    ) {
+      next = candidate.pathname + candidate.search + candidate.hash;
+    }
+  } catch {
+    // Geçersiz yönlendirme parametresi güvenli varsayılanı kullanır.
+  }
 
   if (code) {
     const cookieStore = cookies();
