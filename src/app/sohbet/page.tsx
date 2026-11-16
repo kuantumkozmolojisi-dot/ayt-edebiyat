@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ShieldCheck, Users } from "lucide-react";
+import { MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { GlobalChat } from "./global-chat";
 
