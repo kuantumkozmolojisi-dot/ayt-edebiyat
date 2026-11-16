@@ -95,6 +95,10 @@ export default async function StatisticsPage() {
     return { date, count: dailyCounts.get(date) ?? 0 };
   });
   const maxDaily = Math.max(1, ...last14Days.map((item) => item.count));
+  const last10Performance = attempts.slice(0, 10).reverse().map((attempt, index) => {
+    const total = attempt.correct_count + attempt.wrong_count + attempt.blank_count;
+    return { label: "Test " + (index + 1), accuracy: total ? Math.round((attempt.correct_count / total) * 100) : 0 };
+  });
 
   const topicMap = new Map<string, { total: number; correct: number }>();
   for (const answer of answers as any[]) {
@@ -195,6 +199,30 @@ export default async function StatisticsPage() {
             ))}
           </div>
           <p className="mt-3 text-xs text-muted-foreground">Tarihler Türkiye saatine göre hesaplanır.</p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Başarı gelişimin</CardTitle>
+          <CardDescription>Son 10 testteki doğru cevap yüzdelerin; sütun yükseldikçe başarı oranın artıyor</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {last10Performance.length ? (
+            <div className="flex h-44 items-end gap-2 sm:gap-3">
+              {last10Performance.map((item, index) => (
+                <div key={item.label} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
+                  <span className="text-[10px] tabular-nums text-muted-foreground">%{item.accuracy}</span>
+                  <div className="flex h-32 w-full items-end overflow-hidden rounded-t-md bg-muted">
+                    <div className="w-full rounded-t-md bg-emerald-600" style={{ height: `${item.accuracy}%` }} />
+                  </div>
+                  <span className="text-[9px] text-muted-foreground sm:text-[10px]">{index + 1}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">Başarı gelişimini görmek için önce bir test tamamla.</p>
+          )}
         </CardContent>
       </Card>
 
