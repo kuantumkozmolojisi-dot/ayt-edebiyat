@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { saveAuthorWorkGame } from "@/app/oyunlar/yazar-eser/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type Work = { id: string; title: string; author: string };
 type Question = { work: Work; options: string[] };
-
 const TOTAL_QUESTIONS = 10;
 const STORAGE_KEY = "ayt-edebiyat-eslestirme-v1";
 
@@ -22,27 +22,32 @@ function shuffle<T>(items: T[]): T[] {
 function makeQuestions(works: Work[]): Question[] {
   const usable = works.filter((work) => work.title && work.author);
   const selected = shuffle(usable).slice(0, Math.min(TOTAL_QUESTIONS, usable.length));
+  const authors = Array.from(new Set(usable.map((item) => item.author)));
   return selected.map((work) => ({
     work,
-    options: shuffle([
-      work.author,
-      ...shuffle(Array.from(new Set(usable.map((item) => item.author).filter((name) => name !== work.author)))).slice(0, 3)
-    ])
+    options: shuffle([work.author, ...shuffle(authors.filter((name) => name !== work.author)).slice(0, 3)])
   }));
 }
 
-export function AuthorWorkGame({ works }: { works: Work[] }) {
+type Props = { works: Work[]; isAuthenticated: boolean; initialBestScore: number; initialTotalGames: number };
+
+export function AuthorWorkGame({ works, isAuthenticated, initialBestScore, initialTotalGames }: Props) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [current, setCurrent] = useState(0);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
-  const [bestScore, setBestScore] = useState(0);
-  const [totalGames, setTotalGames] = useState(0);
+  const [bestScore, setBestScore] = useState(initialBestScore);
+  const [totalGames, setTotalGames] = useState(initialTotalGames);
   const [selected, setSelected] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [finished, setFinished] = useState(false);
   const [started, setStarted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [savedToAccount, setSavedToAccount] = useState(false);
 
   useEffect(() => {
+    if (isAuthenticated) return;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       setBestScore(Number(saved.bestScore) || 0);
@@ -50,7 +55,7 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
     } catch {
       // Bozuk yerel kayıt oyunun açılmasını engellemez.
     }
-  }, []);
+  }, [isAuthenticated]);
 
   const question = questions[current];
   const correct = selected !== null && selected === question?.work.author;
@@ -61,13 +66,17 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
     setScore(0);
     setStreak(0);
     setSelected(null);
+    setAnswers({});
     setFinished(false);
+    setSavedToAccount(false);
+    setSaveError("");
     setStarted(true);
   }
 
   function choose(author: string) {
     if (selected || !question) return;
     setSelected(author);
+    setAnswers((previous) => ({ ...previous, [question.work.id]: author }));
     if (author === question.work.author) {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
@@ -77,29 +86,49 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
     }
   }
 
-  function nextQuestion() {
-    if (current + 1 >= questions.length) {
-      const finalScore = score;
-      const nextBest = Math.max(bestScore, finalScore);
-      const nextGames = totalGames + 1;
-      setBestScore(nextBest);
-      setTotalGames(nextGames);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ bestScore: nextBest, totalGames: nextGames }));
-      } catch {
-        // Depolama kapalıysa oyun yine tamamlanır.
-      }
-      setFinished(true);
+  async function nextQuestion() {
+    if (current + 1 < questions.length) {
+      setCurrent((value) => value + 1);
+      setSelected(null);
       return;
     }
-    setCurrent((value) => value + 1);
-    setSelected(null);
+
+    setSaving(true);
+    setSaveError("");
+    try {
+      const submitted = questions.map(({ work }) => ({
+        workId: work.id,
+        selectedAuthor: answers[work.id] ?? ""
+      }));
+      const result = await saveAuthorWorkGame(submitted);
+      if (result.saved) {
+        setScore(result.score);
+        setBestScore(result.bestScore);
+        setTotalGames(result.totalGames);
+        setSavedToAccount(true);
+      } else {
+        const nextBest = Math.max(bestScore, score);
+        const nextGames = totalGames + 1;
+        setBestScore(nextBest);
+        setTotalGames(nextGames);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ bestScore: nextBest, totalGames: nextGames }));
+        } catch {
+          // Depolama kapalıysa oyun yine tamamlanır.
+        }
+      }
+      setFinished(true);
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Puan kaydedilemedi.");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const progress = questions.length ? ((current + (selected ? 1 : 0)) / questions.length) * 100 : 0;
 
   if (works.length < 4) {
-    return <Card><CardContent className="p-6 text-sm text-muted-foreground">Oyun için en az dört yazarlı eser kaydı gerekiyor.</CardContent></Card>;
+    return <Card><CardContent className="p-6 text-sm text-muted-foreground">Oyun için en az dört farklı yazara ait eser kaydı gerekiyor.</CardContent></Card>;
   }
 
   return (
@@ -115,6 +144,7 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
           <CardHeader><CardTitle>Yazarını bul, puanları topla!</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">Ekrana gelen eserin yazarını dört seçenek arasından seç. Her doğru cevap 10 puan. Üç doğru cevabı arka arkaya bilirsen ekstra 5 puan kazanırsın.</p>
+            {!isAuthenticated && <p className="text-sm text-amber-700 dark:text-amber-300">Giriş yapmadığın için rekorun bu cihazda saklanır. Hesabına kaydetmek için giriş yap.</p>}
             <Button onClick={startGame} className="w-full sm:w-auto">Oyuna Başla</Button>
           </CardContent>
         </Card>
@@ -145,7 +175,7 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
                     ? "border-red-600 bg-red-500/10 text-red-800 dark:text-red-300"
                     : "border-border hover:border-primary hover:bg-accent";
                 return (
-                  <button key={author} type="button" disabled={Boolean(selected)} onClick={() => choose(author)}
+                  <button key={author} type="button" disabled={Boolean(selected) || saving} onClick={() => choose(author)}
                     className={"min-h-14 rounded-lg border p-3 text-left text-sm font-medium transition-colors " + style}>
                     {author}
                   </button>
@@ -155,7 +185,8 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
             {selected && (
               <div role="status" className="space-y-3 rounded-lg bg-muted p-4">
                 <p className="font-semibold">{correct ? "Doğru cevap! +10 puan" + ((streak % 3 === 0) ? " · +5 seri bonusu" : "") : "Bu kez olmadı. Doğru cevap: " + question.work.author}</p>
-                <Button onClick={nextQuestion} className="w-full">{current + 1 === questions.length ? "Sonuçları Gör" : "Sonraki Soru"}</Button>
+                {saveError && <p role="alert" className="text-sm text-destructive">{saveError}</p>}
+                <Button onClick={nextQuestion} disabled={saving} className="w-full">{saving ? "Puanın kaydediliyor..." : current + 1 === questions.length ? "Sonuçları Kaydet ve Bitir" : "Sonraki Soru"}</Button>
               </div>
             )}
             <div className="flex items-center justify-between text-xs text-muted-foreground"><span>Doğru seri: {streak}</span><span>Her 3 doğruya +5 bonus</span></div>
@@ -172,7 +203,7 @@ export function AuthorWorkGame({ works }: { works: Work[] }) {
               <p className="my-2 text-5xl font-extrabold">{score}</p>
               <p className="text-sm text-muted-foreground">En iyi puanın: {bestScore}</p>
             </div>
-            <p className="text-sm text-muted-foreground">Güzel çalışma! Bir tur daha oynayarak yazar-eser bilgini pekiştirebilirsin.</p>
+            <p className="text-sm text-muted-foreground">{savedToAccount ? "Puanın hesabına güvenli şekilde kaydedildi." : isAuthenticated ? "Bu tur puanı hesaba kaydedilemedi." : "Bu puan bu cihazın tarayıcısında saklandı."}</p>
             <Button onClick={startGame} className="w-full">Yeniden Oyna</Button>
           </CardContent>
         </Card>
