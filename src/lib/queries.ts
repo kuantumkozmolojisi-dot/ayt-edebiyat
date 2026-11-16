@@ -77,6 +77,34 @@ export async function getTopics() {
   return data ?? [];
 }
 
+
+export async function getPeriodQuestions(slug: string) {
+  const supabase = createSupabaseServerClient();
+  const { data: period } = await supabase.from("periods").select("id").eq("slug", slug).eq("published", true).maybeSingle();
+  if (!period) return [];
+  const { data, error } = await supabase
+    .from("questions")
+    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, difficulty, source_title")
+    .eq("period_id", period.id)
+    .eq("published", true)
+    .eq("source_verified", true)
+    .order("created_at", { ascending: true })
+    .limit(20);
+  if (error) {
+    console.error("Dönem soruları alınamadı:", error.message);
+    return [];
+  }
+  return (data ?? []).map((q) => ({
+    id: q.id,
+    body: q.body,
+    options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
+    answer: ["A", "B", "C", "D", "E"].indexOf(q.correct_option.trim()),
+    explanation: q.explanation,
+    difficulty: q.difficulty,
+    source: q.source_title
+  })).filter((q) => q.answer >= 0);
+}
+
 export async function getTopic(slug: string) {
   const supabase = createSupabaseServerClient();
   const { data } = await supabase
