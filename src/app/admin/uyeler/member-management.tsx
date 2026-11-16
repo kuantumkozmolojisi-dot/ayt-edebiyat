@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { updateMemberDisplayName } from "../uye-actions";
 
 export type ManagedMember = {
@@ -73,7 +72,7 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
           <div className="flex flex-col gap-3 md:flex-row">
             <div className="flex-1">
               <label htmlFor="member-search" className="mb-1.5 block text-sm font-medium">Üye ara</label>
-              <Input id="member-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="E-posta, görünen ad veya üye kimliği..." />
+              <input id="member-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="E-posta, görünen ad veya üye kimliği..." className="h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
             </div>
             <div className="md:w-64">
               <label htmlFor="member-filter" className="mb-1.5 block text-sm font-medium">Üyeleri filtrele</label>
@@ -113,7 +112,7 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
               </div>
               <form action={updateMemberDisplayName} className="flex w-full gap-2 lg:w-auto lg:min-w-72">
                 <input type="hidden" name="user_id" value={member.user_id} />
-                <Input name="display_name" defaultValue={member.display_name || ""} required minLength={2} maxLength={40} aria-label={member.display_name ? "Görünen adı düzenle" : "Görünen ad belirle"} placeholder="Görünen ad" className="min-w-0 flex-1" />
+                <input name="display_name" defaultValue={member.display_name || ""} required minLength={2} maxLength={40} aria-label={member.display_name ? "Görünen adı düzenle" : "Görünen ad belirle"} placeholder="Görünen ad" className="h-10 min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
                 <button type="submit" className="shrink-0 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Kaydet</button>
               </form>
             </CardContent>
