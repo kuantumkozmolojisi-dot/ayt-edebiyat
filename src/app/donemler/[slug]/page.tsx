@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
-import { getPeriod, getPeriodQuestions, getTopics } from "@/lib/queries";
+import { getPeriod, getPeriodQuestions } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
-  const [period, allTopics, periodQuestions] = await Promise.all([getPeriod(params.slug), getTopics(), getPeriodQuestions(params.slug)]);
+  const [period, periodQuestions] = await Promise.all([getPeriod(params.slug), getPeriodQuestions(params.slug)]);
   if (!period) notFound();
 
   const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
