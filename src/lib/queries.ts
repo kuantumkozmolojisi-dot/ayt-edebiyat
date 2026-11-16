@@ -63,6 +63,7 @@ export async function getTopic(slug: string) {
     .from("topics")
     .select("*, periods(id, name, slug)")
     .eq("slug", slug)
+    .eq("published", true)
     .maybeSingle();
   return data;
 }
@@ -83,6 +84,7 @@ export async function getAuthor(slug: string) {
     .from("authors")
     .select("*, periods(name, slug), movements(name, slug)")
     .eq("slug", slug)
+    .eq("published", true)
     .maybeSingle();
 
   if (!author) return null;
@@ -91,6 +93,7 @@ export async function getAuthor(slug: string) {
     .from("works")
     .select("id, title, slug, summary, genre")
     .eq("author_id", author.id)
+    .eq("published", true)
     .order("title");
 
   return { ...author, works: works ?? [] };
@@ -112,6 +115,7 @@ export async function getWork(slug: string) {
     .from("works")
     .select("*, authors(id, name, slug)")
     .eq("slug", slug)
+    .eq("published", true)
     .maybeSingle();
   return data;
 }
@@ -152,18 +156,22 @@ export async function getQuiz(slug: string) {
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind")
     .eq("slug", slug)
+    .eq("published", true)
     .maybeSingle();
 
   if (!quiz) return null;
 
+  // Never send correct_option to the browser before the attempt is submitted.
   const { data: questions } = await supabase
     .from("quiz_questions")
-    .select("position, questions(*)")
+    .select("position, questions(id, body, option_a, option_b, option_c, option_d, option_e, explanation)")
     .eq("quiz_id", quiz.id)
     .order("position");
 
   return {
     ...quiz,
-    questions: (questions ?? []).map((item) => item.questions)
+    questions: (questions ?? [])
+      .map((item: any) => Array.isArray(item.questions) ? item.questions[0] : item.questions)
+      .filter(Boolean)
   };
 }
