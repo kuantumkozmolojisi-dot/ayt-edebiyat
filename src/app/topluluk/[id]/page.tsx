@@ -1,12 +1,18 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Copy, Crown, Medal, Trophy, Users } from "lucide-react";
+import { ArrowLeft, Crown, Medal, Trophy, Users, CalendarDays, ClipboardList } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { leaveStudyGroup } from "../actions";
+import { leaveStudyGroup, removeGroupMember } from "../actions";
+import { ConfirmActionForm, CopyInviteCode } from "./group-controls";
 
 export const metadata = { title: "Grup Detayı" };
 
-export default async function StudyGroupPage({ params }: { params: { id: string } }) {
+type Props = {
+  params: { id: string };
+  searchParams?: { period?: string; error?: string };
+};
+
+export default async function StudyGroupPage({ params, searchParams }: Props) {
   const supabase = createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
@@ -16,55 +22,104 @@ export default async function StudyGroupPage({ params }: { params: { id: string 
     .eq("id", params.id).maybeSingle();
   if (!group) notFound();
 
+  const period = ["all", "week", "month"].includes(searchParams?.period ?? "")
+    ? searchParams?.period ?? "all" : "all";
+
   const [{ data: members, error: membersError }, { data: leaderboard, error: leaderboardError }] = await Promise.all([
     supabase.from("study_group_members").select("user_id, display_name, member_role, joined_at")
       .eq("group_id", group.id).order("joined_at", { ascending: true }),
-    supabase.rpc("get_study_group_leaderboard", { p_group_id: group.id })
+    supabase.rpc("get_study_group_leaderboard", { p_group_id: group.id, p_period: period })
   ]);
 
-  const myRole = members?.find((member: any) => member.user_id === user.id)?.member_role;
+  const myRole = members?.find((member) => member.user_id === user.id)?.member_role;
   if (!myRole) notFound();
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
+  const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
+  const totalAttempts = (leaderboard ?? []).reduce((sum, row) => sum + Number(row.attempt_count || 0), 0);
+  const totalCorrect = (leaderboard ?? []).reduce((sum, row) => sum + Number(row.correct_total || 0), 0);
+  const errorMessage = searchParams?.error === "permission" ? "Bu işlem için grup kurucusu olmalısın."
+    : searchParams?.error === "remove" ? "Üye çıkarılamadı. Tekrar deneyebilirsin."
+    : null;
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/topluluk" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> Topluluğa dön</Link>
-      <section className="rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8">
-        <div className="flex items-center gap-2 text-sm font-semibold text-indigo-200"><Users className="h-4 w-4" /> Çalışma grubu</div>
-        <h1 className="mt-3 text-3xl font-black">{group.name}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">{group.description || "Birlikte çalışın, test çözün ve sıralamada yükselin."}</p>
+
+      {errorMessage ? <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{errorMessage}</p> : null}
+
+      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white shadow-xl shadow-indigo-950/10 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-indigo-200"><Users className="h-4 w-4" /> Özel çalışma grubu</div>
+          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold">{myRole === "owner" ? "Grup kurucusu" : "Grup üyesi"}</span>
+        </div>
+        <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">{group.name}</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">{group.description || "Birlikte çalışın, test çözün ve gelişiminizi takip edin."}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-2"><p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-200">Davet kodu</p><p className="font-mono text-xl font-black tracking-[0.2em]">{group.invite_code}</p></div>
-          <p className="max-w-xs text-xs leading-5 text-indigo-200">Arkadaşların bu kodu Topluluk sayfasına girerek gruba katılabilir.</p>
+          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-200">Davet kodu</p>
+            <p className="font-mono text-xl font-black tracking-[0.2em]">{group.invite_code}</p>
+          </div>
+          <div className="space-y-1">
+            <CopyInviteCode code={group.invite_code} />
+            <p className="max-w-xs text-xs leading-5 text-indigo-200">Kodu arkadaşlarınla paylaş; yalnızca kodu bilenler katılabilir.</p>
+          </div>
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border bg-card p-4"><p className="text-sm text-muted-foreground">Üye sayısı</p><p className="mt-1 text-2xl font-black">{members?.length ?? 0}</p></div>
-        <div className="rounded-2xl border bg-card p-4"><p className="text-sm text-muted-foreground">Tamamlanan test</p><p className="mt-1 text-2xl font-black">{(leaderboard ?? []).reduce((sum: number, row: any) => sum + Number(row.attempt_count || 0), 0)}</p></div>
-        <div className="rounded-2xl border bg-card p-4"><p className="text-sm text-muted-foreground">Senin rolün</p><p className="mt-1 text-2xl font-black">{myRole === "owner" ? "Kurucu" : "Üye"}</p></div>
+      <section className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><Users className="h-4 w-4" /> Üye sayısı</div><p className="mt-2 text-2xl font-black tabular-nums">{members?.length ?? 0}</p></div>
+        <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><ClipboardList className="h-4 w-4" /> Çözülen test</div><p className="mt-2 text-2xl font-black tabular-nums">{totalAttempts}</p></div>
+        <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4" /> Toplam doğru</div><p className="mt-2 text-2xl font-black tabular-nums">{totalCorrect}</p></div>
       </section>
 
       <section className="overflow-hidden rounded-2xl border bg-card">
-        <div className="flex items-center gap-3 border-b p-5"><Trophy className="h-5 w-5 text-amber-500" /><div><h2 className="font-bold">Grup liderlik tablosu</h2><p className="text-sm text-muted-foreground">Üyelerin kayıtlı test netlerinin toplamına göre sıralama.</p></div></div>
-        {leaderboardError ? <p className="p-5 text-sm text-red-600">Sıralama şu anda yüklenemedi.</p> : <div className="divide-y">
-          {(leaderboard ?? []).map((row: any, index: number) => <div key={index} className="flex items-center gap-3 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b p-5">
+          <div className="flex items-center gap-3"><Trophy className="h-5 w-5 text-amber-500" /><div><h2 className="font-bold">Grup liderlik tablosu</h2><p className="text-sm text-muted-foreground">Üyelerin tamamlanmış testlerindeki net toplamı</p></div></div>
+          <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{periodLabel}</span>
+        </div>
+        <div className="flex flex-wrap gap-2 border-b px-5 py-3">
+          {[{ id: "week", label: "Son 7 gün" }, { id: "month", label: "Son 30 gün" }, { id: "all", label: "Tüm zamanlar" }].map((item) => (
+            <Link key={item.id} href={item.id === "all" ? `/topluluk/${group.id}` : `/topluluk/${group.id}?period=${item.id}`}
+              aria-current={period === item.id ? "page" : undefined}
+              className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${period === item.id ? "bg-violet-700 text-white" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        {leaderboardError ? <p className="p-5 text-sm text-red-600">Sıralama şu anda yüklenemedi. Sayfayı yenileyebilirsin.</p> : <div className="divide-y">
+          {(leaderboard ?? []).map((row, index) => <div key={row.user_id} className="flex items-center gap-3 px-4 py-4 sm:px-5">
             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${index === 0 ? "bg-amber-100 text-amber-700" : index === 1 ? "bg-slate-100 text-slate-700" : index === 2 ? "bg-orange-100 text-orange-700" : "bg-muted text-muted-foreground"}`}>{index + 1}</span>
-            <div className="min-w-0 flex-1"><p className="truncate font-semibold">{row.display_name}{row.display_name === members?.find((m: any) => m.user_id === user.id)?.display_name ? <span className="ml-2 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{row.attempt_count} test · {row.correct_total} doğru</p></div>
-            <div className="text-right"><p className="font-black tabular-nums">{Number(row.net_total || 0).toFixed(2)}</p><p className="text-[11px] text-muted-foreground">toplam net</p></div>
-            {index === 0 ? <Medal className="h-5 w-5 text-amber-500" /> : null}
+            <div className="min-w-0 flex-1"><p className="truncate font-semibold">{row.display_name}{row.user_id === user.id ? <span className="ml-2 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{row.attempt_count} test · {row.correct_total} doğru</p></div>
+            <div className="text-right"><p className="font-black tabular-nums">{Number(row.net_total || 0).toFixed(2)}</p><p className="text-[11px] text-muted-foreground">net</p></div>
+            {index === 0 ? <Medal className="h-5 w-5 shrink-0 text-amber-500" /> : null}
           </div>)}
-          {!leaderboard?.length && <p className="p-6 text-center text-sm text-muted-foreground">Henüz test sonucu yok. İlk testi çözen sen ol!</p>}
+          {!leaderboard?.length && <p className="p-6 text-center text-sm text-muted-foreground">Bu dönemde henüz test sonucu yok. İlk testi çözen sen ol!</p>}
         </div>}
+        <p className="border-t bg-muted/30 px-5 py-3 text-xs leading-5 text-muted-foreground">Sıralama yalnızca kaydedilmiş ve tamamlanmış testlerden hesaplanır. Sonuçlar sunucu tarafında hesaplanır; kullanıcılar kendilerine puan ekleyemez.</p>
       </section>
 
       <section className="rounded-2xl border bg-card p-5">
-        <div className="flex items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{members?.length ?? 0} kişi</span></div>
-        {membersError ? <p className="mt-3 text-sm text-red-600">Üyeler yüklenemedi.</p> : <div className="mt-4 flex flex-wrap gap-2">{(members ?? []).map((member: any) => <span key={member.user_id} className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-2 text-sm"><span className="h-2 w-2 rounded-full bg-emerald-500" />{member.display_name}{member.member_role === "owner" ? <Crown className="h-3.5 w-3.5 text-amber-500" /> : null}</span>)}</div>}
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu özel gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{members?.length ?? 0} kişi</span></div>
+        {membersError ? <p className="mt-3 text-sm text-red-600">Üyeler yüklenemedi.</p> : <div className="mt-4 divide-y">
+          {(members ?? []).map((member) => {
+            const removeAction = removeGroupMember.bind(null, group.id, member.user_id);
+            return <div key={member.user_id} className="flex items-center justify-between gap-3 py-3">
+              <div className="flex min-w-0 items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-50 text-sm font-bold text-violet-700">{member.display_name.slice(0,1).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-semibold">{member.display_name}{member.user_id === user.id ? <span className="ml-1 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{member.member_role === "owner" ? "Grup kurucusu" : "Üye"}</p></div></div>
+              <div className="flex shrink-0 items-center gap-2">{member.member_role === "owner" ? <Crown className="h-4 w-4 text-amber-500" /> : null}
+                {myRole === "owner" && member.user_id !== user.id && member.member_role === "member" ? <ConfirmActionForm action={removeAction} label="Çıkar" message={`${member.display_name} adlı üyeyi bu gruptan çıkarmak istiyor musun?`} danger /> : null}
+              </div>
+            </div>;
+          })}
+        </div>}
       </section>
 
-      <form action={leaveAction} className="flex justify-end"><button className="rounded-xl border px-4 py-2 text-sm font-semibold text-muted-foreground hover:border-red-300 hover:text-red-600">{myRole === "owner" ? "Grubu sil" : "Gruptan ayrıl"}</button></form>
+      <div className="flex justify-end">
+        <ConfirmActionForm action={leaveAction}
+          label={myRole === "owner" ? "Grubu sil" : "Gruptan ayrıl"}
+          message={myRole === "owner" ? "Bu grubu ve tüm üyeliklerini silmek istediğine emin misin? Bu işlem geri alınamaz." : "Bu gruptan ayrılmak istediğine emin misin?"}
+          danger />
+      </div>
     </div>
   );
 }
