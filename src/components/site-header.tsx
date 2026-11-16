@@ -33,10 +33,52 @@ const accountLinks = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const pathname = usePathname();
   const recordedDate = useRef<string | null>(null);
+  const visibleAccountLinks = isAdmin
+    ? [...accountLinks, { href: "/admin/uyeler", label: "Üye Yönetimi" }]
+    : accountLinks;
   const studyActive = studyLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
-  const accountActive = accountLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
+  const accountActive = accountLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/")) ||
+    (isAdmin && pathname.startsWith("/admin"));
+
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    let active = true;
+
+    const loadAdminStatus = async (userId: string | null) => {
+      if (!userId) {
+        if (active) setIsAdmin(false);
+        return;
+      }
+
+      const { data } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", userId)
+        .maybeSingle();
+
+      if (active) setIsAdmin(data?.role === "admin");
+    };
+
+    void supabase.auth.getUser().then(({ data: { user } }) => {
+      void loadAdminStatus(user?.id ?? null);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const userId = session?.user?.id ?? null;
+      // Defer the query until the auth callback has completed.
+      queueMicrotask(() => {
+        void loadAdminStatus(userId);
+      });
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -122,8 +164,8 @@ export function SiteHeader() {
             <summary className={`flex cursor-pointer list-none items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${accountActive ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`}>
               Hesap <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
             </summary>
-            <div className="absolute right-0 top-full z-50 mt-2 grid w-44 gap-1 rounded-2xl border bg-popover p-2 text-popover-foreground shadow-xl shadow-slate-900/10">
-              {accountLinks.map((link) => (
+            <div className="absolute right-0 top-full z-50 mt-2 grid w-48 gap-1 rounded-2xl border bg-popover p-2 text-popover-foreground shadow-xl shadow-slate-900/10">
+              {visibleAccountLinks.map((link) => (
                 <Link key={link.href} href={link.href} className={linkClass(link.href)}>
                   {link.label}
                 </Link>
@@ -171,7 +213,7 @@ export function SiteHeader() {
             <div className="my-3 border-t" />
             <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Hesap</p>
             <div className="grid grid-cols-2 gap-1">
-              {accountLinks.map((link) => (
+              {visibleAccountLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
               ))}
             </div>
