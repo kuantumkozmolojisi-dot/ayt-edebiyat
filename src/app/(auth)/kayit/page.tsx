@@ -43,13 +43,13 @@ export default function RegisterPage() {
 
     try {
       const supabase = createSupabaseBrowserClient();
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
       const { data, error: signupError } = await supabase.auth.signUp({
         email: email.trim().toLowerCase(),
         password,
         options: {
           data: { full_name: fullName.trim() },
-          // Use the current host so Netlify preview confirmations return to the preview.
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/panel`
+          emailRedirectTo: `${siteUrl}/auth/callback?next=/panel`
         }
       });
 
@@ -59,7 +59,6 @@ export default function RegisterPage() {
       }
 
       // Supabase deliberately returns an empty identities array for an existing email.
-      // Do not tell returning users that a new account was created.
       if (data.user && data.user.identities?.length === 0) {
         setMessage("Bu e-posta adresiyle daha önce hesap oluşturulmuş. Giriş sayfasına geç; doğrulanmamışsa doğrulama e-postasını yeniden isteyebilirsin.");
         return;
