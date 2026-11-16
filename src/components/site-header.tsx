@@ -19,6 +19,7 @@ const links = [
   { href: "/flash-kartlar", label: "Flash Kartlar" },
   { href: "/panel", label: "Hesabım" },
   { href: "/istatistikler", label: "İstatistikler" },
+  { href: "/yanlislarim", label: "Yanlışlarım" },
   { href: "/ayarlar", label: "Ayarlar" }
 ];
 
