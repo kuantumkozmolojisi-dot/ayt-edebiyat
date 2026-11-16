@@ -6,6 +6,19 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Resource = "topics" | "authors" | "works" | "questions";
 
+const resourceFields: Record<Resource, string[]> = {
+  topics: ["title", "slug", "summary", "detail", "exam_note"],
+  authors: ["name", "slug", "bio", "birth_year", "death_year"],
+  works: ["title", "slug", "summary", "genre", "publish_year"],
+  questions: ["body", "option_a", "option_b", "option_c", "option_d", "option_e", "correct_option", "explanation"]
+};
+
+function assertResource(value: string): asserts value is Resource {
+  if (!Object.prototype.hasOwnProperty.call(resourceFields, value)) {
+    throw new Error("Geçersiz içerik türü.");
+  }
+}
+
 function slugify(value: string) {
   return value
     .toLowerCase()
@@ -15,13 +28,26 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
+function getValues(resource: Resource, formData: FormData) {
+  const allowed = new Set(resourceFields[resource]);
+  const values = Object.fromEntries(
+    Array.from(formData.entries()).filter(([key, value]) => allowed.has(key) && typeof value === "string")
+  );
+
+  if (resource === "questions" && !["A", "B", "C", "D", "E"].includes(String(values.correct_option))) {
+    throw new Error("Doğru cevap A, B, C, D veya E olmalıdır.");
+  }
+  return values;
+}
+
 export async function createResource(resource: Resource, formData: FormData) {
   await requireAdmin();
+  assertResource(resource);
   const supabase = createSupabaseServerClient();
-  const values = Object.fromEntries(formData.entries());
+  const values = getValues(resource, formData);
 
-  if (!values.slug) {
-    values.slug = slugify(String(values.title || values.name || values.term || "kayit"));
+  if (resource !== "questions" && !values.slug) {
+    values.slug = slugify(String(values.title || values.name || "kayit"));
   }
 
   const { error } = await supabase.from(resource).insert(values);
@@ -32,8 +58,10 @@ export async function createResource(resource: Resource, formData: FormData) {
 
 export async function updateResource(resource: Resource, id: string, formData: FormData) {
   await requireAdmin();
+  assertResource(resource);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Geçersiz kayıt kimliği.");
   const supabase = createSupabaseServerClient();
-  const values = Object.fromEntries(formData.entries());
+  const values = getValues(resource, formData);
 
   const { error } = await supabase.from(resource).update(values).eq("id", id);
   if (error) throw new Error(error.message);
@@ -43,6 +71,8 @@ export async function updateResource(resource: Resource, id: string, formData: F
 
 export async function deleteResource(resource: Resource, id: string) {
   await requireAdmin();
+  assertResource(resource);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Geçersiz kayıt kimliği.");
   const supabase = createSupabaseServerClient();
 
   const { error } = await supabase.from(resource).delete().eq("id", id);
