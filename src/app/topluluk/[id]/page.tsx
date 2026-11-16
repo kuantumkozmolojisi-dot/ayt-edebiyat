@@ -4,6 +4,7 @@ import { ArrowLeft, Crown, Medal, Trophy, Users, CalendarDays, ClipboardList } f
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { leaveStudyGroup, removeGroupMember } from "../actions";
 import { ConfirmActionForm, CopyInviteCode } from "./group-controls";
+import { StudyGroupChat } from "./group-chat";
 
 export const metadata = { title: "Grup Detayı" };
 
@@ -35,6 +36,10 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
   const leaderboardRows = (leaderboard ?? []) as Array<{ user_id: string; display_name: string; attempt_count: number | string; correct_total: number | string; net_total: number | string }>;
   const myRole = memberRows.find((member) => member.user_id === user.id)?.member_role;
   if (!myRole) notFound();
+
+  const { data: chatMessages } = await supabase.from("study_group_messages")
+    .select("id, user_id, display_name, body, created_at")
+    .eq("group_id", group.id).order("created_at", { ascending: true }).limit(100);
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
   const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
