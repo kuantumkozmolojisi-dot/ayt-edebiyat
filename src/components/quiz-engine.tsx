@@ -22,7 +22,7 @@ type QuizResult = {
   blank: number;
   net: number;
   saved: boolean;
-  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string }>;
+  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string; optionExplanations: Record<string, string> }>;
 };
 
 export function QuizEngine({ quiz }: { quiz: any }) {
