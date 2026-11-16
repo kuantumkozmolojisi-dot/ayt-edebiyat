@@ -27,7 +27,7 @@ export default function RegisterPage() {
       password,
       options: {
         data: { full_name: fullName.trim() },
-        emailRedirectTo: window.location.origin + "/auth/callback?next=/panel"
+        emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=/panel"
       }
     });
 
