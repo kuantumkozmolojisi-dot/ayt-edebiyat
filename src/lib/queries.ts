@@ -225,6 +225,7 @@ export async function getQuizzes() {
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
+    .order("display_order", { ascending: false })
     .order("created_at", { ascending: false });
   return data ?? [];
 }
