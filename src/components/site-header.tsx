@@ -15,6 +15,7 @@ const links = [
   { href: "/sozluk", label: "Sözlük" },
   { href: "/testler", label: "Testler" },
   { href: "/oyunlar/yazar-eser", label: "Yazar-Eser" },
+  { href: "/flash-kartlar", label: "Flash Kartlar" },
   { href: "/panel", label: "Hesabım" },
   { href: "/ayarlar", label: "Ayarlar" }
 ];
