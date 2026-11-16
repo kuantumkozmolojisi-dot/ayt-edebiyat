@@ -12,6 +12,7 @@ const primaryLinks = [
   { href: "/donemler", label: "Dönemler" },
   { href: "/yazarlar", label: "Yazarlar" },
   { href: "/testler", label: "Testler" },
+  { href: "/siralamalar", label: "Sıralama" },
   { href: "/topluluk", label: "Topluluk" }
 ];
 
