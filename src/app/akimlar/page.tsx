@@ -1,4 +1,3 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMovements } from "@/lib/queries";
 
 export const metadata = { title: "Edebi Akımlar" };
@@ -7,21 +6,20 @@ export default async function MovementsPage() {
   const movements = await getMovements();
 
   return (
-    <div className="space-y-6">
+    <main className="space-y-6">
       <h1 className="text-3xl font-bold">Edebi Akımlar</h1>
       <div className="grid gap-4 md:grid-cols-2">
         {movements.map((movement: any) => (
-          <Card key={movement.id}>
-            <CardHeader>
-              <CardTitle>{movement.name}</CardTitle>
-              <CardDescription>
-                {movement.start_year ?? "?”}–{movement.end_year ?? "?”}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="text-sm text-muted-foreground">{movement.description}</CardContent>
-          </Card>
+          <article key={movement.id} className="rounded-xl border p-5">
+            <h2 className="text-xl font-semibold">{movement.name}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {movement.start_year ?? "?"}–{movement.end_year ?? "?"}
+            </p>
+            <p className="mt-3 text-sm">{movement.description}</p>
+          </article>
         ))}
       </div>
-    </div>
+      {movements.length === 0 ? <p>Henüz edebî akım eklenmemiş.</p> : null}
+    </main>
   );
 }
