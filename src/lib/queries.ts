@@ -52,6 +52,9 @@ export async function getPeriod(slug: string) {
   const { data, error } = await supabase
     .from("periods")
     .select("id, slug, name, start_year, end_year, summary, topics(id, title, slug, summary, detail, exam_note), authors(id, name, slug, birth_year, death_year, bio, works(id, title, slug, genre, summary))")
+    .eq("topics.published", true)
+    .eq("authors.published", true)
+    .eq("authors.works.published", true)
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
