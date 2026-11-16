@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
-import { getPeriod } from "@/lib/queries";
+import { getPeriod, getPeriods } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string };
@@ -16,12 +16,16 @@ type Author = {
   works: Work[];
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { title: "Tanzimat Edebiyatı", description: "Tanzimat edebiyatı dönem özellikleri, I. ve II. dönem karşılaştırması, yazarlar ve eserleri." };
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const period = await getPeriod(params.slug);
+  return {
+    title: period?.name ?? "Edebiyat Dönemi",
+    description: period?.summary ?? "Türk edebiyatı dönemleri, yazarları ve eserleri."
+  };
 }
 
 export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
-  const period = await getPeriod(params.slug);
+  const [period, allPeriods] = await Promise.all([getPeriod(params.slug), getPeriods()]);
   if (!period) notFound();
 
   const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
@@ -48,7 +52,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
         </div>
       </header>
 
-      <section id="donem-ozellikleri" className="scroll-mt-24 space-y-4">
+      {period.slug === "tanzimat" && <section id="donem-ozellikleri" className="scroll-mt-24 space-y-4">
         <div className="flex items-center gap-3">
           <span className="rounded-xl bg-amber-100 p-2 text-amber-900"><BookOpen size={22} /></span>
           <div><p className="text-sm font-semibold text-amber-800">01 · Büyük resim</p><h2 className="text-2xl font-bold">Dönemin temel özellikleri</h2></div>
@@ -65,9 +69,9 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
             </div>
           ))}
         </div>
-      </section>
+      </section>}
 
-      <section className="space-y-4">
+      {period.slug === "tanzimat" && <section className="space-y-4">
         <div className="flex items-center gap-3">
           <span className="rounded-xl bg-sky-100 p-2 text-sky-900"><GraduationCap size={22} /></span>
           <div><p className="text-sm font-semibold text-sky-800">02 · Karşılaştır</p><h2 className="text-2xl font-bold">Tanzimat I. ve II. dönem</h2></div>
@@ -95,7 +99,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           </div>
         </div>
         <p className="rounded-xl bg-muted p-4 text-sm leading-6"><strong>Sınav ipucu:</strong> Bu ayrım genel eğilimi anlatır; her sanatçıyı tek bir kalıba sokmaz. Ahmet Mithat gibi yazarlar dönemler arası üretimleriyle ayrıca değerlendirilmelidir.</p>
-      </section>
+      </section>}
 
       <section id="yazar-eser" className="scroll-mt-24 space-y-4">
         <div className="flex items-center gap-3">
@@ -126,14 +130,14 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
         <div className="space-y-3">{topics.map((topic: any) => <details key={topic.id} className="group rounded-2xl border p-5"><summary className="cursor-pointer list-none font-semibold marker:hidden">{topic.title}<span className="float-right text-muted-foreground transition group-open:rotate-180">⌄</span><p className="mt-2 text-sm font-normal text-muted-foreground">{topic.summary}</p></summary><div className="mt-4 space-y-3 border-t pt-4 text-sm leading-7"><p>{topic.detail}</p>{topic.exam_note && <p className="rounded-lg bg-amber-50 p-3 text-amber-950"><strong>AYT notu:</strong> {topic.exam_note}</p>}</div></details>)}</div>
       </section>}
 
-      <section className="rounded-2xl border bg-muted/40 p-5 sm:p-6">
+      {period.slug === "tanzimat" && <section className="rounded-2xl border bg-muted/40 p-5 sm:p-6">
         <p className="text-sm font-semibold text-primary">05 · Akılda tut</p>
         <h2 className="mt-2 text-xl font-bold">Bu dönemde ne değişti?</h2>
         <p className="mt-2 leading-7 text-muted-foreground">Edebiyat, gazete ve yeni türlerle daha geniş bir okur kitlesine yöneldi. Roman ve tiyatro gibi türler gelişirken sanatçılar toplumsal meseleleri, bireyi ve Batı edebiyatından gelen yeni biçimleri tartışmaya açtı.</p>
-      </section>
+      </section>}
 
       <section id="kendini-dene" className="scroll-mt-24">
-        <PeriodQuickCheck />
+        <PeriodQuickCheck periodName={period.name} periodSummary={period.summary} periods={allPeriods.map((item: any) => item.name)} />
       </section>
 
       <section className="space-y-3 border-t pt-6">
