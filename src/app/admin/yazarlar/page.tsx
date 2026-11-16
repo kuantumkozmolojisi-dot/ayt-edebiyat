@@ -1,10 +1,16 @@
+import { redirect } from "next/navigation";
 import { ResourceForm } from "@/components/admin/resource-form";
 import { ResourceTable } from "@/components/admin/resource-table";
+import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Yazar Yönetimi" };
 
 export default async function AdminAuthorsPage() {
+  const current = await getCurrentUser();
+  if (!current) redirect("/giris");
+  if (current.profile?.role !== "admin") redirect("/panel");
+
   const supabase = createSupabaseServerClient();
   const { data } = await supabase.from("authors").select("*").order("name").limit(50);
 
