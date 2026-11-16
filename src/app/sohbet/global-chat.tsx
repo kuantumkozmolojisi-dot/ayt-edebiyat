@@ -88,6 +88,7 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
     const value = body.trim();
     if (!value || isPending) return;
     setError("");
+    stickToBottomRef.current = true;
     startTransition(async () => {
       try { await sendGlobalChatMessage(value); setBody(""); stickToBottomRef.current = true; textareaRef.current?.focus(); }
       catch (cause) { setError(cause instanceof Error ? cause.message : "Mesaj gönderilemedi. Tekrar deneyebilirsin."); }
