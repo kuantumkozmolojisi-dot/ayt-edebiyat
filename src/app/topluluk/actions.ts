@@ -24,26 +24,18 @@ export async function createStudyGroup(formData: FormData) {
     redirect("/topluluk?error=validation");
   }
 
-  const { data: profile } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle();
-  const displayName = (profile?.display_name || user.email?.split("@")[0] || "Öğrenci").slice(0, 40);
-  const { data: group, error } = await supabase.from("study_groups").insert({
-    name, description, invite_code: inviteCode(), owner_id: user.id
-  }).select("id").single();
-  if (error || !group) {
+  const { data: groupId, error } = await supabase.rpc("create_study_group", {
+    p_name: name,
+    p_description: description,
+    p_invite_code: inviteCode()
+  });
+  if (error || !groupId) {
     console.error("Grup oluşturulamadı:", error?.message);
     redirect("/topluluk?error=create");
   }
 
-  const { error: memberError } = await supabase.from("study_group_members").insert({
-    group_id: group.id, user_id: user.id, display_name: displayName, member_role: "owner"
-  });
-  if (memberError) {
-    await supabase.from("study_groups").delete().eq("id", group.id).eq("owner_id", user.id);
-    console.error("Grup üyeliği oluşturulamadı:", memberError.message);
-    redirect("/topluluk?error=create");
-  }
   revalidatePath("/topluluk");
-  redirect(`/topluluk/${group.id}`);
+  redirect(`/topluluk/${groupId}`);
 }
 
 export async function joinStudyGroup(formData: FormData) {
