@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { saveQuizAttempt } from "@/app/panel/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +20,7 @@ type QuizResult = {
   wrong: number;
   blank: number;
   net: number;
+  saved: boolean;
   questionResults: Record<string, { correctOption: string; explanation: string }>;
 };
 
@@ -130,16 +130,25 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       })}
 
       {error && (
-        <div className="rounded-md border border-destructive p-4 text-sm text-destructive">
-          {error} <Link className="underline" href="/giris">Giriş yap</Link>
+        <div role="alert" className="rounded-md border border-destructive p-4 text-sm text-destructive">
+          Test tamamlanamadı: {error} Lütfen tekrar dene.
         </div>
       )}
 
       {result && (
         <Card>
-          <CardHeader><CardTitle>Sonuç kaydedildi</CardTitle></CardHeader>
-          <CardContent>
-            Doğru: {result.correct} · Yanlış: {result.wrong} · Boş: {result.blank} · Net: {result.net.toFixed(2)}
+          <CardHeader>
+            <CardTitle>{result.saved ? "Sonucun kaydedildi" : "Test sonucu hesaplandı"}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <p>Doğru: {result.correct} · Yanlış: {result.wrong} · Boş: {result.blank} · Net: {result.net.toFixed(2)}</p>
+            {!result.saved && (
+              <p className="text-sm text-muted-foreground">
+                Sonuç hesabınla kaydedilmedi. İlerleme geçmişini saklamak için giriş yapabilir veya kayıt olabilirsin.
+                {" "}<a className="underline" href="/giris">Giriş yap</a>
+                {" · "}<a className="underline" href="/kayit">Kayıt ol</a>
+              </p>
+            )}
           </CardContent>
         </Card>
       )}
