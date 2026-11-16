@@ -124,14 +124,6 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   </button>
                 );
               })}
-              {feedback && Object.entries(feedback.optionExplanations ?? {}).some(([key, value]) => Boolean(value)) && (
-                <div className="mt-3 rounded-lg border p-4 text-sm space-y-2">
-                  <p className="font-semibold">Seçeneklerin açıklamaları</p>
-                  {options(question).map((option) => feedback.optionExplanations?.[option.key] ? (
-                    <p key={option.key}><strong>{option.key})</strong> {feedback.optionExplanations[option.key]}</p>
-                  ) : null)}
-                </div>
-              )}
               {feedback && (
                 <div className={`mt-3 space-y-2 rounded-lg border p-4 text-sm ${feedback.selectedOption === feedback.correctOption ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"}`}>
                   <p className="font-semibold">
