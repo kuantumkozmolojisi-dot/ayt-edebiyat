@@ -53,7 +53,16 @@ export function StudyGroupChat({
             .eq("group_id", groupId)
             .order("created_at", { ascending: false })
             .limit(100);
-          if (active && data) setMessages(data.reverse() as ChatMessage[]);
+          if (active && data) {
+            setMessages((current) => {
+              const merged = new Map<string, ChatMessage>();
+              for (const message of current) merged.set(message.id, message);
+              for (const message of data as ChatMessage[]) merged.set(message.id, message);
+              return [...merged.values()]
+                .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
+                .slice(-100);
+            });
+          }
         }
       });
 
@@ -65,7 +74,7 @@ export function StudyGroupChat({
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages.length]);
+  }, [messages]);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
