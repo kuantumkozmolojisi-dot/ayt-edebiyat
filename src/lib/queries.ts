@@ -47,6 +47,23 @@ export async function getPeriods() {
   return data ?? [];
 }
 
+export async function getPeriod(slug: string) {
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("periods")
+    .select("id, slug, name, start_year, end_year, summary, topics(id, title, slug, summary, detail, exam_note), authors(id, name, slug, birth_year, death_year, bio, works(id, title, slug, genre, summary))")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Dönem bilgisi alınamadı:", error.message);
+    return null;
+  }
+
+  return data;
+}
+
 export async function getTopics() {
   const supabase = createSupabaseServerClient();
   const { data } = await supabase
