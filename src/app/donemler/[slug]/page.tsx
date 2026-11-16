@@ -30,7 +30,8 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
   if (!period) notFound();
 
   const authorOrder: Record<string, string[]> = {
-    "islamiyet-oncesi": ["Yolluğ Tigin", "Bilge Tonyukuk", "Aprınçur Tigin"],
+    "islamiyet-oncesi": ["Bilge Tonyukuk", "Yolluğ Tigin", "Aprınçur Tigin"],
+    "halk-edebiyati": ["Yunus Emre", "Karacaoğlan", "Âşık Veysel Şatıroğlu"],
     "gecis-donemi": ["Yusuf Has Hacib", "Kaşgarlı Mahmud", "Edip Ahmet Yükneki", "Ahmet Yesevi"]
   };
   const preferred = authorOrder[period.slug] ?? [];
