@@ -1,7 +1,25 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createClient } from "@supabase/supabase-js";
 
-export async function getHomeData() {
-  const supabase = createSupabaseServerClient();
+// Published study content is public and changes infrequently. Cache it on the
+// server so every visitor does not repeat the same Supabase round trips.
+function createPublicSupabaseClient() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+  );
+}
+
+function cachePublicQuery<Args extends unknown[], Result>(
+  key: string,
+  query: (...args: Args) => Promise<Result>
+) {
+  return unstable_cache(query, [key], { revalidate: 300, tags: ["public-content"] });
+}
+
+async function query_getHomeData() {
+  const supabase = createPublicSupabaseClient();
 
   const [{ count: topicCount }, { count: authorCount }, { count: workCount }, { count: questionCount }] =
     await Promise.all([
@@ -37,8 +55,8 @@ export async function getHomeData() {
   };
 }
 
-export async function getPeriods() {
-  const supabase = createSupabaseServerClient();
+async function query_getPeriods() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("periods")
     .select("*")
@@ -47,8 +65,8 @@ export async function getPeriods() {
   return data ?? [];
 }
 
-export async function getPeriod(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getPeriod(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data: period, error } = await supabase
     .from("periods")
     .select("id, slug, name, start_year, end_year, summary")
@@ -98,8 +116,8 @@ export async function getPeriod(slug: string) {
   };
 }
 
-export async function getTopics() {
-  const supabase = createSupabaseServerClient();
+async function query_getTopics() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("topics")
     .select("id, title, slug, summary, periods(name, slug)")
@@ -109,8 +127,8 @@ export async function getTopics() {
 }
 
 
-export async function getPeriodQuestions(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getPeriodQuestions(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data: period } = await supabase.from("periods").select("id").eq("slug", slug).eq("published", true).maybeSingle();
   if (!period) return [];
   const { data, error } = await supabase
@@ -136,8 +154,8 @@ export async function getPeriodQuestions(slug: string) {
   })).filter((q) => q.answer >= 0);
 }
 
-export async function getTopic(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getTopic(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("topics")
     .select("*, periods(id, name, slug)")
@@ -147,8 +165,8 @@ export async function getTopic(slug: string) {
   return data;
 }
 
-export async function getAuthors() {
-  const supabase = createSupabaseServerClient();
+async function query_getAuthors() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("authors")
     .select("id, name, slug, birth_year, death_year, bio, periods(name), movements(name)")
@@ -157,8 +175,8 @@ export async function getAuthors() {
   return data ?? [];
 }
 
-export async function getAuthor(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getAuthor(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data: author } = await supabase
     .from("authors")
     .select("*, periods(name, slug), movements(name, slug)")
@@ -178,8 +196,8 @@ export async function getAuthor(slug: string) {
   return { ...author, works: works ?? [] };
 }
 
-export async function getWorks() {
-  const supabase = createSupabaseServerClient();
+async function query_getWorks() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("works")
     .select("id, title, slug, summary, genre, authors(name, slug)")
@@ -188,8 +206,8 @@ export async function getWorks() {
   return data ?? [];
 }
 
-export async function getWork(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getWork(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("works")
     .select("*, authors(id, name, slug)")
@@ -199,8 +217,8 @@ export async function getWork(slug: string) {
   return data;
 }
 
-export async function getMovements() {
-  const supabase = createSupabaseServerClient();
+async function query_getMovements() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("movements")
     .select("*")
@@ -209,8 +227,8 @@ export async function getMovements() {
   return data ?? [];
 }
 
-export async function getGlossary() {
-  const supabase = createSupabaseServerClient();
+async function query_getGlossary() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("glossary")
     .select("*")
@@ -219,8 +237,8 @@ export async function getGlossary() {
   return data ?? [];
 }
 
-export async function getQuizzes() {
-  const supabase = createSupabaseServerClient();
+async function query_getQuizzes() {
+  const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
@@ -230,8 +248,8 @@ export async function getQuizzes() {
   return data ?? [];
 }
 
-export async function getQuiz(slug: string) {
-  const supabase = createSupabaseServerClient();
+async function query_getQuiz(slug: string) {
+  const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind")
@@ -256,3 +274,20 @@ export async function getQuiz(slug: string) {
       .filter(Boolean)
   };
 }
+
+
+// Public catalogue and quiz data: 5-minute server-side cache.
+export const getHomeData = cachePublicQuery("getHomeData-v1", query_getHomeData);
+export const getPeriods = cachePublicQuery("getPeriods-v1", query_getPeriods);
+export const getPeriod = cachePublicQuery("getPeriod-v1", query_getPeriod);
+export const getTopics = cachePublicQuery("getTopics-v1", query_getTopics);
+export const getPeriodQuestions = cachePublicQuery("getPeriodQuestions-v1", query_getPeriodQuestions);
+export const getTopic = cachePublicQuery("getTopic-v1", query_getTopic);
+export const getAuthors = cachePublicQuery("getAuthors-v1", query_getAuthors);
+export const getAuthor = cachePublicQuery("getAuthor-v1", query_getAuthor);
+export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
+export const getWork = cachePublicQuery("getWork-v1", query_getWork);
+export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
+export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
+export const getQuizzes = cachePublicQuery("getQuizzes-v1", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v1", query_getQuiz);
