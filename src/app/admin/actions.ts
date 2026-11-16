@@ -10,7 +10,7 @@ const resourceFields: Record<Resource, string[]> = {
   topics: ["title", "slug", "summary", "detail", "exam_note"],
   authors: ["name", "slug", "bio", "birth_year", "death_year"],
   works: ["title", "slug", "summary", "genre", "publish_year"],
-  questions: ["body", "option_a", "option_b", "option_c", "option_d", "option_e", "correct_option", "explanation"]
+  questions: ["body", "option_a", "option_b", "option_c", "option_d", "option_e", "correct_option", "explanation", "source_title", "source_url"]
 };
 
 function assertResource(value: string): asserts value is Resource {
