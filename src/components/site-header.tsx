@@ -21,7 +21,8 @@ const studyLinks = [
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
   { href: "/sozluk", label: "Edebiyat sözlüğü" },
-  { href: "/oyunlar/yazar-eser", label: "Yazar–eser oyunu" },
+  { href: "/oyunlar/yazar-eser", label: "Yazar–eser eşleştirme" },
+  { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
   { href: "/flash-kartlar", label: "Flash kartlar" },
   { href: "/istatistikler", label: "İstatistikler" },
   { href: "/yanlislarim", label: "Yanlışlarım" }
