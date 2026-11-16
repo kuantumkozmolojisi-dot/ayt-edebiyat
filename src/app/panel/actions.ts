@@ -58,7 +58,7 @@ export async function saveQuizAttempt(
 
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation)")
+    .select("question_id, questions!inner(id, correct_option, explanation, option_a, option_b, option_c, option_d, option_e)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true);
   if (questionError) throw new Error(questionError.message);
@@ -99,7 +99,13 @@ export async function saveQuizAttempt(
       saved: false,
       questionResults: Object.fromEntries(questions.map((question: any) => [
         question.id,
-        { correctOption: question.correct_option, explanation: question.explanation }
+        {
+          correctOption: question.correct_option,
+          selectedOption: submittedAnswers[question.id] ?? null,
+          correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
+          selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
+          explanation: question.explanation
+        }
       ]))
     };
   }
