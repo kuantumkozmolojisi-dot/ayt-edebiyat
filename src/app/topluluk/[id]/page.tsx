@@ -31,13 +31,15 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
     supabase.rpc("get_study_group_leaderboard", { p_group_id: group.id, p_period: period })
   ]);
 
-  const myRole = members?.find((member) => member.user_id === user.id)?.member_role;
+  const memberRows = (members ?? []) as Array<{ user_id: string; display_name: string; member_role: string; joined_at: string }>;
+  const leaderboardRows = (leaderboard ?? []) as Array<{ user_id: string; display_name: string; attempt_count: number | string; correct_total: number | string; net_total: number | string }>;
+  const myRole = memberRows.find((member) => member.user_id === user.id)?.member_role;
   if (!myRole) notFound();
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
   const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
-  const totalAttempts = (leaderboard ?? []).reduce((sum, row) => sum + Number(row.attempt_count || 0), 0);
-  const totalCorrect = (leaderboard ?? []).reduce((sum, row) => sum + Number(row.correct_total || 0), 0);
+  const totalAttempts = leaderboardRows.reduce((sum: number, row) => sum + Number(row.attempt_count || 0), 0);
+  const totalCorrect = leaderboardRows.reduce((sum: number, row) => sum + Number(row.correct_total || 0), 0);
   const errorMessage = searchParams?.error === "permission" ? "Bu işlem için grup kurucusu olmalısın."
     : searchParams?.error === "remove" ? "Üye çıkarılamadı. Tekrar deneyebilirsin."
     : null;
@@ -88,13 +90,13 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
           ))}
         </div>
         {leaderboardError ? <p className="p-5 text-sm text-red-600">Sıralama şu anda yüklenemedi. Sayfayı yenileyebilirsin.</p> : <div className="divide-y">
-          {(leaderboard ?? []).map((row, index) => <div key={row.user_id} className="flex items-center gap-3 px-4 py-4 sm:px-5">
+          {leaderboardRows.map((row, index) => <div key={row.user_id} className="flex items-center gap-3 px-4 py-4 sm:px-5">
             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${index === 0 ? "bg-amber-100 text-amber-700" : index === 1 ? "bg-slate-100 text-slate-700" : index === 2 ? "bg-orange-100 text-orange-700" : "bg-muted text-muted-foreground"}`}>{index + 1}</span>
             <div className="min-w-0 flex-1"><p className="truncate font-semibold">{row.display_name}{row.user_id === user.id ? <span className="ml-2 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{row.attempt_count} test · {row.correct_total} doğru</p></div>
             <div className="text-right"><p className="font-black tabular-nums">{Number(row.net_total || 0).toFixed(2)}</p><p className="text-[11px] text-muted-foreground">net</p></div>
             {index === 0 ? <Medal className="h-5 w-5 shrink-0 text-amber-500" /> : null}
           </div>)}
-          {!leaderboard?.length && <p className="p-6 text-center text-sm text-muted-foreground">Bu dönemde henüz test sonucu yok. İlk testi çözen sen ol!</p>}
+          {!leaderboardRows.length && <p className="p-6 text-center text-sm text-muted-foreground">Bu dönemde henüz test sonucu yok. İlk testi çözen sen ol!</p>}
         </div>}
         <p className="border-t bg-muted/30 px-5 py-3 text-xs leading-5 text-muted-foreground">Sıralama yalnızca kaydedilmiş ve tamamlanmış testlerden hesaplanır. Sonuçlar sunucu tarafında hesaplanır; kullanıcılar kendilerine puan ekleyemez.</p>
       </section>
@@ -102,7 +104,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
       <section className="rounded-2xl border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu özel gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{members?.length ?? 0} kişi</span></div>
         {membersError ? <p className="mt-3 text-sm text-red-600">Üyeler yüklenemedi.</p> : <div className="mt-4 divide-y">
-          {(members ?? []).map((member) => {
+          {memberRows.map((member) => {
             const removeAction = removeGroupMember.bind(null, group.id, member.user_id);
             return <div key={member.user_id} className="flex items-center justify-between gap-3 py-3">
               <div className="flex min-w-0 items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-50 text-sm font-bold text-violet-700">{member.display_name.slice(0,1).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-semibold">{member.display_name}{member.user_id === user.id ? <span className="ml-1 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{member.member_role === "owner" ? "Grup kurucusu" : "Üye"}</p></div></div>
