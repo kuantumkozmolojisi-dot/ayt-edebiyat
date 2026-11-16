@@ -164,8 +164,9 @@ export async function getQuiz(slug: string) {
   // Never send correct_option to the browser before the attempt is submitted.
   const { data: questions } = await supabase
     .from("quiz_questions")
-    .select("position, questions(id, body, option_a, option_b, option_c, option_d, option_e, explanation)")
+    .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
     .eq("quiz_id", quiz.id)
+    .eq("questions.published", true)
     .order("position");
 
   return {
