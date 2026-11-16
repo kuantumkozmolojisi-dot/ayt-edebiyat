@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight, BookOpen, BrainCircuit, Feather, GraduationCap,
-  LibraryBig, NotebookPen, Sparkles, Target
+  LibraryBig, NotebookPen, Sparkles, Target, Gamepad2
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,7 +13,8 @@ const learningTools = [
   { icon: BookOpen, title: "Konu anlatımları", description: "Edebiyat dönemlerini ve önemli kavramları düzenli bir sırayla keşfet.", href: "/konular", tone: "violet" },
   { icon: LibraryBig, title: "Yazar – eser arşivi", description: "Yazarları, eserleri ve edebî dönemleri birlikte tekrar et.", href: "/yazarlar", tone: "blue" },
   { icon: BrainCircuit, title: "Flash kartlar", description: "Kısa tekrarlarla bilgilerini tazele ve aklında tut.", href: "/flash-kartlar", tone: "amber" },
-  { icon: Target, title: "Test ve istatistikler", description: "Soruları çöz, gelişimini takip et ve eksiklerini gör.", href: "/testler", tone: "rose" }
+  { icon: Target, title: "Test ve istatistikler", description: "Soruları çöz, gelişimini takip et ve eksiklerini gör.", href: "/testler", tone: "rose" },
+  { icon: Gamepad2, title: "Edebiyat oyunları", description: "Yazar ve eserleri eğlenceli eşleştirme turlarıyla pekiştir.", href: "/oyunlar/eser-dedektifi", tone: "violet" }
 ];
 
 export default async function HomePage() {
@@ -85,7 +86,7 @@ export default async function HomePage() {
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Nasıl çalışmak istersin?</h2>
           <p className="mt-3 text-muted-foreground">İhtiyacına uygun bölümü seç, öğrenmeye hemen başla.</p>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {learningTools.map((tool) => {
             const Icon = tool.icon;
             return (

@@ -78,6 +78,7 @@ export default function LoginPage() {
         <form onSubmit={signIn} className="space-y-4">
           <input className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <input className="w-full rounded-md border px-3 py-2" type="password" autoComplete="current-password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <div className="text-right"><Link className="text-sm text-primary underline-offset-4 hover:underline" href="/sifre-sifirla">Şifremi unuttum</Link></div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           {message && <p role="status" className="text-sm text-green-700">{message}</p>}
           {canResend && (
