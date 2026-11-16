@@ -18,6 +18,26 @@ function cachePublicQuery<Args extends unknown[], Result>(
   return unstable_cache(query, [key], { revalidate: 300, tags: ["public-content"] });
 }
 
+
+function sanitizePublicContent<T>(value: T): T {
+  if (Array.isArray(value)) return value.map((item) => sanitizePublicContent(item)) as T;
+  if (typeof value === "string") {
+    return value.replace(/\\s*\\[Kontrol Edilmeli\\]:[^\\n]*/gi, "").trim() as T;
+  }
+  if (value && typeof value === "object") {
+    const source = value as Record<string, unknown>;
+    const editorialReviewPending = Object.values(source).some(
+      (item) => typeof item === "string" && item.includes("[Kontrol Edilmeli]")
+    );
+    const cleaned = Object.fromEntries(
+      Object.entries(source).map(([key, item]) => [key, sanitizePublicContent(item)])
+    );
+    if (editorialReviewPending) cleaned.editorialReviewPending = true;
+    return cleaned as T;
+  }
+  return value;
+}
+
 async function query_getHomeData() {
   const supabase = createPublicSupabaseClient();
 
@@ -50,7 +70,7 @@ async function query_getHomeData() {
       works: workCount ?? 0,
       questions: questionCount ?? 0
     },
-    latestTopics: latestTopics ?? [],
+    latestTopics: sanitizePublicContent(latestTopics ?? []),
     featuredQuizzes: featuredQuizzes ?? []
   };
 }
@@ -108,11 +128,11 @@ async function query_getPeriod(slug: string) {
 
   return {
     ...period,
-    topics: topics ?? [],
-    authors: authors.map((author) => ({
+    topics: sanitizePublicContent(topics ?? []),
+    authors: sanitizePublicContent(authors.map((author) => ({
       ...author,
       works: (works ?? []).filter((work) => work.author_id === author.id)
-    }))
+    })))
   };
 }
 
@@ -123,7 +143,7 @@ async function query_getTopics() {
     .select("id, title, slug, summary, periods(name, slug)")
     .eq("published", true)
     .order("sort_order");
-  return data ?? [];
+  return sanitizePublicContent(data ?? []);
 }
 
 
@@ -162,7 +182,7 @@ async function query_getTopic(slug: string) {
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
-  return data;
+  return sanitizePublicContent(data);
 }
 
 async function query_getAuthors() {
@@ -172,7 +192,7 @@ async function query_getAuthors() {
     .select("id, name, slug, birth_year, death_year, bio, periods(name), movements(name)")
     .eq("published", true)
     .order("name");
-  return data ?? [];
+  return sanitizePublicContent(data ?? []);
 }
 
 async function query_getAuthor(slug: string) {
@@ -193,7 +213,7 @@ async function query_getAuthor(slug: string) {
     .eq("published", true)
     .order("title");
 
-  return { ...author, works: works ?? [] };
+  return sanitizePublicContent({ ...author, works: works ?? [] });
 }
 
 async function query_getWorks() {
@@ -203,7 +223,7 @@ async function query_getWorks() {
     .select("id, title, slug, summary, genre, authors(name, slug)")
     .eq("published", true)
     .order("title");
-  return data ?? [];
+  return sanitizePublicContent(data ?? []);
 }
 
 async function query_getWork(slug: string) {
@@ -214,7 +234,7 @@ async function query_getWork(slug: string) {
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
-  return data;
+  return sanitizePublicContent(data);
 }
 
 async function query_getMovements() {

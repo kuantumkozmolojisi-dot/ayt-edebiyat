@@ -46,6 +46,12 @@ export default async function WorkPage({ params }: { params: { slug: string } })
         </CardContent>
       </Card>
 
+      {work.editorialReviewPending && (
+        <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm leading-6 text-muted-foreground">
+          Bu eserin bazı bibliyografik ayrıntıları kaynak kontrolünden geçiriliyor. İçerik notu bu nedenle kesin bilgi olarak sunulmamalıdır.
+        </p>
+      )}
+
       {expanded ? (
         <>
           {sections.map((section) => (
