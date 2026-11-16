@@ -23,5 +23,6 @@ export async function saveAuthorWorkGame(answers: SubmittedAnswer[]) {
 
   revalidatePath("/panel");
   revalidatePath("/oyunlar/yazar-eser");
+  revalidatePath("/oyunlar/eser-dedektifi");
   return data;
 }
