@@ -32,7 +32,7 @@ export default async function StatisticsPage() {
   const today = turkeyDate(new Date());
   const firstDay = shiftDate(today, -89);
 
-  const [attemptResult, activityResult, answerResult, gameResult] = await Promise.all([
+  const [attemptResult, activityResult, answerResult, gameResult, bestGameResult] = await Promise.all([
     supabase.from("attempts")
       .select("id, correct_count, wrong_count, blank_count, net, duration_seconds, finished_at, quizzes(title, slug)", { count: "exact" })
       .eq("user_id", current.user.id)
@@ -51,7 +51,13 @@ export default async function StatisticsPage() {
       .select("score, created_at", { count: "exact" })
       .eq("user_id", current.user.id)
       .order("created_at", { ascending: false })
-      .limit(500)
+      .limit(500),
+    supabase.from("game_scores")
+      .select("score")
+      .eq("user_id", current.user.id)
+      .order("score", { ascending: false })
+      .limit(1)
+      .maybeSingle()
   ]);
 
   const attempts = attemptResult.data ?? [];
@@ -114,7 +120,7 @@ export default async function StatisticsPage() {
   };
 
   const recentActiveDays = Array.from({ length: 90 }, (_, index) => shiftDate(today, index - 89));
-  const bestGame = games.reduce((best, game) => Math.max(best, game.score ?? 0), 0);
+  const bestGame = bestGameResult.data?.score ?? 0;
   const averageNet = attempts.length ? totals.net / attempts.length : 0;
 
   return (
