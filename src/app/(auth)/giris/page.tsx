@@ -7,6 +7,14 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
+function getEmailRateLimitMessage(error: { message?: string }) {
+  const message = (error.message || "").toLowerCase();
+  if (message.includes("only request this after")) {
+    return "Doğrulama e-postası çok kısa süre önce istendi. Güvenlik nedeniyle yeniden istemeden önce yaklaşık 60 saniye bekle.";
+  }
+  return "E-posta gönderim sınırına ulaşıldı. Biraz beklemeden tekrar deneme; hesabın silinmedi. Daha sonra yeniden iste.";
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -18,28 +26,34 @@ export default function LoginPage() {
 
   async function signIn(event: React.FormEvent) {
     event.preventDefault();
+    if (loading) return;
     setLoading(true);
     setError("");
     setMessage("");
     setCanResend(false);
 
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
 
-    setLoading(false);
-    if (error) {
-      const unconfirmed = error.message.toLowerCase().includes("email not confirmed");
-      setCanResend(unconfirmed);
-      setError(unconfirmed
-        ? "E-posta adresin henüz doğrulanmamış. Yeni doğrulama e-postası isteyebilirsin."
-        : error.message === "Invalid login credentials"
-          ? "E-posta veya şifre hatalı. Henüz hesabın yoksa önce Kayıt Ol bölümünden hesap oluştur."
-          : error.message);
-      return;
+      if (signInError) {
+        const unconfirmed = signInError.code === "email_not_confirmed" || signInError.message.toLowerCase().includes("email not confirmed");
+        setCanResend(unconfirmed);
+        setError(unconfirmed
+          ? "E-posta adresin henüz doğrulanmamış. Doğrulama e-postasını yeniden isteyebilirsin."
+          : signInError.message === "Invalid login credentials"
+            ? "E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni sıfırla."
+            : signInError.message);
+        return;
+      }
+
+      router.push("/panel");
+      router.refresh();
+    } catch {
+      setError("Giriş sırasında sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push("/panel");
-    router.refresh();
   }
 
   async function resendConfirmation() {
@@ -47,25 +61,34 @@ export default function LoginPage() {
       setError("Önce e-posta adresini yaz.");
       return;
     }
+    if (loading) return;
     setLoading(true);
     setError("");
     setMessage("");
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.resend({
-      type: "signup",
-      email: email.trim(),
-      options: { emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=/panel" }
-    });
-    setLoading(false);
-    if (error) {
-      const rateLimited = error.message.toLowerCase().includes("rate limit") || error.message.toLowerCase().includes("too many requests");
-      setError(rateLimited
-        ? "Supabase e-posta gönderim sınırına ulaşıldı. Bir süre beklemeden tekrar deneme; daha sonra tek seferlik yeniden gönderme yap. Hesabın silinmedi."
-        : "Doğrulama e-postası gönderilemedi: " + error.message);
-      return;
+
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error: resendError } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim().toLowerCase(),
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/panel` }
+      });
+
+      if (resendError) {
+        const rateLimited = resendError.code === "over_email_send_rate_limit" || resendError.status === 429 || resendError.message.toLowerCase().includes("rate limit");
+        setError(rateLimited
+          ? getEmailRateLimitMessage(resendError)
+          : "Doğrulama e-postası gönderilemedi: " + resendError.message);
+        return;
+      }
+
+      setMessage("Yeniden doğrulama isteğin alındı. Gelen kutunu ve Spam klasörünü kontrol et. E-posta gelmezse site yöneticisinin e-posta gönderim altyapısını kontrol etmesi gerekir.");
+      setCanResend(false);
+    } catch {
+      setError("Doğrulama e-postası istenirken bağlantı hatası oluştu. Biraz sonra tekrar dene.");
+    } finally {
+      setLoading(false);
     }
-    setMessage("Yeni doğrulama e-postası gönderildi. Gelen kutunu ve Spam klasörünü kontrol et.");
-    setCanResend(false);
   }
 
   return (
@@ -83,7 +106,7 @@ export default function LoginPage() {
           {message && <p role="status" className="text-sm text-green-700">{message}</p>}
           {canResend && (
             <Button type="button" variant="outline" className="w-full" onClick={resendConfirmation} disabled={loading}>
-              Doğrulama e-postasını yeniden gönder
+              {loading ? "Gönderiliyor..." : "Doğrulama e-postasını yeniden gönder"}
             </Button>
           )}
           <Button className="w-full" disabled={loading}>{loading ? "İşleniyor..." : "Giriş Yap"}</Button>
