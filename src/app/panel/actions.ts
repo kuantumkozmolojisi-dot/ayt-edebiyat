@@ -158,7 +158,13 @@ export async function saveQuizAttempt(
     saved: true,
     questionResults: Object.fromEntries(questions.map((question: any) => [
       question.id,
-      { correctOption: question.correct_option, explanation: question.explanation }
+      {
+        correctOption: question.correct_option,
+        selectedOption: submittedAnswers[question.id] ?? null,
+        correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
+        selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
+        explanation: question.explanation
+      }
     ]))
   };
 }
