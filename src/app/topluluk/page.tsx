@@ -24,6 +24,8 @@ export default async function CommunityPage({ searchParams }: { searchParams?: {
 
   const errorMessage = searchParams?.error === "code" ? "Davet kodu 8 karakter olmalı."
     : searchParams?.error === "join" ? "Bu kodla grup bulunamadı veya katılım başarısız oldu."
+    : searchParams?.error === "validation" ? "Grup adı 3–40 karakter, açıklama en fazla 240 karakter olmalı."
+    : searchParams?.error === "create" ? "Grup oluşturulamadı. Lütfen tekrar dene."
     : searchParams?.error ? "İşlem tamamlanamadı. Bilgileri kontrol edip tekrar dene." : null;
 
   return (
@@ -56,6 +58,12 @@ export default async function CommunityPage({ searchParams }: { searchParams?: {
           <p className="text-sm leading-6 text-muted-foreground">Davet kodu yalnızca grup üyeleri tarafından paylaşılır. Grubun içeriği ve sıralaması dışarıya açık değildir.</p>
           <button className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-bold text-blue-800 transition hover:bg-blue-100"><UserPlus className="h-4 w-4" /> Gruba katıl</button>
         </form>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border bg-card p-4"><p className="text-sm font-semibold">1. Grubunu kur</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Bir isim belirle, çalışma hedefini yaz ve grubunu oluştur.</p></div>
+        <div className="rounded-2xl border bg-card p-4"><p className="text-sm font-semibold">2. Davet kodunu paylaş</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Arkadaşların yalnızca davet koduyla özel grubuna katılır.</p></div>
+        <div className="rounded-2xl border bg-card p-4"><p className="text-sm font-semibold">3. Gelişimini karşılaştır</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Tamamlanan testlerden hesaplanan haftalık, aylık ve genel sıralamayı takip et.</p></div>
       </section>
 
       <section className="space-y-4">
