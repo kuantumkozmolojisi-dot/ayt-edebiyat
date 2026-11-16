@@ -8,7 +8,8 @@ const links = [
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Akımlar" },
   { href: "/sozluk", label: "Sözlük" },
-  { href: "/testler", label: "Testler" }
+  { href: "/testler", label: "Testler" },
+  { href: "/oyunlar/yazar-eser", label: "Eşleştirme Oyunu" }
 ];
 
 export function SiteHeader() {
