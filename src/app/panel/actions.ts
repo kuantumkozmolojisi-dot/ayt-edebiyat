@@ -131,7 +131,17 @@ export async function saveQuizAttempt(
       is_correct: answer.is_correct
     }))
   );
-  if (answersError) throw new Error(answersError.message);
+  if (answersError) {
+    const { error: cleanupError } = await supabase
+      .from("attempts")
+      .delete()
+      .eq("id", attempt.id)
+      .eq("user_id", user.id);
+    if (cleanupError) {
+      throw new Error("Cevaplar kaydedilemedi ve yarım kalan test kaydı temizlenemedi: " + cleanupError.message);
+    }
+    throw new Error("Cevaplar kaydedilemedi; yarım kalan test kaydı temizlendi. Tekrar deneyebilirsin.");
+  }
 
   revalidatePath("/panel");
   return {
