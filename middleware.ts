@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
@@ -16,7 +16,7 @@ export async function middleware(request: NextRequest) {
           cookiesToSet: {
             name: string;
             value: string;
-            options?: Parameters<typeof response.cookies.set>[2];
+            options?: CookieOptions;
           }[]
         ) {
           // Keep the request cookies in sync for downstream Server Components.
