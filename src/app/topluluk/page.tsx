@@ -38,6 +38,7 @@ export default async function CommunityPage({ searchParams }: { searchParams?: {
           <span className="rounded-full bg-white/15 px-3 py-1.5">Özel davet kodu</span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">Grup liderlik tablosu</span>
           <span className="rounded-full bg-white/15 px-3 py-1.5">Ücretsiz başlangıç</span>
+          <Link href="/sohbet" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-violet-800 shadow-lg transition hover:bg-indigo-50">Genel sohbet odasına katıl <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 

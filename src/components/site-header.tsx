@@ -13,7 +13,8 @@ const primaryLinks = [
   { href: "/yazarlar", label: "Yazarlar" },
   { href: "/testler", label: "Testler" },
   { href: "/siralamalar", label: "Sıralama" },
-  { href: "/topluluk", label: "Topluluk" }
+  { href: "/topluluk", label: "Topluluk" },
+  { href: "/sohbet", label: "Genel Sohbet" }
 ];
 
 const studyLinks = [
