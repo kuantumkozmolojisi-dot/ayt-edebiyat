@@ -16,7 +16,7 @@ export default async function QuizzesPage() {
             <CardHeader>
               <CardTitle><Link href={`/testler/${quiz.slug}`}>{quiz.title}</Link></CardTitle>
               <CardDescription>
-                {quiz.kind === "deneme" ? "AYT Denemesi" : "Konu Testi"} · {quiz.duration_minutes} dakika
+                {quiz.kind === "deneme" ? "AYT Denemesi" : "Konu Testi"} · {quiz.quiz_questions?.[0]?.count ?? 0} soru · {quiz.duration_minutes} dakika
               </CardDescription>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">{quiz.description}</CardContent>
