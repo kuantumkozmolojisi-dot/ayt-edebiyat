@@ -24,7 +24,9 @@ export default function LoginPage() {
 
     setLoading(false);
     if (error) {
-      setError(error.message);
+      setError(error.message === "Invalid login credentials"
+        ? "E-posta veya şifre hatalı. Henüz hesabın yoksa önce Kayıt Ol bölümünden hesap oluştur."
+        : error.message);
       return;
     }
 
@@ -40,8 +42,8 @@ export default function LoginPage() {
       </CardHeader>
       <CardContent>
         <form onSubmit={signIn} className="space-y-4">
-          <input className="w-full rounded-md border px-3 py-2" type="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className="w-full rounded-md border px-3 py-2" type="password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <input className="w-full rounded-md border px-3 py-2" type="password" autoComplete="current-password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required />
           {error && <p className="text-sm text-destructive">{error}</p>}
           <Button className="w-full" disabled={loading}>{loading ? "Giriş yapılıyor..." : "Giriş Yap"}</Button>
         </form>
