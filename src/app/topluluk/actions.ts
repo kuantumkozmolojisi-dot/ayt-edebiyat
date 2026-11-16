@@ -59,6 +59,33 @@ export async function joinStudyGroup(formData: FormData) {
   redirect(`/topluluk/${groupId}`);
 }
 
+export async function removeGroupMember(groupId: string, memberId: string) {
+  const { supabase, user } = await requireUser();
+  if (!/^[0-9a-f-]{36}$/i.test(groupId) || !/^[0-9a-f-]{36}$/i.test(memberId)) {
+    redirect("/topluluk");
+  }
+
+  const { data: group, error: groupError } = await supabase
+    .from("study_groups").select("owner_id").eq("id", groupId).maybeSingle();
+  if (groupError || !group || group.owner_id !== user.id || memberId === user.id) {
+    redirect(`/topluluk/${groupId}?error=permission`);
+  }
+
+  const { data: removed, error } = await supabase
+    .from("study_group_members").delete()
+    .eq("group_id", groupId).eq("user_id", memberId).eq("member_role", "member")
+    .select("user_id").maybeSingle();
+
+  if (error || !removed) {
+    console.error("Üye çıkarılamadı:", error?.message);
+    redirect(`/topluluk/${groupId}?error=remove`);
+  }
+
+  revalidatePath("/topluluk");
+  revalidatePath(`/topluluk/${groupId}`);
+  redirect(`/topluluk/${groupId}`);
+}
+
 export async function leaveStudyGroup(groupId: string) {
   const { supabase, user } = await requireUser();
   const { data: group } = await supabase.from("study_groups").select("owner_id").eq("id", groupId).maybeSingle();
