@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { BackButton } from "@/components/back-button";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.vercel.app"),
   title: {
     default: "AYT Edebiyat | Konular, Yazarlar, Eserler ve Testler",
     template: "%s | AYT Edebiyat"
@@ -26,7 +27,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" suppressHydrationWarning>
       <body className={inter.className}>
         <SiteHeader />
-        <main className="container min-h-[calc(100vh-4rem)] py-10">{children}</main>
+        <main className="container min-h-[calc(100vh-4rem)] py-6 sm:py-10">
+          <BackButton />
+          {children}
+        </main>
       </body>
     </html>
   );
