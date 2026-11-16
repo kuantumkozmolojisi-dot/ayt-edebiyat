@@ -26,7 +26,7 @@ function makeQuestions(works: Work[]): Question[] {
     work,
     options: shuffle([
       work.author,
-      ...shuffle([...new Set(usable.map((item) => item.author).filter((name) => name !== work.author))]).slice(0, 3)
+      ...shuffle(Array.from(new Set(usable.map((item) => item.author).filter((name) => name !== work.author)))).slice(0, 3)
     ])
   }));
 }
