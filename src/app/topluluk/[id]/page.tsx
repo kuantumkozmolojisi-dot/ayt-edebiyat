@@ -39,7 +39,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
 
   const { data: chatMessages } = await supabase.from("study_group_messages")
     .select("id, user_id, display_name, body, created_at")
-    .eq("group_id", group.id).order("created_at", { ascending: true }).limit(100);
+    .eq("group_id", group.id).order("created_at", { ascending: false }).limit(100);
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
   const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
@@ -106,7 +106,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
         <p className="border-t bg-muted/30 px-5 py-3 text-xs leading-5 text-muted-foreground">Sıralama yalnızca kaydedilmiş ve tamamlanmış testlerden hesaplanır. Sonuçlar sunucu tarafında hesaplanır; kullanıcılar kendilerine puan ekleyemez.</p>
       </section>
 
-      <StudyGroupChat groupId={group.id} currentUserId={user.id} initialMessages={(chatMessages ?? []) as Array<{ id: string; user_id: string; display_name: string; body: string; created_at: string }>} />
+      <StudyGroupChat groupId={group.id} currentUserId={user.id} initialMessages={((chatMessages ?? []) as Array<{ id: string; user_id: string; display_name: string; body: string; created_at: string }>).reverse()} />
 
       <section className="rounded-2xl border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu özel gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{members?.length ?? 0} kişi</span></div>
