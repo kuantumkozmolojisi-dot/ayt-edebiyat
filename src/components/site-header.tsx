@@ -4,22 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
-const links = [
+const primaryLinks = [
   { href: "/konular", label: "Konular" },
   { href: "/donemler", label: "Dönemler" },
   { href: "/yazarlar", label: "Yazarlar" },
+  { href: "/testler", label: "Testler" }
+];
+
+const studyLinks = [
   { href: "/eserler", label: "Eserler" },
-  { href: "/akimlar", label: "Akımlar" },
-  { href: "/sozluk", label: "Sözlük" },
-  { href: "/testler", label: "Testler" },
-  { href: "/oyunlar/yazar-eser", label: "Yazar-Eser" },
-  { href: "/flash-kartlar", label: "Flash Kartlar" },
-  { href: "/panel", label: "Hesabım" },
+  { href: "/akimlar", label: "Edebî akımlar" },
+  { href: "/sozluk", label: "Edebiyat sözlüğü" },
+  { href: "/oyunlar/yazar-eser", label: "Yazar–eser oyunu" },
+  { href: "/flash-kartlar", label: "Flash kartlar" },
   { href: "/istatistikler", label: "İstatistikler" },
-  { href: "/yanlislarim", label: "Yanlışlarım" },
+  { href: "/yanlislarim", label: "Yanlışlarım" }
+];
+
+const accountLinks = [
+  { href: "/panel", label: "Hesabım" },
   { href: "/ayarlar", label: "Ayarlar" }
 ];
 
@@ -27,6 +33,8 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const recordedDate = useRef<string | null>(null);
+  const studyActive = studyLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
+  const accountActive = accountLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -74,63 +82,93 @@ export function SiteHeader() {
     setMenuOpen(false);
   }
 
+  const linkClass = (href: string) =>
+    `rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${pathname === href || pathname.startsWith(href + "/") ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`;
+
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="container flex h-16 items-center justify-between gap-3">
-        <Link href="/" onClick={closeMenu} className="shrink-0 text-lg font-bold">
-          AYT Edebiyat
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl">
+      <div className="container flex h-[4.25rem] items-center justify-between gap-3">
+        <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-500 text-white shadow-md shadow-violet-500/20 transition-transform group-hover:-rotate-3">
+            <BookOpen className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
+            <span className="hidden text-[10px] font-medium tracking-[0.12em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
+          </span>
         </Link>
 
-        <nav aria-label="Ana gezinme" className="hidden items-center gap-1 xl:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname === link.href ? "page" : undefined}
-              className={buttonVariants({ variant: pathname === link.href ? "secondary" : "ghost" })}
-            >
+        <nav aria-label="Ana gezinme" className="hidden items-center gap-1 lg:flex">
+          {primaryLinks.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass(link.href)}>
               {link.label}
             </Link>
           ))}
+          <details className="group relative">
+            <summary className={`flex cursor-pointer list-none items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${studyActive ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`}>
+              Çalışma araçları <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="absolute right-0 top-full z-50 mt-2 grid w-60 gap-1 rounded-2xl border bg-popover p-2 text-popover-foreground shadow-xl shadow-slate-900/10">
+              {studyLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={linkClass(link.href)}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </details>
+          <details className="group relative">
+            <summary className={`flex cursor-pointer list-none items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${accountActive ? "bg-accent text-accent-foreground" : "text-muted-foreground"}`}>
+              Hesap <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="absolute right-0 top-full z-50 mt-2 grid w-44 gap-1 rounded-2xl border bg-popover p-2 text-popover-foreground shadow-xl shadow-slate-900/10">
+              {accountLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={linkClass(link.href)}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </details>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/testler" onClick={closeMenu} className={buttonVariants({ size: "sm" })}>
-            Test Çöz
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-sm" })}>
+            Test çöz
           </Link>
-
-          <div className="relative xl:hidden" onKeyDown={(event) => {
-            if (event.key === "Escape") closeMenu();
-          }}>
+          <div className="relative lg:hidden">
             <button
               type="button"
               aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMenuOpen((open) => !open)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border px-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}
+              className="inline-flex h-10 items-center gap-2 rounded-xl border bg-card px-3 text-sm font-semibold transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {menuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
-              Menü
+              <span className="hidden sm:inline">Menü</span>
             </button>
-
             {menuOpen && (
-              <nav
-                id="mobile-navigation"
-                aria-label="Mobil gezinme"
-                className="absolute right-0 top-12 z-50 grid min-w-52 gap-1 rounded-lg border bg-background p-2 shadow-lg"
-              >
-                {links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    onClick={closeMenu}
-                    className={`rounded-md px-3 py-2 text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${pathname === link.href ? "bg-accent font-semibold" : ""}`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+              <nav id="mobile-navigation" aria-label="Mobil gezinme" className="absolute right-0 top-12 z-50 max-h-[min(75vh,34rem)] w-[min(88vw,22rem)] overflow-y-auto rounded-2xl border bg-popover p-3 text-popover-foreground shadow-2xl shadow-slate-900/15">
+                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Ana bölümler</p>
+                <div className="grid grid-cols-2 gap-1">
+                  {primaryLinks.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+                  ))}
+                </div>
+                <div className="my-3 border-t" />
+                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Çalışma araçları</p>
+                <div className="grid grid-cols-2 gap-1">
+                  {studyLinks.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+                  ))}
+                </div>
+                <div className="my-3 border-t" />
+                <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Hesap</p>
+                <div className="grid grid-cols-2 gap-1">
+                  {accountLinks.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+                  ))}
+                </div>
               </nav>
             )}
           </div>
