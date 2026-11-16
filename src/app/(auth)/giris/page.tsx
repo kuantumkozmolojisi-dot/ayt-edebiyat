@@ -54,7 +54,7 @@ export default function LoginPage() {
     const { error } = await supabase.auth.resend({
       type: "signup",
       email: email.trim(),
-      options: { emailRedirectTo: window.location.origin + "/auth/callback?next=/panel" }
+      options: { emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=/panel" }
     });
     setLoading(false);
     if (error) {
