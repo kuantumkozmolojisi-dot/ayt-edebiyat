@@ -59,7 +59,7 @@ export default function RegisterPage() {
         <form onSubmit={signUp} className="space-y-4">
           <input className="w-full rounded-md border px-3 py-2" placeholder="Ad Soyad" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
           <input className="w-full rounded-md border px-3 py-2" type="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className="w-full rounded-md border px-3 py-2" type="password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
+          <input className="w-full rounded-md border px-3 py-2" type="password" placeholder="Şifre (en az 8 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           {message && <p role="status" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p>}
           <Button className="w-full" disabled={loading}>{loading ? "Kayıt oluşturuluyor..." : "Kayıt Ol"}</Button>
