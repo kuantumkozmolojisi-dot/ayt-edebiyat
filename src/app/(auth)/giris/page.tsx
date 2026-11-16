@@ -68,10 +68,11 @@ export default function LoginPage() {
 
     try {
       const supabase = createSupabaseBrowserClient();
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
       const { error: resendError } = await supabase.auth.resend({
         type: "signup",
         email: email.trim().toLowerCase(),
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/panel` }
+        options: { emailRedirectTo: `${siteUrl}/auth/callback?next=/panel` }
       });
 
       if (resendError) {
