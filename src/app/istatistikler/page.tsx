@@ -177,7 +177,7 @@ export default async function StatisticsPage() {
           <CardDescription>Her sütun bir günü, yüksekliği çözdüğün soru sayısını gösterir</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid h-48 grid-cols-14 items-end gap-1 sm:gap-2">
+          <div className="grid h-48 items-end gap-1 sm:gap-2" style={{ gridTemplateColumns: "repeat(14, minmax(0, 1fr))" }}>
             {last14Days.map((item) => (
               <div key={item.date} className="flex h-full min-w-0 flex-col items-center justify-end gap-2">
                 <span className="text-[10px] tabular-nums text-muted-foreground">{item.count || ""}</span>
