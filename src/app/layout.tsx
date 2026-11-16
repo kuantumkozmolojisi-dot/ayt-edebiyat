@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { BackButton } from "@/components/back-button";
 import { SiteHeader } from "@/components/site-header";
 import { VisitorTracker } from "@/components/visitor-tracker";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <BackButton />
           {children}
         </main>
+        <SiteFooter />
         {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
