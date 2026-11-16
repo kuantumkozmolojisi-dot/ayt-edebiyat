@@ -92,3 +92,33 @@ export async function leaveStudyGroup(groupId: string) {
   revalidatePath("/topluluk");
   redirect("/topluluk");
 }
+
+
+export async function sendStudyGroupMessage(groupId: string, rawBody: string) {
+  const { supabase, user } = await requireUser();
+  if (!/^[0-9a-f-]{36}$/i.test(groupId)) throw new Error("Geçersiz grup.");
+  const body = String(rawBody ?? "").trim();
+  if (!body || body.length > 1000) throw new Error("Mesaj 1–1000 karakter arasında olmalı.");
+
+  const { data: membership, error: membershipError } = await supabase
+    .from("study_group_members")
+    .select("display_name")
+    .eq("group_id", groupId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (membershipError || !membership) throw new Error("Bu grubun sohbetine erişimin yok.");
+
+  const { error } = await supabase.from("study_group_messages").insert({
+    group_id: groupId,
+    user_id: user.id,
+    display_name: membership.display_name,
+    body
+  });
+  if (error) {
+    console.error("Grup mesajı gönderilemedi:", error.message);
+    throw new Error("Mesaj gönderilemedi. Biraz sonra tekrar dene.");
+  }
+
+  revalidatePath(`/topluluk/${groupId}`);
+}
