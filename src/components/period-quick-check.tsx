@@ -30,6 +30,9 @@ const fallback: Record<string, QuizQuestion[]> = {
     { id:"dv-2", body:"Hicivleriyle tanınan ve özellikle kasidelerinde güçlü söyleyişiyle öne çıkan divan şairi kimdir?", options:["Nedim","Nef'i","Fuzuli","Baki","Nabi"], answer:1, explanation:"Nef'i, kasideleri ve yergi türündeki şiirleriyle tanınır." },
     { id:"dv-3", body:"Mahallîleşme akımının ve şarkı nazım biçiminin öne çıkan temsilcisi aşağıdakilerden hangisidir?", options:["Fuzuli","Nedim","Nef'i","Şeyh Galip","Baki"], answer:1, explanation:"Nedim, Lale Devri'nin eğlence hayatını ve İstanbul'u şiirine taşımasıyla mahallîleşmenin önemli temsilcisidir." }
   ],
+  "milli-edebiyat": [
+    { id:"mi-1", body:"Millî Edebiyat anlayışının dil konusundaki temel hedefi aşağıdakilerden hangisidir?", options:["Ağır ve sanatlı Osmanlı Türkçesini yaygınlaştırmak","Yalnızca aruz ölçüsünü kullanmak","Konuşma diline dayalı sade bir Türkçe kullanmak","Fransızca sözcükleri artırmak","Şiiri tamamen bırakmak"], answer:2, explanation:"Millî Edebiyat sanatçıları, İstanbul Türkçesini esas alan sade ve anlaşılır bir dil kullanmayı savunmuştur." }
+  ],
   "fecr-i-ati": [
     { id:"fa-1", body:"Fecr-i Âti topluluğunun edebiyat anlayışını özetleyen slogan hangisidir?", options:["Sanat toplum içindir","Sanat şahsi ve muhteremdir","Halka doğru","Millî edebiyat, millî dil","Sanat sanat içindir değil, fayda içindir"], answer:1, explanation:"Fecr-i Âti sanatçıları 'Sanat şahsi ve muhteremdir.' anlayışını benimsemiştir." }
   ],
@@ -51,7 +54,7 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [answers, setAnswers] = useState<boolean[]>([]);
-  const current = quiz[index];
+  const current = quiz[index]!;
   const revealed = selected !== null;
   const finished = index >= quiz.length;
 
@@ -82,7 +85,7 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
     <div className="mt-4 grid gap-2">{current.options.map((option, i) => {
       const correct = revealed && i === current.answer;
       const wrong = revealed && i === selected && i !== current.answer;
-      return <button key={i} type="button" disabled={revealed} onClick={() => setSelected(i)} className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition ${correct ? "border-emerald-500 bg-emerald-50 text-emerald-950" : wrong ? "border-rose-400 bg-rose-50 text-rose-950" : selected === i ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white/90 hover:border-violet-300 hover:bg-white"}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-black">{String.fromCharCode(65+i)}</span><span className="flex-1">{option}</span>{correct && <CheckCircle2 className="mt-1 shrink-0 text-emerald-700" size={18}/ >}{wrong && <XCircle className="mt-1 shrink-0 text-rose-700" size={18}/>}</button>;
+      return <button key={i} type="button" disabled={revealed} onClick={() => setSelected(i)} className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition ${correct ? "border-emerald-500 bg-emerald-50 text-emerald-950" : wrong ? "border-rose-400 bg-rose-50 text-rose-950" : selected === i ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white/90 hover:border-violet-300 hover:bg-white"}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-black">{String.fromCharCode(65+i)}</span><span className="flex-1">{option}</span>{correct && <CheckCircle2 className="mt-1 shrink-0 text-emerald-700" size={18} />}{wrong && <XCircle className="mt-1 shrink-0 text-rose-700" size={18}/>}</button>;
     })}</div>
     {revealed && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6"><p className={selected === current.answer ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>{selected === current.answer ? "Doğru cevap!" : `Doğru cevap: ${String.fromCharCode(65 + current.answer)}`}</p><p className="mt-1 text-slate-700">{current.explanation}</p>{current.source && <p className="mt-2 text-xs text-slate-500">Kaynak: {current.source}</p>}</div>}
     <div className="mt-5 flex items-center justify-between gap-3"><p className="text-xs text-slate-500">Doğru: {answers.filter(Boolean).length} · Yanlış: {answers.filter((x) => !x).length}</p><button type="button" disabled={selected === null} onClick={next} className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">{index === quiz.length - 1 ? "Sonucu gör" : "Sonraki soru"}<ChevronRight size={16}/></button></div>
