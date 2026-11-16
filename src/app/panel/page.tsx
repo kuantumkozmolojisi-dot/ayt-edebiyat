@@ -60,7 +60,7 @@ export default async function DashboardPage() {
           {(gameScores ?? []).map((game) => (
             <Card key={game.id}>
               <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
-                <span>{new Date(game.created_at).toLocaleString("tr-TR")}</span>
+                <span>{new Date(game.created_at).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}</span>
                 <span className="font-semibold">{game.score} puan</span>
                 <span className="text-muted-foreground">{game.correct_count}/{game.question_count} doğru · {game.streak_bonus} bonus</span>
               </CardContent>
