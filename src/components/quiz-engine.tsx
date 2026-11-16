@@ -21,7 +21,7 @@ type QuizResult = {
   blank: number;
   net: number;
   saved: boolean;
-  questionResults: Record<string, { correctOption: string; explanation: string }>;
+  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string }>;
 };
 
 export function QuizEngine({ quiz }: { quiz: any }) {
@@ -124,9 +124,22 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                 );
               })}
               {feedback && (
-                <p className="mt-3 rounded-md bg-muted p-3 text-sm">
-                  Doğru cevap: {feedback.correctOption}. Çözüm: {feedback.explanation}
-                </p>
+                <div className={`mt-3 space-y-2 rounded-lg border p-4 text-sm ${feedback.selectedOption === feedback.correctOption ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"}`}>
+                  <p className="font-semibold">
+                    {feedback.selectedOption === feedback.correctOption ? "Doğru cevap!" : feedback.selectedOption ? "Yanlış cevap — birlikte inceleyelim" : "Boş bırakıldı — doğru cevabı öğren"}
+                  </p>
+                  {feedback.selectedOption && feedback.selectedOption !== feedback.correctOption && (
+                    <p><strong>Senin seçimin:</strong> {feedback.selectedOption}) {feedback.selectedText}. Bu seçenek sorunun istediği bilgiyle örtüşmüyor.</p>
+                  )}
+                  <p><strong>Doğru cevap:</strong> {feedback.correctOption}) {feedback.correctText}</p>
+                  <div>
+                    <p className="font-semibold">Neden?</p>
+                    <p className="leading-relaxed">{feedback.explanation}</p>
+                  </div>
+                  {feedback.selectedOption && feedback.selectedOption !== feedback.correctOption && (
+                    <p className="text-muted-foreground leading-relaxed">Karşılaştırma: Sorudaki anahtar bilgi, açıklamada belirtilen özellik/kişi/eser ile eşleşir. Seçtiğin seçenek bu eşleşmeyi karşılamadığı için doğru kabul edilmez.</p>
+                  )}
+                </div>
               )}
             </CardContent>
           </Card>
