@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { saveQuizAttempt } from "@/app/panel/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-type Option = { key: string; text: string };
 type Question = {
   id: string;
   body: string;
@@ -13,64 +14,99 @@ type Question = {
   option_c: string;
   option_d: string;
   option_e: string;
-  correct_option: string;
   explanation: string;
+};
+type QuizResult = {
+  correct: number;
+  wrong: number;
+  blank: number;
+  net: number;
+  questionResults: Record<string, { correctOption: string; explanation: string }>;
 };
 
 export function QuizEngine({ quiz }: { quiz: any }) {
-  const questions: Question[] = quiz.questions;
+  const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<QuizResult | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(quiz.duration_minutes * 60);
+  const finishStarted = useRef(false);
+
+  async function finishQuiz() {
+    if (finishStarted.current || submitted) return;
+    finishStarted.current = true;
+    setSaving(true);
+    setError("");
+    try {
+      const saved = await saveQuizAttempt(
+        quiz.id,
+        answers,
+        quiz.duration_minutes * 60 - secondsLeft
+      );
+      setResult(saved);
+      setSubmitted(true);
+    } catch (err) {
+      finishStarted.current = false;
+      setError(err instanceof Error ? err.message : "Sonuç kaydedilemedi.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   useEffect(() => {
-    if (submitted) return;
-    const timer = setInterval(() => setSecondsLeft((value) => Math.max(0, value - 1)), 1000);
-    return () => clearInterval(timer);
-  }, [submitted]);
+    if (submitted || saving || secondsLeft <= 0) return;
+    const timer = setTimeout(() => setSecondsLeft((value) => Math.max(0, value - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [secondsLeft, submitted, saving]);
 
-  const result = useMemo(() => {
-    const correct = questions.filter((q) => answers[q.id] === q.correct_option).length;
-    const wrong = questions.filter((q) => answers[q.id] && answers[q.id] !== q.correct_option).length;
-    const blank = questions.length - correct - wrong;
-    return { correct, wrong, blank, net: correct - wrong / 4 };
-  }, [answers, questions]);
+  useEffect(() => {
+    if (secondsLeft === 0 && !submitted && !saving) void finishQuiz();
+  }, [secondsLeft, submitted, saving]);
 
   function choose(questionId: string, option: string) {
-    if (submitted) return;
+    if (submitted || saving) return;
     setAnswers((prev) => ({ ...prev, [questionId]: option }));
   }
+
+  const options = (question: Question) => [
+    { key: "A", text: question.option_a },
+    { key: "B", text: question.option_b },
+    { key: "C", text: question.option_c },
+    { key: "D", text: question.option_d },
+    { key: "E", text: question.option_e }
+  ];
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between rounded-lg border p-4">
-        <span>Süre: {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</span>
-        <Button onClick={() => setSubmitted(true)} disabled={submitted}>Testi Bitir</Button>
+        <span role="timer" aria-live="polite">
+          Süre: {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
+        </span>
+        <Button onClick={finishQuiz} disabled={submitted || saving}>
+          {saving ? "Kaydediliyor..." : submitted ? "Tamamlandı" : "Testi Bitir"}
+        </Button>
       </div>
 
       {questions.map((question, index) => {
-        const options: Option[] = [
-          { key: "A", text: question.option_a },
-          { key: "B", text: question.option_b },
-          { key: "C", text: question.option_c },
-          { key: "D", text: question.option_d },
-          { key: "E", text: question.option_e }
-        ];
-
+        const feedback = result?.questionResults[question.id];
         return (
           <Card key={question.id}>
             <CardHeader>
               <CardTitle className="text-base">{index + 1}. {question.body}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              {options.map((option) => {
+              {options(question).map((option) => {
                 const selected = answers[question.id] === option.key;
-                const isCorrect = submitted && option.key === question.correct_option;
-                const isWrong = submitted && selected && option.key !== question.correct_option;
-
+                const isCorrect = Boolean(feedback && option.key === feedback.correctOption);
+                const isWrong = Boolean(feedback && selected && option.key !== feedback.correctOption);
                 return (
                   <button
                     key={option.key}
+                    type="button"
+                    aria-pressed={selected}
+                    disabled={submitted || saving}
                     onClick={() => choose(question.id, option.key)}
                     className={`w-full rounded-md border p-3 text-left text-sm transition-colors ${
                       isCorrect ? "border-green-500 bg-green-500/10" :
@@ -82,15 +118,25 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   </button>
                 );
               })}
-              {submitted && <p className="mt-3 rounded-md bg-muted p-3 text-sm">Çözüm: {question.explanation}</p>}
+              {feedback && (
+                <p className="mt-3 rounded-md bg-muted p-3 text-sm">
+                  Doğru cevap: {feedback.correctOption}. Çözüm: {feedback.explanation}
+                </p>
+              )}
             </CardContent>
           </Card>
         );
       })}
 
-      {submitted && (
+      {error && (
+        <div className="rounded-md border border-destructive p-4 text-sm text-destructive">
+          {error} <Link className="underline" href="/giris">Giriş yap</Link>
+        </div>
+      )}
+
+      {result && (
         <Card>
-          <CardHeader><CardTitle>Sonuç</CardTitle></CardHeader>
+          <CardHeader><CardTitle>Sonuç kaydedildi</CardTitle></CardHeader>
           <CardContent>
             Doğru: {result.correct} · Yanlış: {result.wrong} · Boş: {result.blank} · Net: {result.net.toFixed(2)}
           </CardContent>
