@@ -223,7 +223,7 @@ export async function getQuizzes() {
   const supabase = createSupabaseServerClient();
   const { data } = await supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind, topics(title, slug)")
+    .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
     .order("created_at", { ascending: false });
   return data ?? [];
