@@ -27,13 +27,15 @@ export default async function AdminQuestionsPage() {
           { name: "option_d", label: "D Seçeneği", required: true },
           { name: "option_e", label: "E Seçeneği", required: true },
           { name: "correct_option", label: "Doğru Cevap (A-E)", required: true },
-          { name: "explanation", label: "Çözüm" }
+          { name: "explanation", label: "Çözüm" },
+          { name: "source_title", label: "Kaynak başlığı" },
+          { name: "source_url", label: "Kaynak bağlantısı", type: "url" }
         ]}
       />
       <ResourceTable
         resource="questions"
         rows={data ?? []}
-        columns={[{ key: "body", label: "Soru" }, { key: "correct_option", label: "Cevap" }]}
+        columns={[{ key: "body", label: "Soru" }, { key: "correct_option", label: "Cevap" }, { key: "source_title", label: "Kaynak" }, { key: "source_verified", label: "Doğrulandı" }, { key: "needs_review", label: "İnceleme" }, { key: "published", label: "Yayında" }]}
       />
     </div>
   );
