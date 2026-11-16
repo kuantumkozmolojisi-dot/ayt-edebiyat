@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -17,12 +18,56 @@ const links = [
   { href: "/oyunlar/yazar-eser", label: "Yazar-Eser" },
   { href: "/flash-kartlar", label: "Flash Kartlar" },
   { href: "/panel", label: "Hesabım" },
+  { href: "/istatistikler", label: "İstatistikler" },
   { href: "/ayarlar", label: "Ayarlar" }
 ];
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const recordedDate = useRef<string | null>(null);
+
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    const getLocalDate = () => new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(new Date());
+
+    const recordToday = async (userId: string) => {
+      const activityDate = getLocalDate();
+      if (recordedDate.current === `${userId}:${activityDate}`) return;
+      const { error } = await supabase.from("user_activity_days").upsert(
+        { user_id: userId, activity_date: activityDate },
+        { onConflict: "user_id,activity_date", ignoreDuplicates: true }
+      );
+      if (!error) recordedDate.current = `${userId}:${activityDate}`;
+      else console.warn("Günlük çalışma kaydı oluşturulamadı:", error.message);
+    };
+
+    let activeUserId: string | null = null;
+    void supabase.auth.getUser().then(({ data: { user } }) => {
+      activeUserId = user?.id ?? null;
+      if (activeUserId) void recordToday(activeUserId);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      activeUserId = session?.user?.id ?? null;
+      if (activeUserId) void recordToday(activeUserId);
+      else recordedDate.current = null;
+    });
+
+    const refreshActivity = () => {
+      if (document.visibilityState === "visible" && activeUserId) void recordToday(activeUserId);
+    };
+    window.addEventListener("focus", refreshActivity);
+    document.addEventListener("visibilitychange", refreshActivity);
+
+    return () => {
+      subscription.unsubscribe();
+      window.removeEventListener("focus", refreshActivity);
+      document.removeEventListener("visibilitychange", refreshActivity);
+    };
+  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
