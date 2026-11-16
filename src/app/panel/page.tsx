@@ -11,10 +11,11 @@ export default async function DashboardPage() {
   if (!current) redirect("/giris");
 
   const supabase = createSupabaseServerClient();
-  const [{ data: attempts }, { data: bookmarks }, { data: gameScores, count: gameCount }] = await Promise.all([
+  const [{ data: attempts }, { data: bookmarks }, { data: gameScores, count: gameCount }, { data: bestGame }] = await Promise.all([
     supabase.from("attempts").select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)").eq("user_id", current.user.id).order("started_at", { ascending: false }).limit(20),
     supabase.from("bookmarks").select("id, kind, target_id, created_at").eq("user_id", current.user.id).order("created_at", { ascending: false }).limit(20),
-    supabase.from("game_scores").select("id, score, correct_count, question_count, streak_bonus, created_at", { count: "exact" }).eq("user_id", current.user.id).order("created_at", { ascending: false }).limit(10)
+    supabase.from("game_scores").select("id, score, correct_count, question_count, streak_bonus, created_at", { count: "exact" }).eq("user_id", current.user.id).order("created_at", { ascending: false }).limit(10),
+    supabase.from("game_scores").select("score").eq("user_id", current.user.id).order("score", { ascending: false }).limit(1).maybeSingle()
   ]);
 
   const totals = (attempts ?? []).reduce(
@@ -26,7 +27,7 @@ export default async function DashboardPage() {
     }),
     { correct: 0, wrong: 0, blank: 0, net: 0 }
   );
-  const bestGameScore = Math.max(0, ...(gameScores ?? []).map((game) => game.score));
+  const bestGameScore = bestGame?.score ?? 0;
 
   return (
     <div className="space-y-8">
