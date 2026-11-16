@@ -28,6 +28,12 @@ export default async function TopicPage({
         <h1 className="text-3xl font-bold">{topic.title}</h1>
       </div>
 
+      {topic.editorialReviewPending && (
+        <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm leading-6 text-muted-foreground">
+          Bu konu notundaki bazı bibliyografik ayrıntılar kaynak kontrolünden geçiriliyor.
+        </p>
+      )}
+
       <div className="flex gap-2">
         {["ozet", "detay", "sinav"].map((item) => (
           <Link
