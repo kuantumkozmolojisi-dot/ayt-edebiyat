@@ -30,7 +30,6 @@ export default async function StatisticsPage() {
 
   const supabase = createSupabaseServerClient();
   const today = turkeyDate(new Date());
-  const firstDay = shiftDate(today, -89);
 
   const [attemptResult, activityResult, answerResult, gameResult, bestGameResult] = await Promise.all([
     supabase.from("attempts")
@@ -41,7 +40,6 @@ export default async function StatisticsPage() {
     supabase.from("user_activity_days")
       .select("activity_date")
       .eq("user_id", current.user.id)
-      .gte("activity_date", firstDay)
       .order("activity_date", { ascending: true }),
     supabase.from("answers")
       .select("is_correct, attempts!inner(user_id), questions!inner(topic_id, topics(title))")
