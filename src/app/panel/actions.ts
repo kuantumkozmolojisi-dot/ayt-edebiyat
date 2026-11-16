@@ -58,8 +58,9 @@ export async function saveQuizAttempt(
 
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions(id, correct_option, explanation)")
-    .eq("quiz_id", quiz.id);
+    .select("question_id, questions!inner(id, correct_option, explanation)")
+    .eq("quiz_id", quiz.id)
+    .eq("questions.published", true);
   if (questionError) throw new Error(questionError.message);
 
   const questions = (links ?? [])
