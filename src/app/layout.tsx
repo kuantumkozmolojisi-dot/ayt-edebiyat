@@ -8,7 +8,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.netlify.app"),
+  applicationName: "AYT Edebiyat",
   title: {
     default: "AYT Edebiyat | Konular, Yazarlar, Eserler ve Testler",
     template: "%s | AYT Edebiyat"
