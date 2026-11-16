@@ -1,30 +1,26 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getPeriods } from "@/lib/queries";
 
-export const metadata = { title: "Dönemler" };
+export const metadata = { title: "Edebiyat Dönemleri" };
 
 export default async function PeriodsPage() {
   const periods = await getPeriods();
 
   return (
-    <div className="space-y-6">
+    <main className="space-y-6">
       <h1 className="text-3xl font-bold">Edebiyat Dönemleri</h1>
-      <div className="relative space-y-6 border-l pl-6">
+      <div className="space-y-5 border-l pl-6">
         {periods.map((period: any) => (
-          <div key={period.id} className="relative">
+          <article key={period.id} className="relative rounded-xl border p-5">
             <span className="absolute -left-[31px] top-6 h-3 w-3 rounded-full bg-primary" />
-            <Card>
-              <CardHeader>
-                <CardTitle>{period.name}</CardTitle>
-                <CardDescription>
-                  {period.start_year ?? "?”}–{period.end_year ?? "?”}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">{period.summary}</CardContent>
-            </Card>
-          </div>
+            <h2 className="text-xl font-semibold">{period.name}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {period.start_year ?? "?"}–{period.end_year ?? "?"}
+            </p>
+            <p className="mt-3 text-sm">{period.summary}</p>
+          </article>
         ))}
       </div>
-    </div>
+      {periods.length === 0 ? <p>Henüz dönem eklenmemiş.</p> : null}
+    </main>
   );
 }
