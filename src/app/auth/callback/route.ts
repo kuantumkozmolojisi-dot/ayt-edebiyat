@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
       candidate.origin === origin &&
       requestedNext.startsWith("/") &&
       !requestedNext.startsWith("//") &&
-      !requestedNext.includes("\\\\")
+      !requestedNext.includes("\\")
     ) {
       next = candidate.pathname + candidate.search + candidate.hash;
     }
