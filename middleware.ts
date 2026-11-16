@@ -17,26 +17,30 @@ export async function middleware(request: NextRequest) {
             name: string;
             value: string;
             options?: CookieOptions;
-          }[]
+          }[],
+          headers: Record<string, string>
         ) {
-          // Keep the request cookies in sync for downstream Server Components.
+          // Keep request cookies in sync for downstream Server Components.
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
 
-          // Rebuild the response and forward refreshed auth cookies to the browser.
+          // Forward refreshed auth cookies and cache-prevention headers.
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
+          });
+          Object.entries(headers).forEach(([name, value]) => {
+            response.headers.set(name, value);
           });
         }
       }
     }
   );
 
-  // Refresh/validate the session before the server renders the requested page.
-  // Do not use getSession() here; getUser() verifies the token with Supabase Auth.
-  await supabase.auth.getUser();
+  // Validate the JWT and refresh the session when needed.
+  // Keep this directly after client creation so cookies remain synchronized.
+  await supabase.auth.getClaims();
 
   return response;
 }
