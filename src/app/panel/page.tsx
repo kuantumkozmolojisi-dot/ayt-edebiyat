@@ -11,19 +11,11 @@ export default async function DashboardPage() {
   if (!current) redirect("/giris");
 
   const supabase = createSupabaseServerClient();
-  const { data: attempts } = await supabase
-    .from("attempts")
-    .select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)")
-    .eq("user_id", current.user.id)
-    .order("started_at", { ascending: false })
-    .limit(20);
-
-  const { data: bookmarks } = await supabase
-    .from("bookmarks")
-    .select("id, kind, target_id, created_at")
-    .eq("user_id", current.user.id)
-    .order("created_at", { ascending: false })
-    .limit(20);
+  const [{ data: attempts }, { data: bookmarks }, { data: gameScores, count: gameCount }] = await Promise.all([
+    supabase.from("attempts").select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)").eq("user_id", current.user.id).order("started_at", { ascending: false }).limit(20),
+    supabase.from("bookmarks").select("id, kind, target_id, created_at").eq("user_id", current.user.id).order("created_at", { ascending: false }).limit(20),
+    supabase.from("game_scores").select("id, score, correct_count, question_count, streak_bonus, created_at", { count: "exact" }).eq("user_id", current.user.id).order("created_at", { ascending: false }).limit(10)
+  ]);
 
   const totals = (attempts ?? []).reduce(
     (acc, attempt) => ({
@@ -34,12 +26,16 @@ export default async function DashboardPage() {
     }),
     { correct: 0, wrong: 0, blank: 0, net: 0 }
   );
+  const bestGameScore = Math.max(0, ...(gameScores ?? []).map((game) => game.score));
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">Merhaba, {current.profile?.display_name ?? "öğrenci"}</h1>
-        <p className="text-muted-foreground">Çözülen testler, netlerin ve favorilerin burada.</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold">Merhaba, {current.profile?.display_name ?? "öğrenci"}</h1>
+          <p className="text-muted-foreground">Çözdüğün testler, oyun puanların ve favorilerin burada.</p>
+        </div>
+        <Link href="/ayarlar" className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-accent">Profil ve Ayarlar</Link>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -48,6 +44,30 @@ export default async function DashboardPage() {
         <Stat title="Toplam Boş" value={totals.blank} />
         <Stat title="Toplam Net" value={totals.net.toFixed(2)} />
       </div>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-2xl font-semibold">Yazar-Eser Oyunu</h2>
+          <Link href="/oyunlar/yazar-eser" className="text-sm underline">Oyuna git</Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Stat title="Oynanan tur" value={gameCount ?? 0} />
+          <Stat title="En iyi puan" value={bestGameScore} />
+          <Stat title="Son tur puanı" value={gameScores?.[0]?.score ?? 0} />
+        </div>
+        <div className="space-y-2">
+          {(gameScores ?? []).map((game) => (
+            <Card key={game.id}>
+              <CardContent className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
+                <span>{new Date(game.created_at).toLocaleString("tr-TR")}</span>
+                <span className="font-semibold">{game.score} puan</span>
+                <span className="text-muted-foreground">{game.correct_count}/{game.question_count} doğru · {game.streak_bonus} bonus</span>
+              </CardContent>
+            </Card>
+          ))}
+          {!gameScores?.length && <p className="text-sm text-muted-foreground">Henüz eşleştirme oyunu oynamadın.</p>}
+        </div>
+      </section>
 
       <section>
         <h2 className="mb-4 text-2xl font-semibold">Son Denemeler</h2>
