@@ -31,10 +31,11 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
   const authors = ([...(period.authors ?? [])] as Author[]).sort((a, b) => a.name.localeCompare(b.name, "tr"));
   const topics = [...(period.topics ?? [])].sort((a: any, b: any) => a.title.localeCompare(b.title, "tr"));
   const featuredNames = ["Şinasi", "Namık Kemal", "Ziya Paşa", "Recaizade Mahmut Ekrem", "Ahmet Mithat Efendi"];
-  const featuredAuthors = featuredNames
-    .map((name) => authors.find((author) => author.name === name))
-    .filter((author): author is Author => Boolean(author));
-  const otherAuthors = authors.filter((author) => !featuredNames.includes(author.name));
+  const featuredAuthors = period.slug === "tanzimat"
+    ? featuredNames.map((name) => authors.find((author) => author.name === name)).filter((author): author is Author => Boolean(author))
+    : authors.slice(0, 5);
+  const featuredIds = new Set(featuredAuthors.map((author) => author.id));
+  const otherAuthors = authors.filter((author) => !featuredIds.has(author.id));
 
   return (
     <article className="mx-auto max-w-5xl space-y-10">
@@ -132,7 +133,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           </div>
         </div>
         {otherAuthors.length > 0 && <div className="rounded-2xl border p-5"><h3 className="font-semibold">Dönemin diğer önemli yazarı</h3><div className="mt-3 flex flex-wrap gap-2">{otherAuthors.map((author) => <Link key={author.id} href={`/yazarlar/${author.slug}`} className="rounded-full bg-muted px-3 py-2 text-sm hover:bg-accent">{author.name}</Link>)}</div></div>}
-        {featuredAuthors.length < 5 && <p className="text-sm text-amber-800">Not: Bu dönemde beş yazarlık tabloyu tamamlamak için yönetici panelindeki yazar kayıtlarının gözden geçirilmesi gerekiyor.</p>}
+        {period.slug === "tanzimat" && featuredAuthors.length < 5 && <p className="text-sm text-amber-800">Not: Tanzimat için öne çıkarılan beş yazarlık tabloyu tamamlamak üzere yönetici panelindeki yazar kayıtlarını gözden geçirmek gerekiyor.</p>}
       </section>
 
       {topics.length > 0 && <section className="space-y-4">
