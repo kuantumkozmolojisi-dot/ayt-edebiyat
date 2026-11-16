@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { saveQuizAttempt } from "@/app/panel/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,8 +34,9 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   const [secondsLeft, setSecondsLeft] = useState(quiz.duration_minutes * 60);
   const startedAt = useRef(Date.now());
   const finishStarted = useRef(false);
+  const autoFinishAttempted = useRef(false);
 
-  async function finishQuiz() {
+  const finishQuiz = useCallback(async () => {
     if (finishStarted.current || submitted) return;
     finishStarted.current = true;
     setSaving(true);
@@ -54,7 +55,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     } finally {
       setSaving(false);
     }
-  }
+  }, [answers, quiz.duration_minutes, quiz.id, submitted]);
 
   useEffect(() => {
     if (submitted || saving || secondsLeft <= 0) return;
@@ -63,8 +64,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   }, [secondsLeft, submitted, saving]);
 
   useEffect(() => {
-    if (secondsLeft === 0 && !submitted && !saving) void finishQuiz();
-  }, [secondsLeft, submitted, saving]);
+    if (secondsLeft === 0 && !submitted && !saving && !autoFinishAttempted.current) {
+      autoFinishAttempted.current = true;
+      void finishQuiz();
+    }
+  }, [secondsLeft, submitted, saving, finishQuiz]);
 
   function choose(questionId: string, option: string) {
     if (submitted || saving) return;
