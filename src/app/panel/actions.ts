@@ -111,62 +111,15 @@ export async function saveQuizAttempt(
     };
   }
 
-  const finishedAt = new Date();
-  const startedAt = new Date(finishedAt.getTime() - duration * 1000);
-  const { data: attempt, error: attemptError } = await supabase
-    .from("attempts")
-    .insert({
-      user_id: user.id,
-      quiz_id: quiz.id,
-      started_at: startedAt.toISOString(),
-      finished_at: finishedAt.toISOString(),
-      duration_seconds: duration,
-      correct_count: correct,
-      wrong_count: wrong,
-      blank_count: blank,
-      net
-    })
-    .select("id")
-    .single();
-  if (attemptError || !attempt) throw new Error(attemptError?.message ?? "Test sonucu kaydedilemedi.");
-
-  const { error: answersError } = await supabase.from("answers").insert(
-    answerRows.map((answer: any) => ({
-      attempt_id: attempt.id,
-      question_id: answer.question_id,
-      selected_option: answer.selected_option,
-      is_correct: answer.is_correct
-    }))
-  );
-  if (answersError) {
-    const { error: cleanupError } = await supabase
-      .from("attempts")
-      .delete()
-      .eq("id", attempt.id)
-      .eq("user_id", user.id);
-    if (cleanupError) {
-      throw new Error("Cevaplar kaydedilemedi ve yarım kalan test kaydı temizlenemedi: " + cleanupError.message);
-    }
-    throw new Error("Cevaplar kaydedilemedi; yarım kalan test kaydı temizlendi. Tekrar deneyebilirsin.");
+  const { data: savedResult, error: saveError } = await supabase.rpc("submit_quiz_attempt", {
+    p_quiz_id: quiz.id,
+    p_submitted_answers: submittedAnswers,
+    p_elapsed_seconds: duration
+  });
+  if (saveError || !savedResult) {
+    throw new Error(saveError?.message ?? "Test sonucu kaydedilemedi.");
   }
 
   revalidatePath("/panel");
-  return {
-    correct,
-    wrong,
-    blank,
-    net,
-    saved: true,
-    questionResults: Object.fromEntries(questions.map((question: any) => [
-      question.id,
-      {
-        correctOption: question.correct_option,
-        selectedOption: submittedAnswers[question.id] ?? null,
-        correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
-        selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
-        explanation: question.explanation,
-        optionExplanations: question.option_explanations ?? {}
-      }
-    ]))
-  };
+  return savedResult;
 }
