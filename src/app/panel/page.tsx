@@ -52,8 +52,8 @@ export default async function DashboardPage() {
   for (const item of topics.data ?? []) bookmarkDetails.set(item.id, { title: item.title, href: `/konular/${item.slug}` });
   for (const item of authors.data ?? []) bookmarkDetails.set(item.id, { title: item.name, href: `/yazarlar/${item.slug}` });
   for (const item of works.data ?? []) bookmarkDetails.set(item.id, { title: item.title, href: `/eserler/${item.slug}` });
-  for (const item of movements.data ?? []) bookmarkDetails.set(item.id, { title: item.name, href: `/akimlar/${item.slug}` });
-  for (const item of glossary.data ?? []) bookmarkDetails.set(item.id, { title: item.term, href: `/sozluk#${item.slug}` });
+  for (const item of movements.data ?? []) bookmarkDetails.set(item.id, { title: item.name, href: "/akimlar" });
+  for (const item of glossary.data ?? []) bookmarkDetails.set(item.id, { title: item.term, href: "/sozluk" });
 
   const completedTopics = (progress ?? []).filter((item) => item.status === "completed").length;
   const topicProgress = topicCount ? Math.min(100, Math.round((completedTopics / topicCount) * 100)) : 0;
