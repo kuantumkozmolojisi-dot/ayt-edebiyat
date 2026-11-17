@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +18,7 @@ function getSignupError(error: { message?: string; code?: string; status?: numbe
     return "E-posta gönderim ayarı henüz tamamlanmamış. Site yöneticisinin e-posta ayarlarını kontrol etmesi gerekiyor.";
   }
   if (message.includes("user already registered") || message.includes("already been registered")) {
-    return "İstek alındı. Bu e-posta adresiyle kayıt yapılabiliyorsa doğrulama adımları gönderilecektir. Gelen kutunu ve Spam klasörünü kontrol et.";
+    return "Bu e-posta adresiyle kayıt isteği işlenemedi. Giriş yapmayı veya şifreni sıfırlamayı deneyebilirsin.";
   }
   if (message.includes("password") && (message.includes("weak") || message.includes("length"))) {
     return "Şifren en az 8 karakter olmalı ve güvenlik kurallarını karşılamalı.";
@@ -31,6 +32,7 @@ export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -39,7 +41,7 @@ export default function RegisterPage() {
     event.preventDefault();
     if (loading) return;
 
-    const cleanName = fullName.trim().replace(/\s+/g, " ");
+    const cleanName = fullName.trim().replace(/\\s+/g, " ");
     const cleanEmail = email.trim().toLowerCase();
 
     if (cleanName.length < 2) {
@@ -63,7 +65,7 @@ export default function RegisterPage() {
         password,
         options: {
           data: { full_name: cleanName },
-          emailRedirectTo: `${siteUrl}/auth/callback?next=/panel`
+          emailRedirectTo: siteUrl + "/auth/callback?next=/panel"
         }
       });
 
@@ -73,7 +75,7 @@ export default function RegisterPage() {
       }
 
       if (data.user && data.user.identities?.length === 0) {
-        setMessage("İstek alındı. Bu e-posta adresiyle kayıt yapılabiliyorsa doğrulama adımları gönderilecektir. Gelen kutunu ve Spam klasörünü kontrol et.");
+        setMessage("Bu e-posta adresiyle kayıt isteği işlenemedi. Giriş yapmayı veya şifreni sıfırlamayı deneyebilirsin.");
         return;
       }
 
@@ -83,7 +85,7 @@ export default function RegisterPage() {
         return;
       }
 
-      setMessage("Kayıt isteğin alındı. E-posta adresini doğrulaman gerekiyorsa gelen kutunu ve Spam klasörünü kontrol et.");
+      setMessage("Kayıt isteğin alındı. E-posta onayı gerekiyorsa gelen kutunu ve Spam klasörünü kontrol et.");
     } catch {
       setError("Sunucuya bağlanırken bir sorun oluştu. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
@@ -94,27 +96,73 @@ export default function RegisterPage() {
   return (
     <Card className="mx-auto max-w-md">
       <CardHeader>
-        <CardTitle>Kayıt Ol</CardTitle>
-        <CardDescription>Ücretsiz hesabını oluştur, test sonuçlarını ve çalışma ilerlemeni kaydet.</CardDescription>
+        <CardTitle>Ücretsiz Hesap Oluştur</CardTitle>
+        <CardDescription>Test sonuçlarını ve çalışma ilerlemeni kaydetmek için hesabını oluştur.</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={signUp} className="space-y-4">
           <div className="space-y-1">
             <label htmlFor="register-name" className="text-sm font-medium">Ad Soyad</label>
-            <input id="register-name" className="w-full rounded-md border px-3 py-2" placeholder="Adın ve soyadın" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={2} maxLength={80} />
+            <input
+              id="register-name"
+              className="w-full rounded-md border bg-background px-3 py-2"
+              placeholder="Adın ve soyadın"
+              autoComplete="name"
+              value={fullName}
+              onChange={(event) => { setFullName(event.target.value); setError(""); }}
+              required
+              minLength={2}
+              maxLength={80}
+            />
           </div>
           <div className="space-y-1">
             <label htmlFor="register-email" className="text-sm font-medium">E-posta</label>
-            <input id="register-email" className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="ornek@eposta.com" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={254} />
+            <input
+              id="register-email"
+              className="w-full rounded-md border bg-background px-3 py-2"
+              type="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="ornek@eposta.com"
+              value={email}
+              onChange={(event) => { setEmail(event.target.value); setError(""); }}
+              required
+              maxLength={254}
+            />
           </div>
           <div className="space-y-1">
             <label htmlFor="register-password" className="text-sm font-medium">Şifre</label>
-            <input id="register-password" className="w-full rounded-md border px-3 py-2" type="password" autoComplete="new-password" placeholder="En az 8 karakter" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} maxLength={128} />
-            <p className="text-xs text-muted-foreground">Şifreni başka sitelerde kullandığın şifrelerden farklı seç.</p>
+            <div className="relative">
+              <input
+                id="register-password"
+                className="w-full rounded-md border bg-background px-3 py-2 pr-12"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                placeholder="En az 8 karakter"
+                value={password}
+                onChange={(event) => { setPassword(event.target.value); setError(""); }}
+                required
+                minLength={8}
+                maxLength={128}
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((visible) => !visible)}
+                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            <p className="text-xs text-muted-foreground">En az 8 karakter kullan; başka sitelerde kullandığın şifreyi tekrar etme.</p>
           </div>
           {error && <p role="alert" aria-live="polite" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
-          {message && <p role="status" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p>}
-          <Button className="w-full" disabled={loading}>{loading ? "Hesabın oluşturuluyor..." : "Ücretsiz Hesap Oluştur"}</Button>
+          {message && <p role="status" aria-live="polite" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p>}
+          <Button type="submit" className="w-full" disabled={loading}>
+            {loading ? "Hesabın oluşturuluyor..." : "Ücretsiz Hesap Oluştur"}
+          </Button>
         </form>
         <p className="mt-4 text-center text-sm text-muted-foreground">
           Hesabın var mı? <Link className="underline" href="/giris">Giriş yap</Link>
