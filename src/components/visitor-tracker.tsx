@@ -30,6 +30,15 @@ export function VisitorTracker() {
 
   useEffect(() => {
     if (consent !== "yes" || !pathname) return;
+
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ayt-edebiyat.netlify.app";
+    let productionHost = "";
+    try {
+      productionHost = new URL(siteUrl).hostname;
+    } catch {
+      return;
+    }
+    if (window.location.hostname !== productionHost) return;
     if (
       pathname === "/admin" || pathname.startsWith("/admin/") ||
       pathname === "/panel" || pathname.startsWith("/panel/") ||
