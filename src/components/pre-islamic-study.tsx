@@ -39,7 +39,7 @@ const products = [
 
 const quickFacts = [
   ["Nazım birimi", "Sözlü dönem şiirlerinde temel birim dörtlüktür."],
-  ["Ölçü", "Hece ölçüsü kullanılır. 7'li ölçü yaygın örneklerdendir; bütün şiirleri tek ölçüye indirgememek gerekir."],
+  ["Ölçü", "Hece ölçüsü kullanılır. 7'li ölçü yaygın örneklerdendir; farklı hece sayıları da görülür. 7, 8, 11 veya 12'liyi bütün şiirlere ait sabit kalıp gibi ezberleme."],
   ["Kafiye", "Yarım uyak ve dörtlük sonlarında tekrar eden uyak düzenleri sık görülür. Aaab / cccb kalıbı ders kitaplarında verilen yaygın örneklerdendir; değişmez kural değildir."],
   ["Dil ve aktarım", "Sade, doğal ve sözlü kültüre dayalı söyleyiş öne çıkar; ürünler kuşaktan kuşağa aktarılmıştır."],
   ["Konular", "Doğa, at, av, aşk, ayrılık, yiğitlik, savaş, ölüm, eğlence ve inanç."],
@@ -104,8 +104,17 @@ export function PreIslamicStudy() {
           <article className="rounded-2xl border p-5"><h3 className="font-bold">Köktürk (Orhun) Yazıtları</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">VIII. yüzyılın önemli yazılı belgeleridir. Kül Tigin (732), Bilge Kağan (735) ve Tonyukuk yazıtları öne çıkar. Göktürk alfabesiyle yazılmış, düzyazı niteliğindeki metinlerde devlet, millet, töre ve tarih bilinci anlatılır.</p></article>
           <article className="rounded-2xl border p-5"><h3 className="font-bold">Dîvânu Lugâti’t-Türk</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Kaşgarlı Mahmud’un XI. yüzyılda yazdığı sözlük; Türkçenin söz varlığını tanıtırken sav, koşuk ve sagu örneklerini de korur. Alp Er Tunga Sagusu ve bahar konulu koşuk önemli örneklerdir.</p></article>
           <article className="rounded-2xl border p-5"><h3 className="font-bold">Uygur metinleri</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Uygur alfabesiyle yazılmış metinlerdir. Manihaizm ve Budizm etkisiyle dinî içerikli çeviri ve telif eserler gelişmiştir.</p></article>
+          <article className="rounded-2xl border p-5"><h3 className="font-bold">Çin kaynakları ve arkeolojik buluntular</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">İslamiyet öncesi Türk tarihi ve yaşamı araştırılırken Çin yıllıkları önemli dış kaynaklardandır. Kurganlar, balballar ve diğer arkeolojik buluntular da kültür ve yaşayış hakkında bilgi verir. Bunlar edebî eser değil, tarihî ve kültürel bilgi kaynaklarıdır.</p></article>
           <article className="rounded-2xl border p-5"><h3 className="font-bold">Destanlar ve Dede Korkut</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Destanlar toplumun hafızasını yansıtır. Dede Korkut anlatıları eski Türk yaşamından izler taşır; ancak yazıya geçirilmiş biçimleri İslamiyet etkisindeki döneme aittir. Bu nedenle doğrudan İslamiyet öncesi yazılı eser diye sınıflandırılmaz.</p></article>
         </div>
+      </div>
+
+      <div className="rounded-2xl border p-5">
+        <h2 className="font-bold">Kontrol edilebilir kaynaklar</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+          <li><a className="text-primary underline" href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/10/edebiyat/tek/files/basic-html/page10.html" target="_blank" rel="noreferrer">MEB OGM · Türk Dili ve Edebiyatı 10, Kavram Öğretimi</a></li>
+          <li><a className="text-primary underline" href="https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MEM2024TDE105.pdf" target="_blank" rel="noreferrer">MEB · Türk Dili ve Edebiyatı 10 Ders Materyali</a></li>
+        </ul>
       </div>
 
       <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5">
