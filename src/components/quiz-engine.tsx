@@ -31,6 +31,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [requiresLogin, setRequiresLogin] = useState(false);
   const [result, setResult] = useState<QuizResult | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(quiz.duration_minutes * 60);
   const startedAt = useRef(Date.now());
@@ -42,6 +43,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     finishStarted.current = true;
     setSaving(true);
     setError("");
+    setRequiresLogin(false);
     try {
       const elapsedSeconds = Math.min(
         quiz.duration_minutes * 60,
@@ -52,7 +54,9 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       setSubmitted(true);
     } catch (err) {
       finishStarted.current = false;
-      setError(err instanceof Error ? err.message : "Sonuç kaydedilemedi.");
+      const message = err instanceof Error ? err.message : "Sonuç kaydedilemedi.";
+      setRequiresLogin(message.toLowerCase().includes("giriş yapmalısın") || message.toLowerCase().includes("önce giriş yapmalısın"));
+      setError(message);
     } finally {
       setSaving(false);
     }
@@ -160,8 +164,14 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       })}
 
       {error && (
-        <div role="alert" className="rounded-md border border-destructive p-4 text-sm text-destructive">
-          Test tamamlanamadı: {error} Lütfen tekrar dene.
+        <div role="alert" className="space-y-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
+          <p className="font-semibold text-destructive">{error}</p>
+          {requiresLogin ? (
+            <div className="flex flex-wrap gap-2">
+              <a href="/giris?next=%2Ftestler" className="inline-flex items-center rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">Giriş yap</a>
+              <a href="/kayit" className="inline-flex items-center rounded-lg border px-4 py-2 font-semibold">Hesap oluştur</a>
+            </div>
+          ) : <p className="text-muted-foreground">Cevapların ekranda duruyor. Yeniden denemek için tekrar gönderebilirsin.</p>}
         </div>
       )}
 
