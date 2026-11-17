@@ -59,7 +59,7 @@ export default async function VisitorAnalyticsPage() {
       <div>
         <h1 className="text-3xl font-bold">Ziyaretçi İstatistikleri</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Yalnızca ölçüme izin veren tarayıcılardan alınan yaklaşık değerler. Uygulama istatistiklerinde IP adresi tutulmaz; barındırma sağlayıcısının teknik kayıtları ayrı olabilir.
+          Yalnızca ölçüme izin veren tarayıcılardan alınan yaklaşık değerler. Uygulama istatistiklerinde IP adresi tutulmaz; barındırma sağlayıcısının teknik kayıtları ayrı olabilir. Önizleme trafiği yeni sürümde sayılmaz; önceki kayıtlar ortam bilgisi taşımadığından geçmiş verilerde önizleme testleri bulunabilir.
         </p>
       </div>
 
