@@ -5,6 +5,7 @@ import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "
 import { getPeriod, getPeriodQuestions } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 import { PeriodAuthorCatalog } from "@/components/period-author-catalog";
+import { PreIslamicStudy } from "@/components/pre-islamic-study";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string; publish_year: number | null };
 type Author = {
@@ -90,6 +91,8 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           <p className="leading-7 text-muted-foreground">{period.summary}</p>
         </div>
       </section>}
+
+      {period.slug === "islamiyet-oncesi" && <PreIslamicStudy />}
 
       {period.slug === "tanzimat" && <section className="space-y-4">
         <div className="flex items-center gap-3">
