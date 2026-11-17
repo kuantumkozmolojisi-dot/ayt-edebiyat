@@ -95,7 +95,7 @@ export function AccountSettings({ displayName, email }: { displayName: string; e
     clearFeedback();
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: signOutError } = await supabase.auth.signOut();
+      const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
       if (signOutError) {
         setError("Çıkış yapılamadı. İnternet bağlantını kontrol edip tekrar dene.");
         return;
