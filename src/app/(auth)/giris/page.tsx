@@ -15,6 +15,21 @@ function getEmailRateLimitMessage(error: { message?: string }) {
   return "E-posta gönderim sınırına ulaşıldı. Biraz bekle; hesabın silinmedi. Daha sonra yeniden iste.";
 }
 
+function getSafeNextPath() {
+  const requested = new URLSearchParams(window.location.search).get("next");
+  if (!requested || !requested.startsWith("/") || requested.startsWith("//") || requested.includes("\\")) {
+    return "/panel";
+  }
+  try {
+    const target = new URL(requested, window.location.origin);
+    return target.origin === window.location.origin
+      ? target.pathname + target.search + target.hash
+      : "/panel";
+  } catch {
+    return "/panel";
+  }
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -41,16 +56,19 @@ export default function LoginPage() {
 
       if (signInError) {
         const unconfirmed = signInError.code === "email_not_confirmed" || signInError.message.toLowerCase().includes("email not confirmed");
+        const rateLimited = signInError.code === "over_email_send_rate_limit" || signInError.status === 429;
         setCanResend(unconfirmed);
         setError(unconfirmed
           ? "E-posta adresin henüz doğrulanmamış. Doğrulama e-postasını yeniden isteyebilirsin."
-          : signInError.message === "Invalid login credentials"
-            ? "E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni sıfırla."
-            : signInError.message);
+          : rateLimited
+            ? getEmailRateLimitMessage(signInError)
+            : signInError.message === "Invalid login credentials"
+              ? "E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni sıfırla."
+              : "Giriş yapılamadı. Bilgilerini kontrol edip tekrar dene.");
         return;
       }
 
-      router.push("/panel");
+      router.replace(getSafeNextPath());
       router.refresh();
     } catch {
       setError("Giriş sırasında sunucuya bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene.");
@@ -82,7 +100,7 @@ export default function LoginPage() {
         const rateLimited = resendError.code === "over_email_send_rate_limit" || resendError.status === 429 || resendError.message.toLowerCase().includes("rate limit");
         setError(rateLimited
           ? getEmailRateLimitMessage(resendError)
-          : "Doğrulama e-postası gönderilemedi: " + resendError.message);
+          : "Doğrulama e-postası gönderilemedi. Biraz sonra tekrar dene.");
         return;
       }
 
@@ -103,11 +121,17 @@ export default function LoginPage() {
       </CardHeader>
       <CardContent>
         <form onSubmit={signIn} className="space-y-4">
-          <input className="w-full rounded-md border px-3 py-2" type="email" autoComplete="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <input className="w-full rounded-md border px-3 py-2" type="password" autoComplete="current-password" placeholder="Şifre" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <div className="space-y-1">
+            <label htmlFor="login-email" className="text-sm font-medium">E-posta</label>
+            <input id="login-email" className="w-full rounded-md border bg-background px-3 py-2" type="email" autoComplete="email" placeholder="E-posta adresin" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="login-password" className="text-sm font-medium">Şifre</label>
+            <input id="login-password" className="w-full rounded-md border bg-background px-3 py-2" type="password" autoComplete="current-password" placeholder="Şifren" value={password} onChange={(event) => setPassword(event.target.value)} required maxLength={128} />
+          </div>
           <div className="text-right"><Link className="text-sm text-primary underline-offset-4 hover:underline" href="/sifre-sifirla">Şifremi unuttum</Link></div>
-          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-          {message && <p role="status" className="text-sm text-green-700">{message}</p>}
+          {error && <p role="alert" aria-live="polite" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
+          {message && <p role="status" aria-live="polite" className="rounded-md border border-green-600/30 bg-green-600/5 p-3 text-sm text-green-700">{message}</p>}
           {canResend && (
             <Button type="button" variant="outline" className="w-full" onClick={resendConfirmation} disabled={loading}>
               {loading ? "Gönderiliyor..." : "Doğrulama e-postasını yeniden gönder"}
