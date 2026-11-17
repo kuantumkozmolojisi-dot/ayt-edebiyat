@@ -17,7 +17,7 @@ function getSignupError(error: { message?: string; code?: string; status?: numbe
     return "E-posta gönderim ayarı henüz tamamlanmamış. Site yöneticisinin e-posta ayarlarını kontrol etmesi gerekiyor.";
   }
   if (message.includes("user already registered") || message.includes("already been registered")) {
-    return "Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı veya şifreni sıfırlamayı dene.";
+    return "İstek alındı. Bu e-posta adresiyle kayıt yapılabiliyorsa doğrulama adımları gönderilecektir. Gelen kutunu ve Spam klasörünü kontrol et.";
   }
   if (message.includes("password") && (message.includes("weak") || message.includes("length"))) {
     return "Şifren en az 8 karakter olmalı ve güvenlik kurallarını karşılamalı.";
@@ -73,7 +73,7 @@ export default function RegisterPage() {
       }
 
       if (data.user && data.user.identities?.length === 0) {
-        setError("Bu e-posta adresiyle zaten bir hesap var. Giriş yapmayı veya şifreni sıfırlamayı dene.");
+        setMessage("İstek alındı. Bu e-posta adresiyle kayıt yapılabiliyorsa doğrulama adımları gönderilecektir. Gelen kutunu ve Spam klasörünü kontrol et.");
         return;
       }
 
@@ -83,7 +83,7 @@ export default function RegisterPage() {
         return;
       }
 
-      setError("Hesabın oluşturuldu ancak oturum başlatılamadı. E-posta doğrulama ayarı henüz kapatılmamış olabilir. Birkaç dakika sonra tekrar dene veya site yöneticisine bildir.");
+      setMessage("Kayıt isteğin alındı. E-posta adresini doğrulaman gerekiyorsa gelen kutunu ve Spam klasörünü kontrol et.");
     } catch {
       setError("Sunucuya bağlanırken bir sorun oluştu. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
