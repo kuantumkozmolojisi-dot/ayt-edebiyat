@@ -41,7 +41,7 @@ export default function RegisterPage() {
     event.preventDefault();
     if (loading) return;
 
-    const cleanName = fullName.trim().replace(/\\s+/g, " ");
+    const cleanName = fullName.trim().replace(/\s+/g, " ");
     const cleanEmail = email.trim().toLowerCase();
 
     if (cleanName.length < 2) {
