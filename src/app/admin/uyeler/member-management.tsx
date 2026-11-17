@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { updateMemberDisplayName } from "../uye-actions";
 
@@ -19,6 +19,16 @@ type Sort = "newest" | "oldest" | "recent" | "name";
 
 function isConfirmed(value: ManagedMember["email_confirmed"]) {
   return value === true || value === "true" || value === "t" || value === 1;
+}
+
+function normalizeSearch(value: string) {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function csvCell(value: unknown) {
+  const text = String(value ?? "");
+  const safe = /^[\s]*[=+@\-]/.test(text) ? "\t" + text : text;
+  return '"' + safe.replace(/"/g, '""') + '"';
 }
 
 function formatDate(value: string | null) {
@@ -44,7 +54,7 @@ function downloadCsv(members: ManagedMember[]) {
     member.user_id,
   ]);
   const csv = [headers, ...rows]
-    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
+    .map((row) => row.map(csvCell).join(";"))
     .join("\r\n");
   const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -57,6 +67,11 @@ function downloadCsv(members: ManagedMember[]) {
 
 export function MemberManagement({ members }: { members: ManagedMember[] }) {
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setDebouncedSearch(search), 250);
+    return () => window.clearTimeout(timeout);
+  }, [search]);
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("newest");
   const [page, setPage] = useState(1);
@@ -71,12 +86,12 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
   }), [members]);
 
   const filtered = useMemo(() => {
-    const term = search.trim().toLocaleLowerCase("tr-TR");
+    const term = normalizeSearch(debouncedSearch.trim());
     const result = members.filter((member) => {
       const matchesSearch = !term ||
-        (member.email ?? "").toLocaleLowerCase("tr-TR").includes(term) ||
-        (member.display_name ?? "").toLocaleLowerCase("tr-TR").includes(term) ||
-        member.user_id.toLocaleLowerCase("tr-TR").includes(term);
+        normalizeSearch(member.email ?? "").includes(term) ||
+        normalizeSearch(member.display_name ?? "").includes(term) ||
+        member.user_id.toLowerCase().includes(term);
       const confirmed = isConfirmed(member.email_confirmed);
       const matchesFilter =
         filter === "all" ||
@@ -90,12 +105,13 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
     });
 
     return result.sort((a, b) => {
-      if (sort === "oldest") return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
-      if (sort === "recent") return new Date(b.last_sign_in_at ?? 0).getTime() - new Date(a.last_sign_in_at ?? 0).getTime();
-      if (sort === "name") return (a.display_name ?? a.email).localeCompare(b.display_name ?? b.email, "tr");
-      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      const byId = () => a.user_id.localeCompare(b.user_id);
+      if (sort === "oldest") return new Date(a.created_at).getTime() - new Date(b.created_at).getTime() || byId();
+      if (sort === "recent") return new Date(b.last_sign_in_at ?? 0).getTime() - new Date(a.last_sign_in_at ?? 0).getTime() || byId();
+      if (sort === "name") return (a.display_name ?? a.email).localeCompare(b.display_name ?? b.email, "tr") || byId();
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime() || byId();
     });
-  }, [members, search, filter, sort]);
+  }, [members, debouncedSearch, filter, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
