@@ -11,7 +11,7 @@ export type ManagedMember = {
   role: string;
   created_at: string;
   last_sign_in_at: string | null;
-  email_confirmed: boolean | string | null;
+  email_confirmed: boolean | string | number | null;
 };
 
 type Filter = "all" | "confirmed" | "pending" | "active" | "inactive" | "admins" | "students";
