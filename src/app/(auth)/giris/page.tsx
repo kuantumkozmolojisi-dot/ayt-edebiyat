@@ -55,16 +55,11 @@ export default function LoginPage() {
       });
 
       if (signInError) {
-        const unconfirmed = signInError.code === "email_not_confirmed" || signInError.message.toLowerCase().includes("email not confirmed");
         const rateLimited = signInError.code === "over_email_send_rate_limit" || signInError.status === 429;
-        setCanResend(unconfirmed);
-        setError(unconfirmed
-          ? "E-posta adresin henüz doğrulanmamış. Doğrulama e-postasını yeniden isteyebilirsin."
-          : rateLimited
-            ? getEmailRateLimitMessage(signInError)
-            : signInError.message === "Invalid login credentials"
-              ? "E-posta veya şifre hatalı. Bilgilerini kontrol et ya da şifreni sıfırla."
-              : "Giriş yapılamadı. Bilgilerini kontrol edip tekrar dene.");
+        setCanResend(false);
+        setError(rateLimited
+          ? getEmailRateLimitMessage(signInError)
+          : "E-posta veya şifre hatalı ya da hesap doğrulaması tamamlanmamış. Bilgilerini kontrol et veya şifreni sıfırla.");
         return;
       }
 
