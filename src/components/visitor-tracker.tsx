@@ -76,8 +76,8 @@ export function VisitorTracker() {
     >
       <p className="text-sm font-semibold text-foreground">Gizlilik tercihin</p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
-        Siteyi geliştirmek için ziyaret edilen sayfaları, IP adresini kaydetmeden ve rastgele bir tarayıcı kimliğiyle ölçebiliriz.
-        Kabul edersen günlük tekil tarayıcı tahminleri oluşturulur. Reddedersen ziyaretin bu istatistiklere eklenmez.
+        AYT Edebiyat'ın kendi istatistiklerinde IP adresi yerine rastgele tarayıcı kimliği kullanılır. Barındırma sağlayıcısı güvenlik ve hizmet sunumu için ayrıca teknik erişim kayıtları tutabilir.
+        Kabul edersen ziyaret edilen sayfalar ve yaklaşık tekil tarayıcı sayısı ölçülür; reddedersen bu istatistiklere eklenmez.
       </p>
       <div className="mt-3 flex flex-wrap justify-end gap-2">
         <button
