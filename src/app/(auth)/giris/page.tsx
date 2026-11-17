@@ -93,7 +93,7 @@ export default function LoginPage() {
       const { error: resendError } = await supabase.auth.resend({
         type: "signup",
         email: email.trim().toLowerCase(),
-        options: { emailRedirectTo: `${siteUrl}/auth/callback?next=/panel` }
+        options: { emailRedirectTo: `${siteUrl}/auth/callback?next=${encodeURIComponent(getSafeNextPath())}` }
       });
 
       if (resendError) {
