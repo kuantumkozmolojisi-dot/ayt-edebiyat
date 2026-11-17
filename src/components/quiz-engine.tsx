@@ -168,7 +168,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           <p className="font-semibold text-destructive">{error}</p>
           {requiresLogin ? (
             <div className="flex flex-wrap gap-2">
-              <a href="/giris?next=%2Ftestler" className="inline-flex items-center rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">Giriş yap</a>
+              <a href={`/giris?next=%2Ftestler%2F${quiz.slug}`} className="inline-flex items-center rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">Giriş yap</a>
               <a href="/kayit" className="inline-flex items-center rounded-lg border px-4 py-2 font-semibold">Hesap oluştur</a>
             </div>
           ) : <p className="text-muted-foreground">Cevapların ekranda duruyor. Yeniden denemek için tekrar gönderebilirsin.</p>}
