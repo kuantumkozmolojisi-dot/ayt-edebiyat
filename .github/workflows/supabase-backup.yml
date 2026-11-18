@@ -1,0 +1,176 @@
+name: Supabase database backup and restore test
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_restore_test:
+        description: "Restore this backup into the dedicated disposable test Supabase project (destructive to that test database)"
+        required: true
+        type: boolean
+        default: false
+  schedule:
+    # GitHub Actions schedules run in UTC. Daily at 02:00 UTC.
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Create and verify encrypted database dump
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate required secrets
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL" || { echo "::error::Missing SUPABASE_DB_URL repository secret."; exit 1; }
+          test -n "$BACKUP_ENCRYPTION_PASSPHRASE" || { echo "::error::Missing BACKUP_ENCRYPTION_PASSPHRASE repository secret."; exit 1; }
+
+      - name: Install PostgreSQL client and GnuPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client gnupg
+
+      - name: Create, inspect, encrypt, and checksum dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p backups
+          stamp="$(date -u +'%Y%m%dT%H%M%SZ')"
+          file="backups/supabase-${stamp}.dump"
+
+          pg_dump \
+            --format=custom \
+            --no-owner \
+            --no-acl \
+            --verbose \
+            --file="$file" \
+            "$SUPABASE_DB_URL"
+
+          # Validate that the archive is readable before encrypting it.
+          pg_restore --list "$file" > "${file}.toc"
+          test -s "$file"
+          test -s "${file}.toc"
+          (cd backups && sha256sum "$(basename "$file")" > "$(basename "${file}").sha256")
+
+          # Store only the encrypted database dump in the GitHub artifact.
+          gpg --batch --yes --pinentry-mode loopback \
+            --passphrase "$BACKUP_ENCRYPTION_PASSPHRASE" \
+            --symmetric --cipher-algo AES256 \
+            --output "${file}.gpg" "$file"
+          test -s "${file}.gpg"
+          rm -f "$file"
+
+          echo "BACKUP_FILE=${file}.gpg" >> "$GITHUB_ENV"
+          ls -lh "${file}.gpg" "${file}.sha256"
+
+      - name: Upload encrypted backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-db-backup-${{ github.run_id }}
+          path: |
+            ${{ env.BACKUP_FILE }}
+            backups/*.sha256
+          if-no-files-found: error
+          retention-days: 90
+
+  restore-test:
+    name: Restore backup into isolated test project
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_restore_test }}
+    needs: backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validate restore secrets
+        env:
+          SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_RESTORE_TEST_DB_URL" || { echo "::error::Missing SUPABASE_RESTORE_TEST_DB_URL repository secret. Use a separate disposable Supabase project, never production."; exit 1; }
+          test -n "$BACKUP_ENCRYPTION_PASSPHRASE" || { echo "::error::Missing BACKUP_ENCRYPTION_PASSPHRASE repository secret."; exit 1; }
+
+      - name: Install PostgreSQL client and GnuPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client gnupg
+
+      - name: Prevent restore target from pointing at production
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
+        run: |
+          set -euo pipefail
+          source_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
+          restore_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_RESTORE_TEST_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
+          if [ "$source_target" = "$restore_target" ]; then
+            echo "::error::Restore target matches the production database. Refusing to run a destructive restore."
+            exit 1
+          fi
+
+      - name: Download backup from this run
+        uses: actions/download-artifact@v4
+        with:
+          name: supabase-db-backup-${{ github.run_id }}
+          path: backups
+
+      - name: Decrypt, verify checksum, and inspect archive
+        env:
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          encrypted=(backups/*.dump.gpg)
+          checksums=(backups/*.dump.sha256)
+          test "${#encrypted[@]}" -eq 1 || { echo "::error::Expected exactly one encrypted dump."; exit 1; }
+          test "${#checksums[@]}" -eq 1 || { echo "::error::Expected exactly one checksum file."; exit 1; }
+
+          encrypted_file="${encrypted[0]}"
+          dump_file="${encrypted_file%.gpg}"
+          gpg --batch --yes --pinentry-mode loopback \
+            --passphrase "$BACKUP_ENCRYPTION_PASSPHRASE" \
+            --output "$dump_file" --decrypt "$encrypted_file"
+
+          (cd backups && sha256sum --check "$(basename "${checksums[0]}")")
+          pg_restore --list "$dump_file" > /tmp/restore-toc.txt
+          test -s /tmp/restore-toc.txt
+          echo "Archive decrypted, checksum matched, and archive directory is readable."
+
+      - name: Restore into dedicated disposable Supabase project
+        env:
+          SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
+        run: |
+          set -euo pipefail
+          dump_file="$(find backups -maxdepth 1 -type f -name '*.dump' -print -quit)"
+          test -n "$dump_file"
+          # WARNING: --clean replaces objects in the dedicated restore-test database.
+          # This URL must never point to the production Supabase project.
+          pg_restore \
+            --clean \
+            --if-exists \
+            --no-owner \
+            --no-acl \
+            --exit-on-error \
+            --verbose \
+            --dbname="$SUPABASE_RESTORE_TEST_DB_URL" \
+            "$dump_file"
+
+      - name: Verify restored database has application tables
+        env:
+          SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
+        run: |
+          set -euo pipefail
+          expected_tables="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('profiles', 'questions', 'periods') AND table_type = 'BASE TABLE';")"
+          echo "Restored expected application tables: $expected_tables / 3"
+          test "$expected_tables" -eq 3 || { echo "::error::Restore did not produce all expected application tables (profiles, questions, periods)."; exit 1; }
