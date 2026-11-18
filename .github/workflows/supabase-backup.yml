@@ -1,0 +1,65 @@
+name: Supabase database backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub Actions schedules run in UTC. Daily at 02:00 UTC.
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Create encrypted-transport database dump
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Validate required secret
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Repository secret SUPABASE_DB_URL is missing. Add the direct Supabase connection URI (port 5432) in GitHub repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Create custom-format dump
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p backups
+          stamp="$(date -u +'%Y%m%dT%H%M%SZ')"
+          file="backups/supabase-${stamp}.dump"
+          pg_dump \
+            --format=custom \
+            --no-owner \
+            --no-acl \
+            --verbose \
+            --file="$file" \
+            "$SUPABASE_DB_URL"
+          pg_restore --list "$file" > "${file}.toc"
+          sha256sum "$file" > "${file}.sha256"
+          echo "BACKUP_FILE=$file" >> "$GITHUB_ENV"
+          ls -lh "$file" "${file}.toc" "${file}.sha256"
+
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-db-backup-${{ github.run_id }}
+          path: |
+            ${{ env.BACKUP_FILE }}
+            ${{ env.BACKUP_FILE }}.toc
+            ${{ env.BACKUP_FILE }}.sha256
+          if-no-files-found: error
+          retention-days: 90
