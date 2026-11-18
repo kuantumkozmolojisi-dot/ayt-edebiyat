@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight, BookOpen, BrainCircuit, Feather, GraduationCap,
-  LibraryBig, NotebookPen, Sparkles, Target, Gamepad2
+  LibraryBig, NotebookPen, Sparkles, Target, Gamepad2, Timer, TrendingUp
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -102,6 +102,31 @@ export default async function HomePage() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-slate-50 via-white to-sky-50 p-5 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/40 sm:p-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-300">Küçük ama etkili rutin</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Bugünkü çalışma rotanı oluştur</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Konuyu öğren, kısa bir testle kendini dene ve yanlışlarını inceleyerek bilgini kalıcı hâle getir.</p>
+          </div>
+          <Link href="/panel" className="inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:underline dark:text-violet-300">İlerlemem <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          <Link href="/konular" className="group flex items-start gap-4 rounded-2xl border bg-card/90 p-4 transition hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-lg">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><BookOpen className="h-5 w-5" /></span>
+            <span><span className="block text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-300">01 · Öğren</span><span className="mt-1 block font-bold">Bir konu seç</span><span className="mt-1 block text-sm leading-5 text-muted-foreground">Dönemleri ve önemli yazarları anlamlandır.</span></span>
+          </Link>
+          <Link href="/testler" className="group flex items-start gap-4 rounded-2xl border bg-card/90 p-4 transition hover:-translate-y-1 hover:border-sky-400/60 hover:shadow-lg">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-400/15 dark:text-sky-200"><Timer className="h-5 w-5" /></span>
+            <span><span className="block text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-300">02 · Uygula</span><span className="mt-1 block font-bold">Kendini test et</span><span className="mt-1 block text-sm leading-5 text-muted-foreground">Süre tutarak öğrendiklerini pekiştir.</span></span>
+          </Link>
+          <Link href="/yanlislarim" className="group flex items-start gap-4 rounded-2xl border bg-card/90 p-4 transition hover:-translate-y-1 hover:border-amber-400/60 hover:shadow-lg">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-200"><TrendingUp className="h-5 w-5" /></span>
+            <span><span className="block text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">03 · Geliş</span><span className="mt-1 block font-bold">Yanlışlarını incele</span><span className="mt-1 block text-sm leading-5 text-muted-foreground">Eksiklerini fark et, tekrar ederek ilerle.</span></span>
+          </Link>
         </div>
       </section>
 

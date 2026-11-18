@@ -8,6 +8,12 @@ export async function middleware(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: {
+        path: "/",
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 60 * 60 * 24 * 365
+      },
       cookies: {
         getAll() {
           return request.cookies.getAll();
@@ -20,12 +26,10 @@ export async function middleware(request: NextRequest) {
           }[],
           headers?: Record<string, string>
         ) {
-          // Keep request cookies in sync for downstream Server Components.
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
 
-          // Forward refreshed auth cookies and cache-prevention headers.
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
@@ -38,10 +42,7 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Validate the JWT and refresh the session when needed.
-  // Keep this directly after client creation so cookies remain synchronized.
   await supabase.auth.getClaims();
-
   return response;
 }
 
