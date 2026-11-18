@@ -87,7 +87,7 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
     <h3 className="mt-4 text-base font-semibold leading-7 text-slate-900 sm:text-lg">{current.body}</h3>
     <div className="mt-4 grid gap-2">{current.options.map((option, i) => {
       const correct = Boolean(result?.isCorrect) && i === selected;
-      const wrong = Boolean(result) && !result.isCorrect && i === selected;
+      const wrong = Boolean(result && !result.isCorrect && i === selected);
       return <button key={i} type="button" disabled={busy || Boolean(result)} onClick={() => chooseOption(i)} className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition ${correct ? "border-emerald-500 bg-emerald-50 text-emerald-950" : wrong ? "border-rose-400 bg-rose-50 text-rose-950" : selected === i ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white/90 hover:border-violet-300 hover:bg-white"}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-black">{String.fromCharCode(65+i)}</span><span className="flex-1">{option}</span>{correct && <CheckCircle2 className="mt-1 shrink-0 text-emerald-700" size={18} />}{wrong && <XCircle className="mt-1 shrink-0 text-rose-700" size={18}/>}</button>;
     })}</div>
     {busy && <p role="status" className="mt-3 text-sm text-muted-foreground">Cevabın kontrol ediliyor…</p>}
