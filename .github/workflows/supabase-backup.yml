@@ -106,6 +106,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes postgresql-client gnupg
 
+      - name: Prevent restore target from pointing at production
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
+        run: |
+          set -euo pipefail
+          source_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
+          restore_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_RESTORE_TEST_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
+          if [ "$source_target" = "$restore_target" ]; then
+            echo "::error::Restore target matches the production database. Refusing to run a destructive restore."
+            exit 1
+          fi
+
       - name: Download backup from this run
         uses: actions/download-artifact@v4
         with:
@@ -158,6 +171,6 @@ jobs:
           SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
         run: |
           set -euo pipefail
-          table_count="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog', 'information_schema') AND table_type = 'BASE TABLE';")"
-          echo "Restored base-table count: $table_count"
-          test "$table_count" -gt 0 || { echo "::error::Restore completed but no user tables were found."; exit 1; }
+          expected_tables="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('profiles', 'questions', 'periods') AND table_type = 'BASE TABLE';")"
+          echo "Restored expected application tables: $expected_tables / 3"
+          test "$expected_tables" -eq 3 || { echo "::error::Restore did not produce all expected application tables (profiles, questions, periods)."; exit 1; }
