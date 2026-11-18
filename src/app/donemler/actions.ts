@@ -14,7 +14,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3
 const ANSWER_LETTERS = ["A", "B", "C", "D", "E"] as const;
 
 export type PeriodAnswerResult =
-  | { ok: true; isCorrect: boolean; correctOption: number; explanation: string }
+  | { ok: true; isCorrect: boolean; explanation: string }
   | { ok: false; message: string };
 
 export async function checkPeriodQuestionAnswer(
@@ -55,7 +55,6 @@ export async function checkPeriodQuestionAnswer(
   return {
     ok: true,
     isCorrect: selectedOption === correctOption,
-    correctOption,
     explanation: data.explanation ?? ""
   };
 }
