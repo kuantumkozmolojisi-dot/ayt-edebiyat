@@ -11,7 +11,7 @@ type QuizQuestion = {
   difficulty?: string | null;
   source?: string | null;
 };
-type AnswerResult = { isCorrect: boolean; correctOption: number; explanation: string };
+type AnswerResult = { isCorrect: boolean; explanation: string };
 type Props = { periodName: string; periodSlug: string; questions: QuizQuestion[] };
 
 export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
@@ -39,7 +39,6 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
       setSelected(optionIndex);
       setResult({
         isCorrect: response.isCorrect,
-        correctOption: response.correctOption,
         explanation: response.explanation
       });
       setAnswers((old) => [...old, response.isCorrect]);
@@ -87,13 +86,13 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
     <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500"><span className="rounded-full bg-white px-2.5 py-1">{current.difficulty === "hard" ? "Zor" : current.difficulty === "easy" ? "Temel" : "Orta"}</span><span>·</span><span>5 seçenekli soru</span></div>
     <h3 className="mt-4 text-base font-semibold leading-7 text-slate-900 sm:text-lg">{current.body}</h3>
     <div className="mt-4 grid gap-2">{current.options.map((option, i) => {
-      const correct = Boolean(result) && i === result?.correctOption;
-      const wrong = Boolean(result) && i === selected && i !== result?.correctOption;
+      const correct = Boolean(result?.isCorrect) && i === selected;
+      const wrong = Boolean(result) && !result.isCorrect && i === selected;
       return <button key={i} type="button" disabled={busy || Boolean(result)} onClick={() => chooseOption(i)} className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition ${correct ? "border-emerald-500 bg-emerald-50 text-emerald-950" : wrong ? "border-rose-400 bg-rose-50 text-rose-950" : selected === i ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white/90 hover:border-violet-300 hover:bg-white"}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-black">{String.fromCharCode(65+i)}</span><span className="flex-1">{option}</span>{correct && <CheckCircle2 className="mt-1 shrink-0 text-emerald-700" size={18} />}{wrong && <XCircle className="mt-1 shrink-0 text-rose-700" size={18}/>}</button>;
     })}</div>
     {busy && <p role="status" className="mt-3 text-sm text-muted-foreground">Cevabın kontrol ediliyor…</p>}
     {error && <div className="mt-4 rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800" role="alert">{error}</div>}
-    {result && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6"><p className={result.isCorrect ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>{result.isCorrect ? "Doğru cevap!" : `Doğru cevap: ${String.fromCharCode(65 + result.correctOption)}`}</p><p className="mt-1 text-slate-700">{result.explanation}</p>{current.source && <p className="mt-2 text-xs text-slate-500">Kaynak: {current.source}</p>}</div>}
+    {result && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6"><p className={result.isCorrect ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>{result.isCorrect ? "Doğru cevap!" : "Bu seçenek doğru değil."}</p><p className="mt-1 text-slate-700">{result.explanation}</p>{current.source && <p className="mt-2 text-xs text-slate-500">Kaynak: {current.source}</p>}</div>}
     <div className="mt-5 flex items-center justify-between gap-3"><p className="text-xs text-slate-500">Doğru: {answers.filter(Boolean).length} · Yanlış: {answers.filter((x) => !x).length}</p>{result && <button type="button" onClick={next} className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-bold text-white">{index === quiz.length - 1 ? "Sonucu gör" : "Sonraki soru"}<ChevronRight size={16}/></button>}</div>
   </section>;
 }
