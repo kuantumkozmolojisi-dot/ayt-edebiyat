@@ -177,23 +177,65 @@ async function query_getAuthors() {
 
 async function query_getAuthor(slug: string) {
   const supabase = createPublicSupabaseClient();
-  const { data: author } = await supabase
+  const { normalizeAuthorSlug } = await import("@/lib/author-url");
+  const { data: exactAuthor, error: exactError } = await supabase
     .from("authors")
-    .select("*, periods(name, slug), movements(name, slug)")
+    .select("*")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
 
+  let author = exactAuthor;
+
+  // A legacy Turkish dotless-ı slug can arrive as an ASCII URL from the
+  // directory. Resolve it against published records as a safe fallback.
+  if (!author) {
+    if (exactError) console.error("Yazar kaydı doğrudan alınamadı:", exactError.message);
+    const { data: candidates, error: candidatesError } = await supabase
+      .from("authors")
+      .select("*")
+      .eq("published", true);
+
+    if (candidatesError) {
+      console.error("Yazar kayıtları yedek aramayla alınamadı:", candidatesError.message);
+      return null;
+    }
+
+    const normalizedSlug = normalizeAuthorSlug(slug);
+    author = (candidates ?? []).find(
+      (candidate) => normalizeAuthorSlug(candidate.slug) === normalizedSlug
+    ) ?? null;
+  }
+
   if (!author) return null;
 
-  const { data: works } = await supabase
-    .from("works")
-    .select("id, title, slug, summary, genre")
-    .eq("author_id", author.id)
-    .eq("published", true)
-    .order("title");
+  // Fetch relations independently so a relation/embed issue cannot hide an
+  // otherwise valid author profile behind a 404 page.
+  const [periodResult, movementResult, worksResult] = await Promise.all([
+    author.period_id
+      ? supabase.from("periods").select("name, slug").eq("id", author.period_id).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+    author.movement_id
+      ? supabase.from("movements").select("name, slug").eq("id", author.movement_id).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+    supabase
+      .from("works")
+      .select("id, title, slug, summary, genre")
+      .eq("author_id", author.id)
+      .eq("published", true)
+      .order("title")
+  ]);
 
-  return { ...author, works: works ?? [] };
+  if (periodResult.error) console.error("Yazar dönemi alınamadı:", periodResult.error.message);
+  if (movementResult.error) console.error("Yazar akımı alınamadı:", movementResult.error.message);
+  if (worksResult.error) console.error("Yazar eserleri alınamadı:", worksResult.error.message);
+
+  return {
+    ...author,
+    periods: periodResult.data,
+    movements: movementResult.data,
+    works: worksResult.data ?? []
+  };
 }
 
 async function query_getWorks() {
