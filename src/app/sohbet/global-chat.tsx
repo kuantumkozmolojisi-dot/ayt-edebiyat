@@ -69,18 +69,18 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
           return true;
         });
       if (!newlyViewed.length) return;
-      void markGlobalChatMessagesViewed(newlyViewed).then((saved) => {
-        if (!saved.length) return;
+      void markGlobalChatMessagesViewed(newlyViewed).then((result) => {
+        if (!result.ok || !result.views.length) return;
         setViewsByMessage((current) => {
           const next = { ...current };
-          for (const view of saved) {
+          for (const view of result.views) {
             const existing = next[view.message_id] ?? [];
             if (!existing.some((item) => item.user_id === view.user_id)) next[view.message_id] = [...existing, view];
           }
           return next;
         });
-      }).catch(() => {
-        // Read receipts stay optional until the matching database migration is applied.
+      }).catch((cause) => {
+        console.error("Mesaj görüntüleme kaydı beklenmeyen hata verdi:", cause);
       });
     }, { root, threshold: [0.6] });
     root.querySelectorAll<HTMLElement>("[data-chat-message-id]").forEach((node) => observer.observe(node));
@@ -112,10 +112,17 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
     setViewersError("");
     setLoadingViewersId(messageId);
     try {
-      const loaded = await loadGlobalChatMessageViews(messageId);
-      setViewsByMessage((current) => ({ ...current, [messageId]: loaded }));
+      const result = await loadGlobalChatMessageViews(messageId);
+      if (!result.ok) {
+        setViewersError(result.reason === "not_configured"
+          ? "Görüntülenme özelliği henüz etkinleştirilmedi. Sohbeti kullanmaya devam edebilirsin."
+          : "Görüntüleyenler şu anda yüklenemiyor. Biraz sonra tekrar dene.");
+      } else {
+        setViewsByMessage((current) => ({ ...current, [messageId]: result.views }));
+      }
     } catch (cause) {
-      setViewersError(cause instanceof Error ? cause.message : "Görüntüleyenler yüklenemedi.");
+      console.error("Görüntüleyen listesi açılamadı:", cause);
+      setViewersError("Görüntüleyenler şu anda yüklenemiyor. Biraz sonra tekrar dene.");
     } finally {
       setLoadingViewersId(null);
     }
