@@ -1,8 +1,8 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react";
-import { Loader2, MessageCircle, Send, Sparkles, Trash2, Wifi, WifiOff } from "lucide-react";
+import { Eye, Loader2, MessageCircle, Send, Sparkles, Trash2, Wifi, WifiOff } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { deleteGlobalChatMessage, loadOlderGlobalChatMessages, sendGlobalChatMessage } from "./actions";
+import { deleteGlobalChatMessage, loadGlobalChatMessageViews, loadOlderGlobalChatMessages, markGlobalChatMessagesViewed, sendGlobalChatMessage, type ChatMessageView } from "./actions";
 
 export type ChatMessage = { id: string; user_id: string; display_name: string; body: string; created_at: string };
 type ConnectionState = "connecting" | "connected" | "reconnecting" | "offline";
@@ -15,7 +15,7 @@ function messageDay(value: string) {
   return new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
-export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHasMore }: { currentUserId: string; isAdmin: boolean; initialMessages: ChatMessage[]; initialHasMore: boolean }) {
+export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHasMore, initialViews }: { currentUserId: string; isAdmin: boolean; initialMessages: ChatMessage[]; initialHasMore: boolean; initialViews: ChatMessageView[] }) {
   const [messages, setMessages] = useState(initialMessages);
   const [body, setBody] = useState("");
   const [error, setError] = useState("");
@@ -23,6 +23,11 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [viewsByMessage, setViewsByMessage] = useState<Record<string, ChatMessageView[]>>(() => initialViews.reduce<Record<string, ChatMessageView[]>>((map, view) => { (map[view.message_id] ??= []).push(view); return map; }, {}));
+  const [expandedViewersId, setExpandedViewersId] = useState<string | null>(null);
+  const [loadingViewersId, setLoadingViewersId] = useState<string | null>(null);
+  const [viewersError, setViewersError] = useState("");
+  const viewedIdsRef = useRef(new Set(initialViews.filter((view) => view.user_id === currentUserId).map((view) => view.message_id)));
   const [isPending, startTransition] = useTransition();
   const scrollRef = useRef<HTMLDivElement>(null), textareaRef = useRef<HTMLTextAreaElement>(null);
   const stickToBottomRef = useRef(true), initialScrollRef = useRef(true);
@@ -48,6 +53,73 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
       });
     return () => { active = false; void supabase.removeChannel(channel); };
   }, []);
+
+  useEffect(() => {
+    const root = scrollRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const messageById = new Map(messages.map((message) => [message.id, message]));
+    const observer = new IntersectionObserver((entries) => {
+      const newlyViewed = entries
+        .filter((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.6)
+        .map((entry) => (entry.target as HTMLElement).dataset.chatMessageId)
+        .filter((id): id is string => {
+          const message = id ? messageById.get(id) : undefined;
+          if (!id || !message || message.user_id === currentUserId || viewedIdsRef.current.has(id)) return false;
+          viewedIdsRef.current.add(id);
+          return true;
+        });
+      if (!newlyViewed.length) return;
+      void markGlobalChatMessagesViewed(newlyViewed).then((saved) => {
+        if (!saved.length) return;
+        setViewsByMessage((current) => {
+          const next = { ...current };
+          for (const view of saved) {
+            const existing = next[view.message_id] ?? [];
+            if (!existing.some((item) => item.user_id === view.user_id)) next[view.message_id] = [...existing, view];
+          }
+          return next;
+        });
+      }).catch(() => {
+        // Read receipts stay optional until the matching database migration is applied.
+      });
+    }, { root, threshold: [0.6] });
+    root.querySelectorAll<HTMLElement>("[data-chat-message-id]").forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [messages, currentUserId]);
+
+  useEffect(() => {
+    const supabase = createSupabaseBrowserClient();
+    let active = true;
+    const channel = supabase.channel("global-community-chat-views")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "global_chat_message_views" }, (payload) => {
+        if (!active) return;
+        const view = payload.new as ChatMessageView;
+        if (!view?.message_id || !view?.user_id) return;
+        if (view.user_id === currentUserId) viewedIdsRef.current.add(view.message_id);
+        setViewsByMessage((current) => {
+          const existing = current[view.message_id] ?? [];
+          if (existing.some((item) => item.user_id === view.user_id)) return current;
+          return { ...current, [view.message_id]: [...existing, view] };
+        });
+      })
+      .subscribe();
+    return () => { active = false; void supabase.removeChannel(channel); };
+  }, [currentUserId]);
+
+  async function toggleViewers(messageId: string) {
+    if (expandedViewersId === messageId) { setExpandedViewersId(null); setViewersError(""); return; }
+    setExpandedViewersId(messageId);
+    setViewersError("");
+    setLoadingViewersId(messageId);
+    try {
+      const loaded = await loadGlobalChatMessageViews(messageId);
+      setViewsByMessage((current) => ({ ...current, [messageId]: loaded }));
+    } catch (cause) {
+      setViewersError(cause instanceof Error ? cause.message : "Görüntüleyenler yüklenemedi.");
+    } finally {
+      setLoadingViewersId(null);
+    }
+  }
 
   useEffect(() => {
     const element = scrollRef.current;
@@ -129,8 +201,18 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
           const showDay = !previous || messageDay(previous.created_at) !== messageDay(message.created_at);
           return <div key={message.id}>
             {showDay ? <div className="my-3 flex items-center gap-3"><span className="h-px flex-1 bg-border" /><span className="rounded-full border bg-background px-3 py-1 text-[10px] font-semibold text-muted-foreground">{messageDay(message.created_at)}</span><span className="h-px flex-1 bg-border" /></div> : null}
-            <div className={`flex items-end gap-2.5 ${mine ? "justify-end" : "justify-start"}`}>
+            <div data-chat-message-id={message.id} className={`flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}>
               {!mine ? <div className="mb-1 flex size-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-[10px] font-bold text-white">{initials(message.display_name)}</div> : null}
+              <div className="relative mb-1 shrink-0">
+                <button type="button" onClick={() => void toggleViewers(message.id)} aria-label={`${viewsByMessage[message.id]?.length ?? 0} kişi gördü; görüntüleyenleri aç`} aria-expanded={expandedViewersId === message.id} title="Mesajı görenleri göster" className={`flex size-7 items-center justify-center rounded-full border text-[10px] font-bold shadow-sm transition ${viewsByMessage[message.id]?.length ? "border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300" : "border-border bg-card text-muted-foreground hover:border-violet-300 hover:text-violet-700"}`}>
+                  {loadingViewersId === message.id ? <Loader2 className="size-3 animate-spin" /> : viewsByMessage[message.id]?.length ? viewsByMessage[message.id].length : <Eye className="size-3" />}
+                </button>
+                {expandedViewersId === message.id ? <div className="absolute bottom-9 left-0 z-20 w-52 rounded-xl border bg-card p-3 text-left shadow-xl">
+                  <p className="text-xs font-bold">Mesajı görenler</p>
+                  {viewersError ? <p className="mt-2 text-[11px] leading-4 text-muted-foreground">{viewersError}</p> : (viewsByMessage[message.id] ?? []).length ? <ul className="mt-2 max-h-36 space-y-2 overflow-y-auto">{viewsByMessage[message.id].map((view) => <li key={view.user_id} className="flex items-center gap-2 text-xs"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-violet-100 text-[9px] font-bold text-violet-700 dark:bg-violet-950 dark:text-violet-300">{initials(view.display_name)}</span><span className="min-w-0 flex-1 truncate">{view.display_name}</span><span className="text-[9px] text-muted-foreground">{new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" }).format(new Date(view.viewed_at))}</span></li>)}</ul> : <p className="mt-2 text-[11px] text-muted-foreground">Henüz görüntüleyen yok.</p>}
+                  <button type="button" onClick={() => setExpandedViewersId(null)} className="mt-2 text-[10px] font-semibold text-violet-700 dark:text-violet-300">Kapat</button>
+                </div> : null}
+              </div>
               <div className={`flex max-w-[86%] flex-col sm:max-w-[76%] ${mine ? "items-end" : "items-start"}`}>
                 <div className={`mb-1 flex items-center gap-2 px-1 text-[10px] font-semibold ${mine ? "text-violet-700 dark:text-violet-300" : "text-muted-foreground"}`}>
                   <span>{mine ? "Sen" : message.display_name}</span>
