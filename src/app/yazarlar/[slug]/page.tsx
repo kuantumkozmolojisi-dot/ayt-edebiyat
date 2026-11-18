@@ -44,19 +44,25 @@ export default async function AuthorPage({ params }: { params: { slug: string } 
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Yazar – eser</p>
           <h2 className="mt-1 text-2xl font-bold text-slate-950">Eserleri</h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {author.works.map((work: any) => (
-            <Card key={work.id}>
-              <CardHeader>
-                <CardTitle><Link href={"/eserler/" + work.slug} className="hover:text-violet-700 hover:underline">{work.title}</Link></CardTitle>
-              </CardHeader>
-              <CardContent>
-                {work.genre && <span className="inline-flex rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800">{work.genre}</span>}
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{work.summary}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {author.works.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {author.works.map((work: any) => (
+              <Card key={work.id}>
+                <CardHeader>
+                  <CardTitle><Link href={"/eserler/" + work.slug} className="hover:text-violet-700 hover:underline">{work.title}</Link></CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {work.genre && <span className="inline-flex rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800">{work.genre}</span>}
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{work.summary}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+            Bu yazar için henüz eser kaydı eklenmemiş.
+          </p>
+        )}
       </section>
     </div>
   );
