@@ -93,7 +93,7 @@ jobs:
 
   restore-test:
     name: Restore backup into isolated test project
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_restore_test }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.run_restore_test) || github.event_name == 'pull_request' }}
     needs: backup
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -118,12 +118,19 @@ jobs:
           SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
         run: |
           set -euo pipefail
-          source_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
-          restore_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_RESTORE_TEST_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or ""))')"
+          source_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or "") + "|" + urllib.parse.unquote(u.username or ""))')"
+          restore_target="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_RESTORE_TEST_DB_URL"]); print((u.hostname or "") + ":" + str(u.port or "") + (u.path or "") + "|" + urllib.parse.unquote(u.username or ""))')"
           if [ "$source_target" = "$restore_target" ]; then
             echo "::error::Restore target matches the production database. Refusing to run a destructive restore."
             exit 1
           fi
+
+          # Require the exact dedicated test project, not merely any non-production database.
+          restore_identity="$(python3 -c 'import os, urllib.parse; u=urllib.parse.urlparse(os.environ["SUPABASE_RESTORE_TEST_DB_URL"]); print(" ".join([u.hostname or "", urllib.parse.unquote(u.username or ""), u.path or ""]))')"
+          case "$restore_identity" in
+            *mibuuhjdprmqymdmpadm*) echo "Confirmed isolated restore target: ayt-edebiyat-backup-test." ;;
+            *) echo "::error::Restore URL does not identify the dedicated ayt-edebiyat-backup-test project."; exit 1 ;;
+          esac
 
       - name: Download backup from this run
         uses: actions/download-artifact@v4
