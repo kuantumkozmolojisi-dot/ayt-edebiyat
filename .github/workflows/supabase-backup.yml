@@ -62,7 +62,7 @@ jobs:
           pg_restore --list "$file" > "${file}.toc"
           test -s "$file"
           test -s "${file}.toc"
-          sha256sum "$file" > "${file}.sha256"
+          (cd backups && sha256sum "$(basename "$file")" > "$(basename "${file}").sha256")
 
           # Store only the encrypted database dump in the GitHub artifact.
           gpg --batch --yes --pinentry-mode loopback \
@@ -80,7 +80,7 @@ jobs:
         with:
           name: supabase-db-backup-${{ github.run_id }}
           path: |
-            backups/${{ env.BACKUP_FILE }}
+            ${{ env.BACKUP_FILE }}
             backups/*.sha256
           if-no-files-found: error
           retention-days: 90
