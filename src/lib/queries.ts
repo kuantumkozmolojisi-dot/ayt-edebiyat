@@ -133,7 +133,7 @@ async function query_getPeriodQuestions(slug: string) {
   if (!period) return [];
   const { data, error } = await supabase
     .from("questions")
-    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, difficulty, source_title")
+    .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title")
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
@@ -147,11 +147,9 @@ async function query_getPeriodQuestions(slug: string) {
     id: q.id,
     body: q.body,
     options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
-    answer: ["A", "B", "C", "D", "E"].indexOf(q.correct_option.trim()),
-    explanation: q.explanation,
     difficulty: q.difficulty,
     source: q.source_title
-  })).filter((q) => q.answer >= 0);
+  }));
 }
 
 async function query_getTopic(slug: string) {
