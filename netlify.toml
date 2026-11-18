@@ -2,6 +2,7 @@
   base = "."
   command = "npm run build"
   publish = ".next"
+  ignore = "node ./scripts/netlify-ignore-build.cjs"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
