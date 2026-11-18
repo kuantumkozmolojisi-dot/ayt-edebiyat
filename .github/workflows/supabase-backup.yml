@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   backup:
-    name: Create encrypted-transport database dump
+    name: Create database dump
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
