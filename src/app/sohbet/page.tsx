@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { GlobalChat, type ChatMessage } from "./global-chat";
+import type { ChatMessageView } from "./actions";
 
 export const metadata = { title: "Genel Sohbet" };
 
@@ -15,6 +16,10 @@ export default async function GeneralChatPage() {
     supabase.from("profiles").select("role").eq("id", user.id).maybeSingle()
   ]);
   const messages = ((data ?? []) as ChatMessage[]).reverse();
+  const messageIds = messages.map((message) => message.id);
+  const { data: initialViews } = messageIds.length
+    ? await supabase.from("global_chat_message_views").select("message_id, user_id, display_name, viewed_at").in("message_id", messageIds)
+    : { data: [] as ChatMessageView[] };
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -28,7 +33,7 @@ export default async function GeneralChatPage() {
         <div className="flex items-center gap-3 rounded-2xl border bg-card p-4"><span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300"><MessageCircle className="size-5" /></span><div><p className="text-sm font-bold">Tek ortak oda</p><p className="text-xs text-muted-foreground">Herkes aynı sohbeti görür.</p></div></div>
         <div className="flex items-center gap-3 rounded-2xl border bg-card p-4"><span className="flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><ShieldCheck className="size-5" /></span><div><p className="text-sm font-bold">Üyelere özel</p><p className="text-xs text-muted-foreground">Mesajları yalnızca giriş yapanlar görür.</p></div></div>
       </div>
-      {!error ? <GlobalChat currentUserId={user.id} isAdmin={profile?.role === "admin"} initialMessages={messages} initialHasMore={messages.length === 50} /> : null}
+      {!error ? <GlobalChat currentUserId={user.id} isAdmin={profile?.role === "admin"} initialMessages={messages} initialHasMore={messages.length === 50} initialViews={(initialViews ?? []) as ChatMessageView[]} /> : null}
     </div>
   );
 }
