@@ -1,28 +1,30 @@
-import Link from "next/link";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getAuthors } from "@/lib/queries";
+import { AuthorDirectory, type AuthorDirectoryEntry } from "@/components/author-directory";
+import { getAuthors, getWorks } from "@/lib/queries";
 
-export const metadata = { title: "Yazarlar" };
+export const metadata = {
+  title: "Yazarlar ve Şairler",
+  description: "Türk edebiyatı yazarlarını dönemleri, edebî akımları ve eserleriyle birlikte keşfet."
+};
 
 export default async function AuthorsPage() {
-  const authors = await getAuthors();
+  const [authorRows, workRows] = await Promise.all([getAuthors(), getWorks()]);
+  const authors = authorRows.map((author: any) => ({
+    ...author,
+    works: workRows
+      .filter((work: any) => work.authors?.slug === author.slug)
+      .map((work: any) => ({ id: work.id, title: work.title, slug: work.slug, genre: work.genre }))
+  })) as AuthorDirectoryEntry[];
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Yazarlar ve Şairler</h1>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {authors.map((author: any) => (
-          <Card key={author.id}>
-            <CardHeader>
-              <CardTitle><Link href={`/yazarlar/${author.slug}`}>{author.name}</Link></CardTitle>
-              <CardDescription>
-                {[author.birth_year, author.death_year].filter(Boolean).join("–") || "Tarih bilgisi yok"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="line-clamp-3 text-sm text-muted-foreground">{author.bio}</CardContent>
-          </Card>
-        ))}
-      </div>
+    <div className="mx-auto max-w-6xl space-y-6">
+      <header className="overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50 p-6 sm:p-9">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-700">AYT yazar arşivi</p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Yazarlar ve Şairler</h1>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
+          Yazarları dönemlerine ve edebî akımlarına göre bul; önemli eserlerini tek tabloda karşılaştır.
+        </p>
+      </header>
+      <AuthorDirectory authors={authors} />
     </div>
   );
 }
