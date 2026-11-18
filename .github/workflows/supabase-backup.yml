@@ -76,6 +76,19 @@ jobs:
             --symmetric --cipher-algo AES256 \
             --output "${file}.gpg" "$file"
           test -s "${file}.gpg"
+
+          # Prove that the encrypted artifact can be decrypted and matches the original dump.
+          verify_file="${file}.verify"
+          gpg --batch --yes --pinentry-mode loopback \
+            --passphrase "$BACKUP_ENCRYPTION_PASSPHRASE" \
+            --output "$verify_file" --decrypt "${file}.gpg"
+          expected_sha="$(awk '{print $1}' "${file}.sha256")"
+          actual_sha="$(sha256sum "$verify_file" | awk '{print $1}')"
+          test "$actual_sha" = "$expected_sha" || { echo "::error::Encrypted backup round-trip checksum mismatch."; exit 1; }
+          pg_restore --list "$verify_file" > /tmp/supabase-backup-roundtrip.toc
+          test -s /tmp/supabase-backup-roundtrip.toc
+          rm -f "$verify_file" /tmp/supabase-backup-roundtrip.toc
+
           rm -f "$file"
 
           echo "BACKUP_FILE=${file}.gpg" >> "$GITHUB_ENV"
