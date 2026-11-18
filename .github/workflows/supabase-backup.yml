@@ -50,6 +50,8 @@ jobs:
           stamp="$(date -u +'%Y%m%dT%H%M%SZ')"
           file="backups/supabase-${stamp}.dump"
 
+          # Configure SUPABASE_DB_URL with the Supabase Session Pooler URI (port 5432).
+          # GitHub-hosted runners may not reach IPv6-only direct database endpoints.
           pg_dump \
             --format=custom \
             --no-owner \
