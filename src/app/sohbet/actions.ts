@@ -45,3 +45,45 @@ export async function deleteGlobalChatMessage(messageId: string) {
   }
   revalidatePath("/sohbet");
 }
+
+ 
+export type ChatMessageView = { message_id: string; user_id: string; display_name: string; viewed_at: string };
+
+export async function markGlobalChatMessagesViewed(messageIds: string[]) {
+  const supabase = createSupabaseServerClient();
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) throw new Error("Görüntüleme kaydı için giriş yapmalısın.");
+  const ids = [...new Set(messageIds)].filter((id) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)).slice(0, 50);
+  if (!ids.length) return [];
+  const { error } = await supabase.rpc("mark_global_chat_messages_viewed", { p_message_ids: ids });
+  if (error) {
+    console.error("Sohbet görüntülemeleri kaydedilemedi:", error.message);
+    throw new Error("Mesaj görüntülemesi şu anda kaydedilemedi.");
+  }
+  const { data, error: readError } = await supabase.from("global_chat_message_views")
+    .select("message_id, user_id, display_name, viewed_at")
+    .in("message_id", ids);
+  if (readError) {
+    console.error("Sohbet görüntülemeleri okunamadı:", readError.message);
+    return [];
+  }
+  return (data ?? []) as ChatMessageView[];
+}
+
+export async function loadGlobalChatMessageViews(messageId: string) {
+  const supabase = createSupabaseServerClient();
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) throw new Error("Görüntüleyenleri görmek için giriş yapmalısın.");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(messageId)) {
+    throw new Error("Geçersiz mesaj seçimi.");
+  }
+  const { data, error } = await supabase.from("global_chat_message_views")
+    .select("message_id, user_id, display_name, viewed_at")
+    .eq("message_id", messageId)
+    .order("viewed_at", { ascending: true });
+  if (error) {
+    console.error("Sohbet görüntüleyenleri yüklenemedi:", error.message);
+    throw new Error("Görüntüleyenler henüz kullanılamıyor.");
+  }
+  return (data ?? []) as ChatMessageView[];
+}
