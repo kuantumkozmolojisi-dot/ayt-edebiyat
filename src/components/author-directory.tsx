@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, BookOpen, ArrowUpRight } from "lucide-react";
 import { AUTHOR_HIGHLIGHTS } from "@/lib/author-highlights";
+import { getAuthorHref } from "@/lib/author-url";
 
 type Related = { name: string; slug?: string } | null;
 type Work = { id?: string; title: string; slug: string; genre: string | null };
@@ -109,7 +110,7 @@ export function AuthorDirectory({ authors }: { authors: AuthorDirectoryEntry[] }
                     return (
                       <tr key={author.id} className="align-top transition hover:bg-violet-50/40">
                         <td className="px-5 py-4">
-                          <Link href={"/yazarlar/" + author.slug} className="font-semibold text-slate-950 underline-offset-4 hover:text-violet-700 hover:underline">{author.name}</Link>
+                          <Link href={getAuthorHref(author.slug)} className="font-semibold text-slate-950 underline-offset-4 hover:text-violet-700 hover:underline">{author.name}</Link>
                           {highlight && <span className="mt-2 inline-flex rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-900">{highlight.label}</span>}
                           <p className="mt-1 line-clamp-2 max-w-xs text-xs leading-5 text-slate-500">{author.bio}</p>
                         </td>
@@ -127,7 +128,7 @@ export function AuthorDirectory({ authors }: { authors: AuthorDirectoryEntry[] }
                           ) : <span className="text-xs text-slate-400">Eser kaydı yok</span>}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 text-sm tabular-nums text-slate-600">{author.birth_year ?? "?"}–{author.death_year ?? "?"}</td>
-                        <td className="px-5 py-4"><Link href={"/yazarlar/" + author.slug} aria-label={author.name + " ayrıntıları"} className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline">İncele <ArrowUpRight size={13}/></Link></td>
+                        <td className="px-5 py-4"><Link href={getAuthorHref(author.slug)} aria-label={author.name + " ayrıntıları"} className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline">İncele <ArrowUpRight size={13}/></Link></td>
                       </tr>
                     );
                   })}
@@ -146,7 +147,7 @@ export function AuthorDirectory({ authors }: { authors: AuthorDirectoryEntry[] }
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-xs font-extrabold text-violet-800">{initials(author.name)}</div>
                     <div className="min-w-0 flex-1">
-                      <Link href={"/yazarlar/" + author.slug} className="font-bold text-slate-950 hover:text-violet-700">{author.name}</Link>
+                      <Link href={getAuthorHref(author.slug)} className="font-bold text-slate-950 hover:text-violet-700">{author.name}</Link>
                       <p className="mt-1 text-xs text-slate-500">{author.birth_year ?? "?"}–{author.death_year ?? "?"}</p>
                     </div>
                   </div>
@@ -156,7 +157,7 @@ export function AuthorDirectory({ authors }: { authors: AuthorDirectoryEntry[] }
                     {authorMovement && <span className="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-semibold text-violet-800">{authorMovement.name}</span>}
                   </div>
                   {author.works.length > 0 && <div className="mt-3 border-t border-slate-100 pt-3"><p className="mb-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500"><BookOpen size={12}/> Eserler</p><p className="text-xs leading-5 text-slate-700">{author.works.slice(0, 2).map((work) => work.title).join(" · ")}{author.works.length > 2 ? " +" + (author.works.length - 2) + " eser" : ""}</p></div>}
-                  <Link href={"/yazarlar/" + author.slug} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-violet-700">Yazar bilgisine git <ArrowUpRight size={13}/></Link>
+                  <Link href={getAuthorHref(author.slug)} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-violet-700">Yazar bilgisine git <ArrowUpRight size={13}/></Link>
                 </article>
               );
             })}
