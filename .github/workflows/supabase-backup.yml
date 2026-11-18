@@ -60,7 +60,6 @@ jobs:
           pg_dump \
             --format=custom \
             --no-owner \
-            --no-acl \
             --verbose \
             --file="$file" \
             "$SUPABASE_DB_URL"
@@ -167,17 +166,39 @@ jobs:
             --clean \
             --if-exists \
             --no-owner \
-            --no-acl \
             --exit-on-error \
             --verbose \
             --dbname="$SUPABASE_RESTORE_TEST_DB_URL" \
             "$dump_file"
 
-      - name: Verify restored database has application tables
+      - name: Verify restored schema, security policies, and essential data
         env:
           SUPABASE_RESTORE_TEST_DB_URL: ${{ secrets.SUPABASE_RESTORE_TEST_DB_URL }}
         run: |
           set -euo pipefail
-          expected_tables="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name IN ('profiles', 'questions', 'periods') AND table_type = 'BASE TABLE';")"
-          echo "Restored expected application tables: $expected_tables / 3"
-          test "$expected_tables" -eq 3 || { echo "::error::Restore did not produce all expected application tables (profiles, questions, periods)."; exit 1; }
+          tables="('profiles','periods','movements','authors','works','topics','glossary','questions','quizzes','quiz_questions','attempts','answers','bookmarks','progress','content_reports','game_scores','user_activity_days','study_groups','study_group_members','study_group_messages','global_chat_messages')"
+
+          public_tables="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name IN $tables;")"
+          rls_tables="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relrowsecurity AND c.relname IN $tables;")"
+          policy_count="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_policies WHERE schemaname='public';")"
+          trigger_count="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND NOT t.tgisinternal;")"
+          index_count="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_indexes WHERE schemaname IN ('public','private');")"
+          constraint_count="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM pg_constraint con JOIN pg_class c ON c.oid=con.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname IN ('public','private');")"
+          auth_users="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM auth.users;")"
+          auth_identities="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM auth.identities;")"
+          auth_sessions="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM auth.sessions;")"
+          visit_events="$(psql "$SUPABASE_RESTORE_TEST_DB_URL" -v ON_ERROR_STOP=1 -Atqc "SELECT count(*) FROM private.site_visit_events;")"
+
+          printf 'Application tables: %s / 21\nRLS-enabled tables: %s / 21\nPolicies: %s / 68\nUser triggers: %s / 12\nIndexes: %s (expected at least 62)\nConstraints: %s (expected at least 81)\nAuth users: %s\nAuth identities: %s\nAuth sessions: %s\nPrivate site events: %s\n' \
+            "$public_tables" "$rls_tables" "$policy_count" "$trigger_count" "$index_count" "$constraint_count" "$auth_users" "$auth_identities" "$auth_sessions" "$visit_events"
+
+          test "$public_tables" -eq 21 || { echo "::error::Application table count mismatch."; exit 1; }
+          test "$rls_tables" -eq 21 || { echo "::error::Not every application table has RLS enabled."; exit 1; }
+          test "$policy_count" -ge 68 || { echo "::error::RLS policies are missing."; exit 1; }
+          test "$trigger_count" -ge 12 || { echo "::error::Application triggers are missing."; exit 1; }
+          test "$index_count" -ge 62 || { echo "::error::Application indexes are missing."; exit 1; }
+          test "$constraint_count" -ge 81 || { echo "::error::Application constraints are missing."; exit 1; }
+          test "$auth_users" -gt 0 || { echo "::error::Auth users were not restored."; exit 1; }
+          test "$auth_identities" -gt 0 || { echo "::error::Auth identities were not restored."; exit 1; }
+          test "$auth_sessions" -gt 0 || { echo "::error::Auth sessions were not restored."; exit 1; }
+          test "$visit_events" -gt 0 || { echo "::error::Private site events were not restored."; exit 1; }
