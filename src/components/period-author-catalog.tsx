@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, BookOpen, CalendarDays } from "lucide-react";
 import { AUTHOR_HIGHLIGHTS } from "@/lib/author-highlights";
+import { getAuthorHref } from "@/lib/author-url";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string; publish_year: number | null };
 type Author = { id: string; name: string; slug: string; bio: string; birth_year: number | null; death_year: number | null; works: Work[] };
@@ -44,7 +45,7 @@ export function PeriodAuthorCatalog({ authors, periodSlug, periodName }: { autho
               <div className="min-w-0">
                 <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">Sanatçı · {String(index + 1).padStart(2, "0")}</p>
                 <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <Link href={"/yazarlar/" + author.slug} className="inline-block font-bold text-slate-950 underline-offset-4 hover:underline">{author.name}</Link>
+                  <Link href={getAuthorHref(author.slug)} className="inline-block font-bold text-slate-950 underline-offset-4 hover:underline">{author.name}</Link>
                   {highlight && <span className="rounded-full border border-amber-200 bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-900">{highlight.label}</span>}
                 </div>
                 <p className="mt-1 text-xs text-slate-600">{author.birth_year || author.death_year ? (author.birth_year ?? "?") + "–" + (author.death_year ?? "?") : "Yaşam tarihleri kesin değil"}</p>
