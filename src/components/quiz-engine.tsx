@@ -15,6 +15,8 @@ type Question = {
   option_e: string;
   explanation: string;
   optionExplanations?: Record<string, string>;
+  source_title?: string | null;
+  source_url?: string | null;
 };
 type QuizResult = {
   correct: number;
@@ -22,7 +24,17 @@ type QuizResult = {
   blank: number;
   net: number;
   saved: boolean;
-  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string; optionExplanations: Record<string, string> }>;
+  previewOnly?: boolean;
+  questionResults: Record<string, {
+    correctOption: string;
+    selectedOption: string | null;
+    correctText: string;
+    selectedText: string | null;
+    explanation: string;
+    optionExplanations: Record<string, string>;
+    sourceTitle?: string | null;
+    sourceUrl?: string | null;
+  }>;
 };
 
 export function QuizEngine({ quiz }: { quiz: any }) {
@@ -130,15 +142,21 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                     {feedback.selectedOption === feedback.correctOption ? "Doğru cevap!" : feedback.selectedOption ? "Yanlış cevap — birlikte inceleyelim" : "Boş bırakıldı — doğru cevabı öğren"}
                   </p>
                   {feedback.selectedOption && feedback.selectedOption !== feedback.correctOption && (
-                    <p><strong>Senin seçimin:</strong> {feedback.selectedOption}) {feedback.selectedText}. Bu seçenek sorunun istediği bilgiyle örtüşmüyor.</p>
+                    <div className="space-y-1">
+                      <p><strong>Senin seçimin:</strong> {feedback.selectedOption}) {feedback.selectedText}</p>
+                      <p className="leading-relaxed">{feedback.optionExplanations?.[feedback.selectedOption] ?? "Bu seçeneğin neden yanlış olduğu için ayrıca açıklama girilmemiş."}</p>
+                    </div>
                   )}
                   <p><strong>Doğru cevap:</strong> {feedback.correctOption}) {feedback.correctText}</p>
                   <div>
                     <p className="font-semibold">Neden?</p>
                     <p className="leading-relaxed">{feedback.explanation}</p>
                   </div>
-                  {feedback.selectedOption && feedback.selectedOption !== feedback.correctOption && (
-                    <p className="text-muted-foreground leading-relaxed">Karşılaştırma: Sorudaki anahtar bilgi, açıklamada belirtilen özellik/kişi/eser ile eşleşir. Seçtiğin seçenek bu eşleşmeyi karşılamadığı için doğru kabul edilmez.</p>
+
+                  {feedback.sourceUrl && (
+                    <p className="text-xs text-muted-foreground">
+                      Kaynak kontrolü: <a className="underline underline-offset-2" href={feedback.sourceUrl} target="_blank" rel="noopener noreferrer">{feedback.sourceTitle ?? "Kaynağı aç"}</a>
+                    </p>
                   )}
                   {Object.keys(feedback.optionExplanations ?? {}).length > 0 && (
                     <div className="border-t pt-3">
@@ -174,9 +192,9 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <p>Doğru: {result.correct} · Yanlış: {result.wrong} · Boş: {result.blank} · Net: {result.net.toFixed(2)}</p>
             {!result.saved && (
               <p className="text-sm text-muted-foreground">
-                Sonuç hesabınla kaydedilmedi. İlerleme geçmişini saklamak için giriş yapabilir veya kayıt olabilirsin.
-                {" "}<a className="underline" href="/giris">Giriş yap</a>
-                {" · "}<a className="underline" href="/kayit">Kayıt ol</a>
+                {result.previewOnly
+                  ? "Bu test önizleme sürümündedir; deneme sonucun hesabına kaydedilmez."
+                  : <>Sonuç hesabına kaydedilmedi. İlerleme geçmişini saklamak için giriş yapabilir veya kayıt olabilirsin.{" "}<a className="underline" href="/giris">Giriş yap</a>{" · "}<a className="underline" href="/kayit">Kayıt ol</a></>}
               </p>
             )}
           </CardContent>
