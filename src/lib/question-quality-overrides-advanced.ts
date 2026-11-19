@@ -2,6 +2,7 @@ import type { QuestionQualityOverride } from "./question-quality-overrides";
 
 export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> = {
   "014e3538-7774-4058-8c6e-459705f72769": {
+    correctOption: "D",
     body: "Bir divan şairi, beğendiği bir gazelin veznini ve kafiye-redif örgüsünü koruyarak aynı örgü içinde yeni mazmunlar ve farklı bir söyleyişle şiir kurar. Bu şiirin, kaynak metnin dizelerini aktarmadan onunla sanat bakımından yarışması hangi kavramla açıklanır?",
     options: ["Tazmin", "Tahmis", "Nazire", "Terkibibent", "Taştir"],
     explanation: "Belirleyici nokta, önceki şiirin mısralarını alıntılamak değil; onun vezin ve kafiye-redif düzenine bağlı kalarak bağımsız bir şiir söylemektir. Bu ilişki nazire geleneğini oluşturur. Nazire, hem örnek alınan şiire saygı hem de şairin aynı zeminde kendi söyleyiş gücünü gösterme çabasıdır.",
@@ -16,6 +17,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "0d741c26-aabe-4bc5-9248-8bc06392115a": {
+    correctOption: "C",
     body: "Bir şair, şiirlerinde kişisel aşk heyecanından çok hayat tecrübesini, insan davranışlarına ilişkin gözlemlerini ve toplumsal olaylardan çıkardığı dersleri özlü yargılarla işler. Bu şiirlerde düşünce, öğüt ve hikmetli söyleyiş belirgindir. Bu anlayış aşağıdakilerden hangisidir?",
     options: ["Sebk-i Hindî", "Mahallîleşme", "Hikemî şiir", "Saf şiir", "Parnasizm"],
     explanation: "Parçada şiirin merkezine duygusal coşku veya yalnızca biçimsel güzellik değil, hayat deneyiminden doğan düşünce ve yargılar yerleştirilmiştir. Divan edebiyatında bu çizgi hikemî şiir olarak adlandırılır; Nâbî, anlayışın en önemli temsilcilerindendir. Sebk-i Hindî ile hikemî şiir tarihsel olarak kesişebilse de burada ayırt edici olan öğüt ve özlü hüküm ağırlığıdır.",
@@ -30,6 +32,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/nabi"
   },
   "135bd9eb-3d19-492d-92b8-066b3f23188c": {
+    correctOption: "D",
     body: "Yusuf Kâmil Paşa'nın Fénelon'dan çevirdiği ve 1862'de yayımlanan Tercüme-i Telemak, Türk edebiyatında yenileşme hareketinin hangi yönünü göstermesi bakımından önemlidir?",
     options: ["İlk telif yerli romanın yayımlanmasını", "Batılı anlamda ilk tiyatro eserinin sahnelenmesini", "Realist köy romanının doğuşunu", "Batı kaynaklı bir romanın Türkçeye aktarılmasını", "Yeni Lisan hareketinin kurumsallaşmasını"],
     explanation: "Tercüme-i Telemak, Fénelon'un Les Aventures de Télémaque adlı eserinden Yusuf Kâmil Paşa'nın yaptığı çeviridir. 1862'de yayımlanan çalışma, Batı romanıyla Türk okurunun erken dönemde karşılaşmasını sağlayan önemli çeviri örneklerindendir. Soru, eserin çeviri niteliğini ve yayımlandığı dönemi birlikte değerlendirmeyi gerektirir.",
@@ -44,6 +47,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/Kamil-pa%C5%9Fa-Yusuf"
   },
   "16266982-d995-487f-90e5-6d0e97c27efa": {
+    correctOption: "E",
     body: "Bir öyküde merak unsuru belirgin bir olay zinciri etrafında kurulur; çatışma giderek yoğunlaşır ve anlatı çoğu kez şaşırtıcı ya da belirgin bir sonuçla tamamlanır. Başka bir öyküde ise gündelik yaşamdan seçilen bir kesit, karakterin hâli veya atmosfer ön plana çıkar; kesin bir çözüme ulaşılması beklenmez. Bu iki yapı hangi seçenekte doğru eşleştirilmiştir?",
     options: ["Çerçeve anlatı – geriye dönüş", "Durum hikâyesi – olay hikâyesi", "Modernist öykü – masal", "Olay hikâyesi – durum hikâyesi", "Küçürek öykü – destan"],
     explanation: "Belirgin olay örgüsü, çatışmanın gelişmesi ve sonuca ulaşma eğilimi Maupassant tarzı olay hikâyesinin özellikleridir. Çehov tarzı durum hikâyesi ise günlük yaşamdan bir anı, kişiyi veya atmosferi öne çıkarır; klasik anlamda düğüm-çözüm ve çarpıcı son zorunlu değildir. Ayrım, hikâyenin uzunluğundan çok olayın kuruluştaki ağırlığıyla ilgilidir.",
@@ -58,6 +62,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/hikaye"
   },
   "1f6867ea-bf3d-44b9-a0fa-7ab22c9cba87": {
+    correctOption: "B",
     body: "Tanzimat romanının bazı örneklerinde anlatıcı, olayların akışını keserek okura doğrudan seslenir; kişilerin davranışlarını yorumlar ve anlatılanlardan çıkarılması gereken dersi belirtir. Bu özellik, anlatıcının konumunu aşağıdakilerden hangisiyle açıklar?",
     options: ["Kahraman anlatıcının yalnızca kendi yaşadıklarını aktarmasıyla", "Öğretici ve müdahaleci yazar-anlatıcı tutumuyla", "Gözlemci anlatıcının yalnızca dış davranışları kaydetmesiyle", "Bilinç akışı tekniğiyle karakterin zihninin doğrudan verilmesiyle", "Çoğul anlatıcıların birbirinden bağımsız bakışlarıyla"],
     explanation: "Tanzimat romanının özellikle ilk örneklerinde yazar-anlatıcı, kurmaca dünyayı aktarmakla yetinmez; okura açıklama yapar, kişileri değerlendirir ve ahlaki/toplumsal sonuçlar çıkarır. Bu müdahale, dönemin öğretici edebiyat anlayışıyla bağlantılıdır. Burada anlatıcının olaylara katılması değil, anlatıyı yorumlayarak okuru yönlendirmesi belirleyicidir.",
@@ -72,6 +77,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "2a2f2e81-83f5-4d30-916d-511768031d25": {
+    correctOption: "E",
     body: "Bir kasidede devlet büyüğünün adaletli yönetimi, cömertliği ve başarıları anlatılarak kendisi övülür. Şairin, kasidenin genelinde övgüye yer vermesi değil, bu övgünün yapıldığı bölüm hangi adla anılır?",
     options: ["Nesib", "Girizgâh", "Tegazzül", "Fahriye", "Methiye"],
     explanation: "Kaside, geleneksel düzeninde farklı işlevleri olan bölümlerden oluşabilir. Övülen kişi veya varlığın niteliklerinin anlatıldığı kısım methiyedir. Fahriyede şair kendi sanat gücünü över; nesib giriş ve tasvir, girizgâh geçiş, tegazzül ise kaside içinde gazel söyleme bölümüdür.",
@@ -86,6 +92,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/kaside"
   },
   "3c7d5e2f-57de-457c-9658-969863aa823f": {
+    correctOption: "B",
     body: "Bir şiirde savaş, olay ve durum düzeyinde ele alınırken anlatımın merkezine savaşın yol açtığı yıkım, kayıp ve korku yerleştiriliyor. Bu örnek, konu ile tema arasındaki ilişkiyi hangi seçenekte doğru açıklar?",
     options: ["Konu soyut duygu, tema ise somut olaydır.", "Konu metnin ele aldığı olay veya meseleyi; tema ise bunun altında yatan genel duygu ya da düşünceyi belirtir.", "Konu ile tema her metinde aynı anlamda kullanılan eş kavramlardır.", "Tema olay örgüsünü, konu anlatıcının bakış açısını gösterir.", "Tema metnin türünü, konu ise ölçü ve uyak düzenini belirler."],
     explanation: "Konu, metinde doğrudan ele alınan olay, durum veya meseledir; tema ise metnin bu konu üzerinden geliştirdiği daha genel ve soyut duygu ya da düşüncedir. Örnekte savaş konu, savaşın doğurduğu kayıp ve yıkım duygusu temadır. Tema tek bir sözcüğe indirgenmek zorunda değildir; metnin bütünüyle ilişkilendirilerek belirlenir.",
@@ -100,6 +107,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "3e9432d2-08e6-4e8d-a5cd-5893b88e53ad": {
+    correctOption: "C",
     body: "Bir romancı, kişilerin davranışlarını yalnızca bireysel tercihlerle açıklamaz; kalıtımın, yetişme koşullarının ve toplumsal çevrenin insan üzerindeki etkisini araştırır. İnsan davranışlarını adeta deney ve gözlem konusu hâline getiren bu yaklaşım hangi edebî akımla en doğrudan ilişkilidir?",
     options: ["Realizm", "Romantizm", "Natüralizm", "Klasisizm", "Sembolizm"],
     explanation: "Natüralizm, insanı kalıtım ve çevre gibi etkenlerin belirlediği bir varlık olarak ele alır; deneyci düşünceden ve gözlem yönteminden etkilenir. Realizm de gözleme dayanır ancak natüralizm, insan davranışlarını bilimsel belirlenim ve deney anlayışıyla açıklamaya daha güçlü biçimde yönelir. Bu nedenle sorudaki kalıtım-çevre vurgusu ayırt edicidir.",
@@ -114,6 +122,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "49c4f75a-79d1-45d2-854e-5f5c6a838528": {
+    correctOption: "A",
     body: "Bir şair, dış dünyayı doğrudan betimlemek yerine seslerin uyandırdığı etki, simgeler ve çağrışımlarla sezdirmeyi tercih eder. Şiirde anlamın tek bir açıklamaya indirgenmemesi ve müzikalitenin belirginleşmesi hangi akımı düşündürür?",
     options: ["Sembolizm", "Parnasizm", "Realizm", "Natüralizm", "Klasisizm"],
     explanation: "Sembolizm, anlamı doğrudan açıklamak yerine simgeler, çağrışımlar ve ses düzeni aracılığıyla sezdirir. Şiirde müzikalite ve çok katmanlı anlam önemlidir. Parnasizm ise aynı dönemde gelişen başka bir şiir anlayışı olarak biçimsel kusursuzluk ve nesnel betimlemeyi öne çıkarır; bu iki akımın karşılaştırılması sorunun temel ayrımını oluşturur.",
@@ -128,6 +137,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "533ede45-a86b-4caa-adbb-0f037dca3988": {
+    correctOption: "A",
     body: "Sözlü gelenekteki iki şiirden ilkinde söyleyen kişi bilinmemekte ve şiir farklı yörelerde küçük değişikliklerle yaşamaktadır. İkinci şiirin son dörtlüğünde mahlas bulunmakta ve ürün belirli bir âşığa bağlanabilmektedir. Bu iki şiirin gelenek içindeki yeri hangi seçenekte doğru belirlenmiştir?",
     options: ["İlki anonim halk şiiri, ikincisi âşık tarzı halk şiiridir.", "İlki âşık tarzı halk şiiri, ikincisi anonim halk şiiridir.", "İkisi de anonimdir; çünkü sözlü olarak aktarılır.", "İkisi de İslamiyet öncesi şiirdir; çünkü dörtlük kullanır.", "İkisi de Divan şiiridir; çünkü mahlas kullanımı vardır."],
     explanation: "Anonim halk ürünlerinde söyleyen kişi zamanla unutulabilir; ürünün farklı varyantlarla yaşaması da bu geleneğin tipik özelliklerindendir. Âşık tarzı şiirde ise söyleyen genellikle bellidir ve mahlas, şiirin belirli bir âşığa bağlanmasına yardımcı olur. Sözlü aktarım tek başına anonimlik ölçütü değildir; âşık şiiri de sözlü gelenekte yayılır.",
@@ -142,6 +152,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "8470ef75-264b-4fae-b140-cb797a55caae": {
+    correctOption: "C",
     body: "Servetifünun romanında çevre tasvirleri, kişilerin ruh hâlini ve iç çatışmalarını görünür kılacak biçimde kullanılabilir. Bu anlatım anlayışı aşağıdaki yargılardan hangisini destekler?",
     options: ["Mekânın yalnızca olayların geçtiği nötr bir dekor olduğunu", "Romanda toplumsal tiplerin psikolojik derinlikten bağımsız işlendiğini", "Mekân ve olay örgüsünün karakterlerin iç dünyasını yansıtan işlevler üstlendiğini", "Psikolojik çözümlemenin olay örgüsünü zorunlu olarak ortadan kaldırdığını", "Servetifünun romanının yalnızca mektup tekniğiyle kurulduğunu"],
     explanation: "Servetifünun romanında, özellikle Mehmet Rauf'un Eylül romanında, karakterlerin ruhsal durumları ve iç çatışmaları anlatının önemli bir parçası hâline gelir. Bu nedenle mekân ve olaylar yalnızca dış olayları sıralayan unsurlar değil, kişilerin psikolojisini sezdiren anlatı araçları olarak da işlev görebilir. Psikolojik çözümleme olay örgüsünü ortadan kaldırmaz; olayların karakter üzerindeki etkisini derinleştirir.",
@@ -156,6 +167,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://turkdunyasiansiklopedisi.gov.tr/detay/1802/Mehmet-Rauf"
   },
   "92195805-191d-4779-aefc-417c43421f87": {
+    correctOption: "B",
     body: "Aruzla yazılmış bir şiirin vezin düzeninde kısa hecenin uzun okunması ve uzun hecenin kısa okunması gerekir. Bu iki uygulamanın adları hangi seçenekte sırasıyla doğru verilmiştir?",
     options: ["Med – ulama", "İmale – zihaf", "Zihaf – imale", "Ulama – med", "Redif – kafiye"],
     explanation: "Aruz ölçüsünde imale, kısa hecenin vezin gereği uzun kabul edilerek okunmasıdır; zihaf ise uzun hecenin kısa kabul edilmesidir. İmale ölçüyü korumak için başvurulan bir uygulama, zihaf ise Türkçenin uzun hece yapısına uyarlanmasında görülen ve genellikle kusur sayılan bir uygulamadır. İki terimin yönünü ters çevirmemek gerekir.",
@@ -170,6 +182,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "93cfac4a-0ad8-4fae-8f69-5a5892758953": {
+    correctOption: "E",
     body: "Bir romanda kişilerin kararları ekonomik koşullar, eğitim düzeyi, sınıfsal konum ve yaşadıkları çevreyle birlikte ele alınır. Psikolojik çatışmaların yanında toplumsal koşulların da etkili olduğu bu eseri çözümleyen bir öğrenci hangi yaklaşımı benimsemelidir?",
     options: ["Kişileri yalnızca kalıtsal özellikleriyle açıklamalıdır.", "Toplumsal çevreyi anlatıdan bağımsız ve önemsiz kabul etmelidir.", "Eseri yalnızca tarihî roman başlığı altında değerlendirmelidir.", "Psikolojik çözümleme bulunduğu için toplumsal boyutu dışlamalıdır.", "Bireysel çatışmaları dönemin sosyal ve ekonomik koşullarıyla birlikte değerlendirmelidir."],
     explanation: "Metin, bireyin davranışlarını yalnızca kişisel özellikleriyle açıklamanın yetersiz olduğunu gösterir. Ekonomik şartlar, eğitim, sınıf ve çevre karakterlerin kararlarını etkiliyorsa çözümleme birey-toplum ilişkisini birlikte ele almalıdır. Psikolojik ve toplumsal çözümleme birbirini dışlayan yaklaşımlar değildir; aynı romanda birlikte bulunabilir.",
@@ -184,6 +197,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "9eb0c787-ce35-4c36-a02a-b132a4eb0bea": {
+    correctOption: "D",
     body: "Fecr-i Âti ile Millî Edebiyat hareketlerinin sanat ve dil anlayışları karşılaştırıldığında iki hareket arasındaki temel ayrım hangi seçenekte doğru verilmiştir?",
     options: ["Fecr-i Âti sade Türkçeyi ortak ilke yaparken Millî Edebiyat sanatın şahsi ve muhterem olduğunu savunmuştur.", "İki hareket de edebiyatın yalnızca halk söyleyişleriyle kurulabileceğini ileri sürmüştür.", "Millî Edebiyat bireysel estetiği tek amaç sayarken Fecr-i Âti millî dil politikasını merkeze almıştır.", "Fecr-i Âti bireysel-estetik sanat anlayışını öne çıkarırken Millî Edebiyat sade dil ve millî kaynaklara yönelmiştir.", "Fecr-i Âti Cumhuriyet döneminde, Millî Edebiyat Tanzimat döneminde ortaya çıkmıştır."],
     explanation: "Fecr-i Âti topluluğu, sanatın kişisel ve saygın bir uğraş olduğunu vurgulayan "Sanat şahsi ve muhteremdir." anlayışıyla tanınır. Millî Edebiyat hareketi ise 1911'den itibaren sade Türkçe, millî konular ve yerli kaynaklara yönelişi belirginleştirmiştir. Karşılaştırmada slogan, dil tercihi ve edebiyatın toplumsal işlevi birlikte düşünülmelidir.",
@@ -198,6 +212,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "c938a24b-9102-447c-a42e-2e596f0181d0": {
+    correctOption: "D",
     body: "Parnasist şiirde biçim kusursuzluğu, ölçü-uyak titizliği ve dış dünyanın nesnel betimlenmesi öne çıkar. Sembolist şiirde ise simgeler, çağrışım ve sesin telkin gücü belirleyicidir. Bu karşılaştırmadan hangi sonuca ulaşılır?",
     options: ["Her iki anlayış da şiirde anlamı bütünüyle ortadan kaldırır.", "Parnasizm bilinç akışını, sembolizm toplumsal belgeciliği esas alır.", "Sembolizm nesnel tasviri, Parnasizm belirsiz çağrışımları temel alır.", "Parnasizm biçim ve nesnel tasvire; sembolizm çağrışım ve sezdirme etkisine ağırlık verir.", "İki anlayış da yalnızca hece ölçüsüyle yazılmış halk şiirini benimser."],
     explanation: "Parnasizm şiiri biçim bakımından kusursuzlaştırmaya ve gözlemlenebilir dış dünyayı işleyişe ağırlık verir. Sembolizm ise anlamı açıkça söylemek yerine imgeler, ses ve çağrışımlarla sezdirir. Her iki akım da şiirin estetik yönünü önemser; aralarındaki ayrım, şiirsel anlamın nasıl kurulduğunda belirginleşir.",
@@ -212,6 +227,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "d3d31575-4f10-440b-86ad-3e8515acdad9": {
+    correctOption: "A",
     body: "İki dize sonunda aynı görev ve anlamı taşıyan eklerin ya da aynı sözcüğün tekrarlanması; bu ortak bölümden önce ise yalnızca ses benzerliğinin bulunması durumunda ortak tekrar bölümü hangi kavramla adlandırılır?",
     options: ["Redif", "Kafiye", "Aliterasyon", "Asonans", "Cinas"],
     explanation: "Redif, dize sonlarında aynı görev ve anlamla kullanılan eklerin veya aynı sözcüklerin tekrarıdır. Redifin öncesinde kalan ses benzerliği kafiye olarak değerlendirilir. Çözüm yaparken önce ek veya sözcüğün görev ve anlamca aynı olup olmadığına bakılır; ardından rediften önceki sesler incelenir.",
@@ -226,6 +242,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "d65656c5-4687-45e4-9325-b1c799c69f92": {
+    correctOption: "E",
     body: "Kutadgu Bilig ve Atebetü'l-Hakayık gibi geçiş dönemi eserlerinde eski Türk kültürüne ait unsurlarla İslamî ahlak ve düşünce kavramlarının birlikte görülmesi, Türk edebiyatının bu dönemi için hangi yargıyı destekler?",
     options: ["Eski kültürün bütün unsurları kısa sürede terk edilmiştir.", "Yazılı edebiyat sona ermiş, yalnızca anonim sözlü ürünler sürmüştür.", "İslamî düşünce Türkçenin edebî dil olarak kullanılmasını engellemiştir.", "Geçiş dönemi eserleri yalnızca dinî törenlerde okunmak için oluşturulmuştur.", "Kültürel devamlılık ile yeni dinî düşünce aynı eserlerde buluşabilmiştir."],
     explanation: "Geçiş dönemi, eski Türk kültürünün bir anda ortadan kalktığı keskin bir kopuş olarak değerlendirilmemelidir. Yeni dinî düşünce, ahlak ve siyaset anlayışı Türkçeyle kaleme alınan eserlerde eski kültürel birikimle birlikte yer almıştır. Bu nedenle dönem, hem devamlılık hem de dönüşüm unsurları taşıyan bir sentez alanıdır.",
@@ -240,6 +257,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/kutadgu-bilig"
   },
   "da647555-296a-452a-8ba4-6379e421e2fd": {
+    correctOption: "C",
     body: "Bir romanda ana anlatı sürerken bir karakterin anlattığı başka bir olay örgüsü başlar; bu iç anlatı tamamlandığında metin yeniden ilk anlatının kişilerine ve olaylarına döner. Ana anlatının içinde ikinci bir anlatının yer aldığı bu kurgu nasıl adlandırılır?",
     options: ["Geriye dönüş", "İç çözümleme", "Çerçeve anlatı", "Bilinç akışı", "Montaj"],
     explanation: "Çerçeve anlatıda bir ana anlatı, kendi sınırları içinde başka bir anlatıyı barındırır. İç anlatı tamamlandıktan sonra metin yeniden onu kuşatan ana anlatıya döner. Geriye dönüş yalnızca anlatı zamanının geçmişe kayması olabilir; ikinci ve bağımsız bir anlatı katmanı oluşturması zorunlu değildir.",
@@ -254,6 +272,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "e44d17c9-3c24-4d73-a89f-58e1558b5cf3": {
+    correctOption: "B",
     body: "Bir mesnevide beyitler arasında olay ve anlam bakımından süreklilik vardır; ancak her beyit kendi içinde kafiyelenir ve sonraki beyitte yeni bir uyak kullanılır. Bu kafiye düzeni, mesnevinin hangi anlatım ihtiyacına cevap vermesini sağlar?",
     options: ["Birbirinden bağımsız lirik parçaları tek uyak altında toplamaya", "Uzun olay anlatısını her beyitte yeni uyakla sürdürebilmeye", "Bentleri vasıta beytiyle birbirine bağlamaya", "Aruz ölçüsünü bırakıp hece ölçüsüne geçmeye", "Gazelin beyitlerine üçer dize ekleyerek hacmi genişletmeye"],
     explanation: "Mesnevinin aa, bb, cc biçimindeki kafiye düzeninde her beyit kendi içinde uyaklanır. Böylece şair, uzun bir olay veya düşünce dizisini tek bir uyak sesine bağlı kalmadan sürdürebilir. Mesnevinin aşk, din, tasavvuf ve kahramanlık anlatılarında kullanılmasının önemli nedenlerinden biri bu esnek anlatım imkânıdır.",
@@ -268,6 +287,7 @@ export const advancedQuestionOverrides: Record<string, QuestionQualityOverride> 
     sourceUrl: "https://islamansiklopedisi.org.tr/Mesnev%C3%AE"
   },
   "fdf2374e-e53f-4cd8-8ef4-13e27de6f679": {
+    correctOption: "B",
     body: "Bir şiirde alışılmamış bağdaştırmalar, çok katmanlı imgeler ve çağrışım zincirleri nedeniyle anlam tek bir yoruma indirgenemez. Başka bir şiirde ise gündelik konuşma dili, sıradan insan ve günlük yaşam merkezdedir. Bu iki şiir anlayışı hangi seçenekte doğru eşleştirilmiştir?",
     options: ["İlk Garip, ikinci İkinci Yeni", "İlk İkinci Yeni, ikinci Garip", "İlk Beş Hececiler, ikinci saf şiir", "İlk toplumcu gerçekçilik, ikinci Parnasizm", "İlk Millî Edebiyat, ikinci Divan şiiri"],
     explanation: "İkinci Yeni, alışılmamış bağdaştırmalar, imge yoğunluğu ve çok katmanlı çağrışımlarla şiir dilini dönüştürür; bu yüzden anlam çoğu zaman tek bir açıklamaya indirgenemez. Garip hareketi ise ölçü ve uyak zorunluluğuna karşı çıkarak gündelik konuşma dilini ve sıradan insanın yaşantısını şiire taşır. Soruda iki hareketin karşıt yönleri birlikte verilmiştir.",
