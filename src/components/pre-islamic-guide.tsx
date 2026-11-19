@@ -259,7 +259,7 @@ export function PreIslamicGuide() {
       badge: "Fal kitabı",
       tone: "rose",
       cells: [
-        "“Fal Kitabı” anlamına gelir. Kısa fal metinlerinden oluşur; iyi ve kötü talih yorumları içerir. Diğer Budist metinlerden türüyle ayrılır.",
+        "“Fal Kitabı” anlamına gelir. 65 kısa fal metninden oluşur; iyi ve kötü talih yorumları içerir. Maniheist çevrede yazılmış olsa da dinî bir eser değildir.",
         <><strong>Önemli ayrıntı:</strong> Uygur dönemi eseridir; ancak kâğıda <strong>Köktürk/Göktürk harfleriyle</strong> yazılmıştır. Uygur dönemindeki her eserin Uygur alfabesiyle yazıldığını düşünme.</>
       ]
     }
@@ -367,6 +367,27 @@ export function PreIslamicGuide() {
       <section id="turk-destanlari" className="scroll-mt-24 space-y-4">
         <SectionHeading number="03" title="Türk destanları: kronolojik ve karşılaştırmalı" description="Dönem–destan eşleştirmesini ezberlerken her destanın ayırt edici motifini de öğren. Aynı destan dairesinin farklı varyantları olabileceğini unutma." tone="violet"/>
         <MatrixTable headers={["Dönem / destan", "Konu ve ayırt edici ayrıntı", "Karıştırılmaması gereken nokta"]} rows={epicRows}/>
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
+          <h3 className="font-extrabold text-indigo-950">Destanın oluşum aşamaları</h3>
+          <div className="mt-3 grid gap-3 md:grid-cols-3">
+            <div className="rounded-xl bg-white p-4">
+              <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-[10px] font-extrabold text-indigo-900">1. AŞAMA</span>
+              <h4 className="mt-2 font-extrabold text-slate-950">Doğuş</h4>
+              <p className="mt-1 text-sm leading-6 text-slate-700">Toplumu etkileyen savaş, göç veya felaket yaşanır; kahramanlar ve olaylar hafızada yer eder.</p>
+            </div>
+            <div className="rounded-xl bg-white p-4">
+              <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-[10px] font-extrabold text-indigo-900">2. AŞAMA</span>
+              <h4 className="mt-2 font-extrabold text-slate-950">Yayılış</h4>
+              <p className="mt-1 text-sm leading-6 text-slate-700">Anlatı kuşaktan kuşağa aktarılır; yeni kişi, motif ve olaylarla farklı varyantlar oluşabilir.</p>
+            </div>
+            <div className="rounded-xl bg-white p-4">
+              <span className="rounded-full bg-indigo-100 px-2.5 py-1 text-[10px] font-extrabold text-indigo-900">3. AŞAMA</span>
+              <h4 className="mt-2 font-extrabold text-slate-950">Yazıya geçiriliş</h4>
+              <p className="mt-1 text-sm leading-6 text-slate-700">Sözlü gelenekteki malzeme derlenir veya bir anlatıcı tarafından düzenlenerek yazılı hâle getirilir.</p>
+            </div>
+          </div>
+          <p className="mt-3 border-t border-indigo-200 pt-3 text-xs leading-5 text-indigo-900">Destanların oluşumu uzun sürebilir; günümüze ulaşan yazılı biçim, ilk sözlü anlatımla bire bir aynı olmak zorunda değildir.</p>
+        </div>
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
           <h3 className="font-extrabold text-amber-950">Saka mı, İskit mi?</h3>
           <p className="mt-2 text-sm leading-6 text-amber-950">MEB’in destan tasnifinde başlık genellikle <strong>Saka Dönemi</strong> olarak verilir. “İskit” adı da tarihî literatürde kullanılır. Bu nedenle eşleştirmeyi “Saka (İskit) – Alp Er Tunga ve Şu” biçiminde hatırlayabilirsin; ancak farklı kaynaklardaki adlandırma tercihlerini tek bir kesin kabile adıymış gibi yorumlama.</p>
@@ -380,6 +401,22 @@ export function PreIslamicGuide() {
           <FactCard icon={<Landmark size={17}/>} label="Tür" value="Taş yazıt; güçlü söylev ve hitabet" tone="amber"/>
           <FactCard icon={<ShieldCheck size={17}/>} label="İçerik" value="Devlet, bağımsızlık, savaş ve halka öğüt" tone="emerald"/>
           <FactCard icon={<BookOpen size={17}/>} label="Dil" value="Eski Türkçe; gelişmiş yazı dili" tone="violet"/>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <h3 className="font-extrabold text-slate-950">Yenisey Yazıtları ile Orhun Yazıtlarını ayır</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Yenisey</p>
+              <h4 className="mt-1 font-bold text-slate-950">Kırgız çevresi</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-700">Yenisey Irmağı çevresinde bulunan kısa mezar ve anı yazıtlarıdır. Yazıt kahramanının hayatı, yaptıkları ve kişi/boy adları gibi bilgiler yer alır. Tarihlendirmeleri konusunda farklı görüşler vardır.</p>
+            </div>
+            <div className="rounded-xl border border-sky-200 bg-white p-4">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">Orhun</p>
+              <h4 className="mt-1 font-bold text-slate-950">II. Doğu Türk Kağanlığı</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-700">Kül Tigin, Bilge Kağan ve Tonyukuk yazıtları daha uzun, tarihî-siyasi anlatımları ve halka seslenen söylev niteliğiyle öne çıkar.</p>
+            </div>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-slate-600"><strong>AYT eşleştirmesi:</strong> Yenisey = Kırgız çevresi ve mezar yazıtları; Orhun = II. Doğu Türk Kağanlığı ve kapsamlı devlet/hitabet metinleri. Yenisey yazıtlarının tarihi konusunda tek bir kesin yıl vermekten kaçın.</p>
         </div>
         <MatrixTable headers={["Yazıt / tarih", "İçerik ve kimin ağzından anlatıldığı", "Yazıtın hazırlanışı"]} rows={inscriptionRows}/>
         <div className="grid gap-3 md:grid-cols-2">
@@ -407,6 +444,26 @@ export function PreIslamicGuide() {
           <p className="mt-2 text-sm leading-6 text-emerald-950">Uygurlar arasında özellikle Budizm ve Maniheizm etkili olmuştur. Dinî metinlerin önemli bir bölümü başka dillerden Eski Uygur Türkçesine çevrilmiştir. Bu nedenle Uygur yazılı edebiyatında tercüme eserler, dinî-ahlaki hikâyeler ve öğreti metinleri dikkat çeker.</p>
         </div>
         <MatrixTable headers={["Eser", "Tür / içerik", "AYT için ayırt edici bilgi"]} rows={uygurRows}/>
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-amber-900">Uygur şiiri · Şair notu</p>
+          <h3 className="mt-2 text-lg font-extrabold text-slate-950">Aprın Çor Tigin (Aprınçur Tigin)</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-700">Marmara Üniversitesi Türk Dili ve Edebiyatı Bölümünün Eski Uygur Türkçesi eserleri derlemesinde Türk edebiyatının bilinen en eski şairi olarak anılır. Günümüze ulaşan iki şiirinden biri Mani’ye övgü, diğeri ise erken Türk lirik şiir örneği olarak değerlendirilir.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+          <h3 className="font-extrabold text-slate-950">Daha geniş Uygur külliyatından ek örnekler</h3>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4">
+              <span className="rounded-full bg-violet-100 px-2.5 py-1 text-[10px] font-extrabold text-violet-900">Budist çevre</span>
+              <h4 className="mt-2 font-bold text-slate-950">Maitrisimit Nom Bitig</h4>
+              <p className="mt-1 text-sm leading-6 text-slate-700">Maitreya Buddha’yı konu alan, 28 bölümden oluşan Eski Uygur Türkçesi metnidir. Dinsel öğretiyi sahneleme ve anlatı unsurlarıyla aktarması bakımından önemlidir.</p>
+            </div>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+              <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold text-emerald-900">Maniheist çevre</span>
+              <h4 className="mt-2 font-bold text-slate-950">Huastuanift</h4>
+              <p className="mt-1 text-sm leading-6 text-slate-700">Tövbe ve günah çıkarma niteliğindeki metinlerdendir. Maniheist inanç ve ibadet dünyasını tanımak için önemli bir yazılı kaynaktır.</p>
+            </div>
+          </div>
+        </div>
         <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600"><strong className="text-slate-800">Alfabe uyarısı:</strong> Uygur döneminde Uygur yazısı yaygın biçimde kullanılmıştır; ancak Irk Bitig, Köktürk harfleriyle yazılmış olmasıyla ayrılır. Bir eserin Uygur dönemine ait olması, mutlaka Uygur alfabesiyle yazıldığı anlamına gelmez.</p>
       </section>
 
@@ -426,6 +483,7 @@ export function PreIslamicGuide() {
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://islamansiklopedisi.org.tr/orhon-yazitlari" target="_blank" rel="noreferrer">TDV · Orhon Yazıtları</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://islamansiklopedisi.org.tr/thomsen-vilhelm" target="_blank" rel="noreferrer">TDV · Vilhelm Thomsen</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tdk.gov.tr/wp-content/uploads/2019/12/IX-Bilge-Tonyukuk-An%C4%B1s%C4%B1na-cilt-1-1.pdf" target="_blank" rel="noreferrer">TDK · Irk Bitig araştırması</a>
+          <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://img.eba.gov.tr/183/8d9/d8e/3c1/e45/7c4/d92/931/8bd/3ab/607/f1b/0a7/ee2/002/1838d9d8e3c1e457c4d929318bd3ab607f1b0a7ee2002.pdf?name=T%C3%BCrk+%C5%9Eiiri+Antolojisi.pdf" target="_blank" rel="noreferrer">MEB · Yenisey ve Orhun yazıtları</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tde-itbf.marmara.edu.tr/dosya/itbf/tde/t%C3%BCrkoloji%20d%C3%BCnyas%C4%B1/Eski%20Uygur%20Tu%CC%88rkc%CC%A7esi%20Do%CC%88nemi%20Eserleri.pdf" target="_blank" rel="noreferrer">Marmara Üniversitesi · Eski Uygur Türkçesi eserleri</a>
         </div>
       </section>
