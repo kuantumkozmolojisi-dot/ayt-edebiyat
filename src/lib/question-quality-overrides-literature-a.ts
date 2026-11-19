@@ -119,7 +119,7 @@ export const literatureAOverrides: Record<string, QuestionQualityOverride> = {
       E: "Sefâretnâme, elçilerin görev yaptıkları ülkeler hakkındaki gözlem ve izlenimlerini aktardığı eser türüdür."
     },
     sourceTitle: "TDV İslâm Ansiklopedisi – Nâbî ile İlişkili Maddeler / Surnâme",
-    sourceUrl: "https://islamansiklopedisi.org.tr/nabi/iliskili-maddeler"
+    sourceUrl: "https://islamansiklopedisi.org.tr/surname"
   },
   "83b4155b-ada3-465c-8afb-62c66d58351c": {
     correctOption: "A",
@@ -134,7 +134,7 @@ export const literatureAOverrides: Record<string, QuestionQualityOverride> = {
       E: "Fuzûlî, Leylâ vü Mecnûn ve Su Kasidesi gibi eserleriyle bilinir; Hayriyye'yi yazmamıştır."
     },
     sourceTitle: "TDV İslâm Ansiklopedisi – Nâbî ile İlişkili Maddeler",
-    sourceUrl: "https://islamansiklopedisi.org.tr/nabi/iliskili-maddeler"
+    sourceUrl: "https://islamansiklopedisi.org.tr/surname"
   },
   "a43ab655-d073-4515-bf8e-980826183cd2": {
     correctOption: "B",
