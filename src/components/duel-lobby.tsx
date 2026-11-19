@@ -2,14 +2,33 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, Crown, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, Crown, History, Medal, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createDuelAction } from "@/app/oyunlar/duello/actions";
 
 type Counts = { all: number; easy: number; medium: number; hard: number };
 type Period = { id: string; name: string; sort_order: number; counts: Counts };
 type Topic = { id: string; title: string; period_id: string; sort_order: number; counts: Counts };
-type Props = { isAuthenticated: boolean; totalCounts: Counts; periods: Period[]; topics: Topic[] };
+type DuelHistory = {
+  code: string;
+  status: "waiting" | "active" | "completed" | "cancelled" | "expired";
+  mode: Mode;
+  difficulty: Difficulty;
+  questionCount: number;
+  createdAt: string;
+  completedAt: string | null;
+  completionReason: "normal" | "forfeit";
+  mySlot: number;
+  myScore: number;
+  myCorrect: number;
+  opponentName: string | null;
+  opponentScore: number | null;
+  opponentCorrect: number | null;
+  winnerSlot: number | null;
+  isWinner: boolean;
+  shareToken: string | null;
+};
+type Props = { isAuthenticated: boolean; totalCounts: Counts; periods: Period[]; topics: Topic[]; history: DuelHistory[] };
 type Mode = "all" | "period" | "topic";
 type Difficulty = "all" | "easy" | "medium" | "hard";
 
@@ -17,7 +36,7 @@ const difficultyNames: Record<Difficulty,string> = { all: "Karışık", easy: "K
 const questionOptions = [5,10,15] as const;
 const timeOptions = [15,20,30] as const;
 
-export function DuelLobby({isAuthenticated,totalCounts,periods,topics}:Props) {
+export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:Props) {
   const router=useRouter();
   const [mode,setMode]=useState<Mode>("all");
   const [periodId,setPeriodId]=useState("");
@@ -178,5 +197,65 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics}:Props) {
         <p className="px-2 text-xs leading-5 text-muted-foreground">Bağlantı kesilirse aynı davet koduyla odaya dönüp devam edebilirsin.</p>
       </div>
     </div>
+
+    {isAuthenticated && <section className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Kişisel kayıtların</p>
+          <h2 className="mt-1 flex items-center gap-2 text-xl font-extrabold"><History className="h-5 w-5"/> Son düelloların</h2>
+        </div>
+        <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">{history.length} maç</span>
+      </div>
+      {history.length === 0 ? (
+        <div className="rounded-2xl border border-dashed bg-card p-6 text-center">
+          <Medal className="mx-auto h-8 w-8 text-violet-500"/>
+          <p className="mt-3 font-bold">Henüz düello geçmişin yok</p>
+          <p className="mt-1 text-sm text-muted-foreground">İlk maçını başlattığında sonuçların burada birikecek.</p>
+        </div>
+      ) : (
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {history.map((item) => {
+            const completed = item.status === "completed";
+            const draw = completed && item.winnerSlot === null;
+            const won = completed && item.isWinner;
+            const label = item.status === "active" || item.status === "waiting"
+              ? "Devam ediyor"
+              : item.status === "cancelled" || item.status === "expired"
+                ? "Tamamlanmadı"
+                : draw ? "Berabere" : won ? "Kazandın" : "Kaybettin";
+            const tone = won ? "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100"
+              : draw ? "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              : item.status === "active" || item.status === "waiting" ? "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-100"
+              : "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-100";
+            const playedAt = item.completedAt ?? item.createdAt;
+            const date = new Date(playedAt).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" });
+            const target = item.shareToken ? "/duello/sonuc/" + item.shareToken : "/duello/" + item.code;
+            const targetLabel = item.shareToken ? "Sonuç kartını aç" : item.status === "active" || item.status === "waiting" ? "Odaya dön" : "Maçı incele";
+            return <article key={item.code} className="rounded-2xl border bg-card p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate font-bold">{item.opponentName ? "vs. " + item.opponentName : "Rakip bekleniyor"}</p>
+                  <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground"><CalendarDays className="h-3 w-3"/>{date} · {item.questionCount} soru</p>
+                </div>
+                <span className={"shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-extrabold " + tone}>{label}</span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="rounded-xl bg-muted/70 p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Sen</p>
+                  <p className="mt-1 text-2xl font-black tabular-nums">{item.myScore}</p>
+                  <p className="text-[10px] text-muted-foreground">{item.myCorrect}/{item.questionCount} doğru</p>
+                </div>
+                <div className="rounded-xl bg-muted/70 p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Rakip</p>
+                  <p className="mt-1 text-2xl font-black tabular-nums">{item.opponentScore ?? "—"}</p>
+                  <p className="text-[10px] text-muted-foreground">{item.opponentCorrect === null ? "Henüz katılmadı" : item.opponentCorrect + "/" + item.questionCount + " doğru"}</p>
+                </div>
+              </div>
+              <Link href={target} className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border text-xs font-bold transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-100">{targetLabel}<ArrowRight className="h-3.5 w-3.5"/></Link>
+            </article>;
+          })}
+        </div>
+      )}
+    </section>}
   </div>;
 }
