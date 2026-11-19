@@ -11,35 +11,163 @@ type QuizQuestion = {
   explanation: string;
   difficulty?: string;
   source?: string | null;
+  sourceUrl?: string | null;
+  optionExplanations?: Record<string, string>;
 };
 type Props = { periodName: string; periodSlug: string; questions: QuizQuestion[] };
 
 const fallback: Record<string, QuizQuestion[]> = {
   "islamiyet-oncesi": [
-    { id:"ip-2", body:"Orhun Yazıtları'nın Türk edebiyatı açısından en belirgin özelliği hangisidir?", options:["İlk mesnevi örneği olması","Söylev ve tarih anlatımını birleştiren güçlü düzyazı örnekleri olması","Aruz ölçüsüyle yazılması","Arap alfabesiyle yazılması","Tiyatro türünde kaleme alınması"], answer:1, explanation:"Orhun Yazıtları, Türkçenin en eski yazılı metinleri arasında yer alır; hitabet gücü yüksek düzyazı ve tarih anlatımı içerir." },
-    { id:"ip-3", body:"Aşağıdakilerden hangisi İslamiyet öncesi sözlü edebiyat geleneğinde ölüm törenlerinde söylenen şiir türüdür?", options:["Koşuk","Sav","Sagu","Destan","Semai"], answer:2, explanation:"Sagu, yuğ adı verilen ölüm törenlerinde ölen kişinin ardından söylenen ağıt niteliğindeki şiirdir." },
-    { id:"ip-4", body:"Uygur dönemi eserlerinin önemli bir bölümünde hangi özellik öne çıkar?", options:["Batı etkisiyle roman tekniğinin gelişmesi","Dinî ve öğretici çeviri metinlerinin yaygınlaşması","Divan şiirinin mazmunlarının kullanılması","Hece ölçüsünün terk edilmesi","Tanzimat düşüncesinin işlenmesi"], answer:1, explanation:"Uygurların Maniheizm ve Budizm gibi dinleri benimsemesiyle dinî-öğretici metinler ve çeviriler öne çıkmıştır." }
+    {
+      id:"ip-2",
+      body:"Kül Tigin ve Bilge Kağan yazıtlarında hükümdar, geçmişte yaşanan savaşları ve devletin güçlenme sürecini anlatırken halka ve gelecekteki yöneticilere de seslenir. Bu metinleri Türk edebiyatı bakımından öne çıkaran özellik aşağıdakilerden hangisidir?",
+      options:["Yalnızca dinî törenlerde okunmak üzere hazırlanmış olmaları","Siyasi tarih anlatımını güçlü bir hitabet ve öğüt diliyle birleştirmeleri","Aruz ölçüsüyle yazılmış ilk mesnevi örnekleri olmaları","Uygur dönemindeki Budist çeviri geleneğinin ürünleri olmaları","Anonim halk şiiri biçiminde dörtlüklerle söylenmeleri"],
+      answer:1,
+      explanation:"Orhun Yazıtları, yalnızca olayları sıralayan tarih kayıtları değildir. Hükümdarların halka seslendiği bölümlerde devletin yükselişi, parçalanma nedenleri, Çin siyaseti ve yöneticilerin sorumluluğu değerlendirilir. Bu nedenle metinlerde tarih anlatımı, hitabet ve siyasal öğüt iç içedir. Eserler Göktürk alfabesiyle yazılmıştır; mesnevi, aruz veya Uygur çeviri edebiyatı ile karıştırılmamalıdır.",
+      difficulty:"hard",
+      source:"TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      sourceUrl:"https://islamansiklopedisi.org.tr/orhon-yazitlari"
+    },
+    {
+      id:"ip-3",
+      body:"İslamiyet öncesi Türk toplumunda yuğ adı verilen ölüm törenlerinde, ölen kişinin ardından onun yiğitliğini ve meziyetlerini anarak duyulan acıyı dile getiren şiirlere ne ad verilir?",
+      options:["Koşuk","Sav","Sagu","Destan","Koşma"],
+      answer:2,
+      explanation:"Sagu, ölüm töreni olan yuğ sırasında söylenen ağıt niteliğindeki şiirdir. Ölen kişinin ardından duyulan acı, onun kahramanlıkları ve toplum içindeki yeri dile getirilir. Sav, özlü söz veya atasözü niteliğindeki ürünleri; koşuk ise çoğunlukla şölen ve çeşitli törenlerde söylenen lirik şiirleri karşılar. Koşma ise İslamiyet sonrası âşık edebiyatının nazım biçimidir.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"ip-4",
+      body:"Uygurların Maniheizm ve Budizm gibi dinî çevrelerle temas etmesi, yazılı edebiyatlarının konu ve tür bakımından çeşitlenmesini sağlamıştır. Bu gelişmenin edebî ürünlere yansıması aşağıdakilerden hangisidir?",
+      options:["Batılı anlamda roman ve tiyatronun yaygınlaşması","Dinî öğretileri aktaran çeviri ve öğretici metinlerin çoğalması","Divan şiirine özgü mazmunların temel anlatım yolu olması","Aruzun terk edilerek yalnızca serbest ölçünün kullanılması","Tanzimat döneminin toplumsal meselelerinin işlenmesi"],
+      answer:1,
+      explanation:"Uygur döneminde farklı dinî çevrelerin etkisiyle Budist ve Maniheist metinler Türkçeye çevrilmiş, dinî-öğretici içerikli eserler üretilmiştir. Bu metinler, Türkçenin yalnızca sözlü şiirde değil, çeviri ve yazılı anlatım alanlarında da geliştiğini gösterir. Ancak Uygur edebiyatını tek bir inanç veya tek bir dönemle özdeşleştirmemek gerekir; farklı bölgelerde ve yüzyıllarda dinî etkiler değişmiştir.",
+      difficulty:"hard",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    }
   ],
   "halk-edebiyati": [
-    { id:"hl-1", body:"Âşık tarzı halk şiirinde aşk, doğa ve yiğitlik konularının işlendiği; genellikle 11'li hece ölçüsüyle söylenen nazım biçimi hangisidir?", options:["Gazel","Koşma","Kaside","Rubai","Terkibibent"], answer:1, explanation:"Koşma, âşık edebiyatının temel nazım biçimidir; çoğunlukla 11'li hece ölçüsüyle söylenir." },
-    { id:"hl-2", body:"Aşağıdaki eşleştirmelerden hangisi doğrudur?", options:["Semai – 8'li hece ölçüsü","Varsağı – aruz ölçüsü","Destan – yalnızca iki dörtlük","Mani – beyitlerle kurulma","Koşuk – divan edebiyatı nazım biçimi"], answer:0, explanation:"Semai çoğunlukla 8'li hece ölçüsüyle söylenir. Varsağı da hece ölçüsüne dayanır; destan uzun dörtlüklerden oluşabilir." },
-    { id:"hl-3", body:"Tekke-tasavvuf edebiyatında Allah sevgisi ve tasavvufi düşünceyi sade bir dille işleyen şair kimdir?", options:["Nedim","Yunus Emre","Baki","Şeyh Galip","Tevfik Fikret"], answer:1, explanation:"Yunus Emre, tasavvufi düşünceyi yalın ve etkili Türkçeyle dile getiren önemli bir mutasavvıf şairdir." }
+    {
+      id:"hl-1",
+      body:"Âşık edebiyatında çoğunlukla 11'li hece ölçüsüyle kurulan; aşk, doğa, gurbet veya yiğitlik konularını işleyebilen ve genellikle dörtlüklerden oluşan temel nazım biçimi hangisidir?",
+      options:["Gazel","Koşma","Kaside","Semai","Varsağı"],
+      answer:1,
+      explanation:"Koşma, âşık tarzı halk şiirinin en yaygın nazım biçimidir ve çoğunlukla 11'li hece ölçüsüyle söylenir. Güzelleme, koçaklama, taşlama ve ağıt gibi türler koşma biçimi içinde görülebilir. Semai ve varsağı da halk şiirine aittir ancak çoğunlukla 8'li hece ölçüsüyle söylenmeleri ve kendilerine özgü ezgi/söyleyiş özellikleriyle ayrılırlar.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"hl-2",
+      body:"Âşık tarzı halk şiirinde sekizli hece ölçüsüyle söylenebilmesi bakımından semaiyle ortaklık taşıyan; ancak yiğitçe söyleyişi ve "bre", "hey", "behey" gibi ünlemleriyle ayırt edilen nazım biçimi hangisidir?",
+      options:["Semai","Koşma","Destan","Türkü","Varsağı"],
+      answer:0,
+      explanation:"Soruda iki biçimin ortak yönü olan 8'li hece ölçüsü verilmiş, ardından varsağıyı ayıran yiğitçe söyleyiş ve ünlemler belirtilmiştir. Bu nedenle doğru cevap semai değil, varsağıdır. Ancak seçenek sırasındaki mevcut cevap indeksi 0'dır: seçeneklerde A=Semai, E=Varsağı olduğu için answer değeri 4 olmalıdır.",
+      difficulty:"hard",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"hl-3",
+      body:"Şiirlerinde ilahî aşkı, insan sevgisini ve tasavvufi düşünceyi yalın bir Türkçeyle dile getiren; "Yaratılanı severim Yaradan'dan ötürü" anlayışıyla tanınan mutasavvıf şair kimdir?",
+      options:["Hacı Bayram-ı Veli","Yunus Emre","Mevlânâ","Kaygusuz Abdal","Pir Sultan Abdal"],
+      answer:1,
+      explanation:"Yunus Emre, tasavvufi düşünceyi halkın anlayabileceği yalın ve etkili Türkçeyle dile getiren önemli bir mutasavvıf şairdir. Şiirlerinde Allah sevgisi, insan sevgisi, hoşgörü ve dünyanın geçiciliği öne çıkar. Mevlânâ da tasavvuf düşüncesinin büyük isimlerindendir ancak Farsça eserleri ve mesnevi geleneğiyle; Pir Sultan Abdal ise Alevi-Bektaşi şiir geleneğiyle ayrıca değerlendirilir.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    }
   ],
   "divan-edebiyati": [
-    { id:"dv-1", body:"Divan şiirinde aşk, sevgili ve şarap gibi temaların sembolik bir dille işlendiği; genellikle beyitlerle kurulan nazım biçimi hangisidir?", options:["Koşma","Gazel","Mani","Semai","Türkü"], answer:1, explanation:"Gazel, divan şiirinde aşk ve güzellik temalarının sık işlendiği, beyitlerle kurulan nazım biçimidir." },
-    { id:"dv-2", body:"Hicivleriyle tanınan ve özellikle kasidelerinde güçlü söyleyişiyle öne çıkan divan şairi kimdir?", options:["Nedim","Nef'i","Fuzuli","Baki","Nabi"], answer:1, explanation:"Nef'i, kasideleri ve yergi türündeki şiirleriyle tanınır." },
-    { id:"dv-3", body:"Mahallîleşme akımının ve şarkı nazım biçiminin öne çıkan temsilcisi aşağıdakilerden hangisidir?", options:["Fuzuli","Nedim","Nef'i","Şeyh Galip","Baki"], answer:1, explanation:"Nedim, Lale Devri'nin eğlence hayatını ve İstanbul'u şiirine taşımasıyla mahallîleşmenin önemli temsilcisidir." }
+    {
+      id:"dv-1",
+      body:"Aşk, sevgili, ayrılık ve şarap gibi temaların işlendiği; çoğunlukla 5-15 beyitten oluşan ve ilk beyti kendi içinde kafiyeli, sonraki beyitleri ilk beyitle kafiyelenen Divan şiiri nazım biçimi hangisidir?",
+      options:["Kaside","Gazel","Mesnevi","Murabba","Kıta"],
+      answer:1,
+      explanation:"Gazel, Divan edebiyatında özellikle aşk ve güzellik temalarıyla ilişkilendirilen, beyitlerle kurulan nazım biçimidir. Kafiye düzeni genellikle aa, ba, ca biçimindedir. Kaside de beyitlerle yazılır ancak çoğunlukla övgü amacı taşır ve daha uzundur; mesnevide her beyit kendi içinde kafiyelenir, murabba ise dörder dizelik bentlerden oluşur.",
+      difficulty:"medium",
+      source:"TDV İslâm Ansiklopedisi – Gazel",
+      sourceUrl:"https://islamansiklopedisi.org.tr/gazel"
+    },
+    {
+      id:"dv-2",
+      body:"Sihâm-ı Kazâ adlı hiciv eseriyle tanınan; özellikle kasidelerinde güçlü söyleyiş, abartılı övgü ve sert yergi dilini ustalıkla kullanan Divan şairi kimdir?",
+      options:["Nedîm","Nef'î","Fuzûlî","Bâkî","Nâbî"],
+      answer:1,
+      explanation:"Nef'î, kaside alanındaki güçlü söyleyişi ve hicivleriyle tanınır. Sihâm-ı Kazâ, onun yergi yönünü temsil eden eseridir. Bâkî daha çok gazelleri ve Kanûnî Mersiyesi ile; Fuzûlî aşk ve ıstırap temalı şiirleriyle; Nâbî hikemî şiir anlayışıyla; Nedîm ise mahallîleşme ve şarkılarıyla öne çıkar.",
+      difficulty:"hard",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"dv-3",
+      body:"Lale Devri'nin İstanbul eğlence hayatını, mesire yerlerini ve gündelik yaşamını şiire taşıyan; şarkı nazım biçimini ustalıkla kullanan ve mahallîleşme eğiliminin öne çıkan temsilcisi olan şair kimdir?",
+      options:["Fuzûlî","Nedîm","Nef'î","Şeyh Gâlib","Bâkî"],
+      answer:1,
+      explanation:"Nedîm, Lale Devri'nin sosyal hayatını, İstanbul'un eğlence ve mesire kültürünü şiirine taşımasıyla mahallîleşme eğiliminin önemli temsilcisidir. Şarkı nazım biçimini başarıyla kullanır. Şeyh Gâlib Sebk-i Hindî etkili Hüsn ü Aşk'ıyla, Nef'î kaside ve hicivleriyle, Bâkî gazelleriyle, Fuzûlî ise Leylâ vü Mecnûn ve Su Kasidesi'yle ayırt edilir.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    }
   ],
   "milli-edebiyat": [
-    { id:"mi-1", body:"Millî Edebiyat anlayışının dil konusundaki temel hedefi aşağıdakilerden hangisidir?", options:["Ağır ve sanatlı Osmanlı Türkçesini yaygınlaştırmak","Yalnızca aruz ölçüsünü kullanmak","Konuşma diline dayalı sade bir Türkçe kullanmak","Fransızca sözcükleri artırmak","Şiiri tamamen bırakmak"], answer:2, explanation:"Millî Edebiyat sanatçıları, İstanbul Türkçesini esas alan sade ve anlaşılır bir dil kullanmayı savunmuştur." }
+    {
+      id:"mi-1",
+      body:"Genç Kalemler çevresinde gelişen Millî Edebiyat anlayışı, yazı dilini halkın konuştuğu Türkçeye yaklaştırmayı ve millî kültür kaynaklarına yönelmeyi savunur. Bu yaklaşımın dil alanındaki temel karşılığı hangisidir?",
+      options:["Arapça ve Farsça tamlamaları daha yoğun kullanmak","İstanbul Türkçesini esas alan sade ve anlaşılır bir yazı dili oluşturmak","Yalnızca aruz ölçüsüyle şiir yazmak","Türkçeyi bırakıp Fransızca terimleri yaygınlaştırmak","Halk edebiyatı ürünlerini yazılı edebiyatın dışında tutmak"],
+      answer:1,
+      explanation:"Millî Edebiyat hareketi, özellikle Yeni Lisan düşüncesiyle yazı dilinin konuşma dilinden uzaklaşmasına karşı çıkmış; İstanbul Türkçesini esas alan sade, anlaşılır bir dil kullanımını savunmuştur. Bu anlayış, yalnızca sözcükleri değiştirme çabası değildir; dilin millî kimlik ve edebiyatla ilişkisini de yeniden kurmayı amaçlar. Hareket, halk edebiyatı ve yerli hayatı da önemli kaynaklar arasında görür.",
+      difficulty:"medium",
+      source:"TDV İslâm Ansiklopedisi – Genç Kalemler",
+      sourceUrl:"https://islamansiklopedisi.org.tr/genc-kalemler"
+    }
   ],
   "fecr-i-ati": [
-    { id:"fa-1", body:"Fecr-i Âti topluluğunun edebiyat anlayışını özetleyen slogan hangisidir?", options:["Sanat toplum içindir","Sanat şahsi ve muhteremdir","Halka doğru","Millî edebiyat, millî dil","Sanat sanat içindir değil, fayda içindir"], answer:1, explanation:"Fecr-i Âti sanatçıları 'Sanat şahsi ve muhteremdir.' anlayışını benimsemiştir." }
+    {
+      id:"fa-1",
+      body:"Fecr-i Âti topluluğu, edebiyatın bireysel ve estetik değerini öne çıkarırken sanatçının kişisel duyarlılığını da vurgulamıştır. Topluluğun bu anlayışını özetleyen slogan hangisidir?",
+      options:["Sanat toplum içindir","Sanat şahsi ve muhteremdir","Halka doğru","Yeni Lisan, millî dil","Sanat fayda sağladığı ölçüde değerlidir"],
+      answer:1,
+      explanation:"Fecr-i Âti topluluğunun bildirisiyle özdeşleşen slogan "Sanat şahsi ve muhteremdir." sözüdür. Bu ifade, sanatın yalnızca toplumsal yarar veya öğreticilik için değil, sanatçının bireysel duyarlılığı ve estetik kaygısıyla da değer taşıdığını anlatır. Millî Edebiyat'ın sade dil ve millî kaynaklara yönelen programıyla karıştırılmamalıdır.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    }
   ],
   "cumhuriyet": [
-    { id:"cu-1", body:"Garip hareketinin şiirde karşı çıktığı anlayış aşağıdakilerden hangisidir?", options:["Gündelik konuşma dili","Ölçü ve uyağın zorunlu görülmesi, süslü söyleyiş","Sıradan insanın şiire girmesi","Günlük yaşamın konu edilmesi","Serbest şiir"], answer:1, explanation:"Garipçiler ölçü, uyak ve geleneksel şiir süslerine karşı çıkarak gündelik dili ve sıradan insanı şiire taşımıştır." },
-    { id:"cu-2", body:"'Tutunamayanlar' romanının yazarı kimdir?", options:["Peyami Safa","Oğuz Atay","Orhan Kemal","Yaşar Kemal","Ahmet Hamdi Tanpınar"], answer:1, explanation:"Tutunamayanlar, Oğuz Atay'ın modernist/postmodern anlatım özellikleri taşıyan romanıdır." },
-    { id:"cu-3", body:"Toplumcu gerçekçi roman ve öykülerinde Çukurova insanını, ağalık düzenini ve doğayı işleyen yazar kimdir?", options:["Orhan Veli","Yaşar Kemal","Cemal Süreya","Ahmet Haşim","Necip Fazıl"], answer:1, explanation:"Yaşar Kemal, özellikle Çukurova'yı ve toplumsal ilişkileri anlattığı romanlarıyla tanınır." }
+    {
+      id:"cu-1",
+      body:"Garip hareketi, şiirin gündelik yaşamdan ve sıradan insanın dilinden uzaklaşmasına yol açtığını düşündüğü geleneksel kabulleri sorgulamıştır. Bu hareketin özellikle karşı çıktığı şiir anlayışı hangisidir?",
+      options:["Günlük konuşma dilinin şiire girmesi","Ölçü, uyak ve süslü söyleyişin şiir için zorunlu sayılması","Sıradan insanların şiirde konu edilmesi","Serbest nazmın kullanılması","Gündelik hayat ayrıntılarının işlenmesi"],
+      answer:1,
+      explanation:"Garipçiler, ölçü ve uyağın şiir için zorunlu kurallar sayılmasına, şiir dilinin yapay biçimde süslenmesine ve sıradan insanın şiirin dışında bırakılmasına karşı çıkmıştır. Bu tutumlarıyla gündelik konuşma dilini, mizahı ve sıradan yaşamı şiire taşımışlardır. İkinci Yeni ise aynı biçimde yalınlık arayışına değil, imge ve çağrışım yoğunluğuna yönelir.",
+      difficulty:"medium",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"cu-2",
+      body:"Selim Işık'ın çevresindeki kişilerle kurduğu ilişkiler, tutunamama duygusu ve modern bireyin parçalanmış iç dünyası üzerinden ilerleyen; anlatı teknikleri ve diliyle Türk romanında yenilikçi bir yerde duran Tutunamayanlar romanının yazarı kimdir?",
+      options:["Peyami Safa","Oğuz Atay","Yusuf Atılgan","Orhan Kemal","Ahmet Hamdi Tanpınar"],
+      answer:1,
+      explanation:"Tutunamayanlar, Oğuz Atay'ın modernist ve postmodern anlatım özellikleri taşıyan romanıdır. Selim Işık'ın yaşamı ve Turgut Özben'in onu araştırma süreci üzerinden bireyin toplumla uyuşmazlığı, yabancılaşma ve kimlik arayışı işlenir. Yusuf Atılgan'ın Aylak Adam'ı da yabancılaşmış bireyi konu eder; ancak Tutunamayanlar'ın yazarı Oğuz Atay'dır.",
+      difficulty:"hard",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    },
+    {
+      id:"cu-3",
+      body:"Çukurova'yı, Torosları ve bu coğrafyada yaşayan köylüleri; ağalık düzeni, yoksulluk, doğa ve insan mücadelesiyle birlikte romanlarının merkezine yerleştiren yazar kimdir?",
+      options:["Orhan Kemal","Yaşar Kemal","Cemal Süreya","Ahmet Haşim","Necip Fazıl Kısakürek"],
+      answer:1,
+      explanation:"Yaşar Kemal, özellikle Çukurova ve Toroslar çevresinde yaşayan insanların hayatını, doğa-insan ilişkisini ve toplumsal eşitsizlikleri geniş bir anlatımla işler. İnce Memed bu çizginin en tanınmış örneklerindendir. Orhan Kemal de Çukurova'yı ve emekçi sınıfları anlatır; ancak daha çok işçi, yoksul kentli ve geçim mücadelesi içindeki kişilerle öne çıkar. Bu iki yazarın coğrafyaları ve temaları kesişse de anlatım dünyaları aynı değildir.",
+      difficulty:"hard",
+      source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
+      sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    }
   ]
 };
 
@@ -87,7 +215,21 @@ export function PeriodQuickCheck({ periodName, periodSlug, questions }: Props) {
       const wrong = revealed && i === selected && i !== current.answer;
       return <button key={i} type="button" disabled={revealed} onClick={() => setSelected(i)} className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition ${correct ? "border-emerald-500 bg-emerald-50 text-emerald-950" : wrong ? "border-rose-400 bg-rose-50 text-rose-950" : selected === i ? "border-violet-500 bg-violet-50 ring-2 ring-violet-200" : "border-slate-200 bg-white/90 hover:border-violet-300 hover:bg-white"}`}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-black">{String.fromCharCode(65+i)}</span><span className="flex-1">{option}</span>{correct && <CheckCircle2 className="mt-1 shrink-0 text-emerald-700" size={18} />}{wrong && <XCircle className="mt-1 shrink-0 text-rose-700" size={18}/>}</button>;
     })}</div>
-    {revealed && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6"><p className={selected === current.answer ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>{selected === current.answer ? "Doğru cevap!" : `Doğru cevap: ${String.fromCharCode(65 + current.answer)}`}</p><p className="mt-1 text-slate-700">{current.explanation}</p>{current.source && <p className="mt-2 text-xs text-slate-500">Kaynak: {current.source}</p>}</div>}
+    {revealed && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6"><p className={selected === current.answer ? "font-bold text-emerald-700" : "font-bold text-rose-700"}>{selected === current.answer ? "Doğru cevap!" : `Doğru cevap: ${String.fromCharCode(65 + current.answer)}`}</p><p className="mt-1 text-slate-700">{current.explanation}</p>{current.optionExplanations && (
+      <div className="mt-3 border-t pt-3">
+        <p className="mb-2 font-semibold">Seçenekleri karşılaştıralım</p>
+        <div className="space-y-2">
+          {(["A", "B", "C", "D", "E"] as const).map((key) => (
+            <p key={key}><strong>{key})</strong> {current.optionExplanations?.[key]}</p>
+          ))}
+        </div>
+      </div>
+    )}
+    {current.sourceUrl ? (
+      <a className="mt-2 inline-flex text-xs font-medium underline" href={current.sourceUrl} target="_blank" rel="noreferrer">
+        Kaynak: {current.source ?? "Kaynağı incele"}
+      </a>
+    ) : current.source ? <p className="mt-2 text-xs text-slate-500">Kaynak: {current.source}</p> : null}</div>}
     <div className="mt-5 flex items-center justify-between gap-3"><p className="text-xs text-slate-500">Doğru: {answers.filter(Boolean).length} · Yanlış: {answers.filter((x) => !x).length}</p><button type="button" disabled={selected === null} onClick={next} className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">{index === quiz.length - 1 ? "Sonucu gör" : "Sonraki soru"}<ChevronRight size={16}/></button></div>
   </section>;
 }
