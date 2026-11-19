@@ -167,7 +167,7 @@ export async function saveQuizAttempt(
   }
 
   revalidatePath("/panel");
-  const questionById = new Map(questions.map((question: any) => [question.id, question]));
+  const questionById = new Map<string, any>(questions.map((question: any): [string, any] => [question.id, question]));
   const withSources = {
     ...savedResult,
     questionResults: Object.fromEntries(Object.entries(savedResult.questionResults ?? {}).map(([questionId, result]: [string, any]) => {
