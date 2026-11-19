@@ -14,7 +14,7 @@ export const literatureCOverrides: Record<string, QuestionQualityOverride> = {
       E: "Küçük Şeyler, Samipaşazade Sezai'nin Batılı anlamda modern hikâyeciliğin gelişimindeki önemli eseridir; Karabibik değildir."
     },
     sourceTitle: "TDV İslâm Ansiklopedisi – Hikâye / Nabizade Nazım",
-    sourceUrl: "https://islamansiklopedisi.org.tr/hikaye"
+    sourceUrl: "https://islamansiklopedisi.org.tr/nabizade-nazim"
   },
   "5839fae9-5908-4dff-b974-f1d46db237f3": {
     correctOption: "A",
@@ -284,7 +284,7 @@ export const literatureCOverrides: Record<string, QuestionQualityOverride> = {
       E: "Nabizade Nazım, Karabibik ve Zehra'nın yazarıdır; Eylül'ü kaleme almamıştır."
     },
     sourceTitle: "Türk Dünyası Ansiklopedisi – Mehmet Rauf",
-    sourceUrl: "https://turkdunyasiansiklopedisi.gov.tr/detay/1802/Mehmet-Rauf"
+    sourceUrl: "https://islamansiklopedisi.org.tr/mehmed-rauf"
   },
   "3b8822bf-3237-45f1-a12b-5dcda5310668": {
     correctOption: "E",
