@@ -332,4 +332,4 @@ export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
 export const getQuizzes = cachePublicQuery("getQuizzes-v1", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v1", query_getQuiz);
+export const getQuiz = cachePublicQuery("getQuiz-v2", query_getQuiz);
