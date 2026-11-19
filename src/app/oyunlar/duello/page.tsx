@@ -38,8 +38,9 @@ export default async function DuelLobbyPage() {
 
   for (const question of questionRows ?? []) {
     totalCounts.all += 1;
-    if (question.difficulty === "easy" || question.difficulty === "medium" || question.difficulty === "hard") {
-      totalCounts[question.difficulty] += 1;
+    const difficulty = question.difficulty as "easy" | "medium" | "hard";
+    if (difficulty === "easy" || difficulty === "medium" || difficulty === "hard") {
+      totalCounts[difficulty] += 1;
     }
     increment(periodCounts, question.period_id, question.difficulty);
     increment(topicCounts, question.topic_id, question.difficulty);
