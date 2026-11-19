@@ -1,6 +1,6 @@
-// This quiz is intentionally preview-only until the owner approves publication.
+// Public bundled quiz. Answers remain server-side; attempts are calculated but not persisted.
 // Answer keys and explanations stay on the server; the quiz query strips them before rendering.
-export const PREISLAMIC_PREVIEW_QUIZ = {
+export const PREISLAMIC_PUBLIC_QUIZ = {
   "id": "a0000000-0000-4000-8000-000000000001",
   "slug": "islamiyet-oncesi-orta-ust-test",
   "title": "01 · İslamiyet Öncesi Türk Edebiyatı — Orta-Üst Düzey",
