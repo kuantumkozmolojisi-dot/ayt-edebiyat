@@ -46,7 +46,7 @@ export async function saveQuizAttempt(
   }
 
   if (process.env.CONTEXT === "deploy-preview" && quizId === PREISLAMIC_PREVIEW_QUIZ.id) {
-    const previewQuestions = PREISLAMIC_PREVIEW_QUIZ.questions;
+    const previewQuestions: any[] = PREISLAMIC_PREVIEW_QUIZ.questions as any;
     const questionIds = new Set(previewQuestions.map((question) => question.id));
     for (const [questionId, option] of Object.entries(submittedAnswers)) {
       if (!questionIds.has(questionId) || !validOptions.has(option)) {
@@ -83,7 +83,7 @@ export async function saveQuizAttempt(
           optionExplanations: question.option_explanations,
           sourceTitle: question.source_title,
           sourceUrl: question.source_url
-        }] as const;
+        }] as [string, any];
       }))
     };
   }
