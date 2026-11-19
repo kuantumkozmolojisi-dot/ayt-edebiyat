@@ -265,6 +265,36 @@ export function PreIslamicGuide() {
     }
   ];
 
+  const extendedUygurRows: MatrixRow[] = [
+    {
+      title: "Kuanşi İm Pusar",
+      badge: "Budist · 9–10. yy. (?)",
+      tone: "sky",
+      cells: [
+        "“Ses İşiten İlâh” adıyla da anılır. Asil Dinin Nilüfer Çiçeği (Saddharma-Puṇḍarīka Sūtra) adlı Budist metnin 25. bölümünün Eski Uygur Türkçesine aktarılmış biçimidir.",
+        "Çinceden çevrilmiştir. Avalokiteşvara Bodhisattva’nın zor durumda kalan canlılara yardım etmesi ve onları kurtarması anlatılır."
+      ]
+    },
+    {
+      title: "Maitrisimit Nom Bitig",
+      badge: "Budist · 9. yy. (?)",
+      tone: "violet",
+      cells: [
+        "Prajnārakṣita tarafından Toharcadan Eski Uygur Türkçesine çevrilmiştir. Geleceğin Budası Maitreya’nın göklerden insan dünyasına inişini ve hayatının çeşitli evrelerini anlatır.",
+        "Bir giriş (yükünç) ve 27 ülüşten oluşan 28 bölümlük hacimli bir metindir. Kimi araştırmacılar dramatik yapısı nedeniyle onu sahne eseri (körünç) olarak değerlendirir; bunu kesin tür hükmü gibi ezberleme."
+      ]
+    },
+    {
+      title: "Yitiken Sudur",
+      badge: "Taoist etkiler · 14. yy.",
+      tone: "amber",
+      cells: [
+        "Beşbalıklı Alın Temür tarafından Eski Uygur Türkçesine çevrilmiştir. Metinde Yedi Yıldız / Büyük Ayı takımyıldızının yedi yıldızı ve onlara yönelik yakarışlar yer alır; Taoist kavramlar belirgindir.",
+        "Tibetçe metnin kolofonuna dayanılarak 1328–1329’da basıldığı kabul edilir. Bu tarih MEB’in İslamiyet öncesi dönem şemasındaki X. yüzyıl sınırının sonrasıdır; bu nedenle çekirdek AYT listesine değil, daha sonraki Eski Uygurca külliyata ait ek bilgi olarak düşün."
+      ]
+    }
+  ];
+
   const examRows: MatrixRow[] = [
     { title: "Sav – Koşuk – Sagu", badge: "Tür eşleştirmesi", tone: "amber", cells: ["Sav = özlü söz/atasözü; koşuk = doğa, aşk, av ve yiğitlik şiiri; sagu = ölüm ve yas şiiri."] },
     { title: "Sığır – Şölen – Yuğ", badge: "Tören eşleştirmesi", tone: "emerald", cells: ["Sığır = av töreni; şölen = ziyafet; yuğ = yas töreni. Koşuklar sığır ve şölenle, sagular yuğ ile ilişkilidir."] },
@@ -289,6 +319,7 @@ export function PreIslamicGuide() {
         </p>
         <nav aria-label="Konu içi gezinme" className="mt-5 flex flex-wrap gap-2">
           {[
+            ["#inanc-kulturu", "İnanç ve dinler"],
             ["#sozlu-donem", "Sözlü dönem"],
             ["#turk-destanlari", "Destanlar"],
             ["#orhun-yazitlari", "Orhun Yazıtları"],
@@ -326,6 +357,51 @@ export function PreIslamicGuide() {
         </div>
         <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600">
           <strong className="text-slate-800">Tasnif notu:</strong> Bu tarihler MEB’in ders materyalindeki yaklaşık dönem şemasıdır; sözlü kültürün yazılı dönemin başlamasıyla bir anda sona erdiği anlamına gelmez.
+        </p>
+      </section>
+
+      <section id="inanc-kulturu" className="scroll-mt-24 space-y-4">
+        <SectionHeading number="02" title="İnançlar ve dinî çevre" description="Dönemleri yalnızca eser adlarıyla değil, hangi inanç çevresinde şekillendikleriyle de eşleştir. MEB’in genel özeti Gök Tanrı inancı, Maniheizm ve Budizm etkilerini birlikte verir." tone="amber"/>
+        <MatrixTable headers={["Dönem / topluluk", "İnanç görünümü", "Sınavda dikkat edilecek nokta"]} rows={[
+          {
+            title: "İslamiyet öncesi Türk toplulukları",
+            badge: "Genel çerçeve",
+            tone: "sky",
+            cells: [
+              "MEB materyalinde temel inanç olarak Gök Tanrı inancı öne çıkar. Türklerin yaşadığı coğrafya ve dönemlere göre farklı dinî-kültürel çevrelerle temasları da olmuştur.",
+              "Dönemin tamamını tek ve değişmez bir inançla açıklama; özellikle Uygur döneminde Maniheizm ve Budizm etkileri belirginleşir."
+            ]
+          },
+          {
+            title: "Köktürk (Göktürk) dönemi",
+            badge: "Gök Tanrı",
+            tone: "emerald",
+            cells: [
+              "Gök Tanrı inancı devlet ve hükümdarlık anlayışının merkezindedir. Kağanın yönetme yetkisinin Tanrı tarafından verildiğini anlatan kut anlayışı bu çerçevede değerlendirilir.",
+              "AYT için Köktürk denince öncelikle Gök Tanrı inancını hatırla. Budizm’le temas izleri bulunması, Köktürk devletinin Budizmi resmî din olarak benimsediği anlamına gelmez."
+            ]
+          },
+          {
+            title: "Uygur dönemi – Ötüken",
+            badge: "Maniheizm",
+            tone: "violet",
+            cells: [
+              "Bögü Kağan döneminde, 762–763 dolaylarında Maniheizm devletin resmî dini hâline gelmiştir. Maniheist çevrede tövbe metinleri, ilahiler ve dinî anlatılar üretilmiştir.",
+              "“Uygurların tamamı Maniheistti” deme. MEB’in beceri temelli materyali de Mani dinine inananların Uygurların tamamını kapsamadığını özellikle belirtir."
+            ]
+          },
+          {
+            title: "Uygur dönemi – Koço / Turfan",
+            badge: "Budizm",
+            tone: "amber",
+            cells: [
+              "840 sonrasında güneye göçüp Koço ve Turfan çevresinde yerleşen Uygurlarda Budizm giderek yaygınlaşmıştır. Budist çeviri külliyatı çok sayıda sutra, hikâye ve öğreti metni içerir.",
+              "MEB, Uygur metinlerinin çoğunun Mani ve Buda dinlerinin etkisiyle yazıldığını söyler. AYT’de Altun Yaruk ve Sekiz Yükmek Budist; Huastuanift Maniheist çevreyle eşleştirilir."
+            ]
+          }
+        ]}/>
+        <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600">
+          <strong className="text-slate-800">Önemli ayrım:</strong> Maniheizm’in Bögü Kağan döneminde resmî din olarak kabul edilmesi ile Budizm’in Koço–Turfan çevresinde daha sonra yaygınlaşması farklı tarihî aşamalardır. Uygur edebiyatından günümüze kalan eserler iki dinî çevreye de aittir.
         </p>
       </section>
 
@@ -446,7 +522,7 @@ export function PreIslamicGuide() {
         <SectionHeading number="06" title="Uygur dönemi: yazılı eserler" description="Yerleşik yaşam, farklı dinî çevrelerle ilişkiler ve tercüme faaliyetleri Uygur edebiyatına yeni türler ve anlatım biçimleri kazandırmıştır." tone="emerald"/>
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
           <h3 className="font-extrabold text-emerald-950">Dönemin genel görünümü</h3>
-          <p className="mt-2 text-sm leading-6 text-emerald-950">Uygurlar arasında özellikle Budizm ve Maniheizm etkili olmuştur. Dinî metinlerin önemli bir bölümü başka dillerden Eski Uygur Türkçesine çevrilmiştir. Bu nedenle Uygur yazılı edebiyatında tercüme eserler, dinî-ahlaki hikâyeler ve öğreti metinleri dikkat çeker.</p>
+          <p className="mt-2 text-sm leading-6 text-emerald-950">Uygurlarda Bögü Kağan döneminde Maniheizm resmî din olarak benimsenmiş; 840 sonrasında Koço–Turfan çevresinde Budizm daha da yayılmıştır. Günümüze ulaşan Eski Uygurca metinlerin önemli bölümü bu iki dinî çevreyle ilişkilidir ve çoğu başka dillerden tercüme edilmiştir.</p>
         </div>
         <MatrixTable headers={["Eser", "Tür / içerik", "AYT için ayırt edici bilgi"]} rows={uygurRows}/>
         <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5">
@@ -454,20 +530,15 @@ export function PreIslamicGuide() {
           <h3 className="mt-2 text-lg font-extrabold text-slate-950">Aprın Çor Tigin (Aprınçur Tigin)</h3>
           <p className="mt-2 text-sm leading-6 text-slate-700">Marmara Üniversitesi Türk Dili ve Edebiyatı Bölümünün Eski Uygur Türkçesi eserleri derlemesinde Türk edebiyatının bilinen en eski şairi olarak anılır. Günümüze ulaşan iki şiirinden biri Mani’ye övgü, diğeri ise erken Türk lirik şiir örneği olarak değerlendirilir.</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-          <h3 className="font-extrabold text-slate-950">Daha geniş Uygur külliyatından ek örnekler</h3>
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4">
-              <span className="rounded-full bg-violet-100 px-2.5 py-1 text-[10px] font-extrabold text-violet-900">Budist çevre</span>
-              <h4 className="mt-2 font-bold text-slate-950">Maitrisimit Nom Bitig</h4>
-              <p className="mt-1 text-sm leading-6 text-slate-700">Maitreya Buddha’yı konu alan, 28 bölümden oluşan Eski Uygur Türkçesi metnidir. Dinsel öğretiyi sahneleme ve anlatı unsurlarıyla aktarması bakımından önemlidir.</p>
-            </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-              <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold text-emerald-900">Maniheist çevre</span>
-              <h4 className="mt-2 font-bold text-slate-950">Huastuanift</h4>
-              <p className="mt-1 text-sm leading-6 text-slate-700">Tövbe ve günah çıkarma niteliğindeki metinlerdendir. Maniheist inanç ve ibadet dünyasını tanımak için önemli bir yazılı kaynaktır.</p>
-            </div>
-          </div>
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+          <h3 className="font-extrabold text-emerald-950">MEB’in temel örneklerine ek: geniş Uygur külliyatı</h3>
+          <p className="mt-2 text-sm leading-6 text-emerald-950">Aşağıdaki eser adları üniversite ve Türk dili araştırmalarındaki Eski Uygurca eser tasnifinden eklenmiştir. Bunlar MEB’in kısa çekirdek listesiyle aynı sınav önceliğinde değildir.</p>
+        </div>
+        <MatrixTable headers={["Ek eser", "İçerik / köken", "Dönem ve sınav notu"]} rows={extendedUygurRows}/>
+        <div className="rounded-2xl border border-violet-200 bg-violet-50/70 p-4 sm:p-5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-violet-900">Maniheist çevre</p>
+          <h3 className="mt-2 text-lg font-extrabold text-slate-950">Huastuanift</h3>
+          <p className="mt-2 text-sm leading-6 text-slate-700">On beş bölümden oluşan tövbe metnidir. Her bölümde önce dinî bilgi ve kurallar, ardından bu kuralların ihlaliyle işlenen günahlar ve arınma dilekleri yer alır. Maniheist Uygur edebiyatının ayırt edici örneklerindendir.</p>
         </div>
         <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600"><strong className="text-slate-800">Alfabe uyarısı:</strong> Uygur döneminde Uygur yazısı yaygın biçimde kullanılmıştır; ancak Irk Bitig, Köktürk harfleriyle yazılmış olmasıyla ayrılır. Bir eserin Uygur dönemine ait olması, mutlaka Uygur alfabesiyle yazıldığı anlamına gelmez.</p>
       </section>
