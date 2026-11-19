@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { PREISLAMIC_PREVIEW_QUIZ } from "@/lib/preislamic-preview-quiz";
 
 const validOptions = new Set(["A", "B", "C", "D", "E"]);
 
@@ -44,6 +45,49 @@ export async function saveQuizAttempt(
     throw new Error("Geçersiz test gönderimi.");
   }
 
+  if (process.env.CONTEXT === "deploy-preview" && quizId === PREISLAMIC_PREVIEW_QUIZ.id) {
+    const previewQuestions = PREISLAMIC_PREVIEW_QUIZ.questions;
+    const questionIds = new Set(previewQuestions.map((question) => question.id));
+    for (const [questionId, option] of Object.entries(submittedAnswers)) {
+      if (!questionIds.has(questionId) || !validOptions.has(option)) {
+        throw new Error("Gönderilen cevaplardan biri geçersiz.");
+      }
+    }
+
+    const correct = previewQuestions.filter((question) =>
+      submittedAnswers[question.id] === question.correct_option
+    ).length;
+    const wrong = previewQuestions.filter((question) =>
+      Boolean(submittedAnswers[question.id]) && submittedAnswers[question.id] !== question.correct_option
+    ).length;
+    const blank = previewQuestions.length - correct - wrong;
+
+    return {
+      correct,
+      wrong,
+      blank,
+      net: correct - wrong / 4,
+      saved: false,
+      previewOnly: true,
+      questionResults: Object.fromEntries(previewQuestions.map((question) => {
+        const selectedOption = submittedAnswers[question.id] ?? null;
+        const optionText = (key: string | null) => key
+          ? question[`option_${key.toLowerCase() as "a" | "b" | "c" | "d" | "e"}`]
+          : null;
+        return [question.id, {
+          correctOption: question.correct_option,
+          selectedOption,
+          correctText: optionText(question.correct_option),
+          selectedText: optionText(selectedOption),
+          explanation: question.explanation,
+          optionExplanations: question.option_explanations,
+          sourceTitle: question.source_title,
+          sourceUrl: question.source_url
+        }];
+      }))
+    };
+  }
+
   const supabase = createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   // Guests can complete and receive a score; only signed-in users get a saved history entry.
@@ -58,7 +102,7 @@ export async function saveQuizAttempt(
 
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e)")
+    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true);
   if (questionError) throw new Error(questionError.message);
@@ -105,7 +149,9 @@ export async function saveQuizAttempt(
           correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
           selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
           explanation: question.explanation,
-          optionExplanations: question.option_explanations ?? {}
+          optionExplanations: question.option_explanations ?? {},
+          sourceTitle: question.source_title ?? null,
+          sourceUrl: question.source_url ?? null
         }
       ]))
     };
@@ -121,5 +167,17 @@ export async function saveQuizAttempt(
   }
 
   revalidatePath("/panel");
-  return savedResult;
+  const questionById = new Map(questions.map((question: any) => [question.id, question]));
+  const withSources = {
+    ...savedResult,
+    questionResults: Object.fromEntries(Object.entries(savedResult.questionResults ?? {}).map(([questionId, result]: [string, any]) => {
+      const question = questionById.get(questionId) as any;
+      return [questionId, {
+        ...result,
+        sourceTitle: question?.source_title ?? null,
+        sourceUrl: question?.source_url ?? null
+      }];
+    }))
+  };
+  return withSources;
 }
