@@ -13,6 +13,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 const inputClass = "w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500";
 
+function getSafeNextPath() {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
+    ? next
+    : "/panel";
+}
+
 function friendlyRegisterError(message: string) {
   const value = message.toLowerCase();
   if (value.includes("rate limit") || value.includes("too many requests")) {
@@ -62,7 +69,7 @@ export default function RegisterPage() {
         password,
         options: {
           data: { full_name: normalizedName },
-          emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=/panel"
+          emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=" + encodeURIComponent(getSafeNextPath())
         }
       });
 
@@ -72,7 +79,7 @@ export default function RegisterPage() {
       }
 
       if (data.session) {
-        router.push("/panel");
+        router.push(getSafeNextPath());
         router.refresh();
         return;
       }
@@ -200,7 +207,7 @@ export default function RegisterPage() {
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             Zaten hesabın var mı?{" "}
-            <Link className="font-bold text-violet-700 hover:underline dark:text-violet-300" href="/giris">Giriş yap</Link>
+            <Link className="font-bold text-violet-700 hover:underline dark:text-violet-300" href="/giris" onClick={(event) => { const next = getSafeNextPath(); if (next !== "/panel") { event.preventDefault(); router.push("/giris?next=" + encodeURIComponent(next)); } }}>Giriş yap</Link>
           </p>
         </CardContent>
       </Card>

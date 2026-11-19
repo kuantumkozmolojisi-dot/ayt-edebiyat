@@ -13,6 +13,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 
 const inputClass = "w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500";
 
+function getSafeNextPath() {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
+    ? next
+    : "/panel";
+}
+
 function friendlyLoginError(message: string) {
   const value = message.toLowerCase();
   if (value.includes("email not confirmed")) return "E-posta adresin henüz doğrulanmamış. Yeni doğrulama e-postası isteyebilirsin.";
@@ -52,7 +59,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/panel");
+      router.push(getSafeNextPath());
       router.refresh();
     } catch {
       setError("Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.");
@@ -209,7 +216,7 @@ export default function LoginPage() {
 
           <p className="text-center text-sm text-muted-foreground">
             Henüz hesabın yok mu?{" "}
-            <Link className="font-bold text-violet-700 hover:underline dark:text-violet-300" href="/kayit">Ücretsiz kayıt ol</Link>
+            <Link className="font-bold text-violet-700 hover:underline dark:text-violet-300" href="/kayit" onClick={(event) => { const next = getSafeNextPath(); if (next !== "/panel") { event.preventDefault(); router.push("/kayit?next=" + encodeURIComponent(next)); } }}>Ücretsiz kayıt ol</Link>
           </p>
         </CardContent>
       </Card>
