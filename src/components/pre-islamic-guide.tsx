@@ -178,10 +178,10 @@ export function PreIslamicGuide() {
     },
     {
       title: "Bozkurt Destanı · Ergenekon Destanı",
-      badge: "Göktürk",
+      badge: "Köktürk (Göktürk)",
       tone: "emerald",
       cells: [
-        <><strong>Bozkurt:</strong> Göktürklerin soyunun türeyişini ve kurt motifini anlatır; Çin kaynaklarında birden fazla varyantı vardır. <strong>Ergenekon:</strong> Düşmanlarından kaçan Türklerin sığındıkları vadide çoğalıp demir dağı eriterek dışarı çıkışını anlatır.</>,
+        <><strong>Bozkurt:</strong> Köktürk (Göktürk) soyunun türeyişini ve kurt motifini anlatan, Çin kaynaklarında farklı varyantları bulunan destan dairesidir. <strong>Ergenekon:</strong> Türklerin sığındıkları vadide çoğalıp demir dağı eriterek yeniden dışarı çıkışını anlatır.</>,
         "Bozkurt anlatılarında kurt, soyun devamını sağlayan ata/kurtarıcı motiftir. Ergenekon’da demir dağı eritme, demircilik ve yeniden doğuş motifleri öne çıkar."
       ]
     },
@@ -268,7 +268,7 @@ export function PreIslamicGuide() {
   const examRows: MatrixRow[] = [
     { title: "Sav – Koşuk – Sagu", badge: "Tür eşleştirmesi", tone: "amber", cells: ["Sav = özlü söz/atasözü; koşuk = doğa, aşk, av ve yiğitlik şiiri; sagu = ölüm ve yas şiiri."] },
     { title: "Sığır – Şölen – Yuğ", badge: "Tören eşleştirmesi", tone: "emerald", cells: ["Sığır = av töreni; şölen = ziyafet; yuğ = yas töreni. Koşuklar sığır ve şölenle, sagular yuğ ile ilişkilidir."] },
-    { title: "Saka – Hun – Göktürk – Uygur", badge: "Destan sırası", tone: "sky", cells: ["Saka = Alp Er Tunga, Şu; Hun = Oğuz Kağan, Attila; Göktürk = Bozkurt, Ergenekon; Uygur = Türeyiş, Göç. Altay–Yakut = Yaratılış."] },
+    { title: "Saka – Hun – Köktürk (Göktürk) – Uygur", badge: "Destan sırası", tone: "sky", cells: ["Saka = Alp Er Tunga, Şu; Hun = Oğuz Kağan, Attila; Köktürk (Göktürk) = Bozkurt, Ergenekon; Uygur = Türeyiş, Göç. Altay–Yakut = Yaratılış."] },
     { title: "Yolluğ Tigin", badge: "Kişi – görev", tone: "violet", cells: ["Kül Tigin ve Bilge Kağan yazıtlarını taşa kazıyan kişidir. Metinlerin Bilge Kağan’ın ağzından hazırlanmış olabileceği düşünülür; Tonyukuk Yazıtı ise Tonyukuk’un ağzındandır."] },
     { title: "Thomsen – Radloff", badge: "Çözülme / yayın", tone: "rose", cells: ["Thomsen, yazıtların Türkçe olduğunu 15 Aralık 1893’te açıkladı. Radloff’un ilk önemli yayını 1894’te çıktı. “Çözen” ile “yayımlayan” görevlerini ayır."] },
     { title: "Türeyiş – Göç", badge: "Uygur destanları", tone: "indigo", cells: ["Türeyiş = ağaç, gökten inen ışık ve beş çocuk anlatısı; Göç = Kutluğ Dağ’ın kaybı ve Turfan’a göç."] },
@@ -315,7 +315,7 @@ export function PreIslamicGuide() {
               <span className="text-xs font-bold text-sky-900">VIII. – X. yüzyıl</span>
             </div>
             <h3 className="mt-3 text-xl font-extrabold text-slate-950">Yazılı edebiyat</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-700">Köktürk Yazıtları ile belirginleşir; Uygur döneminde dinî ve öğretici çeviri eserler, hikâyeler ve fal kitabı gibi farklı türler görülür.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-700">Köktürk (Göktürk) Yazıtları (Orhun) ile belirginleşir; Uygur döneminde dinî ve öğretici çeviri eserler, hikâyeler ve fal kitabı gibi farklı türler görülür.</p>
           </article>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -330,7 +330,7 @@ export function PreIslamicGuide() {
       </section>
 
       <section id="sozlu-donem" className="scroll-mt-24 space-y-4">
-        <SectionHeading number="02" title="Sözlü kültür: törenler ve ürünler" description="Sorularda çoğu zaman ürünün tanımından önce hangi törende söylendiği veya hangi temayı işlediği sorulur." tone="amber"/>
+        <SectionHeading number="03" title="Sözlü kültür: törenler ve ürünler" description="Sorularda çoğu zaman ürünün tanımından önce hangi törende söylendiği veya hangi temayı işlediği sorulur." tone="amber"/>
         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
           <h3 className="font-bold text-slate-950">Tören → ürün bağlantısı</h3>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
@@ -365,7 +365,7 @@ export function PreIslamicGuide() {
       </section>
 
       <section id="turk-destanlari" className="scroll-mt-24 space-y-4">
-        <SectionHeading number="03" title="Türk destanları: kronolojik ve karşılaştırmalı" description="Dönem–destan eşleştirmesini ezberlerken her destanın ayırt edici motifini de öğren. Aynı destan dairesinin farklı varyantları olabileceğini unutma." tone="violet"/>
+        <SectionHeading number="04" title="Türk destanları: kronolojik ve karşılaştırmalı" description="Dönem–destan eşleştirmesini ezberlerken her destanın ayırt edici motifini de öğren. Aynı destan dairesinin farklı varyantları olabileceğini unutma." tone="violet"/>
         <MatrixTable headers={["Dönem / destan", "Konu ve ayırt edici ayrıntı", "Karıştırılmaması gereken nokta"]} rows={epicRows}/>
         <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 sm:p-5">
           <h3 className="font-extrabold text-indigo-950">Destanın oluşum aşamaları</h3>
@@ -395,9 +395,9 @@ export function PreIslamicGuide() {
       </section>
 
       <section id="orhun-yazitlari" className="scroll-mt-24 space-y-4">
-        <SectionHeading number="04" title="Köktürk (Orhun) Yazıtları" description="Türk edebiyatının ilk yazılı ürünleri başlığında öğretilen bu yazıtlar, yalnızca edebî değil; tarih, siyaset ve hitabet bakımından da temel kaynaklardır." tone="sky"/>
+        <SectionHeading number="05" title="Köktürk (Göktürk) Yazıtları" description="Türk edebiyatının ilk yazılı ürünleri başlığında öğretilen bu yazıtlar, yalnızca edebî değil; tarih, siyaset ve hitabet bakımından da temel kaynaklardır." tone="sky"/>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <FactCard icon={<ScrollText size={17}/>} label="Yazı" value="Köktürk / Göktürk harfleri" tone="sky"/>
+          <FactCard icon={<ScrollText size={17}/>} label="Yazı" value="Köktürk (Göktürk) harfleri" tone="sky"/>
           <FactCard icon={<Landmark size={17}/>} label="Tür" value="Taş yazıt; güçlü söylev ve hitabet" tone="amber"/>
           <FactCard icon={<ShieldCheck size={17}/>} label="İçerik" value="Devlet, bağımsızlık, savaş ve halka öğüt" tone="emerald"/>
           <FactCard icon={<BookOpen size={17}/>} label="Dil" value="Eski Türkçe; gelişmiş yazı dili" tone="violet"/>
@@ -423,7 +423,7 @@ export function PreIslamicGuide() {
           <article className="rounded-2xl border border-violet-200 bg-violet-50/70 p-5">
             <p className="text-xs font-extrabold uppercase tracking-wider text-violet-800">1893 · Çözülme</p>
             <h3 className="mt-2 text-lg font-extrabold text-slate-950">Vilhelm Thomsen</h3>
-            <p className="mt-2 text-sm leading-6 text-slate-700">Göktürk harfli yazıların Türkçe olduğunu çözerek 15 Aralık 1893’te bilim dünyasına duyurdu. Çözme başarısı Thomsen’e aittir.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-700">Köktürk (Göktürk) harfli yazıların Türkçe olduğunu çözerek 15 Aralık 1893’te bilim dünyasına duyurdu. Çözme başarısı Thomsen’e aittir.</p>
           </article>
           <article className="rounded-2xl border border-sky-200 bg-sky-50/70 p-5">
             <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">1894 · İlk yayınlar</p>
@@ -438,7 +438,7 @@ export function PreIslamicGuide() {
       </section>
 
       <section id="uygur-eserleri" className="scroll-mt-24 space-y-4">
-        <SectionHeading number="05" title="Uygur dönemi: yazılı eserler" description="Yerleşik yaşam, farklı dinî çevrelerle ilişkiler ve tercüme faaliyetleri Uygur edebiyatına yeni türler ve anlatım biçimleri kazandırmıştır." tone="emerald"/>
+        <SectionHeading number="06" title="Uygur dönemi: yazılı eserler" description="Yerleşik yaşam, farklı dinî çevrelerle ilişkiler ve tercüme faaliyetleri Uygur edebiyatına yeni türler ve anlatım biçimleri kazandırmıştır." tone="emerald"/>
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
           <h3 className="font-extrabold text-emerald-950">Dönemin genel görünümü</h3>
           <p className="mt-2 text-sm leading-6 text-emerald-950">Uygurlar arasında özellikle Budizm ve Maniheizm etkili olmuştur. Dinî metinlerin önemli bir bölümü başka dillerden Eski Uygur Türkçesine çevrilmiştir. Bu nedenle Uygur yazılı edebiyatında tercüme eserler, dinî-ahlaki hikâyeler ve öğreti metinleri dikkat çeker.</p>
@@ -468,7 +468,7 @@ export function PreIslamicGuide() {
       </section>
 
       <section id="ayt-hap-bilgiler" className="scroll-mt-24 space-y-4">
-        <SectionHeading number="06" title="AYT hap bilgiler ve çeldirici ayrıntılar" description="Paragraf sorularında bir kelime, tören, tarih veya görev adıyla dönemi tanımana yardımcı olacak hızlı tekrar tablosu." tone="rose"/>
+        <SectionHeading number="07" title="AYT hap bilgiler ve çeldirici ayrıntılar" description="Paragraf sorularında bir kelime, tören, tarih veya görev adıyla dönemi tanımana yardımcı olacak hızlı tekrar tablosu." tone="rose"/>
         <MatrixTable headers={["Başlık", "Hatırlanacak bilgi"]} rows={examRows}/>
       </section>
 
