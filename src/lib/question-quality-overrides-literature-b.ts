@@ -2,6 +2,7 @@ import type { QuestionQualityOverride } from "./question-quality-overrides";
 
 export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
   "c16d4442-5234-45e1-8561-fb095e7785cf": {
+    correctOption: "D",
     body: "Bir romanda kahramanın karar vermeden önce kendi kendine sorular sorduğu, korkularını ve isteklerini doğrudan dile getirdiği; zihninden geçenlerin okuyucuya aktarılmasına rağmen anlatıcının bunları dışarıdan açıklamadığı görülür. Bu teknik hangisidir?",
     options: ["Geriye dönüş", "Özetleme", "Montaj", "İç konuşma", "Diyalog"],
     explanation: "İç konuşmada karakterin zihninden geçenler, çoğu zaman birinci kişi ağzından ve doğrudan aktarılır. İç çözümlemede ise karakterin ruhsal durumu anlatıcı tarafından açıklanır; bilinç akışında düşünceler daha çağrışımlı ve düzensiz bir akışla verilebilir. Soruda karakterin kendi kendine konuşması belirleyicidir.",
@@ -16,6 +17,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "cbcd10da-ad93-43fd-9757-ce9d5cee4673": {
+    correctOption: "A",
     body: "Bir hikâyede anlatıcı, kahramanların ne düşündüğünü veya geçmişte neler yaşadığını açıklamaz; yalnızca konuşmalarını, hareketlerini ve dışarıdan gözlenebilen davranışlarını aktarır. Bu sınırlı bilgi hangi bakış açısının özelliğidir?",
     options: ["Gözlemci bakış açısı", "Hâkim bakış açısı", "Kahraman bakış açısı", "İlahi bakış açısı", "Öznel anlatıcı"],
     explanation: "Gözlemci bakış açısında anlatıcı, bir kamera gibi dışarıdan görülebilen ve işitilebilen unsurlarla yetinir. Kahramanların iç dünyası doğrudan açıklanmaz; okuyucu onların duygularını davranışlarından çıkarmak durumunda kalır. Hâkim/ilahi bakış açısında ise anlatıcının bilgi alanı çok daha geniştir.",
@@ -30,6 +32,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "d2f2cb03-a073-4ce6-baba-efb81c49cb9c": {
+    correctOption: "C",
     body: "Bir romanın olayları, başkahramanın ağzından aktarılır. Okuyucu yalnızca bu kişinin gördüklerini, bildiklerini, anımsadıklarını ve yorumlarını öğrenebilir; diğer kişilerin iç dünyasına doğrudan erişemez. Bu anlatım hangi bakış açısına dayanır?",
     options: ["İlahi bakış açısı", "Çoğul anlatıcı", "Kahraman bakış açısı", "Hâkim bakış açısı", "Gözlemci bakış açısı"],
     explanation: "Kahraman bakış açısında anlatıcı, olayların içinde yer alan kişilerden biridir ve yaşadıklarını kendi ağzından aktarır. Bu nedenle bilgi alanı sınırlıdır; diğer kişilerin duygu ve düşüncelerini ancak kendi gözlemleri ölçüsünde yorumlayabilir. Hâkim anlatıcıdan ayrıldığı temel nokta, her şeyi bilmemesidir.",
@@ -44,6 +47,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "308f2e9c-a935-41b3-95fd-4821abb1c970": {
+    correctOption: "C",
     body: "Bir anlatı metninde olayların hangi dönemde gerçekleştiği, kişilerin nerede bulunduğu ve olay çevresinin hangi koşulları taşıdığı birlikte incelenir. Bu unsurlar anlatının hangi yapı ögesini oluşturur?",
     options: ["Kişi kadrosu", "Anlatıcı", "Zaman ve mekân", "Çatışma", "Bakış açısı"],
     explanation: "Zaman ve mekân, olayların gerçekleştiği zaman dilimini ve fiziksel/sosyal çevreyi belirler. Anlatıdaki olayların hangi tarihsel koşullarda ve hangi ortamda yaşandığı, kişilerin davranışlarını ve çatışmaların gelişimini etkileyebilir. Kişi kadrosu ve bakış açısı ise anlatının farklı yapı unsurlarıdır.",
@@ -58,6 +62,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "b835f2df-bbca-4231-a3fe-1e1488fd13bb": {
+    correctOption: "A",
     body: "Bir romanda karakterin zihninden geçenler; geçmiş anılar, çağrışımlar, yarım kalmış cümleler ve birbirini izleyen düşünceler arasında hızlı geçişlerle aktarılır. Anlatım, düzenli bir dış konuşmadan çok zihnin doğal akışını taklit eder. Bu teknik hangisidir?",
     options: ["Bilinç akışı", "Özetleme", "Diyalog", "Betimleme", "Geriye dönüş"],
     explanation: "Bilinç akışı, karakterin zihninden geçen düşünce ve çağrışımların, mantıksal bir sıraya zorlanmadan aktarılmasıdır. İç konuşmada düşünceler daha düzenli ve dilbilgisel bir yapı içinde verilebilir; bilinç akışında ise zihin sıçramaları, çağrışımlar ve kopukluklar daha belirgindir. Sorudaki dağınık zihinsel akış vurgusu bu tekniği gösterir.",
@@ -72,6 +77,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "cc8e1066-b86c-44e2-b184-d6ed58d9e3c9": {
+    correctOption: "B",
     body: "Bir romanda olaylar kronolojik sırayla aktarılmak zorunda değildir; ancak yazar, neden-sonuç ilişkileri kurarak temel olayları belirli bir düzene yerleştirir. Bu düzen, olayların rastgele sıralanmasından farklı olarak anlatının hangi yapı unsurunu oluşturur?",
     options: ["Tema", "Olay örgüsü", "Üslup", "İzlek", "Motif"],
     explanation: "Olay örgüsü, anlatıdaki olayların neden-sonuç ve anlam ilişkisi içinde düzenlenmesidir. Gerçek hayatta yaşanabilecek olaylar kronolojik olarak sıralanabilir; kurmaca metinde ise yazar bu olayları seçer, dönüştürür ve belirli bir kurgu içinde sunar. Tema ve izlek içerik boyutuyla, üslup anlatım biçimiyle, motif ise tekrarlanan anlamlı unsurla ilgilidir.",
@@ -86,6 +92,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "7a1f45f6-05c3-42b8-a9f8-fcd69296be55": {
+    correctOption: "A",
     body: "Piyâle adlı şiir kitabının ön sözünde şiirin anlamı doğrudan açıklamaktan çok musiki ve telkin yoluyla sezdirilmesi gerektiğini savunan; "Şiir Hakkında Bazı Mülâhazalar" başlıklı poetik yazısıyla bilinen şair kimdir?",
     options: ["Ahmed Hâşim", "Yahya Kemal Beyatlı", "Tevfik Fikret", "Cenap Şahabettin", "Mehmet Âkif Ersoy"],
     explanation: "Ahmed Hâşim, Piyâle'nin ön sözünde yer alan "Şiir Hakkında Bazı Mülâhazalar" yazısında şiirin açık bir düşünceyi düz biçimde iletmek zorunda olmadığını, musiki ve telkin yönünün önemli olduğunu savunur. Bu görüş, sembolist şiir anlayışıyla da ilişkilidir. Piyâle ve Göl Saatleri, şairin temel şiir kitaplarıdır.",
@@ -100,6 +107,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://islamansiklopedisi.org.tr/ahmed-hasim"
   },
   "707f8ab9-2ab7-473f-a811-7ae3320e42dd": {
+    correctOption: "B",
     body: "Karahanlı Türkçesiyle yazılmış, dinî-ahlaki öğütleri içeren ve insanın iyi bir hayat sürmesi için bilgi, erdem ve davranış ilkelerini ele alan Atebetü'l-Hakayık adlı eserin yazarı kimdir?",
     options: ["Yusuf Has Hacib", "Edip Ahmet Yüknekî", "Kaşgarlı Mahmud", "Ahmet Yesevi", "Ali Şîr Nevâî"],
     explanation: "Atebetü'l-Hakayık, Edip Ahmet Yüknekî'nin dinî ve ahlaki öğütler içeren öğretici eseridir. Kutadgu Bilig de aynı geçiş dönemi içinde yer alır ancak Yusuf Has Hacib tarafından yazılmıştır; Divânü Lügati't-Türk ise Kaşgarlı Mahmud'un sözlüğüdür. Eser-yazar eşleştirmesinde bu üç Karahanlı dönemi ürünü birbirinden ayrılmalıdır.",
@@ -114,6 +122,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "90f523da-acbd-4099-b283-a41620f67345": {
+    correctOption: "A",
     body: "Koşma, semai, varsağı, destan ve türkü gibi dörtlük veya bent yapılarıyla halk şiiri geleneğinde yer alan biçimlerin yanında, beyitlerle kurulan ve Divan edebiyatına ait olan nazım şekli hangisidir?",
     options: ["Kaside", "Koşma", "Semai", "Türkü", "Mâni"],
     explanation: "Kaside, beyitlerle kurulan ve Divan şiirinde çoğunlukla övgü amacıyla yazılan nazım şeklidir. Koşma, semai, türkü ve mâni ise halk şiiri geleneğinde yer alır. Nazım biçimlerini ayırırken yalnızca konuya değil, nazım birimi ve edebî geleneğe de bakmak gerekir.",
@@ -128,6 +137,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "9ef1bb2a-54d1-4b6a-8122-d79473a68336": {
+    correctOption: "E",
     body: "Âşık tarzı halk şiirinde çoğunlukla sekizli hece ölçüsüyle söylenen; kendine özgü ezgisi, yiğitçe söyleyişi ve "bre", "hey" gibi ünlemleriyle tanınan nazım biçimi hangisidir?",
     options: ["Gazel", "Kaside", "Rubai", "Koşma", "Varsağı"],
     explanation: "Varsağı, âşık tarzı halk şiirinin nazım biçimlerindendir. Çoğunlukla sekizli hece ölçüsüyle söylenir ve yiğitçe, mertçe bir söyleyiş taşır; "bre", "hey", "behey" gibi ünlemlerle tanınabilir. Semai de sekizli ölçüyle söylenebildiği için yalnız ölçü değil, ezgi ve söyleyiş özelliği de ayırt edicidir.",
@@ -142,6 +152,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "25162706-c7ea-4a84-b607-f556ec358224": {
+    correctOption: "C",
     body: "Âşık edebiyatında bir kişinin ölümünün ardından duyulan acıyı, özlemi ve kaybın doğurduğu toplumsal/bireysel sarsıntıyı dile getiren koşma türü hangisidir?",
     options: ["Güzelleme", "Koçaklama", "Ağıt", "Taşlama", "Varsağı"],
     explanation: "Ağıt, ölüm ve kayıp karşısında duyulan acıyı dile getiren şiir türüdür. Güzelleme güzeli veya doğayı över; koçaklama yiğitlik ve kahramanlığı işler; taşlama kişi veya toplumdaki aksaklıkları eleştirir. Bu nedenle türü belirleyen temel ipucu, ölümün ardından söylenen yas ve özlem duygusudur.",
@@ -156,6 +167,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "104b53ed-3f9b-42e3-8c6f-b48ccaa89f2c": {
+    correctOption: "B",
     body: "Reşat Nuri Güntekin'in Çalıkuşu romanında Feride, yaşadığı hayal kırıklığının ardından Anadolu'ya giderek farklı okullarda görev yapar ve gittiği yerlerde toplumsal koşullarla yüzleşir. Feride'nin romandaki mesleği hangisidir?",
     options: ["Doktor", "Öğretmen", "Gazeteci", "Hemşire", "Avukat"],
     explanation: "Feride, Çalıkuşu romanında Anadolu'nun farklı yerlerinde görev yapan bir öğretmendir. Mesleği, romanın taşra hayatını, eğitim koşullarını ve kadınların toplumsal konumunu ele almasını sağlayan temel unsurlardan biridir. Eserin yazarı Reşat Nuri Güntekin'dir.",
@@ -170,6 +182,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://islamansiklopedisi.org.tr/guntekin-resat-nuri"
   },
   "ca180727-f6e9-49fc-beee-16a5b74d0798": {
+    correctOption: "A",
     body: "Anadolu'da öğretmenlik ve müfettişlik görevleri sırasında yaptığı gözlemleri, kasaba ve köy yaşamına ilişkin notlar hâlinde bir araya getiren Anadolu Notları adlı gezi-gözlem eserinin yazarı kimdir?",
     options: ["Reşat Nuri Güntekin", "Yakup Kadri Karaosmanoğlu", "Refik Halit Karay", "Halide Edip Adıvar", "Memduh Şevket Esendal"],
     explanation: "Anadolu Notları, Reşat Nuri Güntekin'in Anadolu gezileri ve görevleri sırasında edindiği gözlemleri aktardığı gezi-gözlem türündeki eseridir. Yazar, taşra hayatını yalnızca romantik bir görünümle değil; eğitim, ulaşım, bürokrasi ve gündelik yaşamın aksaklıklarıyla birlikte anlatır. Bu yönüyle roman ve hikâyelerindeki Anadolu duyarlılığıyla da ilişkilidir.",
@@ -184,6 +197,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://islamansiklopedisi.org.tr/guntekin-resat-nuri"
   },
   "609dab7d-5238-426b-8a41-489866e1daa3": {
+    correctOption: "B",
     body: "Bihter ve Behlül arasındaki yasak ilişkiyi, Adnan Bey'in yalı çevresinde gelişen aile çatışmasını ve bireysel tutkuların yıkıcı sonuçlarını konu alan Aşk-ı Memnu romanının yazarı kimdir?",
     options: ["Mehmet Rauf", "Halit Ziya Uşaklıgil", "Hüseyin Cahit Yalçın", "Tevfik Fikret", "Cenap Şahabettin"],
     explanation: "Aşk-ı Memnu, Servetifünun romanının önemli örneklerinden biri olup Halit Ziya Uşaklıgil tarafından yazılmıştır. Eserde bireysel tutkular, aile ilişkileri, psikolojik çözümlemeler ve toplumsal çevre birlikte işlenir. Mehmet Rauf'un Eylül romanı da aynı dönemin psikolojik roman örneğidir; iki yazarın eserleri karıştırılmamalıdır.",
@@ -198,6 +212,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://islamansiklopedisi.org.tr/usakligil-halit-ziya"
   },
   "144ca547-7be5-43ae-b11b-6bab762fa00e": {
+    correctOption: "A",
     body: "Bir şair, kullandığı sözcüğün gerçek anlamını da düşündürür; ancak sözün bağlam içinde asıl hedefi mecaz anlamıdır. Gerçek anlamın bütünüyle ortadan kalkmadığı bu söz sanatı hangisidir?",
     options: ["Kinaye", "Tevriye", "Telmih", "Tezat", "Mübalağa"],
     explanation: "Kinayede bir söz hem gerçek hem mecaz anlama gelebilecek biçimde kullanılır; ancak bağlamda kastedilen mecaz anlamdır. Tevriyede ise bir sözcüğün yakın ve uzak iki anlamı düşündürülür, uzak anlam amaçlanır. Bu nedenle kinaye ile tevriye ayrımında yalnızca iki anlamın bulunmasına değil, sözün bağlamdaki kullanımına bakılır.",
@@ -212,6 +227,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "25a2ff5f-2007-4fd3-aaa2-27f26ef90e7b": {
+    correctOption: "A",
     body: "Bir şiirde rüzgârın "kapıyı çalması", gecenin "fısıldaması" gibi insan dışındaki varlıklara konuşma veya söz söyleme özelliği verilirse hangi söz sanatı kullanılmış olur?",
     options: ["İntak", "Teşhis", "Tenasüp", "Hüsnütalil", "İrsalimesel"],
     explanation: "İntak, insan dışındaki varlıkların konuşturulmasıdır. Teşhis ise insan dışındaki varlıklara insana özgü özellikler verilmesidir; bir varlığın yalnızca ağlaması veya gülmesi teşhis olabilir, konuşması durumunda intak söz konusudur. Bu nedenle intak çoğu zaman teşhisle birlikte görülür ancak ikisi aynı terim değildir.",
@@ -226,6 +242,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "315f5d12-9d34-4417-96f0-eaa849a149e6": {
+    correctOption: "C",
     body: "Bir şair, bir sözcüğü iki farklı anlamı hatırlatacak biçimde kullanır; okuyucunun aklına önce yakın anlam gelirken bağlamın asıl işaret ettiği anlam daha uzaktadır. Bu söz sanatı hangisidir?",
     options: ["Teşbih", "İntak", "Tevriye", "Kinaye", "Tariz"],
     explanation: "Tevriye, bir sözcüğün yakın ve uzak iki anlamını birlikte düşündürüp uzak anlamını kastetme sanatıdır. Kinayede gerçek ve mecaz anlam birlikte mümkün olur ancak asıl amaç mecaz anlamdır; tarizde ise söylenenin tersini kastederek ince bir alay veya eleştiri yapılır. Soruda belirleyici olan yakın anlamın akla gelip uzak anlamın hedeflenmesidir.",
@@ -240,6 +257,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "4a02726b-3f90-4d99-b2b2-605134580753": {
+    correctOption: "D",
     body: "Bir şair, düşüncesini güçlendirmek için herkesçe bilinen bir atasözünü veya özdeyişi şiirin akışı içinde kullanır. Bu yolla anlatımını ortak kültür belleğine dayandıran söz sanatı hangisidir?",
     options: ["İstiare", "Teşhis", "Tariz", "İrsalimesel", "Hüsnütalil"],
     explanation: "İrsalimesel, bir düşünceyi desteklemek veya anlatımı etkili kılmak amacıyla atasözü ya da özdeyişten yararlanma sanatıdır. Bu kullanımda söz, yalnızca bir alıntı olarak değil, genel kabul görmüş bir yargıyı şiirin düşüncesine dayanak yapmak için kullanılır. Telmih ise belirli bir olay veya kişiyi hatırlatır; irsalimesel ile karıştırılmamalıdır.",
@@ -254,6 +272,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "615ebec1-568b-49ac-b2af-299a4e35b891": {
+    correctOption: "B",
     body: "Şair, güneşin batışını bilimsel ve doğal nedenleriyle açıklamak yerine, sevgilinin ayrılığına üzüldüğü için ufukta kızardığını söyler. Gerçek bir olaya estetik ve hayalî bir neden yakıştırılması hangi sanatın özelliğidir?",
     options: ["Tezat", "Hüsnütalil", "Tenasüp", "Tevriye", "İntak"],
     explanation: "Hüsnütalil, gerçek nedeni bilinen bir olayın, güzel ve hayalî bir nedene bağlanmasıdır. Güneşin batışı doğal bir olaydır; şiirde bunun sevgilinin ayrılığına bağlanması estetik bir gerekçe üretir. Tevriye sözcüğün iki anlamı, teşhis ise insan dışındaki varlıklara insan özelliği verilmesiyle ilgilidir.",
@@ -268,6 +287,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "67b321b1-2460-40ce-aea0-accb474c26e8": {
+    correctOption: "B",
     body: "Bir şiirde "Kerem", "Aslı", "Ferhat" veya "Mecnun" gibi kültür içinde bilinen kişi ve anlatılara, ayrıntılı açıklama yapılmadan gönderme yapılır. Okuyucunun ortak kültür bilgisini harekete geçiren bu sanat hangisidir?",
     options: ["Diyalog", "Telmih", "Montaj", "Geriye dönüş", "İç çözümleme"],
     explanation: "Telmih, herkesçe bilindiği varsayılan tarihî, dinî, mitolojik veya edebî bir olaya ya da kişiye kısa biçimde gönderme yapmaktır. Şair, uzun bir hikâyeyi yeniden anlatmadan ortak bellekteki çağrışımları kullanır. Kerem-Aslı veya Ferhat-Şirin gibi anlatılara gönderme yapılması bu sanatın tipik örneklerindendir.",
@@ -282,6 +302,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "74fb2638-71e1-4436-ae8b-1448eefa94a3": {
+    correctOption: "E",
     body: "Bir şair, "Aslan gibi yiğit" ifadesinde bir varlığın başka bir varlığa benzer yönünü açıkça ilişkilendirerek anlatır. Benzetme unsurlarının kullanıldığı bu söz sanatının adı hangisidir?",
     options: ["Tezat", "Telmih", "İntak", "Mübalağa", "Teşbih"],
     explanation: "Teşbih, aralarında ortak bir özellik bulunan iki varlıktan birinin diğerine benzetilmesidir. Tam teşbihte benzeyen, kendisine benzetilen, benzetme yönü ve benzetme edatı bulunabilir; bazı kullanımlarda bu unsurların bir kısmı düşürülebilir. Sorudaki "gibi" edatı, benzetme ilişkisini açıkça kurar.",
@@ -296,6 +317,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "9cb9c585-680e-4c2b-b1a4-8cf2deca5704": {
+    correctOption: "C",
     body: "Bir şiirde "yalnızlık kapıyı çaldı", "dağlar sustu" veya "şehir uyandı" gibi insan dışındaki varlıklara insana özgü davranış ve nitelikler yüklenir. Bu sanatın temel adı hangisidir?",
     options: ["Kinaye", "Tariz", "Teşhis", "İntak", "Tevriye"],
     explanation: "Teşhis, insan dışındaki varlıkların kişileştirilmesi, yani onlara insana özgü niteliklerin verilmesidir. Bir varlığın konuşturulması hâlinde intak da söz konusu olur; ancak her teşhiste konuşma bulunması gerekmez. Bu ayrım, teşhis ile intak sorularında temel ölçüttür.",
@@ -310,6 +332,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "9f9b3c87-9163-4d15-bf25-383fc8905b4c": {
+    correctOption: "B",
     body: "Bir şiirde "gülerken ağlamak", "karanlıkta parlayan umut" veya "sessiz çığlık" gibi anlamca karşıt kavramlar aynı anlatım içinde yan yana getirilir. Bu karşıtlık hangi söz sanatıyla kurulur?",
     options: ["İrsalimesel", "Tezat", "İstiare", "İntak", "Hüsnütalil"],
     explanation: "Tezat, anlamca birbirine karşıt kavramların aynı anlatım içinde birlikte kullanılmasıdır. Karşıtlık yalnızca iki zıt sözcüğün yan yana gelmesiyle sınırlı değildir; zıt durumların aynı kişide veya aynı olayda buluşturulması da etkiyi güçlendirebilir. Sorudaki örneklerde gülme-ağlama, karanlık-ışık ve sessizlik-çığlık karşıtlıkları vardır.",
@@ -324,6 +347,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "f2eec318-d7a8-40c6-b074-00789e1eddf3": {
+    correctOption: "E",
     body: "Bir şair, yaşadığı olayın etkisini artırmak için Hz. Yusuf'un kuyuya atılması, Kerem ile Aslı'nın aşkı veya Ferhat'ın dağı delmesi gibi bilinen anlatılardan birini hatırlatır. Bu edebî gönderme hangi sanatın örneğidir?",
     options: ["Teşhis", "Mübalağa", "Tevriye", "Tenasüp", "Telmih"],
     explanation: "Telmih, kültür içinde bilinen bir olay, kişi veya anlatıyı birkaç sözcükle hatırlatarak metne ek anlam katmaktır. Şair, Hz. Yusuf kıssasını veya Ferhat ile Şirin anlatısını baştan sona anlatmaz; okuyucunun bu anlatılara ilişkin bilgisinden yararlanır. Bu nedenle telmihte ortak kültürel belleğin etkinleşmesi önemlidir.",
@@ -338,6 +362,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "f4a9c152-4274-4a42-9204-c8f94e14a3f8": {
+    correctOption: "D",
     body: "Bir şair, "Gözyaşlarım deniz oldu" veya "Seni beklerken asırlar geçti" gibi ifadelerle duygu ve durumların ölçüsünü gerçek hayatta mümkün olmayacak derecede büyütür. Bu anlatım hangi söz sanatına dayanır?",
     options: ["Telmih", "Teşbih", "Tenasüp", "Mübalağa", "Tevriye"],
     explanation: "Mübalağa, bir durumu, duyguyu veya niteliği olduğundan çok büyük ya da küçük gösterme sanatıdır. "Asırlar geçti" ifadesi bekleme süresinin gerçek ölçüsünü değil, kişinin yaşadığı yoğunluğu anlatmak için abartılır. Teşbih benzetme, telmih gönderme, tevriye ise çok anlamlı sözcük kullanımıyla ilgilidir.",
@@ -352,6 +377,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "08bb7c63-2ea4-4ed4-8d3b-54d4ecd4ccb1": {
+    correctOption: "B",
     body: "Bir şiirde aynı ünlü seslerin belirli aralıklarla yinelenmesi, dizelerin ses bakımından birbirine bağlanmasını ve akıcılığın artmasını sağlar. Bu ahenk unsuru hangi terimle karşılanır?",
     options: ["Aliterasyon", "Asonans", "Redif", "Kafiye", "Ölçü"],
     explanation: "Asonans, şiirde ünlü seslerin tekrarlanmasıyla oluşan ahenk unsurudur. Aliterasyon ise ünsüz seslerin tekrarına dayanır. Redif ve kafiye dize sonlarındaki tekrar ve ses benzerlikleriyle, ölçü ise hece veya aruz düzeniyle ilgilidir; bu kavramlar birbirine karıştırılmamalıdır.",
@@ -366,6 +392,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "678aa5d0-5c03-4674-a082-64acabe39f3d": {
+    correctOption: "B",
     body: "Bir şair, "gemi" veya "yelken" sözcüğünü, metindeki bağlama göre "hayat yolculuğu" düşüncesini karşılayacak biçimde kullanır; benzetmenin iki temel unsurundan yalnızca biri açıkça söylenir. Bu kullanım hangi sanatın örneğidir?",
     options: ["Mecazımürsel", "İstiare", "Tezat", "Tariz", "Telmih"],
     explanation: "İstiare, benzetmenin temel unsurlarından biri söylenerek yapılan eğretilemedir. "Hayat bir denizdir" ifadesinde benzetme açıkça kurulabilirken, yalnızca "gemi" sözcüğüyle hayat yolculuğunun anlatılması benzetmenin unsurlarından birini öne çıkarır. Mecazımürselde ise benzetme amacı bulunmaksızın bir kavramın ilişkili olduğu başka kavramın yerine kullanılması söz konusudur.",
@@ -380,6 +407,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "8f5d2bd6-87c8-4f8a-93f8-a5654956869f": {
+    correctOption: "A",
     body: "Bir şiirde "bahar, çiçek, bülbül, gül" veya "deniz, gemi, dalga, kıyı" gibi aynı anlam alanına giren sözcüklerin birlikte kullanılması, anlatımda hangi söz sanatını oluşturur?",
     options: ["Tenasüp", "Tevriye", "İntak", "Tariz", "Kinaye"],
     explanation: "Tenasüp, anlam bakımından birbiriyle ilişkili sözcüklerin aynı anlatım içinde kullanılmasıdır. Bu sözcüklerin her biri tek başına mecazlı olmak zorunda değildir; aralarındaki anlam bağı şiirsel bütünlük ve çağrışım oluşturur. Bahar, çiçek, bülbül ve gül aynı anlam çevresinde yer aldığı için tenasüp örneğidir.",
@@ -394,6 +422,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
   },
   "05d97c34-ac68-4b23-a91b-90c942e1879a": {
+    correctOption: "A",
     body: "Büyük İskender'in Hindistan seferi sırasında Pencap hükümdarı Eşber'in direnişini konu alan; aruz ölçüsüyle ve mesnevi tarzı kafiyeyle yazılmış tarihî manzum trajedi hangi Tanzimat sanatçısına aittir?",
     options: ["Abdülhak Hâmid Tarhan", "Şinasi", "Namık Kemal", "Ahmet Mithat Efendi", "Recaizade Mahmut Ekrem"],
     explanation: "Eşber, Abdülhak Hâmid Tarhan'ın tarihî konulu manzum trajedisidir. Konusu Büyük İskender'in Hint seferi sırasında geçer; eser aruzla yazılmış ve mesnevi tarzında kafiyelenmiştir. Bu özellikler, eserin yalnızca yazarını değil, tiyatro ve nazım tekniği bakımından yerini de belirlemeye yardımcı olur.",
@@ -408,6 +437,7 @@ export const literatureBOverrides: Record<string, QuestionQualityOverride> = {
     sourceUrl: "https://islamansiklopedisi.org.tr/esber"
   },
   "092d44f8-2f73-473e-a9d0-299b7e440e41": {
+    correctOption: "B",
     body: "Ahmet Mithat'ın Felatun Bey ile Rakım Efendi romanında iki erkek karakterin yaşam biçimleri, çalışma alışkanlıkları ve Batı kültürüyle kurdukları ilişki karşılaştırılır. Felatun Bey'in özentili tavrı ile Rakım Efendi'nin üretkenliği üzerinden eleştirilen temel mesele hangisidir?",
     options: ["Köylü-şehirli çatışması", "Yanlış ve sağlıklı Batılılaşma", "Eski-yeni şiir tartışması", "Zengin-yoksul köylü ilişkisi", "Asker-sivil ayrımı"],
     explanation: "Roman, Batılılaşmayı yüzeysel görünüş ve tüketim alışkanlıklarına indirgeyen Felatun Bey ile çalışarak kendini geliştiren, Batı kültürünü daha bilinçli biçimde benimseyen Rakım Efendi'yi karşılaştırır. Eleştirinin hedefi Batı kültürünün kendisi değil, onu taklit ve gösteriş düzeyinde anlamaktır. Bu yüzden eser yanlış Batılılaşma temasının temel örneklerinden biri sayılır.",
