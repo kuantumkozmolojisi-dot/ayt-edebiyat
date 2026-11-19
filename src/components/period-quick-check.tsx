@@ -62,17 +62,17 @@ const fallback: Record<string, QuizQuestion[]> = {
     },
     {
       id:"hl-2",
-      body:"Âşık tarzı halk şiirinde sekizli hece ölçüsüyle söylenebilmesi bakımından semaiyle ortaklık taşıyan; ancak yiğitçe söyleyişi ve "bre", "hey", "behey" gibi ünlemleriyle ayırt edilen nazım biçimi hangisidir?",
+      body:"Âşık tarzı halk şiirinde semaiyle aynı hece kalıbını kullanabilen; ancak yiğitçe söyleyişi ve bre, hey, behey gibi ünlemleriyle ayırt edilen nazım biçimi hangisidir?",
       options:["Semai","Koşma","Destan","Türkü","Varsağı"],
-      answer:0,
-      explanation:"Soruda iki biçimin ortak yönü olan 8'li hece ölçüsü verilmiş, ardından varsağıyı ayıran yiğitçe söyleyiş ve ünlemler belirtilmiştir. Bu nedenle doğru cevap semai değil, varsağıdır. Ancak seçenek sırasındaki mevcut cevap indeksi 0'dır: seçeneklerde A=Semai, E=Varsağı olduğu için answer değeri 4 olmalıdır.",
+      answer:4,
+      explanation:"Varsağı, çoğunlukla 8'li hece ölçüsüyle söylenmesi bakımından semaiyle ortaklık taşır. Onu ayıran başlıca özellik, yiğitçe ve mertçe söyleyişidir; bre, hey ve behey gibi ünlemler bu söyleyişi belirginleştirebilir. Semai de 8'li ölçüyle söylenir ancak bu yiğitçe ton ve ünlem kullanımı varsağının ayırt edici yönüdür.",
       difficulty:"hard",
       source:"MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
       sourceUrl:"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
     },
     {
       id:"hl-3",
-      body:"Şiirlerinde ilahî aşkı, insan sevgisini ve tasavvufi düşünceyi yalın bir Türkçeyle dile getiren; "Yaratılanı severim Yaradan'dan ötürü" anlayışıyla tanınan mutasavvıf şair kimdir?",
+      body:"Şiirlerinde ilahî aşkı, insan sevgisini ve tasavvufi düşünceyi yalın bir Türkçeyle dile getiren; ‘Yaratılanı severim Yaradan'dan ötürü’ anlayışıyla tanınan mutasavvıf şair kimdir?",
       options:["Hacı Bayram-ı Veli","Yunus Emre","Mevlânâ","Kaygusuz Abdal","Pir Sultan Abdal"],
       answer:1,
       explanation:"Yunus Emre, tasavvufi düşünceyi halkın anlayabileceği yalın ve etkili Türkçeyle dile getiren önemli bir mutasavvıf şairdir. Şiirlerinde Allah sevgisi, insan sevgisi, hoşgörü ve dünyanın geçiciliği öne çıkar. Mevlânâ da tasavvuf düşüncesinin büyük isimlerindendir ancak Farsça eserleri ve mesnevi geleneğiyle; Pir Sultan Abdal ise Alevi-Bektaşi şiir geleneğiyle ayrıca değerlendirilir.",
