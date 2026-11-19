@@ -17,11 +17,12 @@ function emptyCounts(): QuestionCount { return { all: 0, easy: 0, medium: 0, har
 
 export default async function DuelLobbyPage() {
   const [current, supabase] = await Promise.all([getCurrentUser(), Promise.resolve(createSupabaseServerClient())]);
-  const [{ data: periodRows }, { data: topicRows }, { data: questionRows }] = await Promise.all([
+  const [{ data: periodRows }, { data: topicRows }, { data: questionRows }, { data: historyRows }] = await Promise.all([
     supabase.from("periods").select("id, name, sort_order").eq("published", true).order("sort_order"),
     supabase.from("topics").select("id, title, period_id, sort_order").eq("published", true).order("sort_order"),
     supabase.from("questions").select("period_id, topic_id, difficulty")
-      .eq("published", true).eq("needs_review", false).eq("source_verified", true)
+      .eq("published", true).eq("needs_review", false).eq("source_verified", true),
+    current ? supabase.rpc("get_my_duel_history", { p_limit: 10 }) : Promise.resolve({ data: [] })
   ]);
 
   const periodCounts = new Map<string, QuestionCount>();
@@ -52,6 +53,6 @@ export default async function DuelLobbyPage() {
     .filter((topic) => topic.counts.all >= 5);
 
   return <div className="mx-auto max-w-6xl space-y-8 pb-10">
-    <DuelLobby isAuthenticated={Boolean(current)} totalCounts={totalCounts} periods={periods} topics={topics}/>
+    <DuelLobby isAuthenticated={Boolean(current)} totalCounts={totalCounts} periods={periods} topics={topics} history={(historyRows ?? []) as any[]}/>
   </div>;
 }
