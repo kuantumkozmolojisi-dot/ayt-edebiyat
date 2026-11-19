@@ -133,7 +133,7 @@ export const literatureAOverrides: Record<string, QuestionQualityOverride> = {
       D: "Nedîm, Lale Devri ve mahallîleşme çizgisiyle tanınır; Hayriyye'nin yazarı değildir.",
       E: "Fuzûlî, Leylâ vü Mecnûn ve Su Kasidesi gibi eserleriyle bilinir; Hayriyye'yi yazmamıştır."
     },
-    sourceTitle: "TDV İslâm Ansiklopedisi – Nâbî ile İlişkili Maddeler",
+    sourceTitle: "TDV İslâm Ansiklopedisi – Hayriyye",
     sourceUrl: "https://islamansiklopedisi.org.tr/surname"
   },
   "a43ab655-d073-4515-bf8e-980826183cd2": {
