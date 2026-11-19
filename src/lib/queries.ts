@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import { PREISLAMIC_PREVIEW_QUIZ } from "@/lib/preislamic-preview-quiz";
 
 // Published study content is public and changes infrequently. Cache it on the
 // server so every visitor does not repeat the same Supabase round trips.
@@ -286,11 +287,48 @@ async function query_getQuizzes() {
     .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
     .order("display_order", { ascending: false })
-    .order("created_at", { ascending: false });
-  return data ?? [];
+    .order("created_at", { ascending: true })
+    .order("slug", { ascending: true });
+  const quizzes = data ?? [];
+  if (process.env.CONTEXT === "deploy-preview") {
+    const previewListItem = {
+      id: PREISLAMIC_PREVIEW_QUIZ.id,
+      title: PREISLAMIC_PREVIEW_QUIZ.title,
+      slug: PREISLAMIC_PREVIEW_QUIZ.slug,
+      description: PREISLAMIC_PREVIEW_QUIZ.description,
+      duration_minutes: PREISLAMIC_PREVIEW_QUIZ.duration_minutes,
+      kind: PREISLAMIC_PREVIEW_QUIZ.kind,
+      topics: [{ title: "İslamiyet Öncesi Türk Edebiyatı", slug: "islamiyet-oncesi-turk-edebiyati" }],
+      quiz_questions: [{ count: PREISLAMIC_PREVIEW_QUIZ.questions.length }]
+    };
+    return [previewListItem, ...quizzes.filter((quiz) => quiz.slug !== PREISLAMIC_PREVIEW_QUIZ.slug)];
+  }
+  return quizzes;
 }
 
 async function query_getQuiz(slug: string) {
+  if (process.env.CONTEXT === "deploy-preview" && slug === PREISLAMIC_PREVIEW_QUIZ.slug) {
+    return {
+      id: PREISLAMIC_PREVIEW_QUIZ.id,
+      title: PREISLAMIC_PREVIEW_QUIZ.title,
+      slug: PREISLAMIC_PREVIEW_QUIZ.slug,
+      description: PREISLAMIC_PREVIEW_QUIZ.description,
+      duration_minutes: PREISLAMIC_PREVIEW_QUIZ.duration_minutes,
+      kind: PREISLAMIC_PREVIEW_QUIZ.kind,
+      questions: PREISLAMIC_PREVIEW_QUIZ.questions.map((question) => ({
+        id: question.id,
+        body: question.body,
+        option_a: question.option_a,
+        option_b: question.option_b,
+        option_c: question.option_c,
+        option_d: question.option_d,
+        option_e: question.option_e,
+        source_title: question.source_title,
+        source_url: question.source_url,
+        difficulty: question.difficulty
+      }))
+    };
+  }
   const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
@@ -331,5 +369,5 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v1", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v2", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v2", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v3", query_getQuiz);
