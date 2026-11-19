@@ -177,10 +177,6 @@ export function DuelRoom({ code, userId, displayName }: Props) {
         .on("broadcast", { event: "duel-update" }, () => {
           if (active) void refresh();
         })
-        .on("presence", { event: "sync" }, (payload) => {
-          const count = Object.keys(channel?.presenceState() ?? {}).length;
-          if (active) setOnlineCount(count);
-        })
         .subscribe(async (status) => {
           if (!active) return;
           const connected = status === "SUBSCRIBED";
@@ -195,7 +191,11 @@ export function DuelRoom({ code, userId, displayName }: Props) {
           }
         });
 
-      pollId = setInterval(() => { if (active) void refresh(); }, 5000);
+      pollId = setInterval(() => {
+        if (!active) return;
+        void refresh();
+        if (channel) setOnlineCount(Object.keys(channel.presenceState()).length);
+      }, 5000);
       heartbeatId = setInterval(() => { if (active) void heartbeatDuelAction(code); }, 15000);
     }
 
