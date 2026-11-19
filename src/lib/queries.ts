@@ -310,7 +310,7 @@ async function query_getQuiz(slug: string) {
   // Never send correct_option to the browser before the attempt is submitted.
   const { data: questions } = await supabase
     .from("quiz_questions")
-    .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
+    .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e, source_title, source_url)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true)
     .order("position");
