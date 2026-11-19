@@ -88,8 +88,8 @@ export const literatureAOverrides: Record<string, QuestionQualityOverride> = {
       D: "Behçet Necatigil, ev ve aile çevresindeki gündelik hayatı özgün imgelerle işler; bu şiirin yazarı değildir.",
       E: "Necip Fazıl'ın şiirlerinde metafizik ve varoluş sorgusu belirgindir; "Otuz Beş Yaş" Cahit Sıtkı'ya aittir."
     },
-    sourceTitle: "MEB – 2026 YKS Türk Dili ve Edebiyatı Öğretim Programı",
-    sourceUrl: "https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf"
+    sourceTitle: "TDV İslâm Ansiklopedisi – Cahit Sıtkı Tarancı",
+    sourceUrl: "https://islamansiklopedisi.org.tr/taranci-cahit-sitki"
   },
   "c1dd4ff3-1629-44a1-80cc-2b7ac99f97b9": {
     correctOption: "B",
@@ -118,7 +118,7 @@ export const literatureAOverrides: Record<string, QuestionQualityOverride> = {
       D: "Siyasetnâme, hükümdarlara yönetim ve devlet idaresi konusunda öğüt veren eserlerdir; tören anlatısı değildir.",
       E: "Sefâretnâme, elçilerin görev yaptıkları ülkeler hakkındaki gözlem ve izlenimlerini aktardığı eser türüdür."
     },
-    sourceTitle: "TDV İslâm Ansiklopedisi – Nâbî ile İlişkili Maddeler / Surnâme",
+    sourceTitle: "TDV İslâm Ansiklopedisi – Surnâme",
     sourceUrl: "https://islamansiklopedisi.org.tr/surname"
   },
   "83b4155b-ada3-465c-8afb-62c66d58351c": {
