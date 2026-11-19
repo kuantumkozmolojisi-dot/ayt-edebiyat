@@ -72,7 +72,7 @@ export async function saveQuizAttempt(
       questionResults: Object.fromEntries(previewQuestions.map((question) => {
         const selectedOption = submittedAnswers[question.id] ?? null;
         const optionText = (key: string | null) => key
-          ? question[`option_${key.toLowerCase() as "a" | "b" | "c" | "d" | "e"}`]
+          ? (question as any)[`option_${key.toLowerCase()}`]
           : null;
         return [question.id, {
           correctOption: question.correct_option,
