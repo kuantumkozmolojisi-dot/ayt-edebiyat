@@ -403,20 +403,25 @@ export function PreIslamicGuide() {
           <FactCard icon={<BookOpen size={17}/>} label="Dil" value="Eski Türkçe; gelişmiş yazı dili" tone="violet"/>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-          <h3 className="font-extrabold text-slate-950">Yenisey Yazıtları ile Orhun Yazıtlarını ayır</h3>
+          <h3 className="font-extrabold text-slate-950">Yenisey ve Orhun: tarih ile edebî kapsamı ayır</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-200 bg-white p-4">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Yenisey</p>
-              <h4 className="mt-1 font-bold text-slate-950">Kırgız çevresi</h4>
-              <p className="mt-2 text-sm leading-6 text-slate-700">Yenisey Irmağı çevresinde bulunan kısa mezar ve anı yazıtlarıdır. Yazıt kahramanının hayatı, yaptıkları ve kişi/boy adları gibi bilgiler yer alır. Tarihlendirmeleri konusunda farklı görüşler vardır.</p>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Yenisey yazıtları</p>
+              <h4 className="mt-1 font-bold text-slate-950">Kısa ve dağınık mezar kitabeleri</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-700">Yukarı Yenisey çevresinde bulunan yazıtların çoğu mezar taşlarına kazınmış kısa anma ve veda metinleridir. Kişinin kimliği, boyu, yaptıkları, kahramanlıkları ve yakınlarından ayrılışı anlatılabilir. Boyutları aynı değildir: en kısa örnek bir kelimeden ibarettir; en uzun örneklerden El-Bajı yazıtı 22 satırdır.</p>
+              <p className="mt-2 text-xs leading-5 text-slate-600"><strong>Tarihlendirme:</strong> Bazı araştırmacılar en eski örnekleri V–VII. yüzyıllara yerleştirirken bazıları daha geç tarihler önerir. Bu yüzden “Orhun’dan kesinlikle daha eskidir” diye ezberleme.</p>
             </div>
             <div className="rounded-xl border border-sky-200 bg-white p-4">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">Orhun</p>
-              <h4 className="mt-1 font-bold text-slate-950">II. Doğu Türk Kağanlığı</h4>
-              <p className="mt-2 text-sm leading-6 text-slate-700">Kül Tigin, Bilge Kağan ve Tonyukuk yazıtları daha uzun, tarihî-siyasi anlatımları ve halka seslenen söylev niteliğiyle öne çıkar.</p>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-sky-800">Köktürk (Göktürk) / Orhun yazıtları</p>
+              <h4 className="mt-1 font-bold text-slate-950">Uzun, bütünlüklü tarih ve hitabet metinleri</h4>
+              <p className="mt-2 text-sm leading-6 text-slate-700">Kül Tigin, Bilge Kağan ve Tonyukuk yazıtları; devletin kuruluşunu, savaşları, bağımsızlık mücadelesini ve halka verilen öğütleri geniş bir anlatımla aktarır. Gelişmiş yazı dili ve güçlü söylev üslubuyla öne çıkar.</p>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-5 text-slate-600"><strong>AYT eşleştirmesi:</strong> Yenisey = Kırgız çevresi ve mezar yazıtları; Orhun = II. Doğu Türk Kağanlığı ve kapsamlı devlet/hitabet metinleri. Yenisey yazıtlarının tarihi konusunda tek bir kesin yıl vermekten kaçın.</p>
+          <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p className="text-sm font-extrabold text-amber-950">Peki neden AYT’de “ilk yazılı ürünler” Orhun Yazıtları olarak öğretilir?</p>
+            <p className="mt-2 text-sm leading-6 text-amber-950">MEB’in 10. sınıf Türk Dili ve Edebiyatı materyali, Yazılı Edebiyat Dönemi’nin ilk ürünleri olarak VIII. yüzyıldaki Köktürk Yazıtları’nı gösterir. Sınav açısından önemli ayrım şudur: Orhun metinleri, kısa mezar kitabelerinden farklı olarak geniş, düzenli, tarihî ve edebî bütünlüğe sahip ilk büyük Türkçe metinlerdir.</p>
+            <p className="mt-2 text-xs leading-5 text-amber-900"><strong>Hocanın benzetmesi:</strong> “Bir taşta kısa bir söz, başka bir taşta başka bir söz” anlatımı Yenisey yazıtlarının dağınık ve kısa karakterini akılda tutmaya yarar; her taşın yalnızca tek kelime taşıdığı veya taşların mutlaka 20 metre arayla dikildiği anlamına gelmez.</p>
+          </div>
         </div>
         <MatrixTable headers={["Yazıt / tarih", "İçerik ve kimin ağzından anlatıldığı", "Yazıtın hazırlanışı"]} rows={inscriptionRows}/>
         <div className="grid gap-3 md:grid-cols-2">
