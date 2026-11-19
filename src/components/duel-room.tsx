@@ -7,6 +7,7 @@ import {
   Loader2, Radio, RefreshCw, ShieldCheck, Swords, Timer,
   Trophy, Wifi, WifiOff, Zap
 } from "lucide-react";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -133,7 +134,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
 
   useEffect(() => {
     let active = true;
-    let channel: ReturnType<ReturnType<typeof createSupabaseBrowserClient>["channel"]> | null = null;
+    let channel: RealtimeChannel | null = null;
     let pollId: ReturnType<typeof setInterval> | null = null;
     let heartbeatId: ReturnType<typeof setInterval> | null = null;
 
