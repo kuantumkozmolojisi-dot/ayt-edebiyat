@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowRight, CalendarDays, CheckCircle2, Crown, History, Medal, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createDuelAction } from "@/app/oyunlar/duello/actions";
