@@ -161,9 +161,12 @@ export function DuelRoom({ code, userId, displayName }: Props) {
 
       const supabase = createSupabaseBrowserClient();
       try {
-        await supabase.realtime.setAuth();
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          await supabase.realtime.setAuth(session.access_token);
+        }
       } catch {
-        // Realtime may reconnect later; polling remains as a fallback.
+        // Realtime can reconnect later; the room continues to refresh by polling.
       }
 
       channel = supabase
