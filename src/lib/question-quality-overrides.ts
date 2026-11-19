@@ -39,8 +39,8 @@ export function applyQuestionQualityOverride<T extends { id: string; correct_opt
   const override = QUESTION_QUALITY_OVERRIDES[question.id];
   if (!override) return question as QuestionWithQualityContent<T>;
 
-  // The correct answer is deliberately kept at the same option position.
-  // Fail closed if an override ever drifts from the authoritative database key.
+  // Keep the answer key fixed. A mismatch must stop the preview from serving
+  // an item with incorrect scoring rather than silently publishing it.
   if (question.correct_option && question.correct_option !== override.correctOption) {
     throw new Error(`Soru ${question.id}: yeniden yazılan seçenekler doğru cevap anahtarıyla eşleşmiyor.`);
   }
