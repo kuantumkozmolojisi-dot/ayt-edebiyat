@@ -83,7 +83,7 @@ export async function saveQuizAttempt(
           optionExplanations: question.option_explanations,
           sourceTitle: question.source_title,
           sourceUrl: question.source_url
-        }];
+        }] as const;
       }))
     };
   }
