@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { PREISLAMIC_PREVIEW_QUIZ } from "@/lib/preislamic-preview-quiz";
+import { PREISLAMIC_PUBLIC_QUIZ } from "@/lib/preislamic-preview-quiz";
 
 const validOptions = new Set(["A", "B", "C", "D", "E"]);
 
@@ -45,8 +45,8 @@ export async function saveQuizAttempt(
     throw new Error("Geçersiz test gönderimi.");
   }
 
-  if (process.env.CONTEXT === "deploy-preview" && quizId === PREISLAMIC_PREVIEW_QUIZ.id) {
-    const previewQuestions: any[] = PREISLAMIC_PREVIEW_QUIZ.questions as any;
+  if (quizId === PREISLAMIC_PUBLIC_QUIZ.id) {
+    const previewQuestions: any[] = PREISLAMIC_PUBLIC_QUIZ.questions as any;
     const questionIds = new Set(previewQuestions.map((question) => question.id));
     for (const [questionId, option] of Object.entries(submittedAnswers)) {
       if (!questionIds.has(questionId) || !validOptions.has(option)) {
@@ -68,7 +68,7 @@ export async function saveQuizAttempt(
       blank,
       net: correct - wrong / 4,
       saved: false,
-      previewOnly: true,
+      saveNotice: "Bu özel testin sonucu hesaplanır, ancak deneme geçmişine kaydedilmez.",
       questionResults: Object.fromEntries(previewQuestions.map((question) => {
         const selectedOption = submittedAnswers[question.id] ?? null;
         const optionText = (key: string | null) => key

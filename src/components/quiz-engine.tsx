@@ -24,7 +24,7 @@ type QuizResult = {
   blank: number;
   net: number;
   saved: boolean;
-  previewOnly?: boolean;
+  saveNotice?: string;
   questionResults: Record<string, {
     correctOption: string;
     selectedOption: string | null;
@@ -192,9 +192,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <p>Doğru: {result.correct} · Yanlış: {result.wrong} · Boş: {result.blank} · Net: {result.net.toFixed(2)}</p>
             {!result.saved && (
               <p className="text-sm text-muted-foreground">
-                {result.previewOnly
-                  ? "Bu test önizleme sürümündedir; deneme sonucun hesabına kaydedilmez."
-                  : <>Sonuç hesabına kaydedilmedi. İlerleme geçmişini saklamak için giriş yapabilir veya kayıt olabilirsin.{" "}<a className="underline" href="/giris">Giriş yap</a>{" · "}<a className="underline" href="/kayit">Kayıt ol</a></>}
+                {result.saveNotice ?? <>Sonuç hesabına kaydedilmedi. İlerleme geçmişini saklamak için giriş yapabilir veya kayıt olabilirsin.{" "}<a className="underline" href="/giris">Giriş yap</a>{" · "}<a className="underline" href="/kayit">Kayıt ol</a></>}
               </p>
             )}
           </CardContent>
