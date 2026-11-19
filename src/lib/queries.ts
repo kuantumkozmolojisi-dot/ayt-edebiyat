@@ -287,7 +287,8 @@ async function query_getQuizzes() {
     .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
     .order("display_order", { ascending: false })
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: true })
+    .order("slug", { ascending: true });
   const quizzes = data ?? [];
   if (process.env.CONTEXT === "deploy-preview") {
     const previewListItem = {
