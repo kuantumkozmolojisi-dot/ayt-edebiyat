@@ -560,6 +560,8 @@ export function PreIslamicGuide() {
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://islamansiklopedisi.org.tr/orhon-yazitlari" target="_blank" rel="noreferrer">TDV · Orhon Yazıtları ve Yolluğ Tigin</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://islamansiklopedisi.org.tr/destan" target="_blank" rel="noreferrer">TDV · Destan</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tdkbelleten.gov.tr/tam-metin-pdf/935/tur" target="_blank" rel="noreferrer">TDK Belleten · Kuanşi İm Pusar</a>
+          <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://dergipark.org.tr/tr/pub/iutded/article/425625" target="_blank" rel="noreferrer">İstanbul Üniversitesi · Uygurlarda Budizm ve Maniheizm</a>
+          <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tees.yesevi.edu.tr/madde-detay/tengri-tengrisi-burhan-yarlikamis-yitikan-uze-oz-yas-uzun-kilmak-atlig-sudur-nom-bitig-fo-shuo-" target="_blank" rel="noreferrer">Türk Edebiyatı Eserler Sözlüğü · Yitiken Sudur</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tdkbelleten.gov.tr/ozet/329/tur" target="_blank" rel="noreferrer">TDK Belleten · Maitrisimit Nom Bitig</a>
           <a className="font-semibold text-sky-800 underline underline-offset-4" href="https://tde-itbf.marmara.edu.tr/dosya/itbf/tde/t%C3%BCrkoloji%20d%C3%BCnyas%C4%B1/Eski%20Uygur%20Tu%CC%88rkc%CC%A7esi%20Do%CC%88nemi%20Eserleri.pdf" target="_blank" rel="noreferrer">Marmara Üniversitesi · Eski Uygur Türkçesi eserleri</a>
         </div>
