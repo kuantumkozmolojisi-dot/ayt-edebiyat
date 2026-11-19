@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import { applyQuestionQualityOverride } from "@/lib/question-quality-overrides";
 
 // Published study content is public and changes infrequently. Cache it on the
 // server so every visitor does not repeat the same Supabase round trips.
@@ -133,7 +134,7 @@ async function query_getPeriodQuestions(slug: string) {
   if (!period) return [];
   const { data, error } = await supabase
     .from("questions")
-    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, difficulty, source_title")
+    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, option_explanations, difficulty, source_title, source_url")
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
@@ -143,15 +144,20 @@ async function query_getPeriodQuestions(slug: string) {
     console.error("Dönem soruları alınamadı:", error.message);
     return [];
   }
-  return (data ?? []).map((q) => ({
-    id: q.id,
-    body: q.body,
-    options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
-    answer: ["A", "B", "C", "D", "E"].indexOf(q.correct_option.trim()),
-    explanation: q.explanation,
-    difficulty: q.difficulty,
-    source: q.source_title
-  })).filter((q) => q.answer >= 0);
+  return (data ?? []).map((row) => {
+    const q = applyQuestionQualityOverride(row);
+    return {
+      id: q.id,
+      body: q.body,
+      options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
+      answer: ["A", "B", "C", "D", "E"].indexOf(row.correct_option.trim()),
+      explanation: q.explanation,
+      optionExplanations: q.option_explanations ?? {},
+      difficulty: q.difficulty,
+      source: q.source_title,
+      sourceUrl: q.source_url
+    };
+  }).filter((q) => q.answer >= 0);
 }
 
 async function query_getTopic(slug: string) {
@@ -304,7 +310,7 @@ async function query_getQuiz(slug: string) {
   // Never send correct_option to the browser before the attempt is submitted.
   const { data: questions } = await supabase
     .from("quiz_questions")
-    .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
+    .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e, source_title, source_url)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true)
     .order("position");
@@ -314,6 +320,7 @@ async function query_getQuiz(slug: string) {
     questions: (questions ?? [])
       .map((item: any) => Array.isArray(item.questions) ? item.questions[0] : item.questions)
       .filter(Boolean)
+      .map((question: any) => applyQuestionQualityOverride(question))
   };
 }
 

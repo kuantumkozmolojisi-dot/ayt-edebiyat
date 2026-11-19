@@ -22,7 +22,7 @@ type QuizResult = {
   blank: number;
   net: number;
   saved: boolean;
-  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string; optionExplanations: Record<string, string> }>;
+  questionResults: Record<string, { correctOption: string; selectedOption: string | null; correctText: string; selectedText: string | null; explanation: string; optionExplanations: Record<string, string>; sourceTitle?: string | null; sourceUrl?: string | null }>;
 };
 
 export function QuizEngine({ quiz }: { quiz: any }) {
@@ -151,6 +151,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                         ))}
                       </div>
                     </div>
+                  )}
+                  {feedback.sourceUrl && (
+                    <a className="inline-flex text-xs font-medium underline underline-offset-4" href={feedback.sourceUrl} target="_blank" rel="noreferrer">
+                      Kaynak: {feedback.sourceTitle ?? "Kaynağı incele"}
+                    </a>
                   )}
                 </div>
               )}

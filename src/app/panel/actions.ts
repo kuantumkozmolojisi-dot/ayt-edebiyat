@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { applyQuestionQualityOverride } from "@/lib/question-quality-overrides";
 
 const validOptions = new Set(["A", "B", "C", "D", "E"]);
 
@@ -58,14 +59,15 @@ export async function saveQuizAttempt(
 
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e)")
+    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true);
   if (questionError) throw new Error(questionError.message);
 
   const questions = (links ?? [])
     .map((row: any) => Array.isArray(row.questions) ? row.questions[0] : row.questions)
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((question: any) => applyQuestionQualityOverride(question));
   if (questions.length === 0) throw new Error("Bu testte henüz soru bulunmuyor.");
 
   const questionIds = new Set(questions.map((question: any) => question.id));
@@ -105,7 +107,9 @@ export async function saveQuizAttempt(
           correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
           selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
           explanation: question.explanation,
-          optionExplanations: question.option_explanations ?? {}
+          optionExplanations: question.option_explanations ?? {},
+          sourceTitle: question.source_title ?? null,
+          sourceUrl: question.source_url ?? null
         }
       ]))
     };
@@ -121,5 +125,19 @@ export async function saveQuizAttempt(
   }
 
   revalidatePath("/panel");
-  return savedResult;
+  const questionResults = Object.fromEntries(questions.map((question: any) => {
+    const selectedOption = submittedAnswers[question.id] ?? null;
+    return [question.id, {
+      ...(savedResult.questionResults?.[question.id] ?? {}),
+      correctOption: question.correct_option,
+      selectedOption,
+      correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
+      selectedText: selectedOption ? question[`option_${String(selectedOption).toLowerCase()}`] : null,
+      explanation: question.explanation,
+      optionExplanations: question.option_explanations ?? {},
+      sourceTitle: question.source_title ?? null,
+      sourceUrl: question.source_url ?? null
+    }];
+  }));
+  return { ...savedResult, questionResults };
 }
