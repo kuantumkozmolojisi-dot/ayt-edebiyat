@@ -1,4 +1,6 @@
 import { AuthorDirectory, type AuthorDirectoryEntry } from "@/components/author-directory";
+import { UsersRound } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { getAuthors, getWorks } from "@/lib/queries";
 
 export const metadata = {
