@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen } from "lucide-react";
+import { PrivacyPreferencesTrigger } from "@/components/privacy-preferences-trigger";
 
 export function SiteFooter() {
   return (
@@ -18,6 +19,7 @@ export function SiteFooter() {
           <Link href="/eserler" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Eserler</Link>
           <Link href="/oyunlar/eser-dedektifi" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Eser Dedektifi</Link>
           <Link href="/oyunlar/duello" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Canlı Düello</Link>
+          <PrivacyPreferencesTrigger />
         </nav>
         <p className="text-xs leading-5 text-muted-foreground sm:max-w-48 sm:text-right">Bağımsız AYT Edebiyat çalışma platformu.</p>
       </div>
