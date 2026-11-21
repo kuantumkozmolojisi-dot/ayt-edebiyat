@@ -7,6 +7,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getHomeData } from "@/lib/queries";
+import { ExamCountdown } from "@/components/exam-countdown";
 
 export const revalidate = 300;
 
@@ -76,6 +77,8 @@ export default async function HomePage() {
         </div>
         <div className="hero-bottom-line" />
       </section>
+
+      <ExamCountdown />
 
       <section aria-label="Platform içeriği" className="stats-ribbon grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0">
         <StatCard title="Konu başlığı" value={stats.topics} icon={<BookOpen />} />
