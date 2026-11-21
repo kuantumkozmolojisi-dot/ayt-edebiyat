@@ -2,8 +2,8 @@ import { FlashCards } from "@/components/flash-cards";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = {
-  title: "Yazar-Eser Flash Kartları",
-  description: "AYT Edebiyat yazar-eser flash kartlarıyla aktif hatırlama yap, öğrendiklerini pekiştir."
+  title: "Bilgi Kartları",
+  description: "AYT Edebiyat bilgi kartlarıyla yazar-eser eşleşmelerini aktif hatırlama yöntemiyle tekrar et."
 };
 
 export default async function FlashCardsPage() {
@@ -30,9 +30,9 @@ export default async function FlashCardsPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <p className="text-sm font-semibold tracking-wider text-primary">AKILLI TEKRAR ALANI</p>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Yazar–Eser Flash Kartları</h1>
-        <p className="max-w-2xl text-muted-foreground">Kısa turlarla bilgini aktif hatırlama yöntemiyle pekiştir. Kartları çevir, bildiklerini ayır, zorlandıklarını yeniden çalış.</p>
+        <p className="text-[11px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">AKILLI TEKRAR ALANI</p>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Bilgi Kartları</h1>
+        <p className="max-w-2xl text-muted-foreground">Yazar ve eser eşleşmelerini kısa turlarla tekrar et. Kartı çevir, öğrendiklerini işaretle; zorlandıkların yeniden karşına çıksın.</p>
       </header>
       <FlashCards pairs={pairs} />
     </div>
