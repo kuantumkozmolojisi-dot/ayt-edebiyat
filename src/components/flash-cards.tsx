@@ -8,9 +8,15 @@ import {
 
 export type FlashcardPair = {
   id: string;
-  author: string;
-  work: string;
-  genre: string | null;
+  author?: string;
+  work?: string;
+  genre?: string | null;
+  front?: string;
+  back?: string;
+  category?: string;
+  note?: string;
+  source?: string;
+  sourceUrl?: string;
 };
 
 export type FlashcardPeriod = {
@@ -20,6 +26,7 @@ export type FlashcardPeriod = {
   startYear: number | null;
   endYear: number | null;
   pairs: FlashcardPair[];
+  cards?: FlashcardPair[];
 };
 
 type Direction = "author" | "work" | "mixed";
@@ -44,7 +51,10 @@ function shuffle<T>(items: T[]): T[] {
 }
 
 export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
-  const allPairs = useMemo(() => periods.flatMap((period) => period.pairs), [periods]);
+  const allPairs = useMemo(
+    () => periods.flatMap((period) => [...period.pairs, ...(period.cards ?? [])]),
+    [periods]
+  );
   const deckOptions = useMemo<DeckItem[]>(() => [
     { id: "all", name: "Tüm Dönemler", yearLabel: "Karışık edebiyat arşivi", pairs: allPairs, all: true },
     ...periods.map((period) => ({
@@ -53,7 +63,7 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
       yearLabel: period.startYear || period.endYear
         ? [period.startYear ?? "?", period.endYear ?? "?"].join(" – ")
         : "Dönem destesi",
-      pairs: period.pairs
+      pairs: [...period.pairs, ...(period.cards ?? [])]
     }))
   ], [allPairs, periods]);
 
@@ -147,7 +157,7 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
             <span className="text-xs font-semibold text-indigo-200">AYT Edebiyat · Bilgi Kartları</span>
           </div>
           <h2 className="mt-5 text-2xl font-black tracking-tight sm:text-3xl">Hangi dönemi tekrar etmek istiyorsun?</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">Bir dönemin kartına dokunduğunda deste doğrudan açılır. İstersen tüm dönemleri karışık çalışabilirsin.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">Döneme özel konu kartları ile yazar–eser eşleştirmelerini birlikte çalış. Her kartın arkasında kısa açıklama ve başvurulan kaynak bilgisi bulunur.</p>
           <div className="mt-5 grid gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 sm:grid-cols-2 sm:p-4">
             <div>
               <p className="mb-2 text-[10px] font-black uppercase tracking-[.17em] text-indigo-100">Kart yönü</p>
@@ -288,15 +298,21 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
           <div className="relative flex min-h-[350px] flex-col sm:min-h-[410px]">
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full border border-fuchsia-200 bg-white/85 px-3 py-1.5 text-[10px] font-extrabold tracking-[.13em] text-fuchsia-700 shadow-sm dark:border-fuchsia-300/20 dark:bg-slate-900/80 dark:text-fuchsia-200">{isRetry ? "TEKRAR KARTI" : "BİLGİ KARTI"}</span>
-              <span className="text-xs font-semibold text-violet-600 dark:text-violet-200">{direction === "mixed" ? "Karışık mod" : direction === "author" ? "Yazar → Eser" : "Eser → Yazar"}</span>
+              <span className="text-xs font-semibold text-violet-600 dark:text-violet-200">{card.front && card.back ? "Konu bilgisi" : direction === "mixed" ? "Karışık mod" : direction === "author" ? "Yazar → Eser" : "Eser → Yazar"}</span>
             </div>
             <div className="flex flex-1 flex-col items-center justify-center py-9 text-center">
-              <p className="text-[11px] font-black tracking-[.22em] text-fuchsia-700 dark:text-fuchsia-200">{flipped ? "CEVAP" : frontIsAuthor ? "YAZAR" : "ESER"}</p>
+              <p className="text-[11px] font-black tracking-[.22em] text-fuchsia-700 dark:text-fuchsia-200">{flipped ? "CEVAP" : card.front && card.back ? (card.category ?? "KONU BİLGİSİ") : frontIsAuthor ? "YAZAR" : "ESER"}</p>
               {!flipped ? (
-                <h2 className="mt-6 max-w-full text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">{frontIsAuthor ? card.author : card.work}</h2>
+                <h2 className="mt-6 max-w-full text-2xl font-black leading-tight tracking-tight text-slate-900 sm:text-3xl dark:text-white">{card.front && card.back ? card.front : frontIsAuthor ? card.author : card.work}</h2>
               ) : (
-                <div className="mt-6 space-y-3">
-                  {frontIsAuthor ? (
+                <div className="mt-6 max-w-full space-y-3">
+                  {card.front && card.back ? (
+                    <>
+                      <p className="whitespace-pre-line text-base font-semibold leading-7 sm:text-lg">{card.back}</p>
+                      {card.note && <p className="whitespace-pre-line rounded-2xl border border-violet-200/70 bg-white/70 p-4 text-sm leading-6 text-slate-600 dark:border-violet-300/15 dark:bg-slate-900/60 dark:text-slate-300">{card.note}</p>}
+                      {card.source && card.sourceUrl && <a href={card.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex text-xs font-bold text-violet-700 underline underline-offset-4 dark:text-violet-200">Kaynak: {card.source} ↗</a>}
+                    </>
+                  ) : frontIsAuthor ? (
                     <><h2 className="text-2xl font-black leading-tight sm:text-3xl">{card.work}</h2>{card.genre && <p className="text-sm font-semibold text-violet-700 dark:text-violet-200">Tür: {card.genre}</p>}</>
                   ) : (
                     <><h2 className="text-2xl font-black leading-tight sm:text-3xl">{card.author}</h2>{card.genre && <p className="text-sm font-semibold text-violet-700 dark:text-violet-200">Tür: {card.genre}</p>}</>
@@ -318,5 +334,5 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
 }
 
 function selectedCountLabel(count: number, all?: boolean) {
-  return all ? `${count} yayımlanmış kart · bütün dönemler` : `${count} yayımlanmış yazar–eser kartı`;
+  return all ? `${count} kart · bütün dönemler` : `${count} yazar–eser ve konu kartı`;
 }
