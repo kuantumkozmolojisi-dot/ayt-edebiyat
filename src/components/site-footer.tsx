@@ -3,7 +3,7 @@ import { BookOpen } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-violet-100/80 bg-white/55 dark:border-slate-800 dark:bg-slate-950/30">
+    <footer className="mt-20 border-t border-violet-100/80 bg-white/55 pb-24 dark:border-slate-800 dark:bg-slate-950/30 sm:pb-0">
       <div className="container flex flex-col gap-6 py-9 sm:flex-row sm:items-center sm:justify-between">
         <Link href="/" className="group flex items-center gap-2.5 font-bold tracking-tight text-foreground">
           <span className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-sky-500 text-white shadow-md shadow-violet-600/15 transition-transform group-hover:-rotate-3">
