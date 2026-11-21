@@ -20,7 +20,7 @@ function MovementCard({ movement }: { movement: Movement }) {
 
   if (!guide) {
     return (
-      <article className="rounded-2xl border bg-white p-5 shadow-sm">
+      <article className="study-content-card p-5">
         <h3 className="text-xl font-bold">{movement.name}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">{movement.description}</p>
       </article>
@@ -28,8 +28,8 @@ function MovementCard({ movement }: { movement: Movement }) {
   }
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 p-5 sm:p-6">
+    <article className="study-content-card overflow-hidden">
+      <div className="border-b border-slate-100 p-5 dark:border-slate-700 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className={guide.category === "western" ? "rounded-full bg-violet-100 px-3 py-1 text-violet-800" : "rounded-full bg-emerald-100 px-3 py-1 text-emerald-800"}>
             {guide.category === "western" ? "Batı kökenli edebî akım" : "Türk edebiyatında topluluk / hareket"}
@@ -38,7 +38,7 @@ function MovementCard({ movement }: { movement: Movement }) {
           <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{guide.birthplace}</span>
         </div>
         <h3 className="mt-3 text-xl font-bold tracking-tight text-slate-950">{movement.name}</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-700">{guide.summary}</p>
+        <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">{guide.summary}</p>
       </div>
 
       <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-2">
