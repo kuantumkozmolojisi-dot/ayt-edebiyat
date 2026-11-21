@@ -75,8 +75,8 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
   const frontIsAuthor = direction === "author" || (direction === "mixed" && index % 2 === 0);
   const progress = deck.length ? Math.min(100, Math.round((index / deck.length) * 100)) : 0;
 
-  function start() {
-    const next = shuffle(selectedPairs).slice(0, Math.min(sessionSize, selectedPairs.length));
+  function start(pairsToUse: FlashcardPair[] = selectedPairs) {
+    const next = shuffle(pairsToUse).slice(0, Math.min(sessionSize, pairsToUse.length));
     setDeck(next);
     setIndex(0);
     setFlipped(false);
@@ -147,7 +147,29 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
             <span className="text-xs font-semibold text-indigo-200">AYT Edebiyat · Bilgi Kartları</span>
           </div>
           <h2 className="mt-5 text-2xl font-black tracking-tight sm:text-3xl">Hangi dönemi tekrar etmek istiyorsun?</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">Her dönem kendi yazar ve eser kartlarından oluşur. Bir dönemi seçerek odaklanabilir veya tüm dönemleri karışık çalışabilirsin.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-indigo-100">Bir dönemin kartına dokunduğunda deste doğrudan açılır. İstersen tüm dönemleri karışık çalışabilirsin.</p>
+          <div className="mt-5 grid gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 sm:grid-cols-2 sm:p-4">
+            <div>
+              <p className="mb-2 text-[10px] font-black uppercase tracking-[.17em] text-indigo-100">Kart yönü</p>
+              <div className="grid grid-cols-3 gap-1.5">
+                {([
+                  ["author", "Yazar → Eser"],
+                  ["work", "Eser → Yazar"],
+                  ["mixed", "Karışık"]
+                ] as const).map(([value, label]) => (
+                  <button key={value} type="button" onClick={() => setDirection(value)} aria-pressed={direction === value} className={"min-h-10 rounded-xl border px-2 py-2 text-[11px] font-extrabold transition " + (direction === value ? "border-white bg-white text-violet-800 shadow-sm" : "border-white/20 bg-white/5 text-white hover:bg-white/15")}>{label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="mb-2 text-[10px] font-black uppercase tracking-[.17em] text-indigo-100">Oturum uzunluğu</p>
+              <div className="grid grid-cols-3 gap-1.5">
+                {([10, 20, 30] as const).map((value) => (
+                  <button key={value} type="button" onClick={() => setSessionSize(value)} aria-pressed={sessionSize === value} className={"min-h-10 rounded-xl border px-2 py-2 text-xs font-extrabold transition " + (sessionSize === value ? "border-white bg-white text-violet-800 shadow-sm" : "border-white/20 bg-white/5 text-white hover:bg-white/15")}>{value} kart</button>
+                ))}
+              </div>
+            </div>
+          </div>
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             {deckOptions.map((option, index) => {
               const active = option.id === selectedDeckId;
@@ -158,7 +180,10 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
                   type="button"
                   disabled={option.pairs.length === 0}
                   aria-pressed={active}
-                  onClick={() => setSelectedDeckId(option.id)}
+                  onClick={() => {
+                    setSelectedDeckId(option.id);
+                    start(option.pairs);
+                  }}
                   className={"group relative overflow-hidden rounded-2xl border bg-gradient-to-br p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-45 " + color + (active ? " ring-4 ring-white/25 outline outline-2 outline-white" : "")}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -168,7 +193,7 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
                   <h3 className="mt-4 text-base font-black leading-snug">{option.name}</h3>
                   <p className="mt-1 text-[11px] font-semibold opacity-65">{option.yearLabel}</p>
                   <div className="mt-4 flex items-center justify-between gap-2 text-xs font-extrabold">
-                    <span>{option.pairs.length ? (active ? "Seçildi" : "Desteyi seç") : "Kart yakında"}</span>
+                    <span>{option.pairs.length ? "Kartları aç" : "Kart yakında"}</span>
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/80 transition group-hover:translate-x-0.5"><ChevronRight className="h-4 w-4" /></span>
                   </div>
                 </button>
