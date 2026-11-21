@@ -1,4 +1,6 @@
 import { WorkDetectiveGame } from "@/components/work-detective-game";
+import { SearchCheck } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -38,11 +40,7 @@ export default async function WorkDetectivePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="space-y-2">
-        <p className="text-sm font-semibold text-primary">EDEBİYAT OYUNLARI · YENİ MOD</p>
-        <h1 className="text-3xl font-bold tracking-tight">Eser Dedektifi</h1>
-        <p className="text-muted-foreground">Yazar adından yola çık, doğru eseri bul. 10 dosyada hafızanı ve hızını değil, edebiyat bilgini sınayalım.</p>
-      </div>
+      <PageHeading eyebrow="EDEBİYAT OYUNLARI" title="Eser Dedektifi" description="Yazar adından yola çık, doğru eseri bul. 10 soruluk turda hafızanı ve edebiyat bilgini sınayalım." icon={<SearchCheck />} meta={`${works.length} yayımlanmış eser havuzu`} />
       <WorkDetectiveGame works={works} isAuthenticated={Boolean(current)} initialBestScore={bestScore} initialTotalGames={totalGames} />
     </div>
   );
