@@ -190,3 +190,25 @@
 .dark .game-hub-amber{background:linear-gradient(145deg,#382b17,#4b361b);border-color:#60451e;color:#ffe6b5}
 .dark .game-hub-green{background:linear-gradient(145deg,#183428,#214635);border-color:#315e48;color:#c6f5d8}
 .dark .game-hub-icon{background:rgba(15,23,42,.28)}
+
+
+/* Platform-wide finishing pass: consistent touch targets, content surfaces and mobile rhythm */
+.container { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+main.container { padding-top: 1.25rem; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+:where(input,textarea,select) { border-radius: 13px; }
+:where(button:not([aria-disabled="true"])) { touch-action: manipulation; }
+.study-content-card { overflow: hidden; }
+.study-content-card h2,.study-content-card h3 { letter-spacing: -.02em; }
+.study-directory-card:focus-visible,.game-hub-card:focus-visible { outline: 3px solid rgba(124,58,237,.42); outline-offset: 3px; }
+.study-page-heading { position: relative; isolation: isolate; }
+.study-page-heading:after { position:absolute; z-index:-1; right:-28px; bottom:-66px; width:190px; height:190px; border:1px solid rgba(139,92,246,.10); border-radius:50%; box-shadow:0 0 0 18px rgba(139,92,246,.025),0 0 0 38px rgba(139,92,246,.018); content:""; pointer-events:none; }
+.dark .study-page-heading:after { border-color:rgba(196,181,253,.1); }
+@media(max-width:639px) {
+  main.container { width: min(100% - 1.25rem, 1180px); padding-top:.85rem; padding-bottom:1.5rem; }
+  .mobile-bottom-nav { padding-top:.45rem; }
+  .mobile-bottom-nav a { min-height:54px; font-size:10.5px; }
+  .mobile-bottom-nav a > span:first-child { height:30px; }
+  .study-page-heading { box-shadow:0 8px 25px -22px rgba(49,46,129,.3); }
+  .study-content-card { border-radius:18px; }
+}
