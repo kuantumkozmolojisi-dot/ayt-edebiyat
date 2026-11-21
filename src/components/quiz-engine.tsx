@@ -88,7 +88,10 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     setAnswers((prev) => ({ ...prev, [questionId]: option }));
   }
 
-  const answeredCount = Object.keys(answers).length;\n  const progressPercent = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0;\n\n  const options = (question: Question) => [
+  const answeredCount = Object.keys(answers).length;
+  const progressPercent = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0;
+
+  const options = (question: Question) => [
     { key: "A", text: question.option_a },
     { key: "B", text: question.option_b },
     { key: "C", text: question.option_c },
