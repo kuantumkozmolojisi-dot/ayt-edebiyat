@@ -236,7 +236,7 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
               </div>
             </div>
             {hasCards && <p className="mt-3 text-xs text-muted-foreground">Bu destede {Math.min(sessionSize, selectedCount)} kartlık bir oturum hazırlanacak. Bilmediğin kartlar turun sonunda bir kez daha sorulacak.</p>}
-            <button type="button" disabled={!hasCards} onClick={start} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-45">
+            <button type="button" disabled={!hasCards} onClick={() => start()} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 text-sm font-extrabold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-45">
               <GraduationCap className="h-5 w-5" /> Seçili desteyle çalışmaya başla <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -259,7 +259,7 @@ export function FlashCards({ periods }: { periods: FlashcardPeriod[] }) {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">İlk turda {firstPassCount} kart çalıştın. Tekrar işaretlediklerin ek turda yeniden gösterildi.</p>
         <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-          <button type="button" onClick={start} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 text-sm font-extrabold text-white"><RotateCcw className="h-4 w-4" /> Aynı desteyi yeniden çalış</button>
+          <button type="button" onClick={() => start()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 text-sm font-extrabold text-white"><RotateCcw className="h-4 w-4" /> Aynı desteyi yeniden çalış</button>
           <button type="button" onClick={returnToDecks} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"><ArrowLeft className="h-4 w-4" /> Dönem seç</button>
         </div>
       </section>
