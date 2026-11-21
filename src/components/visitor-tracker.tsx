@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 type Consent = "unknown" | "yes" | "no";
+const OPEN_PRIVACY_EVENT = "ayt:open-privacy-preferences";
 
 function getOrCreateId(key: string, storage: Storage) {
   let value = storage.getItem(key);
@@ -22,10 +23,21 @@ function getOrCreateId(key: string, storage: Storage) {
 export function VisitorTracker() {
   const pathname = usePathname();
   const [consent, setConsent] = useState<Consent>("unknown");
+  const [ready, setReady] = useState(false);
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("ayt-analytics-consent");
-    setConsent(saved === "yes" ? "yes" : saved === "no" ? "no" : "unknown");
+    const nextConsent: Consent = saved === "yes" ? "yes" : saved === "no" ? "no" : "unknown";
+    setConsent(nextConsent);
+    setPreferencesOpen(nextConsent === "unknown");
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    const openPreferences = () => setPreferencesOpen(true);
+    window.addEventListener(OPEN_PRIVACY_EVENT, openPreferences);
+    return () => window.removeEventListener(OPEN_PRIVACY_EVENT, openPreferences);
   }, []);
 
   useEffect(() => {
@@ -53,48 +65,44 @@ export function VisitorTracker() {
   }, [consent, pathname]);
 
   function chooseConsent(value: "yes" | "no") {
-    window.localStorage.setItem("ayt-analytics-consent", value);
-    setConsent(value);
+    try {
+      window.localStorage.setItem("ayt-analytics-consent", value);
+    } finally {
+      setConsent(value);
+      setPreferencesOpen(false);
+    }
   }
 
-  if (consent !== "unknown") {
-    return (
-      <button
-        type="button"
-        onClick={() => setConsent("unknown")}
-        className="fixed bottom-3 left-3 z-[55] rounded-full border border-border bg-background/90 px-3 py-2 text-xs font-medium text-muted-foreground shadow-lg backdrop-blur transition hover:bg-accent"
-      >
-        Gizlilik tercihi
-      </button>
-    );
-  }
+  if (!ready || !preferencesOpen) return null;
 
   return (
-    <aside
-      aria-label="Ziyaretçi ölçümü tercihi"
-      className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-2xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur"
-    >
-      <p className="text-sm font-semibold text-foreground">Gizlilik tercihin</p>
+    <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-[80] mx-auto max-h-[min(65vh,420px)] max-w-xl overflow-y-auto rounded-2xl border border-violet-200 bg-white/98 p-4 shadow-2xl backdrop-blur-xl dark:border-violet-400/20 dark:bg-slate-950/98 sm:bottom-4 sm:p-5">
+      <p className="text-sm font-extrabold text-foreground">Gizlilik tercihin</p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">
         Siteyi geliştirmek için ziyaret edilen sayfaları, IP adresini kaydetmeden ve rastgele bir tarayıcı kimliğiyle ölçebiliriz.
         Kabul edersen günlük tekil tarayıcı tahminleri oluşturulur. Reddedersen ziyaretin bu istatistiklere eklenmez.
       </p>
+      {consent !== "unknown" && (
+        <button type="button" onClick={() => setPreferencesOpen(false)} className="mt-3 text-xs font-semibold text-violet-700 underline underline-offset-4 dark:text-violet-300">
+          Kapat
+        </button>
+      )}
       <div className="mt-3 flex flex-wrap justify-end gap-2">
         <button
           type="button"
           onClick={() => chooseConsent("no")}
-          className="rounded-xl border px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent"
+          className="min-h-10 rounded-xl border px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-accent"
         >
           Reddet
         </button>
         <button
           type="button"
           onClick={() => chooseConsent("yes")}
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+          className="min-h-10 rounded-xl bg-primary px-4 py-2 text-sm font-extrabold text-primary-foreground transition hover:opacity-90"
         >
           Kabul et
         </button>
       </div>
-    </aside>
+    </div>
   );
 }
