@@ -2,7 +2,7 @@ import type { FlashcardPair } from "@/components/flash-cards";
 
 const mebPreUrl = "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/10/edebiyat/tek/files/basic-html/page10.html";
 const orhonUrl = "https://islamansiklopedisi.org.tr/orhon-yazitlari";
-const teisAprinUrl = "https://teis.yesevi.edu.tr/madde-detay/aprin-cor-tigin";
+const teisAprinUrl = "https://teis.yesevi.edu.tr/%2Bmadde-detay/aprin-cor-tigin";
 const mebFolkUrl = "https://ogmmateryal.eba.gov.tr/kitap/telafi-egitimi/egitim-materyalleri/tde/10/tde.pdf";
 const mebFolkFeaturesUrl = "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/10/tde/files/basic-html/page95.html";
 const asikUrl = "https://islamansiklopedisi.org.tr/asik-edebiyati";
