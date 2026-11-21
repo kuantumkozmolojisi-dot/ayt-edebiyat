@@ -4,6 +4,7 @@ import { Users, Trophy, UserPlus, Plus, ArrowRight } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createStudyGroup, joinStudyGroup } from "./actions";
 import { PageHeading } from "@/components/page-heading";
+import { PageHeading } from "@/components/page-heading";
 
 export const metadata = { title: "Çalışma Grupları" };
 
@@ -44,7 +45,7 @@ export default async function CommunityPage({ searchParams }: { searchParams?: {
           <button className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-bold text-white transition hover:bg-violet-800"><Plus className="h-4 w-4" /> Grubumu oluştur</button>
         </form>
 
-        <form action={joinStudyGroup} className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
+        <form action={joinStudyGroup} className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm study-content-card">
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700"><UserPlus className="h-5 w-5" /></span><div><h2 className="font-bold">Bir gruba katıl</h2><p className="text-sm text-muted-foreground">Arkadaşının paylaştığı kodu gir.</p></div></div>
           <label className="block text-sm font-medium">8 karakterli davet kodu<input name="invite_code" required minLength={8} maxLength={8} pattern="[A-Za-z0-9]{8}" placeholder="Örn. EDEB2026" className="mt-1.5 h-12 w-full rounded-xl border bg-background px-4 text-center font-mono text-lg font-bold uppercase tracking-[0.25em] outline-none focus:ring-2 focus:ring-blue-500" /></label>
           <p className="text-sm leading-6 text-muted-foreground">Davet kodu yalnızca grup üyeleri tarafından paylaşılır. Grubun içeriği ve sıralaması dışarıya açık değildir.</p>
