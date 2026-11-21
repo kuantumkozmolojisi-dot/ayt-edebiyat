@@ -88,7 +88,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     setAnswers((prev) => ({ ...prev, [questionId]: option }));
   }
 
-  const options = (question: Question) => [
+  const answeredCount = Object.keys(answers).length;\n  const progressPercent = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0;\n\n  const options = (question: Question) => [
     { key: "A", text: question.option_a },
     { key: "B", text: question.option_b },
     { key: "C", text: question.option_c },
@@ -98,21 +98,33 @@ export function QuizEngine({ quiz }: { quiz: any }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between rounded-lg border p-4">
-        <span role="timer" aria-live="polite">
-          Süre: {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}
-        </span>
-        <Button onClick={finishQuiz} disabled={submitted || saving}>
-          {saving ? "Kaydediliyor..." : submitted ? "Tamamlandı" : "Testi Bitir"}
-        </Button>
+      <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <div className={`rounded-xl px-3 py-2 text-sm font-black tabular-nums ${secondsLeft <= 60 ? "bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-200" : "bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-200"}`}>
+              <span className="block text-[9px] font-extrabold tracking-[.14em] opacity-65">KALAN SÜRE</span>
+              <span role="timer" aria-live="polite" className="text-lg">{Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, "0")}</span>
+            </div>
+            <div>
+              <p className="text-sm font-black">{answeredCount} / {questions.length} soru yanıtlandı</p>
+              <p className="mt-1 text-xs text-muted-foreground">{submitted ? "Test tamamlandı" : "Yanıtlarını seç, bitirdiğinde sonuçları görüntüle."}</p>
+            </div>
+          </div>
+          <Button onClick={finishQuiz} disabled={submitted || saving} className="h-11 rounded-xl bg-violet-700 px-5 font-extrabold text-white hover:bg-violet-800">
+            {saving ? "Kaydediliyor..." : submitted ? "Tamamlandı" : "Testi Bitir"}
+          </Button>
+        </div>
+        <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-violet-100 dark:bg-slate-800">
+          <div className="h-full rounded-full bg-gradient-to-r from-violet-600 to-blue-500 transition-all duration-300" style={{width: progressPercent + "%"}} />
+        </div>
       </div>
 
       {questions.map((question, index) => {
         const feedback = result?.questionResults[question.id];
         return (
-          <Card key={question.id}>
+          <Card key={question.id} className="study-content-card overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-base">{index + 1}. {question.body}</CardTitle>
+              <CardTitle className="text-base font-extrabold leading-7"><span className="mr-2 inline-flex h-8 min-w-8 items-center justify-center rounded-xl bg-violet-100 px-2 text-xs font-black text-violet-800 dark:bg-violet-400/15 dark:text-violet-200">{index + 1}</span>{question.body}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               {options(question).map((option) => {
@@ -137,7 +149,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                 );
               })}
               {feedback && (
-                <div className={`mt-3 space-y-2 rounded-lg border p-4 text-sm ${feedback.selectedOption === feedback.correctOption ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"}`}>
+                <div className={`mt-4 space-y-3 rounded-2xl border p-4 text-sm ${feedback.selectedOption === feedback.correctOption ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-400/20 dark:bg-emerald-400/5" : "border-rose-200 bg-rose-50/70 dark:border-rose-400/20 dark:bg-rose-400/5"}`}>
                   <p className="font-semibold">
                     {feedback.selectedOption === feedback.correctOption ? "Doğru cevap!" : feedback.selectedOption ? "Yanlış cevap — birlikte inceleyelim" : "Boş bırakıldı — doğru cevabı öğren"}
                   </p>
