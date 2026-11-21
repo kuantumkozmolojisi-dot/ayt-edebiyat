@@ -121,3 +121,7 @@
 .dark .site-glass {background:rgba(15,23,42,.82)}
 @media(max-width:639px){.home-hero{border-radius:1.5rem}.hero-art-wrap{min-height:230px}.hero-float-card{padding:8px 10px}.hero-float-top{left:0;top:6%}.hero-float-bottom{right:0;bottom:5%}.hero-float-card strong{font-size:10px}.hero-float-card small{font-size:8px}.period-card{min-height:160px}.stats-ribbon{border:0;background:transparent;padding:0}.dark .stats-ribbon{background:transparent}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+.mobile-bottom-nav { padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .mobile-bottom-nav { display: none; } }
