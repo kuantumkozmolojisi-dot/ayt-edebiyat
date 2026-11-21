@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { DuelRoom } from "@/components/duel-room";
+import { Swords } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 
 export const dynamic = "force-dynamic";
 
