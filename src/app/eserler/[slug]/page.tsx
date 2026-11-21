@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getWork } from "@/lib/queries";
+import { BookOpen } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const work = await getWork(params.slug);
@@ -22,7 +24,7 @@ export default async function WorkPage({ params }: { params: { slug: string } })
       )}
       <Card>
         <CardHeader><CardTitle>Eser Özeti</CardTitle></CardHeader>
-        <CardContent className="whitespace-pre-line">{work.summary}</CardContent>
+        <CardContent className="whitespace-pre-line leading-8 text-slate-700 dark:text-slate-200">{work.summary}</CardContent>
       </Card>
     </div>
   );
