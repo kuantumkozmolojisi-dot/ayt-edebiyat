@@ -4,7 +4,6 @@ import { Users, Trophy, UserPlus, Plus, ArrowRight } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createStudyGroup, joinStudyGroup } from "./actions";
 import { PageHeading } from "@/components/page-heading";
-import { PageHeading } from "@/components/page-heading";
 
 export const metadata = { title: "Çalışma Grupları" };
 
