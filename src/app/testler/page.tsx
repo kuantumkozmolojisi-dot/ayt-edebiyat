@@ -11,7 +11,7 @@ export default async function QuizzesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Testler ve Denemeler</h1>
+      <PageHeading eyebrow="SORU BANKASI" title="Testler ve Denemeler" description="Konu testleriyle bilgini ölç, çözümlerini incele ve AYT hazırlığını denemelerle takip et." icon={<ClipboardList />} meta={`${quizzes.length} test ve deneme`} />
       <div className="grid gap-4 md:grid-cols-2">
         {quizzes.map((quiz: any) => (
           <Card key={quiz.id} className="study-directory-card group">
