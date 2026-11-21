@@ -11,7 +11,7 @@ export default async function WorksPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Eserler</h1>
+      <PageHeading eyebrow="ESER ARŞİVİ" title="Eserler" description="Türk edebiyatının önemli eserlerini yazarları ve kısa tanıtımlarıyla incele; aradığın eserin ayrıntılarına ulaş." icon={<LibraryBig />} meta={`${works.length} eser`} />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {works.map((work: any) => (
           <Card key={work.id} className="study-directory-card group">
