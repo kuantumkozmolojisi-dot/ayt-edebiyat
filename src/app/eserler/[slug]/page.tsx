@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getWork } from "@/lib/queries";
 import { BookOpen } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { BookOpen } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const work = await getWork(params.slug);
