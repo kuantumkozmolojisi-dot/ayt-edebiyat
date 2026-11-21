@@ -11,7 +11,7 @@ export default async function TopicsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Konular</h1>
+      <PageHeading eyebrow="KONU ARŞİVİ" title="Konular" description="AYT Edebiyat konularını düzenli bir sırayla keşfet; çalışmak istediğin başlığı seçerek konu anlatımına ve ilgili testlere geç." icon={<BookOpenText />} meta={`${topics.length} konu`} />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {topics.map((topic: any) => (
           <Card key={topic.id} className="study-directory-card group">
