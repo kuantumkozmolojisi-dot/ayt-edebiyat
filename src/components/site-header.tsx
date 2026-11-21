@@ -21,6 +21,7 @@ const studyLinks = [
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
   { href: "/sozluk", label: "Edebiyat sözlüğü" },
+  { href: "/oyunlar", label: "Tüm oyunlar" },
   { href: "/oyunlar/yazar-eser", label: "Yazar–eser eşleştirme" },
   { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
   { href: "/oyunlar/duello", label: "Canlı Düello" },
@@ -68,6 +69,7 @@ export function SiteHeader() {
       title: "ARAÇLAR",
       links: [
         { href: "/flash-kartlar", label: "Bilgi Kartları" },
+        { href: "/oyunlar", label: "Tüm oyunlar" },
         { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
         { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
         { href: "/istatistikler", label: "İstatistikler" },
