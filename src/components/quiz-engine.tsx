@@ -138,10 +138,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                     aria-pressed={selected}
                     disabled={submitted || saving}
                     onClick={() => choose(question.id, option.key)}
-                    className={`w-full rounded-md border p-3 text-left text-sm transition-colors ${
-                      isCorrect ? "border-green-500 bg-green-500/10" :
-                      isWrong ? "border-red-500 bg-red-500/10" :
-                      selected ? "border-primary bg-primary/10" : "hover:bg-accent"
+                    className={`w-full rounded-xl border p-4 text-left text-sm leading-6 transition-all ${
+                      isCorrect ? "border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-400/10 dark:text-emerald-100" :
+                      isWrong ? "border-rose-500 bg-rose-50 text-rose-950 dark:bg-rose-400/10 dark:text-rose-100" :
+                      selected ? "border-violet-500 bg-violet-50 text-violet-950 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:text-violet-100 dark:ring-violet-400/10" :
+                      "border-slate-200 bg-white hover:border-violet-300 hover:bg-violet-50/50 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-violet-400/5"
                     }`}
                   >
                     <strong>{option.key})</strong> {option.text}
