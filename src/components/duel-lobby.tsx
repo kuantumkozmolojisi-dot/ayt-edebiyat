@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CheckCircle2, Crown, History, Medal, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
+import { ArrowRight, CalendarDays, History, Medal, Radio, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createDuelAction } from "@/app/oyunlar/duello/actions";
 
@@ -86,36 +86,52 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
     router.push("/duello/"+code);
   }
 
+  const completedMatches = history.filter((item) => item.status === "completed");
+  const wonMatches = completedMatches.filter((item) => item.isWinner).length;
   const countLabel=(n:number)=>n+" doğrulanmış soru";
 
   return <div className="space-y-8">
-    <section className="relative isolate overflow-hidden rounded-[2rem] border border-violet-200/70 bg-gradient-to-br from-[#171338] via-[#28215E] to-[#12506C] px-5 py-8 text-white shadow-2xl shadow-indigo-950/15 sm:px-8 sm:py-10">
-      <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl"/>
-      <div aria-hidden="true" className="absolute -bottom-28 left-[35%] h-64 w-64 rounded-full bg-cyan-300/15 blur-3xl"/>
-      <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-violet-100"><Radio className="h-3.5 w-3.5 text-emerald-300"/> CANLI 1’E 1 YARIŞ</span>
-          <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-5xl">Bilgini kapıştır.<br/><span className="text-cyan-200">Zaferini paylaş.</span></h1>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">Arkadaşını davet et. İkiniz de aynı soruları aynı anda çözün. Doğru cevap kadar hızın da puan kazandırsın.</p>
-          <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2">⚡ Hız bonusu</span>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2">🛡️ Güvenli puanlama</span>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-2">🏆 Paylaşılabilir kupa</span>
+    <section className="relative overflow-hidden rounded-[2rem] border border-violet-100 bg-gradient-to-br from-white via-violet-50 to-sky-50 p-5 shadow-xl shadow-violet-950/[0.06] sm:p-8 dark:border-violet-400/15 dark:from-slate-900 dark:via-violet-950/35 dark:to-sky-950/25">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-violet-200/60 shadow-[0_0_0_18px_rgba(139,92,246,.035),0_0_0_38px_rgba(139,92,246,.025)] dark:border-violet-300/10" />
+      <div className="relative">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-violet-700 shadow-sm dark:border-violet-300/15 dark:bg-slate-900/80 dark:text-violet-200"><Radio className="h-3.5 w-3.5 text-emerald-500" /> CANLI 1’E 1 YARIŞ</span>
+            <h1 className="mt-3 flex items-center gap-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white"><Swords className="h-8 w-8 text-violet-600 dark:text-violet-300" /> Düello</h1>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">Edebiyat bilgini rakibinle test et. Aynı soruları aynı anda çöz; doğru cevap ve hız puan kazandırsın.</p>
+          </div>
+          <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-300/15 dark:bg-amber-400/10 dark:text-amber-200">⚔️ {totalCounts.all} soru havuzu</span>
+        </div>
+
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
+            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Listelenen maç</p>
+            <p className="mt-1 text-2xl font-black tabular-nums text-violet-700 dark:text-violet-200">{history.length}</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">son 10 kayıt</p>
+          </div>
+          <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
+            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Tamamlanan</p>
+            <p className="mt-1 text-2xl font-black tabular-nums text-sky-700 dark:text-sky-200">{completedMatches.length}</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">kayıtlı sonuç</p>
+          </div>
+          <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
+            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Kazanılan</p>
+            <p className="mt-1 text-2xl font-black tabular-nums text-emerald-700 dark:text-emerald-200">{wonMatches}</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">son 10 kayıt içinde</p>
           </div>
         </div>
-        <div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur"><Crown className="h-6 w-6 text-amber-200"/><p className="mt-4 text-2xl font-black">1 VS 1</p><p className="mt-1 text-xs text-indigo-100">Aynı anda yarış</p></div>
-          <div className="rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur"><Zap className="h-6 w-6 text-cyan-200"/><p className="mt-4 text-2xl font-black">100+</p><p className="mt-1 text-xs text-indigo-100">Doğru cevaba puan</p></div>
-          <div className="col-span-2 flex items-center justify-between rounded-2xl border border-white/15 bg-black/15 p-4">
-            <div><p className="text-xs font-bold uppercase tracking-wider text-indigo-200">Soru havuzu</p><p className="mt-1 text-2xl font-black tabular-nums">{totalCounts.all} doğrulanmış soru</p></div>
-            <div className="flex -space-x-2"><span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#242052] bg-violet-300 text-lg">📚</span><span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#242052] bg-cyan-300 text-lg">⚔️</span><span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#242052] bg-amber-300 text-lg">🏆</span></div>
-          </div>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+          <a href="#duel-create" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-sm font-extrabold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5"><Swords className="h-4 w-4" /> Düello oluştur</a>
+          <a href="#duel-join" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5"><Users className="h-4 w-4" /> Davet koduyla katıl</a>
+          <a href="#duel-history" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5"><Trophy className="h-4 w-4" /> Maç geçmişi</a>
         </div>
+        {!isAuthenticated && <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Maç geçmişini kaydetmek ve oda oluşturmak için ücretsiz hesabınla giriş yap.</p>}
       </div>
     </section>
 
     <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-      <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
+      <section id="duel-create" className="scroll-mt-24 rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><Swords className="h-5 w-5"/></span>
           <div><p className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Yeni oda</p><h2 className="mt-1 text-xl font-extrabold">Düello ayarlarını seç</h2><p className="mt-1 text-sm text-muted-foreground">İkiniz için aynı soru seti hazırlanacak.</p></div>
@@ -179,7 +195,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
       </section>
 
       <div className="space-y-5">
-        <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
+        <section id="duel-join" className="scroll-mt-24 rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-800 dark:bg-cyan-400/15 dark:text-cyan-200"><Users className="h-5 w-5"/></span><div><p className="text-xs font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">Davet kodun hazır mı?</p><h2 className="text-xl font-extrabold">Düelloya katıl</h2></div></div>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">Arkadaşının gönderdiği 8 karakterli kodu yaz.</p>
           <label htmlFor="duel-room-code" className="mt-4 block text-xs font-bold uppercase tracking-wider text-muted-foreground">Davet kodu</label>
@@ -199,7 +215,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
       </div>
     </div>
 
-    {isAuthenticated && <section className="space-y-4">
+    {isAuthenticated && <section id="duel-history" className="scroll-mt-24 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Kişisel kayıtların</p>
