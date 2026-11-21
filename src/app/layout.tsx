@@ -5,6 +5,7 @@ import { BackButton } from "@/components/back-button";
 import { SiteHeader } from "@/components/site-header";
 import { VisitorTracker } from "@/components/visitor-tracker";
 import { SiteFooter } from "@/components/site-footer";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
@@ -32,11 +33,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className}>
         <SiteHeader />
         <VisitorTracker />
-        <main className="container min-h-[calc(100vh-4rem)] py-6 sm:py-10">
+        <main className="container min-h-[calc(100vh-4rem)] py-6 pb-28 sm:py-10 sm:pb-10">
           <BackButton />
           {children}
         </main>
         <SiteFooter />
+        <MobileBottomNav />
         {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
