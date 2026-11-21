@@ -10,7 +10,7 @@ export default async function PeriodsPage() {
 
   return (
     <main className="space-y-6">
-      <h1 className="text-3xl font-bold">Edebiyat Dönemleri</h1>
+      <PageHeading eyebrow="EDEBİYAT ZAMAN ÇİZELGESİ" title="Edebiyat Dönemleri" description="Türk edebiyatını tarihsel dönemlerine göre keşfet; dönemlerin özelliklerini, sanatçılarını ve eserlerini incele." icon={<BookMarked />} meta={`${periods.length} dönem`} />
       <div className="space-y-5 border-l pl-6">
         {periods.map((period: any) => (
           <Link
