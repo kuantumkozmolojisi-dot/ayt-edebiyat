@@ -42,6 +42,39 @@ export function SiteHeader() {
   const visibleAccountLinks = isAdmin
     ? [...accountLinks, { href: "/admin/uyeler", label: "Üye Yönetimi" }]
     : accountLinks;
+  const mobileSections = [
+    {
+      title: "ANA",
+      links: [
+        { href: "/", label: "Ana Sayfa" },
+        { href: "/testler", label: "Test Modülü" },
+        { href: "/oyunlar/duello", label: "Canlı Düello" },
+        { href: "/siralamalar", label: "Sıralamalar" }
+      ]
+    },
+    {
+      title: "ÇALIŞMA",
+      links: [
+        { href: "/konular", label: "Konular" },
+        { href: "/donemler", label: "Edebiyat Dönemleri" },
+        { href: "/yazarlar", label: "Yazarlar" },
+        { href: "/eserler", label: "Eserler" },
+        { href: "/akimlar", label: "Edebî Akımlar" },
+        { href: "/sozluk", label: "Kavramlar" },
+        { href: "/yanlislarim", label: "Hatalarım" }
+      ]
+    },
+    {
+      title: "ARAÇLAR",
+      links: [
+        { href: "/flash-kartlar", label: "Bilgi Kartları" },
+        { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
+        { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
+        { href: "/istatistikler", label: "İstatistikler" },
+        { href: "/topluluk", label: "Topluluk" }
+      ]
+    }
+  ];
   const studyActive = studyLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
   const accountActive = accountLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/")) ||
     (isAdmin && pathname.startsWith("/admin"));
@@ -124,6 +157,20 @@ export function SiteHeader() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
+
   function closeMenu() {
     setMenuOpen(false);
   }
@@ -142,96 +189,128 @@ export function SiteHeader() {
   const dropdownClass = "absolute right-0 top-full z-50 mt-2 grid w-60 gap-1 rounded-2xl border border-slate-200/80 bg-white/95 p-2 text-slate-800 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100";
 
   return (
-    <header className="site-glass sticky top-0 z-40 border-b border-violet-200/50 shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80">
-      <div className="container flex h-16 items-center justify-between gap-3">
-        <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white shadow-lg shadow-violet-600/20 ring-4 ring-violet-500/[0.06] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
-            <BookOpen className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
-            <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
-          </span>
-        </Link>
-
-        <nav aria-label="Ana gezinme" className="hidden items-center gap-0.5 xl:flex">
-          {primaryLinks.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass(link.href)}>
-              {link.label}
-            </Link>
-          ))}
-          <details className="group relative">
-            <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (studyActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
-              Çalışma araçları <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-            </summary>
-            <div className={dropdownClass}>
-              {studyLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={linkClass(link.href)}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-          <details className="group relative">
-            <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (accountActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
-              Hesap <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-            </summary>
-            <div className={dropdownClass.replace("w-60", "w-48")}>
-              {visibleAccountLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={linkClass(link.href)}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>
-            Test çöz
+    <>
+      <header className="site-glass sticky top-0 z-40 border-b border-violet-200/50 shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80">
+        <div className="container flex h-16 items-center justify-between gap-3">
+          <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white shadow-lg shadow-violet-600/20 ring-4 ring-violet-500/[0.06] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
+              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
+            </span>
           </Link>
-          <div className="xl:hidden">
-            <button
-              type="button"
-              aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMenuOpen((open) => !open)}
-              onKeyDown={(event) => { if (event.key === "Escape") closeMenu(); }}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-violet-400/40 dark:hover:bg-violet-400/10 dark:hover:text-violet-100"
-            >
-              {menuOpen ? <X aria-hidden="true" className="h-4 w-4" /> : <Menu aria-hidden="true" className="h-4 w-4" />}
-              <span className="hidden sm:inline">Menü</span>
-            </button>
+
+          <nav aria-label="Ana gezinme" className="hidden items-center gap-0.5 xl:flex">
+            {primaryLinks.map((link) => (
+              <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass(link.href)}>
+                {link.label}
+              </Link>
+            ))}
+            <details className="group relative">
+              <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (studyActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
+                Çalışma araçları <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className={dropdownClass}>
+                {studyLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className={linkClass(link.href)}>{link.label}</Link>
+                ))}
+              </div>
+            </details>
+            <details className="group relative">
+              <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (accountActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
+                Hesap <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className={dropdownClass.replace("w-60", "w-48")}>
+                {visibleAccountLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className={linkClass(link.href)}>{link.label}</Link>
+                ))}
+              </div>
+            </details>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>
+              Test çöz
+            </Link>
+            <div className="xl:hidden">
+              <button
+                type="button"
+                aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation"
+                onClick={() => setMenuOpen((open) => !open)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-700 shadow-sm transition-all hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-violet-400/40 dark:hover:bg-violet-400/10 dark:hover:text-violet-100"
+              >
+                {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
+
       {menuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobil gezinme" className="border-t border-violet-100 bg-white/95 text-foreground shadow-lg shadow-slate-900/[0.06] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95 xl:hidden">
-          <div className="container max-h-[calc(100dvh-8rem)] overflow-y-auto py-4">
-            <p className="px-2 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">Ana bölümler</p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {primaryLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-              ))}
+        <div className="fixed inset-0 z-[70] xl:hidden">
+          <button
+            type="button"
+            aria-label="Menüyü kapat"
+            onClick={closeMenu}
+            className="absolute inset-0 h-full w-full bg-slate-950/45 backdrop-blur-[2px]"
+          />
+          <aside
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="AYT Edebiyat menüsü"
+            className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          >
+            <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20">
+                  <BookOpen className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-lg font-black tracking-tight">AYT Edebiyat</p>
+                  <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
+                </div>
+              </div>
+              <button type="button" onClick={closeMenu} aria-label="Menüyü kapat" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900">
+                <X className="h-5 w-5" />
+              </button>
             </div>
-            <div className="my-4 border-t border-slate-100 dark:border-slate-800" />
-            <p className="px-2 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">Çalışma araçları</p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {studyLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-5">
+              {mobileSections.map((section) => (
+                <section key={section.title}>
+                  <h2 className="mb-2 px-1 text-[10px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">{section.title}</h2>
+                  <div className="grid grid-cols-2 gap-2">
+                    {section.links.map((link) => (
+                      <Link key={link.href} href={link.href} onClick={closeMenu} className={"flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-bold transition " + (pathname === link.href || pathname.startsWith(link.href + "/") ? "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-400/30 dark:bg-violet-400/10 dark:text-violet-100" : "border-slate-100 bg-slate-50/80 text-slate-700 hover:border-violet-200 hover:bg-violet-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-violet-400/30")}>
+                        <span className="min-w-0 truncate">{link.label}</span>
+                        <span aria-hidden="true" className="text-violet-400">›</span>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
               ))}
+
+              <section>
+                <h2 className="mb-2 px-1 text-[10px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">HESAP</h2>
+                <div className="grid grid-cols-2 gap-2">
+                  {visibleAccountLinks.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
+                  ))}
+                </div>
+              </section>
             </div>
-            <div className="my-4 border-t border-slate-100 dark:border-slate-800" />
-            <p className="px-2 pb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">Hesap</p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {visibleAccountLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-              ))}
+
+            <div className="border-t border-slate-100 bg-slate-50/80 px-5 py-3 text-center text-[11px] font-semibold text-slate-500 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
+              Öğren · Tekrar et · Başar
             </div>
-          </div>
-        </nav>
+          </aside>
+        </div>
       )}
-    </header>
+    </>
   );
 }
