@@ -10,7 +10,7 @@ const items = [
   { href: "/yanlislarim", label: "Hatalar", icon: ClipboardList },
   { href: "/oyunlar/duello", label: "Düello", icon: Swords },
   { href: "/sozluk", label: "Kavramlar", icon: TreeDeciduous },
-  { href: "/oyunlar/eser-dedektifi", label: "Oyunlar", icon: Gamepad2 }
+  { href: "/oyunlar", label: "Oyunlar", icon: Gamepad2 }
 ];
 
 export function MobileBottomNav() {
