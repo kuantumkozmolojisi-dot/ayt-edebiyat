@@ -101,7 +101,7 @@ export default function RegisterPage() {
             <Button className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-base font-extrabold shadow-lg shadow-violet-600/15" disabled={loading}>{loading ? "Hesap oluşturuluyor..." : <>Kayıt Ol <ArrowRight className="h-4 w-4" /></>}</Button>
           </form>
           <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400"><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /><span>HESABIN VAR MI?</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /></div>
-          <p className="text-center text-sm text-muted-foreground"><Link className="font-extrabold text-violet-700 hover:underline dark:text-violet-300" href={"/giris" + (getSafeNextPath() !== "/panel" ? "?next=" + encodeURIComponent(getSafeNextPath()) : "")}>Giriş ekranına dön</Link></p>
+          <p className="text-center text-sm text-muted-foreground"><Link className="font-extrabold text-violet-700 hover:underline dark:text-violet-300" href="/giris" onClick={(event) => { const next = getSafeNextPath(); if (next !== "/panel") { event.preventDefault(); router.push("/giris?next=" + encodeURIComponent(next)); } }}>Giriş ekranına dön</Link></p>
         </CardContent>
       </Card>
     </div>
