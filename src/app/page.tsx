@@ -12,12 +12,12 @@ import { ExamCountdown } from "@/components/exam-countdown";
 export const revalidate = 300;
 
 const learningTools = [
-  { icon: BookOpen, title: "Konu anlatımları", eyebrow: "ÖĞREN", description: "Edebiyat dönemlerini, türleri ve önemli kavramları adım adım keşfet.", href: "/konular", tone: "violet" },
-  { icon: LibraryBig, title: "Yazar – eser arşivi", eyebrow: "KEŞFET", description: "Yazarları, eserleri ve edebî dönemleri bağlantılarıyla birlikte tekrar et.", href: "/yazarlar", tone: "blue" },
-  { icon: BrainCircuit, title: "Flash kartlar", eyebrow: "HATIRLA", description: "Kısa ve etkili tekrarlarla bilgilerini kalıcı hâle getir.", href: "/flash-kartlar", tone: "amber" },
-  { icon: Target, title: "Test ve istatistikler", eyebrow: "ÖLÇ", description: "Soruları çöz, gelişimini takip et ve eksiklerini fark et.", href: "/testler", tone: "rose" },
-  { icon: Zap, title: "Edebiyat oyunları", eyebrow: "PEKİŞTİR", description: "Yazar ve eser bilgisini eğlenceli oyunlarla güçlendir.", href: "/oyunlar/eser-dedektifi", tone: "green" },
-  { icon: Swords, title: "Canlı düello", eyebrow: "YARIŞ", description: "Bir arkadaşınla aynı sorularda karşılaş ve bilgini yarıştır.", href: "/oyunlar/duello", tone: "indigo" }
+  { icon: BookOpen, art: "📜", title: "Konu anlatımları", eyebrow: "ÖĞREN", description: "Edebiyat dönemlerini, türleri ve önemli kavramları adım adım keşfet.", href: "/konular", tone: "violet" },
+  { icon: LibraryBig, art: "📚", title: "Yazar – eser arşivi", eyebrow: "KEŞFET", description: "Yazarları, eserleri ve edebî dönemleri bağlantılarıyla birlikte tekrar et.", href: "/yazarlar", tone: "blue" },
+  { icon: BrainCircuit, art: "🧠", title: "Flash kartlar", eyebrow: "HATIRLA", description: "Kısa ve etkili tekrarlarla bilgilerini kalıcı hâle getir.", href: "/flash-kartlar", tone: "amber" },
+  { icon: Target, art: "🎯", title: "Test ve istatistikler", eyebrow: "ÖLÇ", description: "Soruları çöz, gelişimini takip et ve eksiklerini fark et.", href: "/testler", tone: "rose" },
+  { icon: Zap, art: "🧩", title: "Edebiyat oyunları", eyebrow: "PEKİŞTİR", description: "Yazar ve eser bilgisini eğlenceli oyunlarla güçlendir.", href: "/oyunlar/eser-dedektifi", tone: "green" },
+  { icon: Swords, art: "⚔️", title: "Canlı düello", eyebrow: "YARIŞ", description: "Bir arkadaşınla aynı sorularda karşılaş ve bilgini yarıştır.", href: "/oyunlar/duello", tone: "indigo" }
 ];
 
 const periods = [
@@ -33,7 +33,7 @@ export default async function HomePage() {
   const { stats, latestTopics, featuredQuizzes } = await getHomeData();
 
   return (
-    <div className="home-page space-y-14 pb-10 sm:space-y-20">
+    <div className="home-page space-y-8 pb-10 sm:space-y-14">
       <section className="home-hero relative isolate overflow-hidden rounded-[2rem] border">
         <div aria-hidden="true" className="hero-grid-pattern" />
         <div className="relative z-10 grid items-center gap-5 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.08fr_.92fr] lg:px-14 lg:py-14">
@@ -80,7 +80,7 @@ export default async function HomePage() {
 
       <ExamCountdown />
 
-      <section aria-label="Platform içeriği" className="stats-ribbon grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0">
+      <section aria-label="Platform içeriği" className="stats-ribbon grid grid-cols-4 gap-2 sm:grid-cols-4 sm:gap-0">
         <StatCard title="Konu başlığı" value={stats.topics} icon={<BookOpen />} />
         <StatCard title="Yazar" value={stats.authors} icon={<Feather />} />
         <StatCard title="Eser" value={stats.works} icon={<LibraryBig />} />
@@ -89,19 +89,20 @@ export default async function HomePage() {
 
       <section className="space-y-7">
         <SectionHeading eyebrow="ÇALIŞMA MERKEZİN" title="Bugün ne çalışmak istersin?" description="İhtiyacına göre bir çalışma alanı seç. Öğrenmekten kendini sınamaya kadar her şey elinin altında." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
           {learningTools.map((tool) => {
             const Icon = tool.icon;
             return (
-              <Link key={tool.href} href={tool.href} className="tool-card group rounded-2xl border bg-card p-5 sm:p-6">
-                <div className="mb-5 flex items-center justify-between">
-                  <span className={`tool-icon tool-icon-${tool.tone}`}><Icon className="h-6 w-6" /></span>
-                  <span className="tool-eyebrow">{tool.eyebrow}</span>
+              <Link key={tool.href} href={tool.href} className="tool-card group flex min-h-[205px] flex-col rounded-2xl border bg-card p-3 sm:min-h-[240px] sm:p-5">
+                <div className={`tool-art-panel tool-art-${tool.tone}`} aria-hidden="true">
+                  <span className="tool-art-emoji">{tool.art}</span>
+                  <span className="tool-art-corner"><Icon className="h-5 w-5" /></span>
+                  <span className="tool-art-eyebrow">{tool.eyebrow}</span>
                 </div>
-                <h3 className="text-lg font-extrabold tracking-tight">{tool.title}</h3>
-                <p className="mt-2 min-h-[3rem] text-sm leading-6 text-muted-foreground">{tool.description}</p>
-                <span className="mt-5 inline-flex items-center text-sm font-bold text-violet-700 dark:text-violet-300">
-                  Bölüme git <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <h3 className="mt-3 text-sm font-extrabold leading-5 tracking-tight sm:text-lg">{tool.title}</h3>
+                <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-muted-foreground sm:text-sm sm:leading-6">{tool.description}</p>
+                <span className="mt-auto inline-flex items-center pt-3 text-xs font-bold text-violet-700 dark:text-violet-300 sm:text-sm">
+                  Bölüme git <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             );
@@ -211,11 +212,11 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 
 function StatCard({ title, value, icon }: { title: string; value: number; icon: React.ReactNode }) {
   return (
-    <div className="stat-item flex items-center gap-3 rounded-2xl border bg-card px-4 py-4 sm:rounded-none sm:border-0 sm:border-r sm:px-6 sm:py-3 last:sm:border-r-0">
-      <span className="stat-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200">{icon}</span>
+    <div className="stat-item flex min-w-0 flex-col items-start gap-1.5 rounded-xl border bg-card px-2 py-2.5 sm:flex-row sm:items-center sm:gap-3 sm:rounded-none sm:border-0 sm:border-r sm:px-6 sm:py-3 last:sm:border-r-0">
+      <span className="stat-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200 sm:h-11 sm:w-11 sm:rounded-xl">{icon}</span>
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-muted-foreground">{title}</p>
-        <p className="mt-0.5 text-2xl font-black tabular-nums tracking-tight sm:text-3xl">{value.toLocaleString("tr-TR")}</p>
+        <p className="truncate text-[9px] font-semibold text-muted-foreground sm:text-xs">{title}</p>
+        <p className="mt-0.5 text-lg font-black tabular-nums tracking-tight sm:text-3xl">{value.toLocaleString("tr-TR")}</p>
       </div>
     </div>
   );
