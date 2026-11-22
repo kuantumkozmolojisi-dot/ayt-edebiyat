@@ -6,7 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = {
   title: "Eser Dedektifi",
-  description: "Yazarı tanı, eserini bul. AYT Edebiyat için özgün yazar-eser hafıza oyunu."
+  description: "Yazardan esere, eserden yazara ve şifreli eser ipuçlarına uzanan üç modlu edebiyat soruşturması."
 };
 
 export default async function WorkDetectivePage() {
@@ -39,7 +39,7 @@ export default async function WorkDetectivePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <PageHeading eyebrow="EDEBİYAT OYUNLARI" title="Eser Dedektifi" description="Yazar adından yola çık, doğru eseri bul. 10 soruluk turda hafızanı ve edebiyat bilgini sınayalım." icon={<SearchCheck />} meta={`${works.length} yayımlanmış eser havuzu`} />
       <WorkDetectiveGame works={works} isAuthenticated={Boolean(current)} initialBestScore={bestScore} initialTotalGames={totalGames} />
     </div>
