@@ -10,23 +10,30 @@ export type TopicSummaryItem = {
   title: string;
   slug: string;
   summary: string | null;
-  periods: { name: string; slug: string } | null;
+  periods: { name: string; slug: string }[] | { name: string; slug: string } | null;
 };
+
+function getPeriodName(topic: TopicSummaryItem) {
+  const relation = topic.periods;
+  if (Array.isArray(relation)) return relation[0]?.name ?? "";
+  return relation?.name ?? "";
+}
 
 export function TopicSummaryLibrary({ topics }: { topics: TopicSummaryItem[] }) {
   const [search, setSearch] = useState("");
   const [selectedPeriod, setSelectedPeriod] = useState("all");
 
   const periods = useMemo(
-    () => Array.from(new Set(topics.map((topic) => topic.periods?.name).filter((name): name is string => Boolean(name)))).sort((a, b) => a.localeCompare(b, "tr")),
+    () => Array.from(new Set(topics.map((topic) => getPeriodName(topic)).filter(Boolean))).sort((a, b) => a.localeCompare(b, "tr")),
     [topics]
   );
 
   const filteredTopics = useMemo(() => {
     const query = search.trim().toLocaleLowerCase("tr-TR");
     return topics.filter((topic) => {
-      const matchesPeriod = selectedPeriod === "all" || topic.periods?.name === selectedPeriod;
-      const searchable = [topic.title, topic.periods?.name ?? "", topic.summary ?? ""].join(" ").toLocaleLowerCase("tr-TR");
+      const periodName = getPeriodName(topic);
+      const matchesPeriod = selectedPeriod === "all" || periodName === selectedPeriod;
+      const searchable = [topic.title, periodName, topic.summary ?? ""].join(" ").toLocaleLowerCase("tr-TR");
       return matchesPeriod && (!query || searchable.includes(query));
     });
   }, [topics, search, selectedPeriod]);
@@ -98,7 +105,7 @@ export function TopicSummaryLibrary({ topics }: { topics: TopicSummaryItem[] }) 
                     <span className="rounded-full bg-violet-50 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-violet-800 dark:bg-violet-950/60 dark:text-violet-200">
                       Özet {String(topics.findIndex((item) => item.id === topic.id) + 1).padStart(2, "0")}
                     </span>
-                    {topic.periods?.name && <span className="max-w-full rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{topic.periods.name}</span>}
+                    {getPeriodName(topic) && <span className="max-w-full rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{getPeriodName(topic)}</span>}
                   </div>
                   <h3 className="mt-4 text-xl font-extrabold leading-7 tracking-tight text-slate-950 dark:text-white">{topic.title}</h3>
                   <div className="mt-5 flex-1 rounded-2xl border border-violet-100/80 bg-violet-50/55 px-5 py-5 dark:border-violet-400/10 dark:bg-violet-400/[0.06] sm:px-6 sm:py-6">
