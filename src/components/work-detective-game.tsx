@@ -110,11 +110,11 @@ export function WorkDetectiveGame({ works, isAuthenticated, initialBestScore, in
 
   const question = questions[current];
   const isCorrect = Boolean(question && selected === (question.mode === "work" ? question.author : question.correctWork.id));
-  const progress = questions.length ? ((current + (selected ? 1 : 0)) / questions.length) * 100 : 0;
+  const progress = questions.length ? ((current + (selected !== null ? 1 : 0)) / questions.length) * 100 : 0;
   const authorWorks = useMemo(() => question ? works.filter((work) => work.author === question.author && work.id !== question.correctWork.id).slice(0, 3) : [], [works, question]);
 
   useEffect(() => {
-    if (!started || finished || selected || !question) return;
+    if (!started || finished || selected !== null || !question) return;
     if (secondsLeft <= 0) {
       choose("");
       return;
