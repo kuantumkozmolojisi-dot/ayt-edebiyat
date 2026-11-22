@@ -70,6 +70,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
   const [secondsLeft, setSecondsLeft] = useState(QUESTION_SECONDS);
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
+  const [isNewRecord, setIsNewRecord] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
@@ -239,7 +240,9 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
   function nextStep() {
     if (completedRounds >= TOTAL_ROUNDS) {
       setStatus("finished");
+      const newRecord = score > bestScore;
       const newBest = Math.max(bestScore, score);
+      setIsNewRecord(newRecord);
       setBestScore(newBest);
       try {
         window.localStorage.setItem(STORAGE_KEY, String(newBest));
@@ -263,6 +266,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
     setFeedback(null);
     setSecondsLeft(QUESTION_SECONDS);
     setScore(0);
+    setIsNewRecord(false);
     setCorrectCount(0);
     setStreak(0);
     setBestStreak(0);
@@ -415,7 +419,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
               <p className="mt-3 text-xs font-black uppercase tracking-[.16em] text-amber-800 dark:text-amber-200">10 turluk oyun tamamlandı</p>
               <h3 className="mt-1 text-3xl font-black">{score} puan</h3>
               <p className="mt-2 text-sm text-muted-foreground">{correctCount}/{TOTAL_ROUNDS} doğru · En uzun seri: {bestStreak}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{score >= bestScore ? "Yeni cihaz rekoru!" : `Cihaz rekorun: ${bestScore} puan`}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{isNewRecord ? "Yeni cihaz rekoru!" : `Cihaz rekorun: ${bestScore} puan`}</p>
               <button type="button" onClick={restartGame} className="mt-4 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 text-sm font-extrabold text-white hover:bg-violet-800"><RefreshCw className="h-4 w-4" /> Yeniden oyna</button>
             </div>
           )}
