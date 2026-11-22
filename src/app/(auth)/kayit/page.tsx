@@ -33,6 +33,17 @@ function friendlyRegisterError(code?: string) {
   return "Hesap oluşturulamadı. Bu e-posta ile hesabın varsa giriş yapmayı dene; sorun sürerse daha sonra tekrar dene.";
 }
 
+async function getFunctionErrorCode(error: unknown): Promise<string | undefined> {
+  const context = (error as { context?: Response } | null)?.context;
+  if (!context || typeof context.clone !== "function") return undefined;
+  try {
+    const payload = await context.clone().json();
+    return typeof payload?.code === "string" ? payload.code : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export default function RegisterPage() {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
@@ -75,7 +86,7 @@ export default function RegisterPage() {
       });
 
       if (registerError) {
-        setError(friendlyRegisterError());
+        setError(friendlyRegisterError(await getFunctionErrorCode(registerError)));
         return;
       }
       if (!data?.ok || !data?.session) {
