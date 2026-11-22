@@ -31,7 +31,7 @@ export default async function TopicPage({
       <PageHeading
         eyebrow="KONU ANLATIMI"
         title={topic.title}
-        description={topic.summary || "Konu özeti, kapsamlı anlatım ve sınav notları."}
+        description="Kısa özeti oku, ayrıntılı konu anlatımına geç veya AYT notlarıyla bilgini pekiştir."
         icon={<BookOpenText />}
         meta={topic.periods?.name ?? "AYT Edebiyat"}
       />
@@ -57,11 +57,11 @@ export default async function TopicPage({
       {tab === "ozet" && (
         <Card className="overflow-hidden border-violet-100 dark:border-violet-900">
           <div className="h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-400" />
-          <CardHeader>
+          <CardHeader className="px-6 pb-2 pt-7 sm:px-9 sm:pt-9">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Önce büyük resmi gör</p>
             <CardTitle className="text-xl">Bu konuda bilmen gerekenler</CardTitle>
           </CardHeader>
-          <CardContent className="text-sm leading-8 text-slate-700 dark:text-slate-200">
+          <CardContent className="px-6 pb-8 text-base leading-9 text-slate-700 dark:text-slate-200 sm:px-9 sm:pb-10 sm:text-lg sm:leading-10 whitespace-pre-line">
             {topic.summary || "Bu konu için özet hazırlanıyor."}
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href={`/konular/${topic.slug}?tab=detay`} className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-violet-700">
@@ -69,6 +69,9 @@ export default async function TopicPage({
               </Link>
               <Link href={`/konular/${topic.slug}?tab=sinav`} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold hover:bg-muted">
                 Sınav notlarını gör <ClipboardList size={16} />
+              </Link>
+              <Link href="/ozetler" className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-2.5 text-sm font-bold text-violet-700 hover:bg-violet-50 dark:text-violet-300 dark:hover:bg-violet-400/10">
+                Tüm konu özetleri <ArrowRight size={16} />
               </Link>
             </div>
           </CardContent>
