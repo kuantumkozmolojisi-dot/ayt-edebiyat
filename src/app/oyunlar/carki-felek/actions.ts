@@ -39,7 +39,7 @@ export async function getWheelQuestionAction(
     : [];
 
   const supabase = createSupabaseServerClient();
-  const selectFields = "id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title, source_url, topics(title), periods(name)";
+  const selectFields = "id, body, option_a, option_b, option_c, option_d, option_e, correct_option, difficulty, source_title, source_url, topics(title), periods(name)";
 
   async function loadCandidates(useCategory: boolean) {
     let query = supabase
@@ -58,7 +58,7 @@ export async function getWheelQuestionAction(
     if (used.length) query = query.not("id", "in", `(${used.join(",")})`);
     const { data, error } = await query.limit(250);
     if (error) throw new Error("Soru havuzuna erişilemedi: " + error.message);
-    return data ?? [];
+    return (data ?? []).filter((item) => [item.option_a, item.option_b, item.option_c, item.option_d, item.option_e].every((value) => typeof value === "string" && value.trim().length > 0) && ["A", "B", "C", "D", "E"].includes(String(item.correct_option ?? "")) && typeof item.body === "string" && item.body.trim().length > 0);
   }
 
   try {
@@ -113,7 +113,7 @@ export async function useWheelFiftyFiftyAction(questionId: string) {
 
   if (error || !data) return { ok: false as const, error: "Joker şu anda kullanılamıyor." };
   const correct = String(data.correct_option).trim();
-  const wrong = OPTION_KEYS.filter((option) => option !== correct).sort(() => Math.random() - 0.5);
+  const wrong = OPTION_KEYS.filter((option) => option !== correct);\n  for (let index = wrong.length - 1; index > 0; index--) {\n    const swap = Math.floor(Math.random() * (index + 1));\n    [wrong[index], wrong[swap]] = [wrong[swap], wrong[index]];\n  }
   return { ok: true as const, eliminatedOptions: wrong.slice(0, 2) };
 }
 
