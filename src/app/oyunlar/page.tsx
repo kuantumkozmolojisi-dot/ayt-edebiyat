@@ -21,7 +21,7 @@ export default function GamesPage() {
         title="Edebiyat Oyunları"
         description="Bilgini yalnızca okuyarak değil; hatırlayarak, eşleştirerek, zamanla yarışarak ve arkadaşınla karşılaşarak pekiştir. Sana uygun modu seç."
         icon={<Gamepad2 />}
-        meta="5 oyun ve tekrar modu"
+        meta="4 oyun · 1 tekrar alanı"
       />
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
