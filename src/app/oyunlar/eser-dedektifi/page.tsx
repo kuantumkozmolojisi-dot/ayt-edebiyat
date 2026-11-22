@@ -1,31 +1,55 @@
-import { WorkDetectiveGame } from "@/components/work-detective-game";
-import { SearchCheck } from "lucide-react";
+import { FileSearch } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { WorkDetectiveGame } from "@/components/work-detective-game";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = {
   title: "Eser Dedektifi",
-  description: "Yazardan esere, eserden yazara ve şifreli eser ipuçlarına uzanan üç modlu edebiyat soruşturması."
+  description: "AYT Edebiyat eserlerini tür, dönem, yayın yılı ve konu ipuçlarından çöz; doğru yazarı bul."
 };
+
+export const dynamic = "force-dynamic";
+
+function relationOne(value: any) {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 export default async function WorkDetectivePage() {
   const supabase = createSupabaseServerClient();
   const current = await getCurrentUser();
   const { data } = await supabase
     .from("works")
-    .select("id, title, authors!inner(id, name)")
+    .select("id, title, genre, publish_year, summary, authors!inner(id, name, published, needs_review, periods(name))")
     .eq("published", true)
+    .eq("needs_review", false)
     .eq("authors.published", true)
+    .eq("authors.needs_review", false)
     .order("title");
 
   const works = (data ?? [])
-    .map((item: any) => ({
-      id: item.id,
-      title: item.title,
-      author: Array.isArray(item.authors) ? item.authors[0]?.name : item.authors?.name
-    }))
-    .filter((item: any) => item.title && item.author);
+    .map((item: any) => {
+      const author = relationOne(item.authors);
+      const period = relationOne(author?.periods);
+      return {
+        id: item.id,
+        title: item.title,
+        genre: item.genre ?? "",
+        publishYear: item.publish_year ?? 0,
+        summary: item.summary ?? "",
+        authorId: author?.id ?? "",
+        authorName: author?.name ?? "",
+        periodName: period?.name ?? ""
+      };
+    })
+    .filter((item: any) => item.title && item.authorId && item.authorName);
+
+  const clueEligible = works.filter((work: any) =>
+    work.genre && work.publishYear && work.periodName &&
+    typeof work.summary === "string" &&
+    work.summary.trim().length >= 42 &&
+    !/kontrol edilmeli|doğrulanmalı|teyit edilmeli|kaynak bekliyor|\[[^\]]*\]/i.test(work.summary)
+  ).length;
 
   let bestScore = 0;
   let totalGames = 0;
@@ -39,9 +63,20 @@ export default async function WorkDetectivePage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <PageHeading eyebrow="EDEBİYAT OYUNLARI" title="Eser Dedektifi" description="Yazar adından yola çık, doğru eseri bul. 10 soruluk turda hafızanı ve edebiyat bilgini sınayalım." icon={<SearchCheck />} meta={`${works.length} yayımlanmış eser havuzu`} />
-      <WorkDetectiveGame works={works} isAuthenticated={Boolean(current)} initialBestScore={bestScore} initialTotalGames={totalGames} />
+    <div className="mx-auto max-w-6xl space-y-6 pb-8">
+      <PageHeading
+        eyebrow="İPUCU · ÇIKARIM · YAZAR BİLGİSİ"
+        title="Eser Dedektifi"
+        description="Eserin adı gizli. Tür, dönem, yayın yılı ve konu dosyasını inceleyerek dört yazar arasından doğru kişiyi bul."
+        icon={<FileSearch />}
+        meta={`${clueEligible} ipucu dosyası`}
+      />
+      <WorkDetectiveGame
+        works={works}
+        isAuthenticated={Boolean(current)}
+        initialBestScore={bestScore}
+        initialTotalGames={totalGames}
+      />
     </div>
   );
 }
