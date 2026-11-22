@@ -51,7 +51,7 @@ export default async function TopicsPage() {
             <CardHeader className="pb-2 pt-5">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-600 dark:bg-slate-800 dark:text-slate-300">Konu {String(index + 1).padStart(2, "0")}</span>
-                {topic.periods?.name && <span className="max-w-[58%] truncate text-right text-[11px] font-semibold text-violet-700 dark:text-violet-300">{topic.periods.name}</span>}
+                {(Array.isArray(topic.periods) ? topic.periods[0]?.name : topic.periods?.name) && <span className="max-w-[58%] truncate text-right text-[11px] font-semibold text-violet-700 dark:text-violet-300">{Array.isArray(topic.periods) ? topic.periods[0]?.name : topic.periods?.name}</span>}
               </div>
               <CardTitle className="text-lg leading-6"><Link className="hover:text-violet-700 dark:hover:text-violet-300" href={`/konular/${topic.slug}`}>{topic.title}</Link></CardTitle>
             </CardHeader>
