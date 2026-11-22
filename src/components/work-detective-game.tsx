@@ -262,7 +262,7 @@ export function WorkDetectiveGame({
     try {
       const submitted = questions.map((item, index) => ({
         workId: item.target.id,
-        selectedAuthor: answers[index] ?? ""
+        selectedAuthor: item.options.find((option) => option.id === (answers[index] ?? ""))?.name ?? ""
       }));
       const result = await saveAuthorWorkGame(submitted);
       if (result.saved) {
