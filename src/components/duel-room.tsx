@@ -95,8 +95,8 @@ function formatTime(ms: number) {
 function formatDuelMode(state: DuelState) {
   const room = state.room;
   const question = state.question;
-  if (room.mode === "topic" && question?.topic) return question.topic;
-  if (room.mode === "period" && question?.period) return question.period;
+  if (room.mode === "topic") return question?.topic ?? "Konu düellosu";
+  if (room.mode === "period") return question?.period ?? "Dönem düellosu";
   return "Genel edebiyat";
 }
 
@@ -470,10 +470,11 @@ export function DuelRoom({ code, userId, displayName }: Props) {
           <aside className="rounded-3xl border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-400/15 dark:bg-cyan-400/5">
             <h3 className="font-extrabold text-cyan-950 dark:text-cyan-100">Düello kuralları</h3>
             <ul className="mt-3 space-y-3 text-sm leading-6 text-cyan-950 dark:text-cyan-100">
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki oyuncuya aynı soru sırası gelir.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Her soru için {state.room.timeLimitSeconds} saniye vardır.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Doğru cevap 100 puan, hız bonusu en fazla 30 puandır.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki cevap kilitlenmeden doğru cevap açıklanmaz.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki oyuncu da hazır olduğunda aynı soru sırası ve sunucu başlangıç saatiyle başlar.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Her soru için {state.room.timeLimitSeconds} saniye vardır; süre dolunca cevap boş kabul edilir.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Doğru cevap 100 temel puan ve kalan her saniye için +1 puan kazandırır. Hız bonusu en fazla {state.room.timeLimitSeconds} puandır.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Yanlış ve boş cevap 0 puandır. İki cevap kilitlenmeden doğru seçenek gösterilmez.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Puan eşitliğinde toplam cevap süresi kısa olan kazanır; o da eşitse maç berabere biter.</li>
             </ul>
           </aside>
         </div>
