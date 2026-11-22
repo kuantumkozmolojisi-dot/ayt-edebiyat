@@ -17,14 +17,12 @@ function relationOne(value: any) {
 
 function safeSummary(summary: string, forbidden: string[]) {
   if (!summary || /kontrol edilmeli|doğrulanmalı|teyit edilmeli|kaynak bekliyor|belirsiz/i.test(summary)) return "";
-  let text = summary.replace(/\\[[^\\]]*\\]/g, " ").replace(/\\s+/g, " ").trim();
+  let text = summary.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
   for (const phrase of [...forbidden].filter(Boolean).sort((a, b) => b.length - a.length)) {
-    const escaped = phrase.replace(/[.*+?^4{}()|[\\]\\\\]/g, "\\\\function relationOne(value: any) {
-  return Array.isArray(value) ? value[0] : value;
-}");
+    const escaped = phrase.replace(/[.*+?^$|{}()[\]\\]/g, "\\$&");
     text = text.replace(new RegExp(escaped, "giu"), " ");
   }
-  text = text.replace(/\\s+/g, " ").replace(/\\s+([,.;:!?])/g, "$1").replace(/^[\\s,.;:–-]+|[\\s,.;:–-]+$/g, "");
+  text = text.replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g, "");
   return text.length >= 42 ? text : "";
 }
 
@@ -57,12 +55,11 @@ export default async function WorkDetectivePage() {
     })
     .filter((item: any) => item.title && item.authorId && item.authorName);
 
-  const clueEligible = works.filter((work: any) =>
+  const clueReadyWorks = works.filter((work: any) =>
     work.genre && work.publishYear && work.periodName &&
-    typeof work.summary === "string" &&
-    work.summary.trim().length >= 42 &&
-    !/kontrol edilmeli|doğrulanmalı|teyit edilmeli|kaynak bekliyor|\[[^\]]*\]/i.test(work.summary)
-  ).length;
+    safeSummary(work.summary, [work.title, work.authorName])
+  );
+  const clueReadyAuthors = new Set(clueReadyWorks.map((work: any) => work.authorId)).size;
 
   let bestScore = 0;
   let totalGames = 0;
