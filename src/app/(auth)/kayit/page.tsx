@@ -22,16 +22,24 @@ function getSafeNextPath() {
 
 function friendlyRegisterError(message: string) {
   const value = message.toLowerCase();
+
   if (value.includes("rate limit") || value.includes("too many requests")) {
-    return "E-posta gönderim sınırına ulaşıldı. Bir süre bekleyip tekrar dene.";
+    return "Çok fazla kayıt denemesi yapıldı. Güvenliğin için biraz bekleyip tekrar dene.";
   }
   if (value.includes("password") && (value.includes("weak") || value.includes("short"))) {
     return "Şifren yeterince güçlü değil. En az 8 karakterli farklı bir şifre dene.";
   }
-  if (value.includes("already registered") || value.includes("user already")) {
-    return "Bu e-posta ile daha önce hesap oluşturulmuş olabilir. Giriş yapmayı veya şifreni yenilemeyi dene.";
+  if (
+    value.includes("already registered") ||
+    value.includes("user already") ||
+    value.includes("already exists")
+  ) {
+    return "Bu e-posta ile bir hesap zaten var. Giriş yapmayı veya şifreni yenilemeyi deneyebilirsin.";
   }
-  return "Kayıt sırasında bir sorun oluştu. Bilgilerini kontrol edip tekrar dene.";
+  if (value.includes("invalid email")) {
+    return "Geçerli bir e-posta adresi yaz.";
+  }
+  return "Hesap oluşturulamadı. Bilgilerini kontrol edip tekrar dene.";
 }
 
 export default function RegisterPage() {
@@ -41,13 +49,13 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function signUp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading) return;
+
     setError("");
-    setMessage("");
 
     const normalizedName = fullName.trim().replace(/\s+/g, " ");
     const normalizedEmail = email.trim().toLowerCase();
@@ -68,8 +76,7 @@ export default function RegisterPage() {
         email: normalizedEmail,
         password,
         options: {
-          data: { full_name: normalizedName },
-          emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=" + encodeURIComponent(getSafeNextPath())
+          data: { full_name: normalizedName }
         }
       });
 
@@ -78,13 +85,18 @@ export default function RegisterPage() {
         return;
       }
 
-      if (data.session) {
-        router.push(getSafeNextPath());
-        router.refresh();
+      // Email confirmation is intentionally not part of this site's signup flow.
+      // A successful new signup must return a session immediately.
+      if (!data.session || !data.user) {
+        setError(
+          "Bu e-posta ile daha önce bir hesap açılmış olabilir veya sunucu oturum oluşturmadı. " +
+          "Giriş yapmayı ya da şifreni yenilemeyi dene. Bu sitede doğrulama e-postası gönderilmiyor."
+        );
         return;
       }
 
-      setMessage("Kaydın alındı. Bu e-posta için yeni hesap oluşturulabiliyorsa doğrulama bağlantısını gönderdik. Gelen kutunu ve Spam klasörünü kontrol et.");
+      router.replace(getSafeNextPath());
+      router.refresh();
     } catch {
       setError("Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
@@ -112,7 +124,7 @@ export default function RegisterPage() {
 
         <CardHeader className="space-y-2 px-5 pb-2 pt-6 sm:px-8 sm:pt-7">
           <CardTitle className="text-2xl font-black tracking-tight sm:text-[28px]">Hesap Oluştur</CardTitle>
-          <CardDescription className="leading-6">Ücretsiz hesabını aç; test sonuçlarını, çalışma geçmişini ve ilerlemeni kaydet.</CardDescription>
+          <CardDescription className="leading-6">Ücretsiz hesabını aç; test sonuçlarını, çalışma geçmişini ve ilerlemeni kaydet. Kayıttan sonra doğrudan giriş yaparsın.</CardDescription>
         </CardHeader>
         <CardContent className="px-5 pb-6 pt-4 sm:px-8 sm:pb-8">
           <form onSubmit={signUp} className="space-y-3.5">
@@ -144,8 +156,7 @@ export default function RegisterPage() {
               <p className="text-xs text-muted-foreground">En az 8 karakter kullan. Başka sitelerde kullandığın şifrelerden farklı seç.</p>
             </div>
 
-            {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
-            {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm leading-6 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">{message}</p>}
+            {error && <p role="alert" aria-live="polite" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
 
             <Button className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-base font-extrabold shadow-lg shadow-violet-600/15" disabled={loading}>
               {loading ? "Hesap oluşturuluyor..." : <>Kayıt Ol <ArrowRight className="h-4 w-4" /></>}
