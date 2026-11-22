@@ -99,6 +99,9 @@ Deno.serve(async (request, info) => {
   if (!supabaseUrl || !serviceKey || !publicKey) {
     return reply(origin, { ok: false, code: "TEMPORARY_ERROR" }, 503);
   }
+  if (request.headers.get("apikey") !== publicKey) {
+    return reply(origin, { ok: false, code: "UNAUTHORIZED" }, 401);
+  }
 
   let payload: Record<string, unknown>;
   try {
