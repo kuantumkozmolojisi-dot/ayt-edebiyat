@@ -64,7 +64,8 @@ Deno.serve(async (request) => {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || keyFromMap("SUPABASE_SECRET_KEYS");
   const publicKey = Deno.env.get("SUPABASE_ANON_KEY") || keyFromMap("SUPABASE_PUBLISHABLE_KEYS");
-  if (!authorization?.startsWith("Bearer ") || !supabaseUrl || !serviceKey || !publicKey) {
+  if (!authorization?.startsWith("Bearer ") || !supabaseUrl || !serviceKey || !publicKey ||
+      request.headers.get("apikey") !== publicKey) {
     return reply(origin, { success: false, message: "Yönetici oturumu doğrulanamadı." });
   }
 
