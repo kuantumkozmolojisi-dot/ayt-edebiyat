@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowRight, CheckCircle2, Clock3, Crown, Eye, Lightbulb,
+  ArrowRight, CheckCircle2, Clock3, Crown, Lightbulb,
   Loader2, RefreshCw, ShieldCheck, Sparkles, Ticket, Trophy, Zap
 } from "lucide-react";
 import {
