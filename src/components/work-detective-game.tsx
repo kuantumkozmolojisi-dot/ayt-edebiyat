@@ -189,6 +189,18 @@ export function WorkDetectiveGame({
     Array.from(new Set(works.map((work) => work.periodName).filter(Boolean))).sort((a, b) => a.localeCompare(b, "tr")),
   [works]);
 
+  const eligibleAuthorsByPeriod = useMemo(() => {
+    const authorsByPeriod = new Map<string, Set<string>>();
+    for (const work of works) {
+      if (!work.genre || !work.periodName || !work.publishYear ||
+          !cleanSummary(work.summary, [work.title, work.authorName])) continue;
+      const authors = authorsByPeriod.get(work.periodName) ?? new Set<string>();
+      authors.add(work.authorId);
+      authorsByPeriod.set(work.periodName, authors);
+    }
+    return new Map(Array.from(authorsByPeriod.entries()).map(([period, authors]) => [period, authors.size]));
+  }, [works]);
+
   const question = questions[current];
   const correctAuthor = question?.target.authorName ?? "";
   const isCorrect = Boolean(question && selected === question.target.authorId);
@@ -263,7 +275,7 @@ export function WorkDetectiveGame({
     try {
       const submitted = questions.map((item, index) => ({
         workId: item.target.id,
-        selectedAuthor: item.options.find((option) => option.id === (answers[index] ?? ""))?.name ?? ""
+        selectedAuthor: answers[index] ?? ""
       }));
       const result = await saveAuthorWorkGame(submitted);
       if (result.saved) {
@@ -367,7 +379,10 @@ export function WorkDetectiveGame({
               <label htmlFor="detective-period" className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-muted-foreground">Dosya havuzu</label>
               <select id="detective-period" value={filterPeriod} onChange={(event) => setFilterPeriod(event.target.value)} className="h-12 w-full rounded-xl border bg-background px-3 text-sm font-semibold">
                 <option value="all">Tüm dönemler · Karışık dosya</option>
-                {periods.map((period) => <option key={period} value={period}>{period}</option>)}
+                {periods.map((period) => {
+                  const eligibleAuthors = eligibleAuthorsByPeriod.get(period) ?? 0;
+                  return <option key={period} value={period} disabled={eligibleAuthors < TOTAL_CASES}>{period}{eligibleAuthors < TOTAL_CASES ? " · yeterli ipucu yok" : ""}</option>;
+                })}
               </select>
             </div>
             {startError && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{startError}</p>}
