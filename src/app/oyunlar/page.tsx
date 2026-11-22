@@ -8,7 +8,7 @@ import { PageHeading } from "@/components/page-heading";
 const games = [
   { href: "/oyunlar/carki-felek", title: "Çarkıfelek", eyebrow: "ŞANS · BİLGİ · HIZ", description: "Çarkla konu seç, 10 turda soruları çöz. 50:50 ve pas jokerlerini doğru zamanda kullan.", icon: Dices, tone: "amber", tag: "10 turluk bilgi oyunu" },
   { href: "/oyunlar/yazar-eser", title: "Yazar–Eser Eşleştirme", eyebrow: "HAFIZA · HIZ", description: "Eserleri doğru yazarlarla eşleştir; serini koru ve kendi puan rekorunu geliştir.", icon: BrainCircuit, tone: "violet", tag: "Eşleştirme oyunu" },
-  { href: "/oyunlar/eser-dedektifi", title: "Eser Dedektifi", eyebrow: "İPUCU · KEŞİF", description: "Yazar ipuçlarından hareketle doğru eseri bul. Edebiyat hafızanı kısa turlarla sınayalım.", icon: SearchCheck, tone: "sky", tag: "Dedektif oyunu" },
+  { href: "/oyunlar/eser-dedektifi", title: "Eser Dedektifi", eyebrow: "İPUCU · ÇIKARIM", description: "Eserin türü, dönemi, yayın yılı ve konu ipuçlarını çözerek doğru yazarı bul. Her dosya yeni bir çıkarım oyunu.", icon: SearchCheck, tone: "sky", tag: "İpucu çözme oyunu" },
   { href: "/oyunlar/duello", title: "Canlı Düello", eyebrow: "CANLI · REKABET", description: "Arkadaşını davet et, aynı doğrulanmış soru setinde yarış ve sonuçlarını karşılaştır.", icon: Swords, tone: "amber", tag: "1'e 1 yarış" },
   { href: "/flash-kartlar", title: "Bilgi Kartları", eyebrow: "TEKRAR · ÖĞREN", description: "Yazar–eser kartlarını çevir; bildiklerini işaretle, zorlandıklarını yeniden çalış.", icon: Sparkles, tone: "green", tag: "Akıllı tekrar" }
 ];
