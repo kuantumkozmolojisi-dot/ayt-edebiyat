@@ -48,6 +48,18 @@ export default async function WrongAnswersPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <PageHeading eyebrow="KİŞİSEL TEKRAR ALANI" title="Hata Defteri" description="Testlerde yanlış işaretlediğin sorular burada hesabına özel olarak birikir. Açıklamaları incele, doğru seçeneği öğren ve eksiklerini tekrar et." icon={<ClipboardX />} meta={`YANLIŞLARIN · KİŞİYE ÖZEL TEKRAR`} />
 
+      {!error && wrongAnswers.length > 0 && (
+        <Card className="border-violet-200 bg-violet-50/60 dark:border-violet-400/20 dark:bg-violet-400/5">
+          <CardContent className="flex flex-col items-start justify-between gap-3 p-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-bold">Yanlışlarını yeniden çöz</p>
+              <p className="mt-1 text-sm text-muted-foreground">Sadece daha önce yanlış cevapladığın sorularla kısa bir tekrar turu yap.</p>
+            </div>
+            <Link href="/yanlislarim/tekrar" className="inline-flex min-h-11 items-center rounded-xl bg-violet-700 px-5 py-2 text-sm font-bold text-white hover:bg-violet-800">Tekrar turuna başla</Link>
+          </CardContent>
+        </Card>
+      )}
+
       {error ? (
         <Card>
           <CardContent className="p-6 text-sm text-destructive">
