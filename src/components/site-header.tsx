@@ -26,6 +26,8 @@ const studyLinks = [
   { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
   { href: "/oyunlar/duello", label: "Canlı Düello" },
   { href: "/flash-kartlar", label: "Flash kartlar" },
+  { href: "/notlarim", label: "Notlarım" },
+  { href: "/cevrimdisi", label: "Çevrimdışı içerikler" },
   { href: "/istatistikler", label: "İstatistikler" },
   { href: "/yanlislarim", label: "Yanlışlarım" }
 ];
@@ -62,7 +64,8 @@ export function SiteHeader() {
         { href: "/eserler", label: "Eserler" },
         { href: "/akimlar", label: "Edebî Akımlar" },
         { href: "/sozluk", label: "Kavramlar" },
-        { href: "/yanlislarim", label: "Hatalarım" }
+        { href: "/yanlislarim", label: "Hatalarım" },
+        { href: "/notlarim", label: "Notlarım" }
       ]
     },
     {
@@ -73,6 +76,7 @@ export function SiteHeader() {
         { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
         { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
         { href: "/istatistikler", label: "İstatistikler" },
+        { href: "/cevrimdisi", label: "Çevrimdışı içerikler" },
         { href: "/topluluk", label: "Topluluk" }
       ]
     }
@@ -215,9 +219,13 @@ export function SiteHeader() {
                 Çalışma araçları <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
               <div className={dropdownClass}>
-                {studyLinks.map((link) => (
-                  <Link key={link.href} href={link.href} className={linkClass(link.href)}>{link.label}</Link>
-                ))}
+                {studyLinks.map((link) => {
+                  const className = linkClass(link.href);
+                  const offlineRoute = link.href === "/flash-kartlar" || link.href === "/notlarim" || link.href === "/cevrimdisi";
+                  return offlineRoute
+                    ? <a key={link.href} href={link.href} className={className}>{link.label}</a>
+                    : <Link key={link.href} href={link.href} className={className}>{link.label}</Link>;
+                })}
               </div>
             </details>
             <details className="group relative">
@@ -287,12 +295,14 @@ export function SiteHeader() {
                 <section key={section.title}>
                   <h2 className="mb-2 px-1 text-[10px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">{section.title}</h2>
                   <div className="grid grid-cols-2 gap-2">
-                    {section.links.map((link) => (
-                      <Link key={link.href} href={link.href} onClick={closeMenu} className={"flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-bold transition " + (pathname === link.href || pathname.startsWith(link.href + "/") ? "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-400/30 dark:bg-violet-400/10 dark:text-violet-100" : "border-slate-100 bg-slate-50/80 text-slate-700 hover:border-violet-200 hover:bg-violet-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-violet-400/30")}>
-                        <span className="min-w-0 truncate">{link.label}</span>
-                        <span aria-hidden="true" className="text-violet-400">›</span>
-                      </Link>
-                    ))}
+                    {section.links.map((link) => {
+                      const className = "flex min-h-11 items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-[13px] font-bold transition " + (pathname === link.href || pathname.startsWith(link.href + "/") ? "border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-400/30 dark:bg-violet-400/10 dark:text-violet-100" : "border-slate-100 bg-slate-50/80 text-slate-700 hover:border-violet-200 hover:bg-violet-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-violet-400/30");
+                      const offlineRoute = link.href === "/flash-kartlar" || link.href === "/notlarim" || link.href === "/cevrimdisi";
+                      const content = <><span className="min-w-0 truncate">{link.label}</span><span aria-hidden="true" className="text-violet-400">›</span></>;
+                      return offlineRoute
+                        ? <a key={link.href} href={link.href} onClick={closeMenu} className={className}>{content}</a>
+                        : <Link key={link.href} href={link.href} onClick={closeMenu} className={className}>{content}</Link>;
+                    })}
                   </div>
                 </section>
               ))}

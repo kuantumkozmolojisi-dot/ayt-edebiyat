@@ -1,4 +1,5 @@
 import { FlashCards, type FlashcardPeriod } from "@/components/flash-cards";
+import { OfflineFlashcardSaver } from "@/components/offline-flashcard-saver";
 import { periodKnowledgeCards } from "@/lib/flashcard-content";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -56,6 +57,7 @@ export default async function FlashCardsPage() {
           Çalışmak istediğin edebiyat dönemini seç. İslamiyet Öncesi ve Halk Edebiyatı destelerinde konu anlatımlı, kaynak bağlantılı kartlar; diğer dönemlerde yazar–eser eşleştirmeleri seni bekliyor. Bildiklerini işaretle, zorlandıkların tekrar karşına çıksın.
         </p>
       </header>
+      <OfflineFlashcardSaver periods={decks} />
       <FlashCards periods={decks} />
     </div>
   );
