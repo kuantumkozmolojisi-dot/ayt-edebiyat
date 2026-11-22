@@ -51,8 +51,9 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
   const [error,setError]=useState("");
 
   const chosenPeriod=periods.find(x=>x.id===periodId)??periods[0];
-  const visibleTopics=topics.filter(x=>!periodId||x.period_id===periodId);
-  const chosenTopic=topics.find(x=>x.id===topicId)??visibleTopics[0];
+  const activePeriodId=periodId||periods[0]?.id||"";
+  const visibleTopics=topics.filter(x=>x.period_id===activePeriodId);
+  const chosenTopic=visibleTopics.find(x=>x.id===topicId)??visibleTopics[0];
   const selectedCounts=useMemo(()=>{
     if(mode==="period") return chosenPeriod?.counts??totalCounts;
     if(mode==="topic") return chosenTopic?.counts??totalCounts;
@@ -110,6 +111,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
 
   const completedMatches = history.filter((item) => item.status === "completed");
   const wonMatches = completedMatches.filter((item) => item.isWinner).length;
+  const winRate = completedMatches.length ? Math.round((wonMatches / completedMatches.length) * 100) : 0;
   const countLabel=(n:number)=>n+" doğrulanmış soru";
 
   return <div className="space-y-8">
@@ -127,9 +129,9 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
 
         <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
           <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
-            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Listelenen maç</p>
+            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Son 10 maç</p>
             <p className="mt-1 text-2xl font-black tabular-nums text-violet-700 dark:text-violet-200">{history.length}</p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">son 10 kayıt</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">gösterilen kayıt</p>
           </div>
           <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
             <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Tamamlanan</p>
@@ -137,9 +139,9 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
             <p className="text-[10px] text-slate-500 dark:text-slate-400">kayıtlı sonuç</p>
           </div>
           <div className="rounded-2xl border border-white/90 bg-white/90 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 sm:p-4">
-            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Kazanılan</p>
-            <p className="mt-1 text-2xl font-black tabular-nums text-emerald-700 dark:text-emerald-200">{wonMatches}</p>
-            <p className="text-[10px] text-slate-500 dark:text-slate-400">son 10 kayıt içinde</p>
+            <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Kazanma oranı</p>
+            <p className="mt-1 text-2xl font-black tabular-nums text-emerald-700 dark:text-emerald-200">{winRate}%</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">{wonMatches} galibiyet · {completedMatches.length} biten maç</p>
           </div>
         </div>
 
@@ -213,7 +215,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
             </div></div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca kaynak doğrulaması tamamlanmış sorular kullanılır. İkiniz de aynı seti ve süreyi alırsınız; puanlar sunucuda hesaplanır.</p></div>
+          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. İkiniz aynı soru sırasını ve sunucu saatine bağlı süreyi alırsınız. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
           {error&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
           <Button onClick={createRoom} disabled={loading||available<5} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":"Düello odası oluştur"} <ArrowRight className="h-4 w-4"/></Button>
           {!isAuthenticated&&<p className="text-center text-xs text-muted-foreground">Oda açmak ve katılmak için hesabınla giriş yapmalısın.</p>}
@@ -231,10 +233,11 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
 
         <section className="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-sky-50 p-5 dark:border-violet-400/15 dark:from-violet-400/10 dark:to-sky-400/10">
           <div className="flex items-center gap-2 text-violet-800 dark:text-violet-200"><Trophy className="h-5 w-5"/><h3 className="font-extrabold">Nasıl kazanılır?</h3></div>
-          <div className="mt-4 space-y-3 text-sm">
-            <p><strong>Doğru cevap:</strong> 100 puan.</p>
-            <p><strong>Hız bonusu:</strong> Erken cevapladıkça ek puan.</p>
-            <p><strong>Eşitlik:</strong> Toplam cevap süresi düşük olan kazanır.</p>
+          <div className="mt-4 space-y-3 text-sm leading-6">
+            <p><strong>Doğru cevap:</strong> 100 temel puan.</p>
+            <p><strong>Hız bonusu:</strong> Kalan her saniye +1 puan. Üst sınır seçilen süreye göre 15, 20 veya 30 puandır.</p>
+            <p><strong>Yanlış / boş cevap:</strong> 0 puan.</p>
+            <p><strong>Eşitlik:</strong> Puanlar eşitse toplam cevap süresi daha kısa olan öne geçer. Tam eşitlikte maç berabere biter.</p>
           </div>
         </section>
         <p className="px-2 text-xs leading-5 text-muted-foreground">Bağlantı kesilirse aynı davet koduyla odaya dönüp devam edebilirsin.</p>
