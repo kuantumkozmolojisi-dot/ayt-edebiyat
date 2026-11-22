@@ -249,3 +249,53 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .wheel-disc { transition: none !important; }
 }
+
+
+/* Immersive single-question quiz mode */
+body.quiz-taking {
+  min-height: 100svh;
+  background: #f8fafc;
+}
+body.quiz-taking > header,
+body.quiz-taking > footer,
+body.quiz-taking > nav.mobile-bottom-nav {
+  display: none !important;
+}
+body.quiz-taking main.container {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100svh;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.quiz-taking main > div:first-child {
+  display: none !important;
+}
+body.quiz-taking main > .quiz-page-shell {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.quiz-active {
+  min-height: 100svh;
+}
+.quiz-active button:focus-visible,
+.quiz-active a:focus-visible,
+.quiz-results button:focus-visible,
+.quiz-results a:focus-visible,
+.quiz-results summary:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, .55);
+  outline-offset: 3px;
+}
+.quiz-active ::selection {
+  background: rgba(139, 92, 246, .22);
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-active *,
+  .quiz-results * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
