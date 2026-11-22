@@ -76,7 +76,7 @@ export default function LoginPage() {
             <Button className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-base font-extrabold shadow-lg shadow-violet-600/15" disabled={loading}>{loading ? "Giriş yapılıyor..." : <>Giriş Yap <ArrowRight className="h-4 w-4" /></>}</Button>
           </form>
           <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400"><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /><span>HESABIN YOK MU?</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /></div>
-          <p className="text-center text-sm text-muted-foreground"><Link className="font-extrabold text-violet-700 hover:underline dark:text-violet-300" href={"/kayit" + (getSafeNextPath() !== "/panel" ? "?next=" + encodeURIComponent(getSafeNextPath()) : "")}>Ücretsiz hesap oluştur</Link></p>
+          <p className="text-center text-sm text-muted-foreground"><Link className="font-extrabold text-violet-700 hover:underline dark:text-violet-300" href="/kayit" onClick={(event) => { const next = getSafeNextPath(); if (next !== "/panel") { event.preventDefault(); router.push("/kayit?next=" + encodeURIComponent(next)); } }}>Ücretsiz hesap oluştur</Link></p>
         </CardContent>
       </Card>
     </div>
