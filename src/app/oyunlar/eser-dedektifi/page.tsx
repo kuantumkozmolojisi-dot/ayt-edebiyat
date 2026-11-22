@@ -15,6 +15,19 @@ function relationOne(value: any) {
   return Array.isArray(value) ? value[0] : value;
 }
 
+function safeSummary(summary: string, forbidden: string[]) {
+  if (!summary || /kontrol edilmeli|doğrulanmalı|teyit edilmeli|kaynak bekliyor|belirsiz/i.test(summary)) return "";
+  let text = summary.replace(/\\[[^\\]]*\\]/g, " ").replace(/\\s+/g, " ").trim();
+  for (const phrase of [...forbidden].filter(Boolean).sort((a, b) => b.length - a.length)) {
+    const escaped = phrase.replace(/[.*+?^4{}()|[\\]\\\\]/g, "\\\\function relationOne(value: any) {
+  return Array.isArray(value) ? value[0] : value;
+}");
+    text = text.replace(new RegExp(escaped, "giu"), " ");
+  }
+  text = text.replace(/\\s+/g, " ").replace(/\\s+([,.;:!?])/g, "$1").replace(/^[\\s,.;:–-]+|[\\s,.;:–-]+$/g, "");
+  return text.length >= 42 ? text : "";
+}
+
 export default async function WorkDetectivePage() {
   const supabase = createSupabaseServerClient();
   const current = await getCurrentUser();
@@ -69,7 +82,7 @@ export default async function WorkDetectivePage() {
         title="Eser Dedektifi"
         description="Eserin adı gizli. Tür, dönem, yayın yılı ve konu dosyasını inceleyerek dört yazar arasından doğru kişiyi bul."
         icon={<FileSearch />}
-        meta={`${clueEligible} ipucu dosyası`}
+        meta={`${clueReadyAuthors} yazar havuzu`}
       />
       <WorkDetectiveGame
         works={works}
