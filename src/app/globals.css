@@ -244,3 +244,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   .wheel-disc {will-change:auto}
   .wheel-spin-button {transition:none}
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-disc { transition: none !important; }
+}
