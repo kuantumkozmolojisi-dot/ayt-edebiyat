@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "lucide-react";
 import { getPeriod, getPeriodQuestions } from "@/lib/queries";
+import { getTopicGuide } from "@/lib/topic-guides";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 import { PeriodAuthorCatalog } from "@/components/period-author-catalog";
 
@@ -132,7 +133,25 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
 
       {topics.length > 0 && <section className="space-y-4">
         <div className="flex items-center gap-3"><span className="rounded-xl bg-indigo-100 p-2 text-indigo-900"><Lightbulb size={22} /></span><div><p className="text-sm font-semibold text-indigo-800">04 · Derinleş</p><h2 className="text-2xl font-bold">Dönem konu notları</h2></div></div>
-        <div className="space-y-3">{topics.map((topic: any) => <details key={topic.id} className="group rounded-2xl border p-5"><summary className="cursor-pointer list-none font-semibold marker:hidden">{topic.title}<span className="float-right text-muted-foreground transition group-open:rotate-180">⌄</span><p className="mt-2 text-sm font-normal text-muted-foreground">{topic.summary}</p></summary><div className="mt-4 space-y-3 border-t pt-4 text-sm leading-7"><p>{topic.detail}</p>{topic.exam_note && <p className="rounded-lg bg-amber-50 p-3 text-amber-950"><strong>AYT notu:</strong> {topic.exam_note}</p>}</div></details>)}</div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {topics.map((topic: any) => {
+            const guide = getTopicGuide(topic.slug);
+            return (
+              <div key={topic.id} className="rounded-2xl border bg-card p-5">
+                <h3 className="font-extrabold">{topic.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{guide?.intro ?? topic.summary}</p>
+                {guide && (
+                  <ul className="mt-3 space-y-2 border-t pt-3 text-sm leading-6">
+                    {guide.keyPoints.slice(0, 3).map((point) => <li key={point} className="flex gap-2"><span className="text-primary">✓</span><span>{point}</span></li>)}
+                  </ul>
+                )}
+                <Link href={`/konular/${topic.slug}`} className="mt-4 inline-flex min-h-10 w-full items-center justify-between rounded-xl bg-primary/5 px-4 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground">
+                  Tam konu anlatımına geç <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
       </section>}
 
       {period.slug === "tanzimat" && <section className="rounded-2xl border bg-muted/40 p-5 sm:p-6">
@@ -147,7 +166,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
 
       <section className="space-y-3 border-t pt-6">
         <h2 className="text-lg font-bold">Kaynak ve ileri okuma</h2>
-        <p className="text-sm leading-6 text-muted-foreground">Yazar biyografileri ve edebiyat tarihi bilgileri için TDV İslâm Ansiklopedisi maddeleri. Eser türleri, adlandırmalar ve “ilk” iddiaları sınav kaynaklarıyla ayrıca karşılaştırılmalıdır.</p>
+        <p className="text-sm leading-6 text-muted-foreground">Dönem bilgisini TDV İslâm Ansiklopedisi ve MEB/OGM öğretim materyalleriyle birlikte incele. Tartışmalı tarihler ve “ilk” iddiaları için kullanılan tanımı dikkatle oku.</p>
         <div className="flex flex-wrap gap-3 text-sm">
           <a className="inline-flex items-center gap-1 text-primary underline" href="https://islamansiklopedisi.org.tr/sinasi" target="_blank" rel="noreferrer">Şinasi · TDV <ArrowUpRight size={14} /></a>
           <a className="inline-flex items-center gap-1 text-primary underline" href="https://islamansiklopedisi.org.tr/namik-kemal" target="_blank" rel="noreferrer">Namık Kemal · TDV <ArrowUpRight size={14} /></a>
