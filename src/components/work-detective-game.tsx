@@ -189,18 +189,13 @@ export function WorkDetectiveGame({
     Array.from(new Set(works.map((work) => work.periodName).filter(Boolean))).sort((a, b) => a.localeCompare(b, "tr")),
   [works]);
 
-  const availableCases = useMemo(() => {
-    const pool = filterPeriod === "all" ? works : works.filter((work) => work.periodName === filterPeriod);
-    return makeQuestions(pool).length === TOTAL_CASES;
-  }, [filterPeriod, works]);
-
   const question = questions[current];
   const correctAuthor = question?.target.authorName ?? "";
   const isCorrect = Boolean(question && selected === question.target.authorId);
   const answered = selected !== null;
   const progress = questions.length ? ((current + (answered ? 1 : 0)) / questions.length) * 100 : 0;
   const remainingClues = question ? question.clues.length - visibleClues : 0;
-  const averageClues = correctCount ? totalCluesOpened / Math.max(1, TOTAL_CASES) : totalCluesOpened / Math.max(1, TOTAL_CASES);
+  const averageClues = totalCluesOpened / Math.max(1, TOTAL_CASES);
   const accuracy = Math.round((correctCount / TOTAL_CASES) * 100);
   const finalRank = rankFor(averageClues, accuracy);
 
@@ -255,6 +250,7 @@ export function WorkDetectiveGame({
   async function nextCase() {
     if (current + 1 < questions.length) {
       setCurrent((value) => value + 1);
+      setTotalCluesOpened((value) => value + 1);
       setVisibleClues(1);
       setSelected(null);
       setPhase("playing");
@@ -271,6 +267,7 @@ export function WorkDetectiveGame({
       const result = await saveAuthorWorkGame(submitted);
       if (result.saved) {
         setScore(result.score);
+        setIsNewRecord(result.score > bestScore);
         setBestScore(result.bestScore);
         setTotalGames(result.totalGames);
         setSavedToAccount(true);
