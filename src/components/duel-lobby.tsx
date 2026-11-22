@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, History, Medal, Radio, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, History, Loader2, Medal, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createDuelAction } from "@/app/oyunlar/duello/actions";
 
@@ -47,6 +47,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
   const [timeLimit,setTimeLimit]=useState<15|20|30>(20);
   const [roomCode,setRoomCode]=useState("");
   const [loading,setLoading]=useState(false);
+  const [quickLoading,setQuickLoading]=useState(false);
   const [error,setError]=useState("");
 
   const chosenPeriod=periods.find(x=>x.id===periodId)??periods[0];
@@ -78,6 +79,27 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
       router.push("/duello/"+code);
     }catch{setError("Düello oluşturulurken bağlantı hatası oluştu.");}
     finally{setLoading(false);}
+  }
+
+  async function quickDuel(){
+    setError("");
+    if(!isAuthenticated){router.push("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
+    if(totalCounts.all<10){setError("Hızlı düello için en az 10 doğrulanmış soru bulunmalı.");return;}
+    setQuickLoading(true);
+    try{
+      const result=await createDuelAction({
+        mode:"all",periodId:null,topicId:null,difficulty:"all",
+        questionCount:10,timeLimitSeconds:20
+      });
+      if(!result.ok){setError(result.error??"Hızlı düello odası oluşturulamadı.");return;}
+      const code=String(result.data.code??"");
+      if(!code){setError("Davet kodu oluşturulamadı.");return;}
+      router.push("/duello/"+code);
+    }catch{
+      setError("Hızlı düello oluşturulurken bağlantı hatası oluştu.");
+    }finally{
+      setQuickLoading(false);
+    }
   }
 
   function joinRoom(){
@@ -121,10 +143,14 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
           </div>
         </div>
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <a href="#duel-create" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-sm font-extrabold text-white shadow-lg shadow-violet-600/20 transition hover:-translate-y-0.5"><Swords className="h-4 w-4" /> Düello oluştur</a>
           <a href="#duel-join" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 px-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5"><Users className="h-4 w-4" /> Davet koduyla katıl</a>
           <a href="#duel-history" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-4 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5"><Trophy className="h-4 w-4" /> Maç geçmişi</a>
+          <button type="button" onClick={quickDuel} disabled={quickLoading||totalCounts.all<10} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-violet-200 bg-white px-4 text-sm font-extrabold text-violet-800 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-400 hover:bg-violet-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-violet-300/20 dark:bg-slate-900 dark:text-violet-100 dark:hover:bg-violet-400/10">
+            {quickLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4" />}
+            {quickLoading ? "Oda hazırlanıyor..." : "Hızlı düello · 10 soru"}
+          </button>
         </div>
         {!isAuthenticated && <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Maç geçmişini kaydetmek ve oda oluşturmak için ücretsiz hesabınla giriş yap.</p>}
       </div>
