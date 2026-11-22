@@ -5,6 +5,7 @@ import { getTopic } from "@/lib/queries";
 import { PageHeading } from "@/components/page-heading";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
+import { getTopicLesson } from "@/lib/topic-lessons";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const topic = await getTopic(params.slug);
@@ -18,8 +19,9 @@ export default async function TopicPage({
   params: { slug: string };
   searchParams: { tab?: string };
 }) {
-  const topic = await getTopic(params.slug);
-  if (!topic) notFound();
+  const storedTopic = await getTopic(params.slug);
+  if (!storedTopic) notFound();
+  const topic = { ...storedTopic, ...(getTopicLesson(params.slug) ?? {}) };
 
   const requestedTab = searchParams.tab ?? "ozet";
   const tab = ["ozet", "detay", "sinav"].includes(requestedTab) ? requestedTab : "ozet";
