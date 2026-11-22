@@ -233,7 +233,8 @@ export function WorkDetectiveGame({
   function choose(authorId: string) {
     if (!question || answered || saving) return;
     setSelected(authorId);
-    setAnswers((previous) => ({ ...previous, [current]: authorId }));
+    const selectedAuthorName = question.options.find((option) => option.id === authorId)?.name ?? "";
+    setAnswers((previous) => ({ ...previous, [current]: selectedAuthorName }));
 
     if (authorId === question.target.authorId) {
       const nextStreak = streak + 1;
