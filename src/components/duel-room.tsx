@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Check, CheckCircle2, Clock3, Copy, Crown, Flag,
   Loader2, Radio, RefreshCw, ShieldCheck, Swords, Timer,
@@ -11,7 +12,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
-  advanceDuelAction, enableDuelSharingAction, forfeitDuelAction,
+  advanceDuelAction, createDuelAction, enableDuelSharingAction, forfeitDuelAction,
   getDuelStateAction, heartbeatDuelAction, joinDuelAction,
   setDuelReadyAction, submitDuelAnswerAction
 } from "@/app/oyunlar/duello/actions";
@@ -109,6 +110,7 @@ async function copyText(value: string) {
 }
 
 export function DuelRoom({ code, userId, displayName }: Props) {
+  const router = useRouter();
   const [state, setState] = useState<DuelState | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -119,6 +121,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   const [shareUrl, setShareUrl] = useState("");
   const [sharePath, setSharePath] = useState("");
   const [copied, setCopied] = useState(false);
+  const [rematchLoading, setRematchLoading] = useState(false);
   const timeoutSubmittedFor = useRef<number | null>(null);
   const autoAdvanceFor = useRef<number | null>(null);
 
@@ -291,6 +294,32 @@ export function DuelRoom({ code, userId, displayName }: Props) {
     if (!result.ok) setError(result.error ?? "Düellodan çıkılamadı.");
     await refresh();
     setBusy(false);
+  }
+
+  async function startRematch() {
+    if (!state || rematchLoading) return;
+    setRematchLoading(true);
+    setError("");
+    const result = await createDuelAction({
+      mode: "all",
+      periodId: null,
+      topicId: null,
+      difficulty: state.room.difficulty,
+      questionCount: state.room.questionCount as 5 | 10 | 15,
+      timeLimitSeconds: state.room.timeLimitSeconds as 15 | 20 | 30
+    });
+    if (!result.ok) {
+      setError(result.error ?? "Rövanş odası oluşturulamadı.");
+      setRematchLoading(false);
+      return;
+    }
+    const nextCode = String(result.data.code ?? "");
+    if (!nextCode) {
+      setError("Yeni davet kodu oluşturulamadı.");
+      setRematchLoading(false);
+      return;
+    }
+    router.push("/duello/" + nextCode);
   }
 
   async function createShareLink() {
@@ -572,7 +601,11 @@ export function DuelRoom({ code, userId, displayName }: Props) {
                 {busy ? "Kart hazırlanıyor..." : "Zafer kartımı oluştur"} <Trophy className="h-4 w-4"/>
               </Button>
             )}
-            <p className="mt-4 text-[10px] leading-5 text-muted-foreground">Sonuç kartı, sen paylaşılabilir bağlantı oluşturduğunda dışarıdan görüntülenebilir olur.</p>
+            <Button className="mt-3 h-12 w-full" variant="outline" onClick={startRematch} disabled={rematchLoading}>
+              {rematchLoading ? "Rövanş hazırlanıyor..." : "Rövanş başlat · yeni davet kodu"}
+              <RefreshCw className="h-4 w-4"/>
+            </Button>
+            <p className="mt-4 text-[10px] leading-5 text-muted-foreground">Rövanşta soru sayısı, zorluk ve süre korunur; yeni sorular genel havuzdan seçilir. Yeni davet kodunu aynı rakibinle paylaşabilirsin.</p>
           </div>
         </section>
       )}
