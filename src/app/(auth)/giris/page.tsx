@@ -21,9 +21,19 @@ function getSafeNextPath() {
 
 function friendlyLoginError(message: string) {
   const value = message.toLowerCase();
-  if (value.includes("email not confirmed")) return "E-posta adresin henüz doğrulanmamış. Yeni doğrulama e-postası isteyebilirsin.";
-  if (value.includes("invalid login credentials")) return "E-posta veya şifre hatalı. Bilgilerini kontrol edip tekrar dene.";
-  if (value.includes("rate limit") || value.includes("too many requests")) return "Çok fazla deneme yapıldı. Güvenliğin için biraz bekleyip tekrar dene.";
+
+  if (value.includes("email not confirmed")) {
+    return "Bu hesap eski doğrulama sistemi açıkken oluşturulmuş ve yarım kalmış. Bu sitede doğrulama e-postası gönderilmiyor; hesabın yönetici tarafından temizlenmesi gerekiyor.";
+  }
+  if (value.includes("invalid login credentials")) {
+    return "E-posta veya şifre hatalı. Bilgilerini kontrol edip tekrar dene.";
+  }
+  if (value.includes("rate limit") || value.includes("too many requests")) {
+    return "Çok fazla giriş denemesi yapıldı. Güvenliğin için biraz bekleyip tekrar dene.";
+  }
+  if (value.includes("user not found")) {
+    return "Bu e-posta ile kayıtlı bir hesap bulunamadı. Önce ücretsiz hesap oluşturabilirsin.";
+  }
   return "Giriş sırasında bir sorun oluştu. Lütfen bilgilerini kontrol edip tekrar dene.";
 }
 
@@ -33,74 +43,36 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [canResend, setCanResend] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading) return;
+
     setLoading(true);
     setError("");
-    setMessage("");
-    setCanResend(false);
 
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: signInError } = await supabase.auth.signInWithPassword({
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim().toLowerCase(),
         password
       });
 
       if (signInError) {
-        const unconfirmed = signInError.message.toLowerCase().includes("email not confirmed");
-        setCanResend(unconfirmed);
         setError(friendlyLoginError(signInError.message));
         return;
       }
 
-      router.push(getSafeNextPath());
-      router.refresh();
-    } catch {
-      setError("Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function resendConfirmation() {
-    const normalizedEmail = email.trim().toLowerCase();
-    if (!normalizedEmail) {
-      setError("Önce e-posta adresini yaz.");
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    setMessage("");
-
-    try {
-      const supabase = createSupabaseBrowserClient();
-      const { error: resendError } = await supabase.auth.resend({
-        type: "signup",
-        email: normalizedEmail,
-        options: {
-          emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL || window.location.origin) + "/auth/callback?next=/panel"
-        }
-      });
-
-      if (resendError) {
-        const rateLimited = resendError.message.toLowerCase().includes("rate limit") ||
-          resendError.message.toLowerCase().includes("too many requests");
-        setError(rateLimited
-          ? "E-posta gönderim sınırına ulaşıldı. Bir süre bekleyip yeniden dene."
-          : "Doğrulama e-postası şu anda gönderilemedi. Lütfen daha sonra tekrar dene.");
+      if (!data.session) {
+        setError("Giriş tamamlanamadı. Oturum oluşturulmadı; lütfen tekrar dene.");
         return;
       }
 
-      setMessage("Doğrulama e-postası istendi. Gelen kutunu ve Spam klasörünü kontrol et.");
-      setCanResend(false);
+      router.replace(getSafeNextPath());
+      router.refresh();
     } catch {
-      setError("Bağlantı kurulamadı. Biraz sonra tekrar dene.");
+      setError("Bağlantı kurulamadı. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
       setLoading(false);
     }
@@ -148,9 +120,7 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
-            {message && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm leading-6 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">{message}</p>}
-            {canResend && <Button type="button" variant="outline" className="h-11 w-full rounded-xl" onClick={resendConfirmation} disabled={loading}>Doğrulama e-postasını yeniden gönder</Button>}
+            {error && <p role="alert" aria-live="polite" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
             <Button className="h-12 w-full rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-base font-extrabold shadow-lg shadow-violet-600/15" disabled={loading}>
               {loading ? "Giriş yapılıyor..." : <>Giriş Yap <ArrowRight className="h-4 w-4" /></>}
             </Button>
