@@ -351,3 +351,22 @@ body.quiz-taking main.container {
     min-height: 3.75rem;
   }
 }
+
+
+/* Ready screen keeps the normal site shell; the generic back button is replaced by the exam's own link. */
+body:has(.quiz-ready) main.container > div:first-child {
+  display: none !important;
+}
+.quiz-ready button:focus-visible,
+.quiz-ready a:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, .55);
+  outline-offset: 3px;
+}
+.quiz-ready {
+  isolation: isolate;
+}
+@media (max-width: 639px) {
+  .quiz-ready {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
