@@ -6,11 +6,13 @@ import { saveQuizAttempt } from "@/app/panel/actions";
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
   Clock3,
   Flag,
   Grid3X3,
+  Play,
   RotateCcw,
   X,
 } from "lucide-react";
@@ -61,6 +63,7 @@ function formatTime(totalSeconds: number) {
 export function QuizEngine({ quiz }: { quiz: any }) {
   const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [started, setStarted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showQuestionGrid, setShowQuestionGrid] = useState(false);
   const [showFinishConfirm, setShowFinishConfirm] = useState(false);
@@ -71,12 +74,12 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   const [secondsLeft, setSecondsLeft] = useState(
     Math.max(0, Number(quiz.duration_minutes) || 0) * 60
   );
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(0);
   const finishStarted = useRef(false);
   const autoFinishAttempted = useRef(false);
 
   const finishQuiz = useCallback(async () => {
-    if (finishStarted.current || submitted) return;
+    if (finishStarted.current || submitted || !started) return;
     finishStarted.current = true;
     setSaving(true);
     setError("");
@@ -95,7 +98,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     } finally {
       setSaving(false);
     }
-  }, [answers, quiz.duration_minutes, quiz.id, submitted]);
+  }, [answers, quiz.duration_minutes, quiz.id, started, submitted]);
 
   useEffect(() => {
     document.body.classList.toggle("quiz-taking", !submitted);
@@ -103,16 +106,17 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   }, [submitted]);
 
   useEffect(() => {
-    if (submitted || saving || secondsLeft <= 0) return;
+    if (!started || submitted || saving || secondsLeft <= 0) return;
     const timer = window.setTimeout(
       () => setSecondsLeft((value) => Math.max(0, value - 1)),
       1000
     );
     return () => window.clearTimeout(timer);
-  }, [secondsLeft, submitted, saving]);
+  }, [started, secondsLeft, submitted, saving]);
 
   useEffect(() => {
     if (
+      started &&
       secondsLeft === 0 &&
       !submitted &&
       !saving &&
@@ -121,7 +125,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       autoFinishAttempted.current = true;
       void finishQuiz();
     }
-  }, [secondsLeft, submitted, saving, finishQuiz]);
+  }, [started, secondsLeft, submitted, saving, finishQuiz]);
 
   const choose = useCallback((questionId: string, option: string) => {
     if (submitted || saving) return;
@@ -129,7 +133,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   }, [saving, submitted]);
 
   useEffect(() => {
-    if (submitted || showFinishConfirm || questions.length === 0) return;
+    if (!started || submitted || showFinishConfirm || questions.length === 0) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "")) {
@@ -149,7 +153,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [choose, currentIndex, questions, showFinishConfirm, submitted]);
+  }, [choose, currentIndex, questions, showFinishConfirm, started, submitted]);
 
   const answeredCount = Object.keys(answers).length;
   const unansweredCount = Math.max(0, questions.length - answeredCount);
@@ -315,6 +319,65 @@ export function QuizEngine({ quiz }: { quiz: any }) {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
         Bu testte gösterilecek yayınlanmış soru bulunamadı. <Link href="/testler" className="font-bold underline">Test listesine dön</Link>.
+      </div>
+    );
+  }
+
+  if (!started) {
+    return (
+      <div className="quiz-ready flex min-h-[100svh] flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <header className="border-b border-slate-200/80 bg-white/95 px-4 py-4 dark:border-slate-800 dark:bg-slate-950">
+          <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+            <Link href="/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+              <ArrowLeft className="h-5 w-5" /> Testlere dön
+            </Link>
+            <span className="text-xs font-black tracking-[.14em] text-violet-700 dark:text-violet-300">AYT EDEBİYAT</span>
+          </div>
+        </header>
+        <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
+          <section className="w-full max-w-2xl rounded-[2rem] border border-violet-100 bg-white p-6 shadow-[0_24px_80px_-42px_rgba(91,65,180,.35)] dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200">
+              <BookOpen className="h-8 w-8" />
+            </div>
+            <p className="mt-6 text-center text-xs font-black tracking-[.18em] text-violet-600 dark:text-violet-300">SINAVA HAZIR MISIN?</p>
+            <h1 className="mt-3 text-center text-2xl font-black tracking-tight sm:text-3xl">{quiz.title}</h1>
+            {quiz.description && <p className="mx-auto mt-3 max-w-lg text-center text-sm leading-7 text-slate-500 dark:text-slate-400">{quiz.description}</p>}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl bg-slate-50 p-4 text-center dark:bg-slate-950">
+                <p className="text-2xl font-black text-violet-700 dark:text-violet-300">{questions.length}</p>
+                <p className="mt-1 text-xs font-bold text-slate-500">Soru</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4 text-center dark:bg-slate-950">
+                <p className="text-2xl font-black text-violet-700 dark:text-violet-300">{Number(quiz.duration_minutes) || 0} dk</p>
+                <p className="mt-1 text-xs font-bold text-slate-500">Süre</p>
+              </div>
+              <div className="col-span-2 rounded-2xl bg-slate-50 p-4 text-center dark:bg-slate-950 sm:col-span-1">
+                <p className="text-2xl font-black text-violet-700 dark:text-violet-300">4 yanlış</p>
+                <p className="mt-1 text-xs font-bold text-slate-500">1 doğruyu götürür</p>
+              </div>
+            </div>
+            <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
+              <p className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Başlamadan önce</p>
+              <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <li>• Süre, yalnızca “Sınava başla” düğmesine bastığında başlayacak.</li>
+                <li>• Sorular arasında ileri ve geri geçebilir, soru listesini kullanabilirsin.</li>
+                <li>• Cevaplarını test bitene kadar değiştirebilirsin.</li>
+                <li>• Test sonunda doğru, yanlış, boş ve net sonuçlarını göreceksin.</li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                startedAt.current = Date.now();
+                setStarted(true);
+              }}
+              className="mt-7 flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-600 px-5 text-base font-black text-white shadow-lg shadow-violet-700/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+            >
+              <Play className="h-5 w-5 fill-current" /> Sınava başla
+            </button>
+            <p className="mt-3 text-center text-xs text-slate-400">Hazır olduğunda başla. Zamanından hiçbir saniye kaybolmayacak.</p>
+          </section>
+        </main>
       </div>
     );
   }
