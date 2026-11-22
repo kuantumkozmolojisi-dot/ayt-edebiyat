@@ -11,10 +11,9 @@ export type ManagedMember = {
   role: string;
   created_at: string;
   last_sign_in_at: string | null;
-  email_confirmed: boolean;
 };
 
-type Filter = "all" | "confirmed" | "pending" | "inactive" | "admins";
+type Filter = "all" | "active" | "inactive" | "admins";
 
 function formatDate(value: string | null) {
   if (!value) return "Henüz giriş yapmadı";
@@ -38,23 +37,21 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
         member.user_id.toLocaleLowerCase("tr-TR").includes(term);
       const matchesFilter =
         filter === "all" ||
-        (filter === "confirmed" && member.email_confirmed) ||
-        (filter === "pending" && !member.email_confirmed) ||
+        (filter === "active" && Boolean(member.last_sign_in_at)) ||
         (filter === "inactive" && !member.last_sign_in_at) ||
         (filter === "admins" && member.role === "admin");
       return matchesSearch && matchesFilter;
     });
   }, [members, search, filter]);
 
-  const confirmedCount = members.filter((member) => member.email_confirmed).length;
-  const pendingCount = members.length - confirmedCount;
+  const signedInCount = members.filter((member) => Boolean(member.last_sign_in_at)).length;
+  const inactiveCount = members.length - signedInCount;
   const adminCount = members.filter((member) => member.role === "admin").length;
 
   const filters: { value: Filter; label: string }[] = [
     { value: "all", label: "Tüm üyeler" },
-    { value: "confirmed", label: "Doğrulanmış" },
-    { value: "pending", label: "Doğrulanmamış" },
-    { value: "inactive", label: "Henüz giriş yapmayan" },
+    { value: "active", label: "Giriş yapmış" },
+    { value: "inactive", label: "Henüz giriş yapmamış" },
     { value: "admins", label: "Yöneticiler" },
   ];
 
@@ -62,8 +59,8 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
     <div className="space-y-5">
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Toplam hesap</p><p className="mt-1 text-3xl font-bold tabular-nums">{members.length}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Doğrulanmış e-posta</p><p className="mt-1 text-3xl font-bold tabular-nums">{confirmedCount}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Doğrulama bekliyor</p><p className="mt-1 text-3xl font-bold tabular-nums">{pendingCount}</p></CardContent></Card>
+        <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">En az bir kez giriş yapmış</p><p className="mt-1 text-3xl font-bold tabular-nums">{signedInCount}</p></CardContent></Card>
+        <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Henüz giriş yapmamış</p><p className="mt-1 text-3xl font-bold tabular-nums">{inactiveCount}</p></CardContent></Card>
         <Card><CardContent className="p-4"><p className="text-sm text-muted-foreground">Yönetici hesabı</p><p className="mt-1 text-3xl font-bold tabular-nums">{adminCount}</p></CardContent></Card>
       </div>
 
@@ -99,8 +96,8 @@ export function MemberManagement({ members }: { members: ManagedMember[] }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-semibold">{member.display_name || "İsimsiz üye"}</p>
                   <span className="rounded-full bg-muted px-2.5 py-1 text-xs">{member.role === "admin" ? "Yönetici" : "Üye"}</span>
-                  <span className={member.email_confirmed ? "rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-400" : "rounded-full bg-amber-500/10 px-2.5 py-1 text-xs text-amber-700 dark:text-amber-400"}>
-                    {member.email_confirmed ? "E-posta doğrulandı" : "Doğrulama bekliyor"}
+                  <span className={member.last_sign_in_at ? "rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-700 dark:text-emerald-400" : "rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground"}>
+                    {member.last_sign_in_at ? "Giriş yapmış" : "Henüz giriş yapmadı"}
                   </span>
                 </div>
                 <p className="break-all text-sm text-muted-foreground">{member.email}</p>
