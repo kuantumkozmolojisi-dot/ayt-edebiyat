@@ -12,6 +12,8 @@ import {
   Clock3,
   Flag,
   Grid3X3,
+  Maximize2,
+  Minimize2,
   Play,
   RotateCcw,
   X,
@@ -64,6 +66,8 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [started, setStarted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenNotice, setFullscreenNotice] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showQuestionGrid, setShowQuestionGrid] = useState(false);
   const [showFinishConfirm, setShowFinishConfirm] = useState(false);
@@ -92,6 +96,9 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       const saved = await saveQuizAttempt(quiz.id, answers, elapsedSeconds);
       setResult(saved);
       setSubmitted(true);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        void document.exitFullscreen().catch(() => undefined);
+      }
     } catch (err) {
       finishStarted.current = false;
       setError(err instanceof Error ? err.message : "Sonuç kaydedilemedi.");
@@ -101,9 +108,48 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   }, [answers, quiz.duration_minutes, quiz.id, started, submitted]);
 
   useEffect(() => {
-    document.body.classList.toggle("quiz-taking", !submitted);
+    document.body.classList.toggle("quiz-taking", started && !submitted);
     return () => document.body.classList.remove("quiz-taking");
-  }, [submitted]);
+  }, [started, submitted]);
+
+  useEffect(() => {
+    const syncFullscreenState = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    syncFullscreenState();
+    return () => document.removeEventListener("fullscreenchange", syncFullscreenState);
+  }, []);
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      void document.exitFullscreen().catch(() => setFullscreenNotice("Tam ekrandan çıkış isteği tamamlanamadı."));
+      return;
+    }
+    if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      void document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {
+        setFullscreenNotice("Tarayıcı tam ekran izni vermedi. Test normal görünümde devam ediyor.");
+      });
+    } else {
+      setFullscreenNotice("Bu tarayıcı tam ekran modunu desteklemiyor. Test normal görünümde devam ediyor.");
+    }
+  }
+
+  function startQuiz() {
+    setFullscreenNotice("");
+    // Fullscreen must be requested directly from the user's tap.
+    if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      try {
+        void document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {
+          setFullscreenNotice("Tarayıcı tam ekran izni vermedi. Üstteki düğmeyle tekrar deneyebilirsin.");
+        });
+      } catch {
+        setFullscreenNotice("Bu tarayıcı tam ekranı desteklemiyor; test normal görünümde başlayacak.");
+      }
+    } else {
+      setFullscreenNotice("Bu tarayıcı tam ekranı desteklemiyor; test normal görünümde başlayacak.");
+    }
+    startedAt.current = Date.now();
+    setStarted(true);
+  }
 
   useEffect(() => {
     if (!started || submitted || saving || secondsLeft <= 0) return;
@@ -367,15 +413,12 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             </div>
             <button
               type="button"
-              onClick={() => {
-                startedAt.current = Date.now();
-                setStarted(true);
-              }}
+              onClick={startQuiz}
               className="mt-7 flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-600 px-5 text-base font-black text-white shadow-lg shadow-violet-700/20 transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <Play className="h-5 w-5 fill-current" /> Sınava başla
             </button>
-            <p className="mt-3 text-center text-xs text-slate-400">Hazır olduğunda başla. Zamanından hiçbir saniye kaybolmayacak.</p>
+            <p className="mt-3 text-center text-xs text-slate-400">Başlat düğmesine bastığında süre başlar ve destekleyen tarayıcılarda tam ekran açılır.</p>
           </section>
         </main>
       </div>
@@ -396,14 +439,20 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <p className="truncate text-sm font-black sm:text-base">AYT Edebiyat</p>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{quiz.title}</p>
           </div>
-          <div className={"flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-black tabular-nums " + (secondsLeft <= 60 ? "bg-rose-100 text-rose-700 dark:bg-rose-400/15 dark:text-rose-200" : "bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-200")}>
-            <Clock3 className="h-4 w-4" />
-            <span role="timer" aria-live="polite">{formatTime(secondsLeft)}</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <button type="button" onClick={toggleFullscreen} aria-label={isFullscreen ? "Tam ekrandan çık" : "Tam ekrana geç"} title={isFullscreen ? "Tam ekrandan çık" : "Tam ekrana geç"} className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            </button>
+            <div className={"flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-black tabular-nums " + (secondsLeft <= 60 ? "bg-rose-100 text-rose-700 dark:bg-rose-400/15 dark:text-rose-200" : "bg-violet-50 text-violet-700 dark:bg-violet-400/10 dark:text-violet-200")}>
+              <Clock3 className="h-4 w-4" />
+              <span role="timer" aria-live="polite">{formatTime(secondsLeft)}</span>
+            </div>
           </div>
         </div>
       </header>
 
       <div className="mx-auto w-full max-w-5xl px-4 pb-36 pt-5 sm:px-6 sm:pb-40 sm:pt-8">
+        {fullscreenNotice && <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">{fullscreenNotice}</p>}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
