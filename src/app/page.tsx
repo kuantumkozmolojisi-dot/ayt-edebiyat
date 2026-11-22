@@ -11,7 +11,7 @@ import { ExamCountdown } from "@/components/exam-countdown";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const dynamic = "force-dynamic";
+
 
 const learningTools = [
   { icon: BookOpen, art: "📜", title: "Konu anlatımları", eyebrow: "ÖĞREN", description: "Edebiyat dönemlerini, türleri ve önemli kavramları adım adım keşfet.", href: "/konular", tone: "violet" },
