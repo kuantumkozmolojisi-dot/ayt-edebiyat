@@ -284,8 +284,8 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
     : "";
 
   return (
-    <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-[2rem] border border-violet-200 bg-gradient-to-br from-[#171338] via-[#30256B] to-[#07566A] p-5 text-white shadow-xl shadow-indigo-950/10 sm:p-8">
+    <div className="wheel-game-shell space-y-6">
+      <section className="wheel-hero relative overflow-hidden rounded-[2rem] border border-violet-200/20 p-5 text-white shadow-2xl sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-white/10 shadow-[0_0_0_22px_rgba(255,255,255,.025),0_0_0_48px_rgba(255,255,255,.02)]" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
@@ -318,7 +318,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
             {status === "question" && <span className="inline-flex items-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-sm font-black tabular-nums text-rose-700 dark:bg-rose-400/10 dark:text-rose-200"><Clock3 className="h-4 w-4" /> {secondsLeft} sn</span>}
           </div>
 
-          <div className="mx-auto mt-5 w-full max-w-[390px]">
+          <div className="mx-auto mt-5 w-full max-w-[410px]">
             <div className="relative mx-auto aspect-square w-full max-w-[350px]">
               <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2">
                 <div className="h-0 w-0 border-l-[15px] border-r-[15px] border-t-[27px] border-l-transparent border-r-transparent border-t-amber-400 drop-shadow-md" />
@@ -326,18 +326,18 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
               <div
                 role="img"
                 aria-label="AYT Edebiyat konu çarkı"
-                className="absolute inset-3 rounded-full border-[7px] border-amber-300 shadow-[0_14px_35px_rgba(15,23,42,.2)]"
+                className="wheel-disc absolute inset-3 rounded-full border-[7px] border-amber-300 shadow-[0_18px_45px_rgba(15,23,42,.28)]"
                 style={{ background: wheelGradient, transform: `rotate(${rotation}deg)`, transition: status === "spinning" ? "transform 4.2s cubic-bezier(.12,.72,.08,1)" : "none" }}
               >
                 {categories.map((category, index) => {
                   const angle = ((index + 0.5) * 360) / categories.length;
-                  const radius = categories.length > 10 ? 112 : 118;
+                  const radius = categories.length > 10 ? 108 : categories.length > 8 ? 114 : 120;
                   const x = Math.sin((angle * Math.PI) / 180) * radius;
                   const y = -Math.cos((angle * Math.PI) / 180) * radius;
                   return (
                     <span
                       key={category.key}
-                      className="absolute left-1/2 top-1/2 flex h-10 w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center text-[9px] font-black leading-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,.65)] sm:text-[10px]"
+                      className="wheel-segment-label absolute left-1/2 top-1/2 flex h-9 w-[60px] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-center text-[8px] font-black leading-tight text-white [text-shadow:0_1px_3px_rgba(0,0,0,.7)] sm:text-[9px]"
                       style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${angle - rotation}deg)` }}
                     >
                       {category.shortLabel}
@@ -345,7 +345,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
                   );
                 })}
               </div>
-              <div className="absolute left-1/2 top-1/2 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-4 border-white bg-slate-950 text-white shadow-lg dark:border-slate-800">
+              <div className="wheel-hub absolute left-1/2 top-1/2 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-4 border-white text-white shadow-xl dark:border-slate-800">
                 <Sparkles className="h-5 w-5 text-amber-300" />
                 <span className="mt-0.5 text-[9px] font-black tracking-[.15em]">AYT</span>
               </div>
@@ -354,7 +354,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
               {selectedCategory && <p className="text-sm font-bold text-violet-700 dark:text-violet-300">Çarkın seçtiği: {categoryLabel || selectedCategory.label}</p>}
               {fallbackNotice && <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">Bu başlıktaki sorular tükenmişti; yeni bir doğrulanmış soruyla sürpriz tur açıldı.</p>}
               {(status === "intro" || status === "retry") && (
-                <button type="button" onClick={() => status === "retry" ? void spinWheel() : void spinWheel()} disabled={spinLocked.current || categories.length < 2} className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-violet-700 px-7 text-sm font-extrabold text-white shadow-lg shadow-violet-700/20 transition hover:-translate-y-0.5 hover:bg-violet-800 disabled:opacity-60">
+                <button type="button" onClick={() => status === "retry" ? void spinWheel() : void spinWheel()} disabled={spinLocked.current || categories.length < 2} className="wheel-spin-button mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl px-7 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">
                   {status === "retry" ? "Yeniden çevir" : "Çarkı çevir"} <RefreshCw className="h-4 w-4" />
                 </button>
               )}
