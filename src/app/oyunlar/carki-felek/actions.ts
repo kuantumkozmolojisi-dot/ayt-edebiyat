@@ -113,7 +113,11 @@ export async function useWheelFiftyFiftyAction(questionId: string) {
 
   if (error || !data) return { ok: false as const, error: "Joker şu anda kullanılamıyor." };
   const correct = String(data.correct_option).trim();
-  const wrong = OPTION_KEYS.filter((option) => option !== correct);\n  for (let index = wrong.length - 1; index > 0; index--) {\n    const swap = Math.floor(Math.random() * (index + 1));\n    [wrong[index], wrong[swap]] = [wrong[swap], wrong[index]];\n  }
+  const wrong = OPTION_KEYS.filter((option) => option !== correct);
+  for (let index = wrong.length - 1; index > 0; index--) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [wrong[index], wrong[swap]] = [wrong[swap], wrong[index]];
+  }
   return { ok: true as const, eliminatedOptions: wrong.slice(0, 2) };
 }
 
