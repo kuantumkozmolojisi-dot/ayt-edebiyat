@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpenText, GraduationCap, Layers3 } from "lucide-react";
+import { ArrowUpRight, BookOpenText, FileText, GraduationCap, Layers3 } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getTopics } from "@/lib/queries";
@@ -22,6 +22,11 @@ export default async function TopicsPage() {
         description="Kısa özetten ayrıntılı konu anlatımına, oradan sınav notlarına ilerle. Konuları sırayla çalışabilir veya eksik olduğun başlığı seçebilirsin."
         icon={<BookOpenText />}
         meta={`${topics.length} konu başlığı`}
+        action={
+          <Link href="/ozetler" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-violet-600/15 transition hover:bg-violet-700">
+            <FileText className="h-4 w-4" /> Konu özetlerini aç
+          </Link>
+        }
       />
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -51,13 +56,16 @@ export default async function TopicsPage() {
               <CardTitle className="text-lg leading-6"><Link className="hover:text-violet-700 dark:hover:text-violet-300" href={`/konular/${topic.slug}`}>{topic.title}</Link></CardTitle>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col pt-1">
-              <p className="line-clamp-4 text-sm leading-6 text-muted-foreground">{topic.summary || "Bu başlık için konu notları hazırlanıyor."}</p>
+              <p className="text-sm leading-6 text-muted-foreground">Bu başlığın kısa özetini ayrı sayfada rahatça oku; ardından ayrıntılı anlatıma ve AYT notlarına geç.</p>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 <span className="rounded-lg bg-violet-50 px-2 py-1 text-[10px] font-semibold text-violet-800 dark:bg-violet-950/50 dark:text-violet-200">Kısa özet</span>
                 <span className="rounded-lg bg-sky-50 px-2 py-1 text-[10px] font-semibold text-sky-800 dark:bg-sky-950/50 dark:text-sky-200">Detaylı anlatım</span>
                 <span className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">AYT notları</span>
               </div>
-              <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-700 transition group-hover:gap-3 dark:text-violet-300" href={`/konular/${topic.slug}`}>
+              <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-700 transition hover:gap-3 dark:text-violet-300" href={`/ozetler#${topic.slug}`}>
+                Özeti ayrı sayfada oku <ArrowUpRight size={16} />
+              </Link>
+              <Link className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-violet-700 transition group-hover:gap-3 dark:text-violet-300" href={`/konular/${topic.slug}`}>
                 Konuyu çalış <ArrowUpRight size={16} />
               </Link>
             </CardContent>
