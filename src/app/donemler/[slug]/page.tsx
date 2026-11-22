@@ -18,11 +18,43 @@ type Author = {
   works: Work[];
 };
 
+const periodDescriptions: Record<string, string> = {
+  "islamiyet-oncesi": "İslamiyet öncesi Türk edebiyatı, sözlü şiir ve destan geleneği ile Göktürk yazıtları gibi yazılı anıtları bir arada barındırır. Ürünlerde töre, doğa, kahramanlık, toplumsal hafıza ve devlet düşüncesi öne çıkar.",
+  "gecis-donemi": "Karahanlı Türkçesiyle verilen 11–13. yüzyıl çevresindeki eserler, eski Türk kültürü ile İslamî düşüncenin buluştuğu geçişi gösterir. Yüzyıl sınırları yaklaşık kabul edilmeli; eserlerin tarihleri ayrı ayrı öğrenilmelidir.",
+  "halk-edebiyati": "Anonim halk şiiri, âşık tarzı ve tekke-tasavvuf edebiyatı kollarından oluşan canlı bir gelenektir. Sözlü aktarım, sade söyleyiş ve hece ölçüsü yaygın olsa da her kolun türleri ve amaçları farklıdır; gelenek günümüze kadar sürer.",
+  "divan-edebiyati": "13. yüzyıldan 19. yüzyıla uzanan klasik Türk edebiyatı geleneği, aruz ölçüsü, beyit düzeni ve mazmunlarıyla gelişir. Yüzyıllar boyunca değişen şiir üslupları, nesir türleri ve sanatçı çevreleri bulunur; tarih sınırları yaklaşık bir çerçeve sunar.",
+  "tanzimat": "1860'ta Tercümân-ı Ahvâl'in yayımlanmasıyla belirginleşen Tanzimat edebiyatı, gazete ve çeviri faaliyetleriyle yeni türlerin yaygınlaştığı; I. ve II. dönem olarak incelenen yenileşme evresidir.",
+  "servet-i-funun": "1896–1901 arasında Servet-i Fünun dergisi çevresinde gelişen Edebiyât-ı Cedîde, şiir ve romanda Batı tekniğine yönelmiş; estetik kaygı, bireysel temalar ve sanatlı dil ile öne çıkmıştır.",
+  "fecr-i-ati": "1909'da oluşan Fecr-i Âti topluluğu, ilkelerini 24 Şubat 1910'da yayımlanan beyannamesiyle duyurmuştur. “Sanat şahsi ve muhteremdir” görüşüyle bireysel estetik anlayışı savunmuş; ancak uzun ömürlü ve bütünlüklü bir ekole dönüşmemiştir.",
+  "milli-edebiyat": "II. Meşrutiyet sonrasında güçlenen Millî Edebiyat hareketi, özellikle 1910–1923 arasındaki edebî faaliyetlerde sade Türkçe, millî kültür ve yerli konuları öne çıkarır. Kesin bir kuruluş tarihi veya tüm üyeleri kapsayan tek bir kadrosu yoktur.",
+  "cumhuriyet": "1923'ten günümüze uzanan Cumhuriyet dönemi edebiyatı, şiir ve anlatı türlerinde çok sayıda yönelişi kapsar. Toplumsal değişim, Anadolu, bireyin iç dünyası, modernist arayışlar ve farklı şiir akımları yan yana gelişir."
+};
+
+const periodDateLabels: Record<string, string> = {
+  "islamiyet-oncesi": "İslamiyet öncesi",
+  "gecis-donemi": "11.–13. yüzyıl · yaklaşık",
+  "halk-edebiyati": "Orta Çağ'dan günümüze",
+  "divan-edebiyati": "13.–19. yüzyıl · yaklaşık",
+  "tanzimat": "1860–1896",
+  "servet-i-funun": "1896–1901",
+  "fecr-i-ati": "1909–1912/13 · yaklaşık",
+  "milli-edebiyat": "1910–1923 · yaklaşık",
+  "cumhuriyet": "1923'ten günümüze"
+};
+
+function getPeriodDescription(slug: string, fallback?: string | null) {
+  return periodDescriptions[slug] ?? fallback ?? "Türk edebiyatının tarihsel dönemlerinden biri.";
+}
+
+function getPeriodDateLabel(slug: string, startYear: number | null, endYear: number | null) {
+  return periodDateLabels[slug] ?? (startYear && endYear ? `${startYear}–${endYear}` : startYear ? `${startYear}'den günümüze` : "Tarihsel dönem");
+}
+
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const period = await getPeriod(params.slug);
   return {
     title: period?.name ?? "Edebiyat Dönemi",
-    description: period?.summary ?? "Türk edebiyatı dönemleri, yazarları ve eserleri."
+    description: period ? getPeriodDescription(period.slug, period.summary) : "Türk edebiyatı dönemleri, yazarları ve eserleri."
   };
 }
 
@@ -52,10 +84,10 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
       <header className="overflow-hidden rounded-3xl border bg-gradient-to-br from-amber-50 via-white to-orange-50 p-6 sm:p-10">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">
           <span className="rounded-full bg-amber-100 px-3 py-1">AYT çalışma rehberi</span>
-          <span className="flex items-center gap-1"><CalendarDays size={14} /> {period.start_year ?? "?"}–{period.end_year ?? "?"}</span>
+          <span className="flex items-center gap-1"><CalendarDays size={14} /> {getPeriodDateLabel(period.slug, period.start_year, period.end_year)}</span>
         </div>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">{period.name}</h1>
-        <p className="mt-4 max-w-3xl text-base leading-7 text-slate-700 sm:text-lg">{period.summary}</p>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-slate-700 sm:text-lg">{getPeriodDescription(period.slug, period.summary)}</p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
           <a href="#donem-ozellikleri" className="rounded-full bg-slate-900 px-4 py-2 font-medium text-white">Dönemi öğren</a>
           <a href="#yazar-eser" className="rounded-full border border-slate-300 bg-white px-4 py-2 font-medium text-slate-800">Yazar–eser tablosu</a>
@@ -88,7 +120,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           <div><p className="text-sm font-semibold text-amber-800">01 · Büyük resim</p><h2 className="text-2xl font-bold">{period.name} döneminin genel çerçevesi</h2></div>
         </div>
         <div className="rounded-2xl border bg-card p-5">
-          <p className="leading-7 text-muted-foreground">{period.summary}</p>
+          <p className="leading-7 text-muted-foreground">{getPeriodDescription(period.slug, period.summary)}</p>
         </div>
       </section>}
 
