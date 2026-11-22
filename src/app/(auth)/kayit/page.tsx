@@ -47,14 +47,14 @@ export default function RegisterPage() {
     if (loading) return;
     setError("");
 
-    const normalizedName = fullName.trim().replace(/\\s+/g, " ");
+    const normalizedName = fullName.trim().replace(/\s+/g, " ");
     const normalizedEmail = email.trim().toLowerCase();
 
     if (normalizedName.length < 2 || normalizedName.length > 40) {
       setError("Adın 2 ile 40 karakter arasında olmalı.");
       return;
     }
-    if (normalizedEmail.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+    if (normalizedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       setError("Geçerli bir e-posta adresi yaz.");
       return;
     }
