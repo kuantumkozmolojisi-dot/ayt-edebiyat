@@ -299,3 +299,55 @@ body.quiz-taking main > .quiz-page-shell {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Exam-like full viewport layout and mobile ergonomics */
+body.quiz-taking {
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+body.quiz-taking main.container {
+  min-height: 100svh;
+}
+.quiz-ready,
+.quiz-active {
+  width: 100%;
+  min-height: 100svh;
+}
+.quiz-active > header {
+  padding-top: max(.25rem, env(safe-area-inset-top));
+}
+.quiz-active > div:nth-of-type(1) {
+  width: 100%;
+}
+.quiz-active section[aria-label="Soru"] {
+  min-height: min(58svh, 620px);
+}
+.quiz-active section.mt-5 {
+  min-height: min(56svh, 620px);
+}
+.quiz-active h1 {
+  overflow-wrap: anywhere;
+}
+.quiz-active button {
+  touch-action: manipulation;
+}
+@media (max-width: 639px) {
+  .quiz-active > div:nth-of-type(1) {
+    padding-top: 1rem;
+  }
+  .quiz-active section.mt-5 {
+    min-height: 54svh;
+    padding: 1.25rem;
+  }
+  .quiz-active section.mt-5 h1 {
+    font-size: 1.15rem;
+    line-height: 1.85rem;
+  }
+  .quiz-active section.mt-5 > div.mt-7 {
+    margin-top: 1.5rem;
+  }
+  .quiz-active section.mt-5 button {
+    min-height: 3.75rem;
+  }
+}
