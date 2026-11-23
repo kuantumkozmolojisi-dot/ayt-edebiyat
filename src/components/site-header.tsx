@@ -5,6 +5,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import { GlobalSearch } from "@/components/global-search";
 import { buttonVariants } from "@/components/ui/button";
 
 const primaryLinks = [
@@ -243,6 +244,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <GlobalSearch />
             <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>
               Test çöz
             </Link>

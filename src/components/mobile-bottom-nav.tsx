@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, BookOpen, BrainCircuit, Gamepad2, Home, Swords } from "lucide-react";
+import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Swords } from "lucide-react";
 
 const items = [
   { href: "/", label: "Ana Sayfa", icon: Home },
   { href: "/konular", label: "Dersler", icon: BookOpen },
   { href: "/yanlislarim", label: "Hatalar", icon: AlertCircle },
   { href: "/oyunlar/duello", label: "Düello", icon: Swords },
-  { href: "/sozluk", label: "Kavramlar", icon: BrainCircuit },
+  { href: "/testler", label: "Testler", icon: ClipboardList },
   { href: "/oyunlar", label: "Oyunlar", icon: Gamepad2 }
 ];
 

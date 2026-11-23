@@ -8,9 +8,12 @@ AYT Türk Dili ve Edebiyatı için Next.js 14+, TypeScript, Tailwind CSS, shadcn
 - Kronolojik dönem zaman çizelgesi
 - Konu içinde Özet / Detay / Sınav Notu sekmeleri
 - Yazar-eser çapraz bağlantıları
-- Süreli quiz motoru, AYT net hesaplama ve açıklayıcı çözümler
-- Kullanıcı paneli, favoriler, ilerleme ve deneme geçmişi
-- Rol bazlı admin paneli ve içerik CRUD
+- Dönem, konu, yazar, eser, akım, kavram ve testlerde birleşik arama (Ctrl/⌘ + K)
+- Tek soru odaklı, tam ekran destekli süreli test motoru; sunucu taraflı puanlama ve açıklayıcı çözümler
+- Kişisel öğrenci paneli, günlük çalışma serisi, konu ilerlemesi ve deneme geçmişi
+- Yanlışlar defteri, tekrar turları, flash kartlar ve çevrimdışı çalışma materyalleri
+- Canlı düello, sıralamalar, topluluk ve sohbet
+- Rol bazlı admin paneli, üye yönetimi ve içerik CRUD
 - SEO: metadata, dinamik sitemap ve robots.txt
 - Karanlık/aydınlık tema desteği
 
@@ -73,13 +76,12 @@ Tüm tablolarda RLS etkindir. Genel içerikler herkese açık şekilde okunabili
 
 - 9 dönem
 - 14 konu
-- 41 yazar
-- 133 eser
-- 16 edebi akım
+- 82 yazar
+- 198 eser
+- 16 edebî akım
 - 33 sözlük terimi
-- 32 soru
-- 4 quiz
-- 56 quiz-soru eşleşmesi
+- 240 yayımlanmış soru
+- 10 yayımlanmış test
 
 ## Sayfalar
 

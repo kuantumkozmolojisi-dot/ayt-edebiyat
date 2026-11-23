@@ -5,8 +5,8 @@ import { Search, X } from "lucide-react";
 
 type Term = { id: string; term: string; definition: string; example: string | null };
 
-export function GlossaryDirectory({ terms }: { terms: Term[] }) {
-  const [query, setQuery] = useState("");
+export function GlossaryDirectory({ terms, initialQuery = "" }: { terms: Term[]; initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery);
   const [letter, setLetter] = useState("all");
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("tr");
