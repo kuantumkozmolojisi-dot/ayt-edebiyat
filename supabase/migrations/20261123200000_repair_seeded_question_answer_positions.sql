@@ -1,6 +1,5 @@
 -- Repair eight answer-option positions in the first 50-question seed.
--- The explanation metadata identifies the correct choice; keep the intended answer-key
--- distribution by swapping A with the originally assigned letter, not by forcing all to A.
+-- Explanation metadata identifies the correct choice; preserve the intended answer-key distribution.
 with fixes(id, target_letter) as (
   values
     ('f1e00000-0000-4000-8000-000000000002'::uuid, 'B'),
@@ -14,9 +13,7 @@ with fixes(id, target_letter) as (
 )
 update public.questions q
 set
-  option_a = case f.target_letter
-    when 'B' then q.option_b when 'C' then q.option_c
-    when 'D' then q.option_d when 'E' then q.option_e end,
+  option_a = case f.target_letter when 'B' then q.option_b when 'C' then q.option_c when 'D' then q.option_d when 'E' then q.option_e end,
   option_b = case when f.target_letter = 'B' then q.option_a else q.option_b end,
   option_c = case when f.target_letter = 'C' then q.option_a else q.option_c end,
   option_d = case when f.target_letter = 'D' then q.option_a else q.option_d end,
@@ -28,5 +25,5 @@ set
   )
 from fixes f
 where q.id = f.id
-  and q.option_explanations ->> 'A' ~* '^Doğru\\s*:'
-  and not (q.option_explanations ->> f.target_letter ~* '^Doğru\\s*:');
+  and q.option_explanations ->> 'A' like 'Doğru:%'
+  and q.option_explanations ->> f.target_letter not like 'Doğru:%';
