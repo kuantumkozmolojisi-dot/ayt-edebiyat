@@ -56,6 +56,16 @@ type QuizResult = {
   questionResults: Record<string, QuestionResult>;
 };
 
+const questionTypeLabels: Record<string, string> = {
+  bilgi: "Bilgi ve kavram",
+  kavram: "Kavram bilgisi",
+  yazar_eser: "Yazar – eser ilişkisi",
+  metin_yorumlama: "Metin yorumlama",
+  siir_cozumleme: "Şiir çözümleme",
+  karsilastirma: "Karşılaştırma",
+  cikarim: "Çıkarım ve değerlendirme"
+};
+
 type Option = { key: string; text: string };
 
 function formatTime(totalSeconds: number) {
@@ -303,14 +313,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                     <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/70 p-4 dark:border-violet-400/15 dark:bg-violet-400/5">
                       {feedback.questionType && (
                         <p className="text-[11px] font-black uppercase tracking-[.12em] text-violet-700 dark:text-violet-200">
-                          Soru becerisi: {{
-                            bilgi: "Bilgi ve kavram",
-                            yazar_eser: "Yazar – eser ilişkisi",
-                            metin_yorumlama: "Metin yorumlama",
-                            siir_cozumleme: "Şiir çözümleme",
-                            karsilastirma: "Karşılaştırma",
-                            cikarim: "Çıkarım ve değerlendirme"
-                          }[feedback.questionType] ?? "Edebiyat becerisi"}
+                          Soru becerisi: {questionTypeLabels[feedback.questionType] ?? "Edebiyat becerisi"}
                         </p>
                       )}
                       {feedback.learningObjective && (
