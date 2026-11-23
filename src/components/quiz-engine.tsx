@@ -42,6 +42,8 @@ type QuestionResult = {
   optionExplanations: Record<string, string>;
   sourceTitle?: string | null;
   sourceUrl?: string | null;
+  questionType?: string | null;
+  learningObjective?: string | null;
 };
 
 type QuizResult = {
@@ -297,6 +299,27 @@ export function QuizEngine({ quiz }: { quiz: any }) {
 
                 <div className="border-t border-slate-100 px-4 py-5 dark:border-slate-800 sm:px-5">
                   <h3 className="text-base font-bold leading-7 sm:text-lg">{question.body}</h3>
+                  {(feedback.questionType || feedback.learningObjective) && (
+                    <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/70 p-4 dark:border-violet-400/15 dark:bg-violet-400/5">
+                      {feedback.questionType && (
+                        <p className="text-[11px] font-black uppercase tracking-[.12em] text-violet-700 dark:text-violet-200">
+                          Soru becerisi: {{
+                            bilgi: "Bilgi ve kavram",
+                            yazar_eser: "Yazar – eser ilişkisi",
+                            metin_yorumlama: "Metin yorumlama",
+                            siir_cozumleme: "Şiir çözümleme",
+                            karsilastirma: "Karşılaştırma",
+                            cikarim: "Çıkarım ve değerlendirme"
+                          }[feedback.questionType] ?? "Edebiyat becerisi"}
+                        </p>
+                      )}
+                      {feedback.learningObjective && (
+                        <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-200">
+                          <strong>Ölçülen kazanım:</strong> {feedback.learningObjective}
+                        </p>
+                      )}
+                    </div>
+                  )}
                   <div className="mt-4 space-y-2">
                     {questionOptions.map((option) => {
                       const correctOption = option.key === feedback.correctOption;
