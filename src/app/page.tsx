@@ -63,6 +63,7 @@ export default async function HomePage() {
     return (
       <LearningHub
         displayName={null}
+        publicStats={stats}
         topicTotal={stats.topics}
         attemptTotal={0}
         completedTopics={0}
@@ -121,6 +122,7 @@ export default async function HomePage() {
 
 function LearningHub({
   displayName,
+  publicStats,
   topicTotal,
   attemptTotal,
   completedTopics,
@@ -132,6 +134,7 @@ function LearningHub({
   featuredQuizzes
 }: {
   displayName: string | null;
+  publicStats?: { topics: number; authors: number; works: number; questions: number };
   topicTotal: number;
   attemptTotal: number;
   completedTopics: number;
@@ -193,10 +196,10 @@ function LearningHub({
         </section>
       ) : (
         <section className="grid grid-cols-4 gap-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
-          <PublicMetric label="Konu" value={topicTotal} />
-          <PublicMetric label="Yazar" value={undefined} />
-          <PublicMetric label="Soru" value={undefined} />
-          <PublicMetric label="Aktif gün" value={undefined} />
+          <PublicMetric label="Konu" value={publicStats?.topics} />
+          <PublicMetric label="Yazar" value={publicStats?.authors} />
+          <PublicMetric label="Eser" value={publicStats?.works} />
+          <PublicMetric label="Soru" value={publicStats?.questions} />
         </section>
       )}
 
