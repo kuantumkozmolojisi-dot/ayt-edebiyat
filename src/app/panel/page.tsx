@@ -35,9 +35,11 @@ export default async function DashboardPage() {
   const today = turkeyDate(new Date());
   const activityStart = shiftDate(today, -83);
   const answersStart = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+  const weekStart = new Date(shiftDate(today, -6) + "T00:00:00+03:00").toISOString();
 
   const [
     attemptResult,
+    weeklyAttemptResult,
     topicResult,
     progressResult,
     activityResult,
@@ -53,6 +55,13 @@ export default async function DashboardPage() {
       .not("finished_at", "is", null)
       .order("finished_at", { ascending: false })
       .limit(30),
+    supabase.from("attempts")
+      .select("correct_count, wrong_count, blank_count, finished_at")
+      .eq("user_id", userId)
+      .not("finished_at", "is", null)
+      .gte("finished_at", weekStart)
+      .order("finished_at", { ascending: false })
+      .limit(1000),
     supabase.from("topics")
       .select("id, title, slug, periods(name)")
       .eq("published", true)
@@ -133,7 +142,8 @@ export default async function DashboardPage() {
   });
 
   const completedTopics = topics.filter((topic) => topic.status === "completed").length;
-  const nextTopic = topics.find((topic) => topic.status === "in_progress") ??
+  const activeProgress = (progressResult.data ?? []).find((row: any) => row.status === "in_progress");
+  const nextTopic = (activeProgress ? topics.find((topic) => topic.id === activeProgress.topic_id) : null) ??
     topics.find((topic) => topic.status !== "completed") ?? null;
 
   const activityDates = (activityResult.data ?? []).map((row: any) => String(row.activity_date));
@@ -146,10 +156,10 @@ export default async function DashboardPage() {
   }
 
   const questionCountsByDay = new Map<string, number>();
-  for (const attempt of attempts) {
-    if (!attempt.finishedAt) continue;
-    const day = turkeyDate(new Date(attempt.finishedAt));
-    questionCountsByDay.set(day, (questionCountsByDay.get(day) ?? 0) + attempt.correct + attempt.wrong + attempt.blank);
+  for (const attempt of weeklyAttemptResult.data ?? []) {
+    if (!attempt.finished_at) continue;
+    const day = turkeyDate(new Date(attempt.finished_at));
+    questionCountsByDay.set(day, (questionCountsByDay.get(day) ?? 0) + (attempt.correct_count ?? 0) + (attempt.wrong_count ?? 0) + (attempt.blank_count ?? 0));
   }
 
   const weekDates = Array.from({ length: 7 }, (_, index) => shiftDate(today, index - 6));
