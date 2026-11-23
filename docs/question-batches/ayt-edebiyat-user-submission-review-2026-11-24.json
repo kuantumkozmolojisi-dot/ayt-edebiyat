@@ -62,7 +62,8 @@
       "source_url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/10/edebiyat/tek/files/basic-html/page10.html",
       "source_verified": true,
       "needs_review": true,
-      "published": false
+      "published": false,
+      "id": "19823700-b77a-41bb-82f5-b1bafc648696"
     },
     {
       "original_question_number": 13,
@@ -88,7 +89,8 @@
       "source_url": "https://orduodm.meb.gov.tr/meb_iys_dosyalar/2022_06/02113147_9-YSLAMYYET_ONCESYDESTAN.pdf",
       "source_verified": true,
       "needs_review": true,
-      "published": false
+      "published": false,
+      "id": "9dc4d7a1-8622-48b7-afdb-bdfabde0592c"
     },
     {
       "original_question_number": 14,
@@ -114,7 +116,8 @@
       "source_url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/kavram_calismalari/10/edebiyat/tek/files/basic-html/page105.html",
       "source_verified": true,
       "needs_review": true,
-      "published": false
+      "published": false,
+      "id": "fb432ba2-c6ed-467c-8369-38952917e125"
     },
     {
       "original_question_number": 16,
@@ -134,14 +137,15 @@
         "E": "Ninni, çocuğu uyutmak amacıyla söylenen ezgili sözlerdir; ölüm ve yas temasıyla örtüşmez."
       },
       "difficulty": "medium",
-      "question_type": "siir_cozumleme",
+      "question_type": "metin_yorumlama",
       "learning_objective": "Kısa bir özgün metinden hareketle sagu türünün tema ve işlevini belirleme.",
       "source_title": "MEB OGM – Defterim Türk Dili ve Edebiyatı 10, Sagu",
       "source_url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/defterim/10/tde/files/basic-html/page82.html",
       "source_verified": true,
       "needs_review": true,
       "published": false,
-      "note": "Dizeler bu soru için özgün olarak yazılmıştır."
+      "note": "Dizeler bu soru için özgün olarak yazılmıştır.",
+      "id": "44a9bb75-0e79-4213-81b1-3a05e0e17091"
     }
   ]
 }
