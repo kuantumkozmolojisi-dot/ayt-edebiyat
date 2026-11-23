@@ -19,7 +19,7 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 7. **Service-role anahtarı tarayıcıya gönderilmez.** Gizli anahtarlar yalnızca sunucu/Edge Function ortamında tutulur. NEXT_PUBLIC_ değişkenlerine gizli anahtar konmaz.
 8. **Admin kontrolleri sunucu tarafında yapılır.** İstemcide butonu gizlemek güvenlik değildir. Server Action/API, rolü tekrar doğrulamalıdır.
 9. **Mevcut öğrenci verisi ve çalışan rotalar korunur.** Veritabanı değişiklikleri geriye uyumlu migration ile yapılır; mevcut test, deneme, geçmiş ve kullanıcı kayıtları silinmez.
-10. **Kalitesiz içerik sırf sayıyı artırmak için yayımlanmaz.** Kaynağı belirsiz, birden fazla doğru cevabı olan veya açıklaması hatalı soru yayına alınmaz.
+10. **Kalitesiz içerik sırf sayıyı artırmak için yayımlanmaz.** Kaynağı belirsiz, birden fazla doğru cevabı olan veya açıklaması hatalı soru yayına alınmaz. Admin panelinde yeni sorular varsayılan olarak taslak (published=false) ve inceleme bekliyor (needs_review=true) kaydedilir; yalnızca kaynak doğrulanıp inceleme tamamlanınca yayımlanabilir.
 11. **Önce mobil deneyim.** Android telefon ekranlarında okunabilirlik, dokunma alanları, yatay taşma ve güvenli alan boşlukları kontrol edilir.
 12. **Gerçek dışı istatistik gösterilmez.** Ziyaret, kullanıcı, soru ve çözüm sayıları veritabanı/analitik kaynağından alınır; tahminler gerçek veri gibi sunulmaz.
 
