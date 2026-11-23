@@ -120,7 +120,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
     },
     {
       "id": "a1000000-0000-4000-8000-000000000006",
-      "body": "Orhon yazıtlarının tarihlendirilmesinde Kül Tigin ve Bilge Kağan anıtları için verilen yaygın tarihler dikkate alındığında aşağıdaki ikili eşleştirmelerden hangisi doğrudur?",
+      "body": "Orhun yazıtlarının tarihlendirilmesinde Kül Tigin ve Bilge Kağan anıtları için verilen yaygın tarihler dikkate alındığında aşağıdaki ikili eşleştirmelerden hangisi doğrudur?",
       "option_a": "Bilge Kağan Yazıtı 732 – Kül Tigin Yazıtı 735",
       "option_b": "Kül Tigin Yazıtı 732 – Bilge Kağan Yazıtı 735",
       "option_c": "Kül Tigin Yazıtı 716–734 – Bilge Kağan Yazıtı 732",
@@ -135,7 +135,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
         "D": "689–690 Çoyren, 719–723 ise Küli Çor yazıtı için verilen tahmini aralıklardır.",
         "E": "735 Bilge Kağan için kullanılır; 764 ise Bögü Kağan'ın Maniheizm'i kabul etmesiyle ilişkilidir, yazıt tarihi değildir."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "medium"
     },
@@ -156,7 +156,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
         "D": "Radloff, yazıtlar üzerine daha sonra bilimsel yayınlar ve okumalar yapmıştır; anıtların tarihî yazıcısı değildir.",
         "E": "Yadrintsev, Kül Tigin ve Bilge Kağan yazıtlarının kalıplarını bilim dünyasına sunan araştırmacılardandır; taşları kazıyan kişi değildir."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "hard"
     },
@@ -175,64 +175,64 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
         "B": "Kül Tigin adına dikilmiş olması, anlatıcının Kül Tigin olduğu anlamına gelmez; metin Bilge Kağan'ın ağzından anlatılır.",
         "C": "Yolluğ Tigin taş üzerine kazıyan kişidir; anlatının kişisel sesi ona değil Bilge Kağan'a aittir.",
         "D": "Anlatıcı/söyleyen konumundaki Bilge Kağan ile taş üzerine kazıyan Yolluğ Tigin farklı kişilerdir; doğru ayrım budur.",
-        "E": "Orhon yazıtları anonim sözlü destan değildir; Thomsen de yüzyıllar sonra yazıyı çözen araştırmacıdır."
+        "E": "Orhun yazıtları anonim sözlü destan değildir; Thomsen de yüzyıllar sonra yazıyı çözen araştırmacıdır."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "hard"
     },
     {
       "id": "a1000000-0000-4000-8000-000000000009",
-      "body": "Orhon yazıtlarındaki Köktürk harflerini çözerek eski Türk yazısının okunmasını sağlayan Danimarkalı dil bilimci aşağıdakilerden hangisidir?",
+      "body": "Orhun yazıtlarındaki Köktürk harflerini çözerek eski Türk yazısının okunmasını sağlayan Danimarkalı dil bilimci aşağıdakilerden hangisidir?",
       "option_a": "V. V. Radloff",
       "option_b": "N. N. Yadrintsev",
       "option_c": "Vilhelm Ludwig Peter Thomsen",
       "option_d": "Philipp Johann von Strahlenberg",
       "option_e": "F. Klementz",
       "correct_option": "C",
-      "explanation": "Orhon yazıtlarının harflerini çözen kişi Vilhelm Ludwig Peter Thomsen'dir. Strahlenberg yazıtları daha önce tanıtmış; Yadrintsev kalıplarını sunmuş; Klementz ise Tonyukuk yazıtını bulmuştur.",
+      "explanation": "Orhun yazıtlarının harflerini çözen kişi Vilhelm Ludwig Peter Thomsen'dir. Strahlenberg yazıtları daha önce tanıtmış; Yadrintsev kalıplarını sunmuş; Klementz ise Tonyukuk yazıtını bulmuştur.",
       "option_explanations": {
         "A": "Radloff yazıtların yayımlanması ve okunması üzerine önemli çalışmalar yapmıştır; harfleri ilk çözen kişi olarak anılan isim Thomsen'dir.",
         "B": "Yadrintsev, Kül Tigin ve Bilge Kağan yazıtlarının kalıplarını bilim dünyasına sunmuştur; harflerin çözümünü yapan kişi değildir.",
         "C": "Köktürk yazısını çözen araştırmacı Vilhelm Thomsen'dir; çözümünü 1890'ların ortasında yayımlamıştır.",
-        "D": "Strahlenberg, Orhon yazıtlarını Avrupa bilim dünyasına daha erken tanıtan isimdir; yazıyı çözen kişi değildir.",
+        "D": "Strahlenberg, Orhun yazıtlarını Avrupa bilim dünyasına daha erken tanıtan isimdir; yazıyı çözen kişi değildir.",
         "E": "Klementz, Tonyukuk yazıtını 1897'de bulan araştırmacıdır; Köktürk harflerini çözen kişi değildir."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "medium"
     },
     {
       "id": "a1000000-0000-4000-8000-000000000010",
-      "body": "Orhon yazıtlarında hükümdarların geçmişteki mücadeleleri anlatılırken halka ve gelecek kuşaklara da seslenilir; Çin'in çekici sözleri ve kumaşları karşısında dikkatli olunması, birlik ve bağımsızlığın korunması istenir. Bu içerik, yazıtların hangi işlevini öne çıkarır?",
+      "body": "Orhun yazıtlarında hükümdarların geçmişteki mücadeleleri anlatılırken halka ve gelecek kuşaklara da seslenilir; Çin'in çekici sözleri ve kumaşları karşısında dikkatli olunması, birlik ve bağımsızlığın korunması istenir. Bu içerik, yazıtların hangi işlevini öne çıkarır?",
       "option_a": "Yalnızca hükümdarların soy kütüğünü kaydetme",
       "option_b": "Budist öğretileri halka çeviri yoluyla yayma",
       "option_c": "Av ve şölen törenlerinde söylenen şiirleri derleme",
       "option_d": "Yalnızca savaş tekniklerini ve askerî komutları öğretme",
       "option_e": "Tarihî hafızayı koruyup halka birlik, bağımsızlık ve siyasî bilinç aşılayan hitabet",
       "correct_option": "E",
-      "explanation": "Orhon yazıtları yalnızca olay kaydı değildir. Geçmiş mücadeleleri aktarırken halka seslenir; bağımsızlık, birlik ve siyasî bilinç konusunda uyarı ve öğütler verir.",
+      "explanation": "Orhun yazıtları yalnızca olay kaydı değildir. Geçmiş mücadeleleri aktarırken halka seslenir; bağımsızlık, birlik ve siyasî bilinç konusunda uyarı ve öğütler verir.",
       "option_explanations": {
         "A": "Metinlerde hükümdarların ve tarihî olayların anlatılması soy bilgisiyle sınırlı değildir; halka yönelik siyasî uyarılar da bulunur.",
-        "B": "Budist çeviri faaliyetleri Uygur yazılı edebiyatında öne çıkar; Orhon yazıtlarının temel işlevi dinî metin aktarımı değildir.",
-        "C": "Tören şiirleri sözlü edebiyatın ürünleridir; Orhon yazıtları taşa kazınmış tarihî-siyasî hitabet metinleridir.",
+        "B": "Budist çeviri faaliyetleri Uygur yazılı edebiyatında öne çıkar; Orhun yazıtlarının temel işlevi dinî metin aktarımı değildir.",
+        "C": "Tören şiirleri sözlü edebiyatın ürünleridir; Orhun yazıtları taşa kazınmış tarihî-siyasî hitabet metinleridir.",
         "D": "Askerî mücadeleler anlatılsa da yazıtlar teknik talimat kitabı değildir; devlet, millet, bağımsızlık ve birlik düşüncesini işler.",
         "E": "Yazıtlardaki tarih anlatısı, Çin'e karşı uyarılar ve birlik çağrısı, metinlerin siyasî-hitabî ve öğüt verici işlevini gösterir."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "hard"
     },
     {
       "id": "a1000000-0000-4000-8000-000000000011",
       "body": "Kül Tigin Yazıtı 732, Bilge Kağan Yazıtı 735 yılıyla tarihlendirilirken TDV maddesi Çoyren yazıtı için 689–690 tahminini verir. Bu verilerden çıkarılabilecek en dikkatli sonuç hangisidir?",
-      "option_a": "Orhon yazıtlarının tamamı 689–690 yıllarında dikilmiştir.",
+      "option_a": "Orhun yazıtlarının tamamı 689–690 yıllarında dikilmiştir.",
       "option_b": "Kül Tigin ve Bilge Kağan anıtları Orhon külliyatının en tanınmış örnekleri olsa da bütün Eski Türk yazıtları içinde mutlak anlamda en erken tarihli oldukları söylenemez.",
       "option_c": "Çoyren yazıtı, Bilge Kağan Yazıtı'ndan sonra 735'te dikilmiştir.",
       "option_d": "Kül Tigin Yazıtı'nın tarihi 689–690 olarak düzeltilmelidir.",
       "option_e": "Yazıtların tarihlendirilmesi mümkün değildir; hiçbir anıt için yaklaşık tarih önerilmemiştir.",
       "correct_option": "B",
-      "explanation": "Çoyren yazıtına ilişkin 689–690 tahmini, onu Kül Tigin (732) ve Bilge Kağan (735) anıtlarından daha erken konuma getirir. Bu nedenle Orhon yazıtlarının edebî ve tarihî önemi ile 'mutlak en eski yazıt' iddiası birbirinden ayrılmalıdır.",
+      "explanation": "Çoyren yazıtına ilişkin 689–690 tahmini, onu Kül Tigin (732) ve Bilge Kağan (735) anıtlarından daha erken konuma getirir. Bu nedenle Orhun yazıtlarının edebî ve tarihî önemi ile 'mutlak en eski yazıt' iddiası birbirinden ayrılmalıdır.",
       "option_explanations": {
         "A": "Çoyren için verilen tarih, Kül Tigin ve Bilge Kağan anıtlarının tarihlerini değiştirmez; tüm yazıtları aynı tarihe toplamaz.",
         "B": "Çoyren için verilen 689–690 tahmini, Kül Tigin ve Bilge Kağan'dan daha erkendir; bu yüzden iki ünlü anıtı bütün yazıtlar içinde kesin biçimde ilk saymak doğru olmaz.",
@@ -240,7 +240,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
         "D": "689–690 tarihi Çoyren yazıtı için verilen tahmindir; Kül Tigin yazıtı 732 olarak tarihlendirilir.",
         "E": "TDV maddesi Çoyren, Kül Tigin, Bilge Kağan ve Tonyukuk yazıtları için yaklaşık tarihler verir; belirsizlik, hiçbir tarihin önerilmediği anlamına gelmez."
       },
-      "source_title": "TDV İslâm Ansiklopedisi – Orhon Yazıtları",
+      "source_title": "TDV İslâm Ansiklopedisi – Orhun Yazıtları",
       "source_url": "https://islamansiklopedisi.org.tr/orhon-yazitlari",
       "difficulty": "hard"
     },
@@ -277,7 +277,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
       "explanation": "Bögü Kağan, TDV maddesinde Soğd kökenli Mani rahiplerinin etkisiyle 764 yılında Maniheizm'i kabul eden Uygur hükümdarı olarak anılır. Bu olay Köktürk dönemiyle değil Uygur tarihiyle ilgilidir.",
       "option_explanations": {
         "A": "TDV, Soğd kökenli Mani rahiplerinin etkisiyle Uygur Kağanı Bögü'nün 764'te Maniheizm'i kabul ettiğini aktarır.",
-        "B": "Bilge Kağan Orhon yazıtları döneminin hükümdarıdır; sorudaki Maniheizm kabulü Bögü Kağan'la ilişkilidir.",
+        "B": "Bilge Kağan Orhun yazıtları döneminin hükümdarıdır; sorudaki Maniheizm kabulü Bögü Kağan'la ilişkilidir.",
         "C": "Tonyukuk, Köktürk devlet adamıdır; Hristiyanlığın kabulüyle ilişkilendirilmez.",
         "D": "Kül Tigin, 732 tarihli yazıtın adını taşıyan Köktürk komutanıdır; Maniheizm'i kabul eden hükümdar değildir.",
         "E": "Mete Han, Hun döneminin hükümdarıdır; Maniheizm'in Uygurlarda kabulüyle arasında böyle bir ilişki yoktur."
@@ -426,7 +426,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
         "A": "Sekiz Yükmek bir yaratılış destanı değildir; Budist sutra geleneğine aittir ve araştırmalarda Çince kaynak metinle ilişkilendirilir.",
         "B": "Toharca bağlantısı Maitrisimit için; Maniheist tövbe metni özelliği Huastuanift için kullanılır. Sekiz Yükmek Budist sutradır.",
         "C": "Ankara Üniversitesi açık ders kaynağı, Sekiz Yükmek'i Çinceden çevrilmiş Budist sutra örneği olarak açıklar.",
-        "D": "Bu tanım Orhon yazıtlarının tarihî-siyasî içeriğine yaklaşır; Sekiz Yükmek Budist bir dinî metindir.",
+        "D": "Bu tanım Orhun yazıtlarının tarihî-siyasî içeriğine yaklaşır; Sekiz Yükmek Budist bir dinî metindir.",
         "E": "Alp Er Tunga'nın ölümüyle ilgili ürün sagu türündedir; Sekiz Yükmek ise yazılı Uygur Budist metnidir."
       },
       "source_title": "Ankara Üniversitesi Açık Ders – Uygurca Yazılı Metinler",
