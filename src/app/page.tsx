@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  BrainCircuit,
   CheckCircle2,
   ClipboardList,
   Flame,
@@ -190,7 +189,7 @@ function LearningHub({
 
       {signedIn ? (
         <section className="grid grid-cols-3 gap-2 sm:gap-3">
-          <MiniMetric title="Günlük seri" value={streak + " gün"} icon={<Flame className="h-4 w-4" />} tone="orange" />
+          <MiniMetric title="Günlük seri" value={streak + " gün"} detail={activeDays + " aktif gün kaydedildi"} icon={<Flame className="h-4 w-4" />} tone="orange" />
           <MiniMetric title="Konu ilerlemesi" value={completedTopics + "/" + topicTotal} icon={<BookOpen className="h-4 w-4" />} tone="green" />
           <MiniMetric title="Çözülen test" value={attemptTotal.toLocaleString("tr-TR")} icon={<Target className="h-4 w-4" />} tone="violet" />
         </section>
@@ -229,7 +228,7 @@ function LearningHub({
               <p className="text-[9px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">KALDIĞIN YERDEN</p>
               <p className="mt-1 truncate text-sm font-extrabold sm:text-base">{activeTopic?.title ?? (latestQuiz?.title ? "Son testine dön" : "İlk konunu seç")}</p>
               <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                {activeTopic?.title ? "Konu çalışmana devam et" : latestQuiz?.title ? "Son testini yeniden çöz" : "İlk çalışma adımını başlat"}
+                {activeTopic?.title ? (inProgressRow?.status === "completed" ? "Konuyu tekrar aç" : "Konu çalışmana devam et") : latestQuiz?.title ? "Son testini yeniden çöz" : "İlk çalışma adımını başlat"}
               </p>
             </div>
             <Link
@@ -345,12 +344,12 @@ function CompactTile({ tile }: { tile: Tile }) {
   );
 }
 
-function MiniMetric({ title, value, icon, tone }: { title: string; value: string; icon: React.ReactNode; tone: "orange" | "green" | "violet" }) {
+function MiniMetric({ title, value, detail, icon, tone }: { title: string; value: string; detail?: string; icon: React.ReactNode; tone: "orange" | "green" | "violet" }) {
   const toneClass = tone === "orange" ? "text-orange-600 bg-orange-50 dark:bg-orange-400/10 dark:text-orange-200" : tone === "green" ? "text-emerald-700 bg-emerald-50 dark:bg-emerald-400/10 dark:text-emerald-200" : "text-violet-700 bg-violet-50 dark:bg-violet-400/10 dark:text-violet-200";
   return (
     <div className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900 sm:p-3">
       <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg " + toneClass}>{icon}</span>
-      <span className="min-w-0"><span className="block truncate text-[9px] font-semibold text-slate-500 dark:text-slate-400">{title}</span><span className="mt-0.5 block truncate text-sm font-black tabular-nums sm:text-base">{value}</span></span>
+      <span className="min-w-0"><span className="block truncate text-[9px] font-semibold text-slate-500 dark:text-slate-400">{title}</span><span className="mt-0.5 block truncate text-sm font-black tabular-nums sm:text-base">{value}</span>{detail && <span className="mt-0.5 block truncate text-[8px] text-slate-400">{detail}</span>}</span>
     </div>
   );
 }
