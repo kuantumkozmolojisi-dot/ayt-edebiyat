@@ -102,7 +102,7 @@ export async function saveQuizAttempt(
 
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url)")
+    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url, question_type, learning_objective)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true);
   if (questionError) throw new Error(questionError.message);
@@ -151,7 +151,9 @@ export async function saveQuizAttempt(
           explanation: question.explanation,
           optionExplanations: question.option_explanations ?? {},
           sourceTitle: question.source_title ?? null,
-          sourceUrl: question.source_url ?? null
+          sourceUrl: question.source_url ?? null,
+          questionType: question.question_type ?? null,
+          learningObjective: question.learning_objective ?? null
         }
       ]))
     };
@@ -177,7 +179,9 @@ export async function saveQuizAttempt(
       return [questionId, {
         ...result,
         sourceTitle: question?.source_title ?? null,
-        sourceUrl: question?.source_url ?? null
+        sourceUrl: question?.source_url ?? null,
+        questionType: question?.question_type ?? null,
+        learningObjective: question?.learning_objective ?? null
       }];
     }))
   };
