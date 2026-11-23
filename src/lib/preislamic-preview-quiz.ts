@@ -227,7 +227,7 @@ export const PREISLAMIC_PUBLIC_QUIZ = {
       "id": "a1000000-0000-4000-8000-000000000011",
       "body": "Kül Tigin Yazıtı 732, Bilge Kağan Yazıtı 735 yılıyla tarihlendirilirken TDV maddesi Çoyren yazıtı için 689–690 tahminini verir. Bu verilerden çıkarılabilecek en dikkatli sonuç hangisidir?",
       "option_a": "Orhun yazıtlarının tamamı 689–690 yıllarında dikilmiştir.",
-      "option_b": "Kül Tigin ve Bilge Kağan anıtları Orhon külliyatının en tanınmış örnekleri olsa da bütün Eski Türk yazıtları içinde mutlak anlamda en erken tarihli oldukları söylenemez.",
+      "option_b": "Kül Tigin ve Bilge Kağan anıtları Orhun külliyatının en tanınmış örnekleri olsa da bütün Eski Türk yazıtları içinde mutlak anlamda en erken tarihli oldukları söylenemez.",
       "option_c": "Çoyren yazıtı, Bilge Kağan Yazıtı'ndan sonra 735'te dikilmiştir.",
       "option_d": "Kül Tigin Yazıtı'nın tarihi 689–690 olarak düzeltilmelidir.",
       "option_e": "Yazıtların tarihlendirilmesi mümkün değildir; hiçbir anıt için yaklaşık tarih önerilmemiştir.",
