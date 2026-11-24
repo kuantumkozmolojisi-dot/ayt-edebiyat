@@ -18,22 +18,22 @@ function forbidMatch(source, pattern, message) {
 // a normal password session. This removes the confirmation step for the user.
 requireMatch(
   registrationFunction,
-  /admin\\.auth\\.admin\\.createUser\\s*\\(\\s*\\{[\\s\\S]*?email_confirm\\s*:\\s*true/,
+  /admin\.auth\.admin\.createUser\s*\(\s*\{[\s\S]*?email_confirm\s*:\s*true/,
   "Kayıt Edge Function e-posta doğrulama beklemeden hesap oluşturmalı (email_confirm: true)."
 );
 requireMatch(
   registrationFunction,
-  /publicClient\\.auth\\.signInWithPassword\\s*\\(/,
+  /publicClient\.auth\.signInWithPassword\s*\(/,
   "Kayıt tamamlanınca parola oturumu sunucu tarafında oluşturulmalı."
 );
 requireMatch(
   registrationPage,
-  /functions\\.invoke\\s*\\(\\s*["']register-student["']/,
+  /functions\.invoke\s*\(\s*["']register-student["']/,
   "Kayıt ekranı güvenli register-student Edge Function akışını kullanmalı."
 );
 requireMatch(
   registrationPage,
-  /auth\\.setSession\\s*\\(\\s*data\\.session\\s*\\)/,
+  /auth\.setSession\s*\(\s*data\.session\s*\)/,
   "Kayıt ekranı Edge Function tarafından döndürülen oturumu hemen kurmalı."
 );
 requireMatch(
@@ -45,11 +45,11 @@ requireMatch(
 // The registration flow must never regress to OTP, magic-link, email
 // verification, or the client-side Supabase signUp flow.
 const forbiddenAuthCalls = [
-  [/\\.auth\\.signUp\\s*\\(/, "İstemci tarafında auth.signUp kullanılamaz."],
-  [/\\.auth\\.signInWithOtp\\s*\\(/, "Kayıtta OTP veya magic-link oturumu istenemez."],
-  [/\\.auth\\.verifyOtp\\s*\\(/, "Kayıtta OTP doğrulaması istenemez."],
-  [/\\.auth\\.resend\\s*\\(/, "Kayıtta e-posta doğrulama e-postası yeniden gönderilemez."],
-  [/\\.auth\\.exchangeCodeForSession\\s*\\(/, "Kayıt callback'i e-posta onay kodu ile oturum açmamalı."]
+  [/\.auth\.signUp\s*\(/, "İstemci tarafında auth.signUp kullanılamaz."],
+  [/\.auth\.signInWithOtp\s*\(/, "Kayıtta OTP veya magic-link oturumu istenemez."],
+  [/\.auth\.verifyOtp\s*\(/, "Kayıtta OTP doğrulaması istenemez."],
+  [/\.auth\.resend\s*\(/, "Kayıtta e-posta doğrulama e-postası yeniden gönderilemez."],
+  [/\.auth\.exchangeCodeForSession\s*\(/, "Kayıt callback'i e-posta onay kodu ile oturum açmamalı."]
 ];
 
 for (const [pattern, message] of forbiddenAuthCalls) {
