@@ -53,8 +53,8 @@ function getClientIp(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const entries = forwarded.split(",").map((item) => item.trim()).filter(Boolean);
-    const last = entries.at(-1);
-    if (last) return last.slice(0, 128);
+    const first = entries[0];
+    if (first) return first.slice(0, 128);
   }
 
   if (request.nextUrl.hostname === "localhost" || request.nextUrl.hostname === "127.0.0.1") {
@@ -204,9 +204,18 @@ export async function POST(request: NextRequest) {
     return jsonError("Bu istek kaynağı kabul edilmiyor.", 403);
   }
 
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(contentLength) && contentLength > 30000) {
+    return jsonError("İstek çok büyük. Daha kısa bir mesaj gönder.", 413);
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > 30000) {
+      return jsonError("İstek çok büyük. Daha kısa bir mesaj gönder.", 413);
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return jsonError("Mesaj okunamadı. Lütfen tekrar dene.", 400);
   }
