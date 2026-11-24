@@ -19,6 +19,7 @@ const primaryLinks = [
 ];
 
 const studyLinks = [
+  { href: "/ai-ogretmen", label: "AI Öğretmen" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -61,6 +62,7 @@ export function SiteHeader() {
       title: "ÇALIŞMA",
       links: [
         { href: "/konular", label: "Konular" },
+        { href: "/ai-ogretmen", label: "AI Öğretmen" },
         { href: "/ozetler", label: "Konu Özetleri" },
         { href: "/donemler", label: "Edebiyat Dönemleri" },
         { href: "/yazarlar", label: "Yazarlar" },
