@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - feat/cloudflare-ai-teacher-20261124
 
 permissions:
   contents: read
