@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata = { title: "Yönetim Paneli" };
@@ -16,7 +16,8 @@ export default async function AdminPage() {
     { href: "/admin/eserler", title: "Eserler", description: "Eser bilgilerini yönet." },
     { href: "/admin/sorular", title: "Sorular", description: "Test sorularını yönet." },
     { href: "/admin/ziyaretciler", title: "Ziyaretçi İstatistikleri", description: "Günlük, haftalık ve aylık ziyaretçi tahminlerini görüntüle." },
-    { href: "/admin/uyeler", title: "Kayıtlı Üyeler", description: "Üyeleri, e-posta doğrulama ve giriş durumlarını görüntüle; görünen adlarını düzenle." }
+    { href: "/admin/uyeler", title: "Kayıtlı Üyeler", description: "Üyeleri, e-posta doğrulama ve giriş durumlarını görüntüle; görünen adlarını düzenle." },
+    { href: "/admin/kod-inceleme", title: "Kod İnceleme Asistanı", description: "Kod parçalarını güvenlik, hata, performans ve okunabilirlik açısından incele." }
   ];
 
   return (
