@@ -238,7 +238,7 @@ export function AILiteratureChat() {
       </section>
 
       <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-        Ücretsiz beta, günlük sağlayıcı ve site kullanım limitleriyle çalışır. Sohbet geçmişi hesabına kaydedilmez.
+        Ücretsiz beta, günlük sağlayıcı ve site kullanım limitleriyle çalışır. Sohbet geçmişi hesabına kaydedilmez. Kişisel bilgilerini veya şifrelerini paylaşma.
       </p>
     </div>
   );
