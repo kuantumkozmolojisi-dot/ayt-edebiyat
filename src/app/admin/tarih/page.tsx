@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, BookOpenText, Clock3, Landmark, Map, ScrollText } from "lucide-react";
+import { ArrowRight, BookOpenText, Clock3, Landmark, Map as MapIcon, ScrollText } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -11,7 +11,7 @@ const resources = [
   { table: "history_topics", href: "/admin/tarih/history_topics", title: "Konu anlatımları", text: "Konu, alt konu, özet ve sınav notları.", icon: BookOpenText },
   { table: "history_concepts", href: "/admin/tarih/history_concepts", title: "Kavram sözlüğü", text: "Terimler, tanımlar ve tarihsel bağlam.", icon: ScrollText },
   { table: "history_events", href: "/admin/tarih/history_events", title: "Kronoloji olayları", text: "Tarih etiketi ve sıralı olay kayıtları.", icon: Clock3 },
-  { table: "history_maps", href: "/admin/tarih/history_maps", title: "Tarih haritaları", text: "Kaynaklı haritalar, lejant ve alternatif metin.", icon: Map }
+  { table: "history_maps", href: "/admin/tarih/history_maps", title: "Tarih haritaları", text: "Kaynaklı haritalar, lejant ve alternatif metin.", icon: MapIcon }
 ] as const;
 
 export default async function HistoryAdminPage() {
