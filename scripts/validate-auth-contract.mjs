@@ -61,7 +61,7 @@ for (const [pattern, message] of forbiddenAuthCalls) {
 // The public registration payload must never choose its own authorization role.
 forbidMatch(
   registrationFunction,
-  /payload\\s*\\.\\s*role|role\\s*:\\s*payload\\s*\\.\\s*role/,
+  /payload\s*\.\s*role|role\s*:\s*payload\s*\.\s*role/,
   "Kullanıcı kayıt isteği kendi admin/öğrenci rolünü belirleyemez."
 );
 
