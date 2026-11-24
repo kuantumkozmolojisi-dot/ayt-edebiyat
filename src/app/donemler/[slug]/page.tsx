@@ -5,6 +5,7 @@ import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, Lightbulb } from "
 import { getPeriod, getPeriodQuestions } from "@/lib/queries";
 import { PeriodQuickCheck } from "@/components/period-quick-check";
 import { PeriodAuthorCatalog } from "@/components/period-author-catalog";
+import { PreIslamicGuide } from "@/components/pre-islamic-guide";
 
 type Work = { id: string; title: string; slug: string; genre: string | null; summary: string; publish_year: number | null };
 type Author = {
@@ -57,6 +58,8 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
         <p className="mt-4 max-w-3xl text-base leading-7 text-slate-700 sm:text-lg">{period.summary}</p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
           <a href="#donem-ozellikleri" className="rounded-full bg-slate-900 px-4 py-2 font-medium text-white">Dönemi öğren</a>
+          {period.slug === "islamiyet-oncesi" && <a href="#turk-destanlari" className="rounded-full border border-violet-200 bg-violet-50 px-4 py-2 font-medium text-violet-900">Destanlar</a>}
+          {period.slug === "islamiyet-oncesi" && <a href="#orhun-yazitlari" className="rounded-full border border-sky-200 bg-sky-50 px-4 py-2 font-medium text-sky-900">Orhun Yazıtları</a>}
           <a href="#yazar-eser" className="rounded-full border border-slate-300 bg-white px-4 py-2 font-medium text-slate-800">Yazar–eser tablosu</a>
           <a href="#kendini-dene" className="rounded-full border border-slate-300 bg-white px-4 py-2 font-medium text-slate-800">Kendini dene</a>
         </div>
@@ -90,6 +93,8 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
           <p className="leading-7 text-muted-foreground">{period.summary}</p>
         </div>
       </section>}
+
+      {period.slug === "islamiyet-oncesi" && <PreIslamicGuide />}
 
       {period.slug === "tanzimat" && <section className="space-y-4">
         <div className="flex items-center gap-3">
@@ -130,7 +135,7 @@ export default async function PeriodDetailPage({ params }: { params: { slug: str
         <PeriodAuthorCatalog authors={authors} periodSlug={period.slug} periodName={period.name} />
       </section>
 
-      {topics.length > 0 && <section className="space-y-4">
+      {topics.length > 0 && period.slug !== "islamiyet-oncesi" && <section className="space-y-4">
         <div className="flex items-center gap-3"><span className="rounded-xl bg-indigo-100 p-2 text-indigo-900"><Lightbulb size={22} /></span><div><p className="text-sm font-semibold text-indigo-800">04 · Derinleş</p><h2 className="text-2xl font-bold">Dönem konu notları</h2></div></div>
         <div className="space-y-3">{topics.map((topic: any) => <details key={topic.id} className="group rounded-2xl border p-5"><summary className="cursor-pointer list-none font-semibold marker:hidden">{topic.title}<span className="float-right text-muted-foreground transition group-open:rotate-180">⌄</span><p className="mt-2 text-sm font-normal text-muted-foreground">{topic.summary}</p></summary><div className="mt-4 space-y-3 border-t pt-4 text-sm leading-7"><p>{topic.detail}</p>{topic.exam_note && <p className="rounded-lg bg-amber-50 p-3 text-amber-950"><strong>AYT notu:</strong> {topic.exam_note}</p>}</div></details>)}</div>
       </section>}
