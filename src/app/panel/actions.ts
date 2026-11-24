@@ -167,6 +167,8 @@ export async function saveQuizAttempt(
   }
 
   revalidatePath("/panel");
+  revalidatePath("/yanlislarim");
+  revalidatePath("/yanlislarim/tekrar");
   const questionById = new Map<string, any>(questions.map((question: any): [string, any] => [question.id, question]));
   const withSources = {
     ...savedResult,
@@ -180,4 +182,50 @@ export async function saveQuizAttempt(
     }))
   };
   return withSources;
+}
+
+
+export async function checkWrongAnswerForReview(questionId: string, selectedOption: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(questionId) || !validOptions.has(selectedOption)) {
+    throw new Error("Geçersiz soru cevabı.");
+  }
+
+  const supabase = createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) throw new Error("Yanlışlarını tekrar çözmek için giriş yapmalısın.");
+
+  const { data: previousWrong, error: historyError } = await supabase
+    .from("answers")
+    .select("id, attempts!inner(user_id)")
+    .eq("question_id", questionId)
+    .eq("is_correct", false)
+    .eq("attempts.user_id", user.id)
+    .limit(1)
+    .maybeSingle();
+
+  if (historyError) throw new Error("Yanlış soru kaydın doğrulanamadı.");
+  if (!previousWrong) throw new Error("Bu soru kişisel yanlış defterinde bulunmuyor.");
+
+  const { data: question, error: questionError } = await supabase
+    .from("questions")
+    .select("id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e")
+    .eq("id", questionId)
+    .eq("published", true)
+    .maybeSingle();
+
+  if (questionError || !question) throw new Error("Soru artık erişilebilir değil.");
+
+  const correctOption = String(question.correct_option).trim();
+  const selectedText = question[`option_${selectedOption.toLowerCase()}` as keyof typeof question];
+  const correctText = question[`option_${correctOption.toLowerCase()}` as keyof typeof question];
+
+  return {
+    correct: selectedOption === correctOption,
+    correctOption,
+    correctText: String(correctText ?? ""),
+    selectedOption,
+    selectedText: String(selectedText ?? ""),
+    explanation: question.explanation ?? "",
+    optionExplanations: question.option_explanations ?? {}
+  };
 }

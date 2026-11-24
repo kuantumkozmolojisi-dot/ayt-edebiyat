@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Medal, Trophy, Users, Target, BookOpen } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Başarı Sıralaması" };
@@ -43,11 +44,7 @@ export default async function LeaderboardPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-7">
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-violet-800 via-indigo-800 to-sky-800 p-6 text-white shadow-xl sm:p-8">
-        <div className="flex items-center gap-2 text-sm font-semibold text-indigo-100"><Trophy className="h-4 w-4" /> AYT Edebiyat başarı tablosu</div>
-        <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">Emek sıralamada karşılık bulsun.</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-indigo-100 sm:text-base">Dönemlere göre veya genel tabloda diğer öğrencilerle yarış. Sıralama tamamlanmış testlerdeki ilk cevapların üzerinden hesaplanır.</p>
-      </section>
+      <PageHeading eyebrow="AYT EDEBİYAT BAŞARI TABLOSU" title="Başarı Sıralaması" description="Dönemlere göre veya genel tabloda diğer öğrencilerle yarış. Sıralama tamamlanmış testlerdeki ilk cevapların üzerinden hesaplanır." icon={<Trophy />} meta="Haftalık · Aylık · Genel sıralama" />
 
       <section className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><Users className="h-4 w-4" /> Listelenen öğrenci</div><p className="mt-2 text-2xl font-black tabular-nums">{rows.length}</p></div>
@@ -71,7 +68,7 @@ export default async function LeaderboardPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border bg-card">
+      <section className="study-content-card overflow-hidden">
         <div className="border-b p-5"><h2 className="font-bold">{activePeriod ? activePeriod.name + " sıralaması" : "Genel sıralama"}</h2><p className="mt-1 text-sm text-muted-foreground">Net puanı yüksek olan üst sırada yer alır.</p></div>
         {periodsError || leaderboardError ? <p role="alert" className="p-5 text-sm text-red-600">Sıralama yüklenemedi. Lütfen sayfayı yenile.</p> : rows.length ? <div className="divide-y">
           {rows.map((row, index) => {

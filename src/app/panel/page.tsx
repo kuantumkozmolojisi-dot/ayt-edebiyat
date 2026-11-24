@@ -5,6 +5,7 @@ import {
   Clock3, Gamepad2, Settings2, Target, XCircle
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { PageHeading } from "@/components/page-heading";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -92,7 +93,7 @@ export default async function DashboardPage() {
       <section className="space-y-4">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Hızlı erişim</p>
-          <h2 className="mt-1 text-2xl font-extrabold tracking-tight">Bugün ne çalışmak istersin?</h2>
+          <h2 className="mt-1 text-2xl font-black tracking-tight">Bugün ne çalışmak istersin?</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
           <QuickLink href="/testler" icon={<Target className="h-5 w-5" />} title="Test çöz" description="Bilgini ölç ve sonuçlarını kaydet." />
@@ -142,7 +143,7 @@ export default async function DashboardPage() {
         </div>
         <div className="space-y-3">
           {(attempts ?? []).map((attempt: any) => (
-            <Card key={attempt.id} className="rounded-2xl">
+            <Card key={attempt.id} className="study-content-card">
               <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{attempt.quizzes?.title ?? "Test"}</p>

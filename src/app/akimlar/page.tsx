@@ -1,4 +1,6 @@
 import { getMovements } from "@/lib/queries";
+import { Feather } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { MOVEMENT_GUIDE } from "@/lib/movement-guide";
 
 export const metadata = {
@@ -18,7 +20,7 @@ function MovementCard({ movement }: { movement: Movement }) {
 
   if (!guide) {
     return (
-      <article className="rounded-2xl border bg-white p-5 shadow-sm">
+      <article className="study-content-card p-5">
         <h3 className="text-xl font-bold">{movement.name}</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">{movement.description}</p>
       </article>
@@ -26,8 +28,8 @@ function MovementCard({ movement }: { movement: Movement }) {
   }
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-100 p-5 sm:p-6">
+    <article className="study-content-card overflow-hidden">
+      <div className="border-b border-slate-100 p-5 dark:border-slate-700 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className={guide.category === "western" ? "rounded-full bg-violet-100 px-3 py-1 text-violet-800" : "rounded-full bg-emerald-100 px-3 py-1 text-emerald-800"}>
             {guide.category === "western" ? "Batı kökenli edebî akım" : "Türk edebiyatında topluluk / hareket"}
@@ -36,7 +38,7 @@ function MovementCard({ movement }: { movement: Movement }) {
           <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{guide.birthplace}</span>
         </div>
         <h3 className="mt-3 text-xl font-bold tracking-tight text-slate-950">{movement.name}</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-700">{guide.summary}</p>
+        <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">{guide.summary}</p>
       </div>
 
       <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-2">
@@ -91,17 +93,7 @@ export default async function MovementsPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <header className="overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50 p-6 sm:p-9">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-700">AYT konu rehberi</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Edebî Akımlar</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
-          Akımları tanım, ayırt edici özellik ve temsilcileriyle birlikte öğren. Türk edebiyatındaki topluluk ve şiir hareketleri, Batı kökenli akımlardan ayrı bir başlıkta gösterilmiştir.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
-          <a href="#bati-akimlari" className="rounded-full bg-violet-700 px-4 py-2 text-white">Batı kökenli akımlar</a>
-          <a href="#turk-hareketleri" className="rounded-full border border-emerald-200 bg-white px-4 py-2 text-emerald-800">Türk edebiyatındaki hareketler</a>
-        </div>
-      </header>
+      <PageHeading eyebrow="AYT KONU REHBERİ" title="Edebî Akımlar" description="Akımları tanım, ayırt edici özellik ve temsilcileriyle öğren. Batı kökenli akımlarla Türk edebiyatındaki topluluk ve şiir hareketlerini ayrı başlıklarda incele." icon={<Feather />} meta="Batı kökenli akımlar · Türk edebiyatındaki hareketler" />
 
       <section id="bati-akimlari" className="scroll-mt-24 space-y-4">
         <div>

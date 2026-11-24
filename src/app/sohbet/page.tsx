@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { MessageCircle, ShieldCheck, Users } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { GlobalChat, type ChatMessage } from "./global-chat";
+import { PageHeading } from "@/components/page-heading";
 
 export const metadata = { title: "Genel Sohbet" };
 
@@ -18,11 +19,7 @@ export default async function GeneralChatPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div>
-        <div className="flex items-center gap-2 text-sm font-semibold text-violet-700 dark:text-violet-300"><Users className="h-4 w-4" /> AYT Edebiyat topluluğu</div>
-        <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Herkes burada buluşuyor.</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Özel bir çalışma grubuna katılmadan diğer öğrencilerle konuş, soru sor ve çalışma motivasyonunu paylaş.</p>
-      </div>
+      <PageHeading eyebrow="AYT EDEBİYAT TOPLULUĞU" title="Genel Sohbet" description="Özel bir çalışma grubuna katılmadan diğer öğrencilerle konuş, soru sor ve çalışma motivasyonunu paylaş." icon={<MessageCircle />} meta="Üyelere özel ortak sohbet odası" />
       {error ? <div role="alert" className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">Genel sohbet verileri şu anda yüklenemedi. Lütfen sayfayı yenileyip tekrar dene.</div> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="flex items-center gap-3 rounded-2xl border bg-card p-4"><span className="flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300"><MessageCircle className="size-5" /></span><div><p className="text-sm font-bold">Tek ortak oda</p><p className="text-xs text-muted-foreground">Herkes aynı sohbeti görür.</p></div></div>
