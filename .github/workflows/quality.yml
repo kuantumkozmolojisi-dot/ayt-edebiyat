@@ -19,6 +19,11 @@ jobs:
     name: Application checks
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # These values are public browser configuration. The service-role key is
+    # never exposed to CI or the client; data access remains protected by RLS.
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://oguxglhdkicjdhkicjcu.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ndXhnbGhka2ljamRoa2ljamN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3OTU4NzMsImV4cCI6MjExMDM3MTg3M30.bN-oxGMvjQ_lszunljPJhAotevjG5PCQJgVvZ3R2aaQ"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
