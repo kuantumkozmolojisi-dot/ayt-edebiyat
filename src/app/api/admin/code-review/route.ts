@@ -94,8 +94,8 @@ export async function POST(request: Request) {
 
   const payload = body as Record<string, unknown>;
 
-  const language = typeof body.language === "string" ? body.language : "";
-  const code = typeof body.code === "string" ? body.code : "";
+  const language = typeof payload.language === "string" ? payload.language : "";
+  const code = typeof payload.code === "string" ? payload.code : "";
 
   if (!ALLOWED_LANGUAGES.has(language)) {
     return NextResponse.json({ error: "Desteklenmeyen kod dili." }, { status: 400 });
