@@ -115,7 +115,7 @@ function drawCard(result: DuelResult) {
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "900 31px Arial";
-  ctx.fillText("ayt-edebiyat.netlify.app", 540, 1164);
+  ctx.fillText("ayt-edebiyat.vercel.app", 540, 1164);
   ctx.fillStyle = "#C7D2FE";
   ctx.font = "600 19px Arial";
   ctx.fillText("AYT'ye hazırlanırken rakibini de geç.", 540, 1208);
@@ -201,7 +201,7 @@ export function DuelShareCard({ result }: { result: DuelResult }) {
 
         <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-white/15 bg-black/15 px-4 py-4 text-center">
           <p className="text-sm font-bold">Doğru bilgi · Hızlı refleks · Temiz rekabet</p>
-          <p className="mt-1 text-xs text-indigo-200">ayt-edebiyat.netlify.app</p>
+          <p className="mt-1 text-xs text-indigo-200">ayt-edebiyat.vercel.app</p>
         </div>
       </section>
 

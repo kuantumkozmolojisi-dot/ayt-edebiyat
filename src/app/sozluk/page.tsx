@@ -1,25 +1,17 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BookText } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
+import { GlossaryDirectory } from "@/components/glossary-directory";
 import { getGlossary } from "@/lib/queries";
 
 export const metadata = { title: "Edebiyat Sözlüğü" };
 
-export default async function GlossaryPage() {
+export default async function GlossaryPage({ searchParams }: { searchParams?: { ara?: string } }) {
   const terms = await getGlossary();
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Edebiyat Sözlüğü</h1>
-      <div className="grid gap-4 md:grid-cols-2">
-        {terms.map((term: any) => (
-          <Card key={term.id}>
-            <CardHeader><CardTitle>{term.term}</CardTitle></CardHeader>
-            <CardContent className="space-y-2 text-sm">
-              <p>{term.definition}</p>
-              {term.example && <p className="text-muted-foreground">Örnek: {term.example}</p>}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+    <div className="mx-auto max-w-6xl space-y-6">
+      <PageHeading eyebrow="KAVRAM ATLASI" title="Edebiyat Sözlüğü" description="Edebiyat terimlerini tanımları ve örnekleriyle keşfet. Arama kutusunu veya harf filtresini kullanarak aradığın kavrama hızlıca ulaş." icon={<BookText />} meta={`${terms.length} kavram · alfabetik arşiv`} />
+      <GlossaryDirectory initialQuery={searchParams?.ara ?? ""} terms={terms.map((term: any) => ({id:term.id,term:term.term,definition:term.definition,example:term.example ?? null}))} />
     </div>
   );
 }

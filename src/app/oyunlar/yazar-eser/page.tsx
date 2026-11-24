@@ -1,4 +1,6 @@
 import { AuthorWorkGame } from "@/components/author-work-game";
+import { Puzzle } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -38,11 +40,7 @@ export default async function AuthorWorkGamePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="space-y-2">
-        <p className="text-sm font-semibold text-primary">EDEBİYAT OYUNLARI</p>
-        <h1 className="text-3xl font-bold tracking-tight">Yazar-Eser Eşleştirme</h1>
-        <p className="text-muted-foreground">Eserleri doğru yazarlarla eşleştir, serini koru ve kendi puan rekorunu kır.</p>
-      </div>
+      <PageHeading eyebrow="EDEBİYAT OYUNLARI" title="Yazar–Eser Eşleştirme" description="Eserleri doğru yazarlarla eşleştir, serini koru ve kendi puan rekorunu geliştir." icon={<Puzzle />} meta={`${works.length} yayımlanmış eser havuzu`} />
       <AuthorWorkGame works={works} isAuthenticated={Boolean(current)} initialBestScore={bestScore} initialTotalGames={totalGames} />
     </div>
   );

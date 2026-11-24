@@ -22,12 +22,12 @@ export default async function AdminMembersPage() {
       <div>
         <p className="text-sm font-semibold text-primary">YÖNETİM PANELİ</p>
         <h1 className="mt-1 text-3xl font-bold">Üye Yönetimi</h1>
-        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Kayıtlı hesapları ara, doğrulama ve giriş durumlarına göre filtrele, üyelerin görünen adlarını düzenle. E-posta adresleri yalnızca yönetici ekranında gösterilir; şifreler görüntülenemez.</p>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">Kayıtlı hesapları ara, giriş geçmişini incele ve eski sistemden kalan tamamlanmamış hesapları güvenli şekilde temizle. E-posta adresleri yalnızca yönetici ekranında gösterilir; şifreler hiçbir koşulda görüntülenmez.</p>
       </div>
       {error ? (
         <Card><CardContent className="p-6 text-sm text-destructive">Üye listesi yüklenemedi. Yönetici yetkisi ve veritabanı bağlantısı kontrol edilmeli.</CardContent></Card>
       ) : (
-        <MemberManagement members={members} />
+        <MemberManagement members={members} currentUserId={current.user.id} />
       )}
     </div>
   );

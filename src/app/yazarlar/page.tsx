@@ -1,4 +1,6 @@
 import { AuthorDirectory, type AuthorDirectoryEntry } from "@/components/author-directory";
+import { UsersRound } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { getAuthors, getWorks } from "@/lib/queries";
 
 export const metadata = {
@@ -17,13 +19,7 @@ export default async function AuthorsPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="overflow-hidden rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50 p-6 sm:p-9">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-violet-700">AYT yazar arşivi</p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Yazarlar ve Şairler</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
-          Yazarları dönemlerine ve edebî akımlarına göre bul; önemli eserlerini tek tabloda karşılaştır.
-        </p>
-      </header>
+      <PageHeading eyebrow="AYT YAZAR ARŞİVİ" title="Yazarlar ve Şairler" description="Yazarları dönemlerine ve edebî akımlarına göre bul; önemli eserlerini tek yerde incele ve eser bağlantıları üzerinden keşfet." icon={<UsersRound />} meta={`${authors.length} yazar · ${workRows.length} eser bağlantısı`} />
       <AuthorDirectory authors={authors} />
     </div>
   );

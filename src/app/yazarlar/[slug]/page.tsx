@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAuthor } from "@/lib/queries";
 import { AUTHOR_HIGHLIGHTS } from "@/lib/author-highlights";
+import { Feather } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const author = await getAuthor(params.slug);
@@ -16,14 +18,8 @@ export default async function AuthorPage({ params }: { params: { slug: string } 
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <header className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-sky-50 p-6 sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wider text-violet-700">Yazar / şair bilgisi</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{author.name}</h1>
-        <p className="mt-3 text-sm text-slate-600">
-          {[author.birth_year, author.death_year].filter(Boolean).join("–") || "Yaşam tarihleri kesin değil"}
-          {author.periods?.name ? " · " + author.periods.name : ""}
-          {author.movements?.name ? " · " + author.movements.name : ""}
-        </p>
+      <header className="space-y-4">
+        <PageHeading eyebrow="YAZAR / ŞAİR BİLGİSİ" title={author.name} description={author.bio} icon={<Feather />} meta={[[author.birth_year, author.death_year].filter(Boolean).join("–") || "Yaşam tarihleri kesin değil", author.periods?.name, author.movements?.name].filter(Boolean).join(" · ")} />
         {highlight && (
           <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
             <span className="inline-flex rounded-full bg-amber-200 px-3 py-1 text-xs font-bold text-amber-950">{highlight.label}</span>
@@ -36,7 +32,7 @@ export default async function AuthorPage({ params }: { params: { slug: string } 
 
       <Card>
         <CardHeader><CardTitle>Biyografi</CardTitle></CardHeader>
-        <CardContent className="whitespace-pre-line leading-7 text-slate-700">{author.bio}</CardContent>
+        <CardContent className="whitespace-pre-line leading-8 text-slate-700 dark:text-slate-200">{author.bio}</CardContent>
       </Card>
 
       <section className="space-y-4">
@@ -47,7 +43,7 @@ export default async function AuthorPage({ params }: { params: { slug: string } 
         {author.works.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
             {author.works.map((work: any) => (
-              <Card key={work.id}>
+              <Card key={work.id} className="study-directory-card group">
                 <CardHeader>
                   <CardTitle><Link href={"/eserler/" + work.slug} className="hover:text-violet-700 hover:underline">{work.title}</Link></CardTitle>
                 </CardHeader>

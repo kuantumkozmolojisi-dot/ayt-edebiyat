@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Check, CheckCircle2, Clock3, Copy, Crown, Flag,
   Loader2, Radio, RefreshCw, ShieldCheck, Swords, Timer,
@@ -11,7 +12,7 @@ import type { RealtimeChannel } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import {
-  advanceDuelAction, enableDuelSharingAction, forfeitDuelAction,
+  advanceDuelAction, createDuelAction, enableDuelSharingAction, forfeitDuelAction,
   getDuelStateAction, heartbeatDuelAction, joinDuelAction,
   setDuelReadyAction, submitDuelAnswerAction
 } from "@/app/oyunlar/duello/actions";
@@ -94,8 +95,8 @@ function formatTime(ms: number) {
 function formatDuelMode(state: DuelState) {
   const room = state.room;
   const question = state.question;
-  if (room.mode === "topic" && question?.topic) return question.topic;
-  if (room.mode === "period" && question?.period) return question.period;
+  if (room.mode === "topic") return question?.topic ?? "Konu düellosu";
+  if (room.mode === "period") return question?.period ?? "Dönem düellosu";
   return "Genel edebiyat";
 }
 
@@ -109,6 +110,7 @@ async function copyText(value: string) {
 }
 
 export function DuelRoom({ code, userId, displayName }: Props) {
+  const router = useRouter();
   const [state, setState] = useState<DuelState | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -119,6 +121,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   const [shareUrl, setShareUrl] = useState("");
   const [sharePath, setSharePath] = useState("");
   const [copied, setCopied] = useState(false);
+  const [rematchLoading, setRematchLoading] = useState(false);
   const timeoutSubmittedFor = useRef<number | null>(null);
   const autoAdvanceFor = useRef<number | null>(null);
 
@@ -293,6 +296,32 @@ export function DuelRoom({ code, userId, displayName }: Props) {
     setBusy(false);
   }
 
+  async function startRematch() {
+    if (!state || rematchLoading) return;
+    setRematchLoading(true);
+    setError("");
+    const result = await createDuelAction({
+      mode: "all",
+      periodId: null,
+      topicId: null,
+      difficulty: state.room.difficulty,
+      questionCount: state.room.questionCount as 5 | 10 | 15,
+      timeLimitSeconds: state.room.timeLimitSeconds as 15 | 20 | 30
+    });
+    if (!result.ok) {
+      setError(result.error ?? "Rövanş odası oluşturulamadı.");
+      setRematchLoading(false);
+      return;
+    }
+    const nextCode = String(result.data.code ?? "");
+    if (!nextCode) {
+      setError("Yeni davet kodu oluşturulamadı.");
+      setRematchLoading(false);
+      return;
+    }
+    router.push("/duello/" + nextCode);
+  }
+
   async function createShareLink() {
     setBusy(true);
     const result = await enableDuelSharingAction(code);
@@ -441,10 +470,11 @@ export function DuelRoom({ code, userId, displayName }: Props) {
           <aside className="rounded-3xl border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-400/15 dark:bg-cyan-400/5">
             <h3 className="font-extrabold text-cyan-950 dark:text-cyan-100">Düello kuralları</h3>
             <ul className="mt-3 space-y-3 text-sm leading-6 text-cyan-950 dark:text-cyan-100">
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki oyuncuya aynı soru sırası gelir.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Her soru için {state.room.timeLimitSeconds} saniye vardır.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Doğru cevap 100 puan, hız bonusu en fazla 30 puandır.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki cevap kilitlenmeden doğru cevap açıklanmaz.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki oyuncu da hazır olduğunda aynı soru sırası ve sunucu başlangıç saatiyle başlar.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Her soru için {state.room.timeLimitSeconds} saniye vardır; süre dolunca cevap boş kabul edilir.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Doğru cevap 100 temel puan ve kalan her saniye için +1 puan kazandırır. Hız bonusu en fazla {state.room.timeLimitSeconds} puandır.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Yanlış ve boş cevap 0 puandır. İki cevap kilitlenmeden doğru seçenek gösterilmez.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Puan eşitliğinde toplam cevap süresi kısa olan kazanır; o da eşitse maç berabere biter.</li>
             </ul>
           </aside>
         </div>
@@ -572,7 +602,11 @@ export function DuelRoom({ code, userId, displayName }: Props) {
                 {busy ? "Kart hazırlanıyor..." : "Zafer kartımı oluştur"} <Trophy className="h-4 w-4"/>
               </Button>
             )}
-            <p className="mt-4 text-[10px] leading-5 text-muted-foreground">Sonuç kartı, sen paylaşılabilir bağlantı oluşturduğunda dışarıdan görüntülenebilir olur.</p>
+            <Button className="mt-3 h-12 w-full" variant="outline" onClick={startRematch} disabled={rematchLoading}>
+              {rematchLoading ? "Rövanş hazırlanıyor..." : "Rövanş başlat · yeni davet kodu"}
+              <RefreshCw className="h-4 w-4"/>
+            </Button>
+            <p className="mt-4 text-[10px] leading-5 text-muted-foreground">Rövanşta soru sayısı, zorluk ve süre korunur; yeni sorular genel havuzdan seçilir. Yeni davet kodunu aynı rakibinle paylaşabilirsin.</p>
           </div>
         </section>
       )}

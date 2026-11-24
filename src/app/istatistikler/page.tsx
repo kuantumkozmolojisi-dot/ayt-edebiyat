@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth";
+import { ChartNoAxesCombined } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "İstatistiklerim" };
@@ -127,13 +129,7 @@ export default async function StatisticsPage() {
 
   return (
     <div className="space-y-8">
-      <header className="space-y-2">
-        <p className="text-sm font-semibold uppercase tracking-wider text-primary">Kişisel çalışma raporu</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">İstatistiklerim</h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Çalışma düzenini, test performansını ve zaman içindeki gelişimini takip et. Veriler yalnızca bu hesaba aittir.
-        </p>
-      </header>
+      <PageHeading eyebrow="KİŞİSEL ÇALIŞMA RAPORU" title="İstatistiklerim" description="Çalışma düzenini, test performansını ve zaman içindeki gelişimini takip et. Veriler yalnızca bu hesaba aittir." icon={<ChartNoAxesCombined />} meta={`TEST · KONU · ZAMAN · İLERLEME`} />
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Metric title="Çözülen soru" value={questionTotal.toLocaleString("tr-TR")} detail="Kaydedilmiş testlerde" />
