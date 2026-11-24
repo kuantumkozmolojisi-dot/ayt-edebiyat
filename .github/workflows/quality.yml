@@ -1,11 +1,11 @@
 name: Quality Gates
 
 on:
+  # Run on the production branch after merges. Pull-request events cover all
+  # feature/hardening branches without running the same checks twice per push.
   push:
     branches:
       - main
-      - feature/app-style-student-home
-      - "hardening/**"
   pull_request:
     branches:
       - main
