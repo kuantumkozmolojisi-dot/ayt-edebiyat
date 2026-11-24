@@ -58,6 +58,13 @@ for (const [pattern, message] of forbiddenAuthCalls) {
   forbidMatch(authCallback, pattern, message);
 }
 
+// The public registration payload must never choose its own authorization role.
+forbidMatch(
+  registrationFunction,
+  /payload\\s*\\.\\s*role|role\\s*:\\s*payload\\s*\\.\\s*role/,
+  "Kullanıcı kayıt isteği kendi admin/öğrenci rolünü belirleyemez."
+);
+
 if (failures.length > 0) {
   console.error("Kimlik doğrulama ürün sözleşmesi başarısız:");
   for (const failure of failures) console.error("- " + failure);
