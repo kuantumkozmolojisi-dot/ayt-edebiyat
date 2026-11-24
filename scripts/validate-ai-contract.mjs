@@ -27,6 +27,7 @@ requireMatch(route, /createHmac\("sha256"/, "IP ve kullanıcı kimlikleri verita
 requireMatch(route, /consume_ai_rate_limit/, "Her model isteğinden önce veritabanı hız sınırı kontrol edilmeli.");
 requireMatch(route, /MAX_HISTORY_MESSAGES = 8/, "Konuşma geçmişi sınırlandırılmalı.");
 requireMatch(route, /MAX_MESSAGE_CHARS = 1600/, "Tek mesaj uzunluğu sınırlandırılmalı.");
+requireMatch(route, /contentLength > 30000/, "AI API gövdesi boyut bakımından sınırlandırılmalı.");
 requireMatch(route, /Cache-Control[\s\S]{0,40}no-store/, "AI yanıtları ortak cache'e alınmamalı.");
 
 for (const table of ["topics", "authors", "works", "periods", "movements", "glossary"]) {
