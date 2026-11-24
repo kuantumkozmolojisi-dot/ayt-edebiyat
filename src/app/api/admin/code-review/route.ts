@@ -52,15 +52,47 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "İstek JSON biçiminde olmalı." }, { status: 415 });
   }
 
-  const contentLength = Number(request.headers.get("content-length") || "0");
-  if (contentLength > 80000) {
-    return NextResponse.json({ error: "İstek çok büyük." }, { status: 413 });
+  const MAX_REQUEST_BYTES = 80000;
+  const reader = request.body?.getReader();
+  if (!reader) {
+    return NextResponse.json({ error: "İstek gövdesi bulunamadı." }, { status: 400 });
   }
 
-  const body = await request.json().catch(() => null);
-  if (!body || typeof body !== "object") {
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        return NextResponse.json({ error: "İstek çok büyük." }, { status: 413 });
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return NextResponse.json({ error: "İstek gövdesi okunamadı." }, { status: 400 });
+  }
+
+  const rawBody = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    rawBody.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  let body: unknown;
+  try {
+    body = JSON.parse(new TextDecoder().decode(rawBody));
+  } catch {
+    return NextResponse.json({ error: "İstek verisi geçerli JSON değil." }, { status: 400 });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ error: "İstek verisi okunamadı." }, { status: 400 });
   }
+
+  const payload = body as Record<string, unknown>;
 
   const language = typeof body.language === "string" ? body.language : "";
   const code = typeof body.code === "string" ? body.code : "";
