@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "AYT Edebiyat",
-    short_name: "AYT Edebiyat",
-    description: "AYT Edebiyat çalışma, tekrar ve kişisel not uygulaması.",
+    name: "YKS Edebiyat & Tarih",
+    short_name: "YKS Edebiyat & Tarih",
+    description: "YKS Edebiyat & Tarih çalışma, tekrar ve kişisel not uygulaması.",
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",

@@ -10,6 +10,7 @@ on:
     branches:
       - main
       - feature/app-style-student-home
+      - hardening/auth-contract-guard-20261124
 
 permissions:
   contents: read

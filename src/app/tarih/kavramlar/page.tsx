@@ -1,0 +1,12 @@
+import { BookMarked } from "lucide-react";
+import { getHistoryConcepts } from "@/lib/history-queries";
+
+export const metadata = { title: "Tarih Kavramları", description: "Tarih terimleri ve kavramlarının açıklamalı sözlüğü." };
+
+export default async function HistoryConceptsPage() {
+  const concepts = await getHistoryConcepts();
+  return <div className="mx-auto max-w-5xl space-y-6 pb-8">
+    <header><p className="text-[10px] font-black uppercase tracking-[.16em] text-amber-800 dark:text-amber-300">Tarih sözlüğü</p><h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">Kavramlar ve terimler</h1><p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">Tarihî kavramları tanımları ve kullanıldıkları dönemlerle birlikte öğren.</p><p className="mt-3 text-xs font-bold text-slate-500">{concepts.length.toLocaleString("tr-TR")} yayımlanmış kavram</p></header>
+    {concepts.length ? <div className="grid gap-3 sm:grid-cols-2">{concepts.map((item) => <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-start gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200"><BookMarked className="h-5 w-5" /></span><div><h2 className="font-black">{item.term}</h2>{item.period?.title ? <p className="mt-1 text-[11px] font-bold text-amber-800 dark:text-amber-300">{item.period.title}</p> : null}</div></div><p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-700 dark:text-slate-300">{item.definition}</p>{item.context_note ? <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-6 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{item.context_note}</p> : null}{item.alternate_terms?.length ? <div className="mt-3 flex flex-wrap gap-1.5">{item.alternate_terms.map((term) => <span key={term} className="rounded-full border border-slate-200 px-2.5 py-1 text-[10px] font-semibold text-slate-500 dark:border-slate-700">{term}</span>)}</div> : null}</article>)}</div> : <section className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-6 dark:border-amber-900 dark:bg-amber-950/20"><h2 className="font-black text-amber-950 dark:text-amber-100">Kavram arşivi hazırlanıyor</h2><p className="mt-2 text-sm leading-7 text-amber-950/80 dark:text-amber-100/80">Terimler, tanımları ve tarihsel bağlamları doğrulandıktan sonra yayımlanacak.</p></section>}
+  </div>;
+}

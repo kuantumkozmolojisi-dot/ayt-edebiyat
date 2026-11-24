@@ -9,6 +9,7 @@ import { GlobalSearch } from "@/components/global-search";
 import { buttonVariants } from "@/components/ui/button";
 
 const primaryLinks = [
+  { href: "/edebiyat", label: "Edebiyat" },
   { href: "/konular", label: "Konular" },
   { href: "/donemler", label: "Dönemler" },
   { href: "/yazarlar", label: "Yazarlar" },
@@ -18,7 +19,17 @@ const primaryLinks = [
   { href: "/sohbet", label: "Genel Sohbet" }
 ];
 
+const historyPrimaryLinks = [
+  { href: "/", label: "Ders seçimi" },
+  { href: "/tarih", label: "Genel bakış" },
+  { href: "/tarih/konular", label: "Konular" },
+  { href: "/tarih/kavramlar", label: "Kavramlar" },
+  { href: "/tarih/kronoloji", label: "Kronoloji" },
+  { href: "/tarih/haritalar", label: "Haritalar" }
+];
+
 const studyLinks = [
+  { href: "/", label: "Ders seçimi" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -44,47 +55,76 @@ export function SiteHeader() {
   const [isAdmin, setIsAdmin] = useState(false);
   const pathname = usePathname();
   const recordedDate = useRef<string | null>(null);
+  const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
+  const isSubjectPicker = pathname === "/";
+  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
+  const visibleStudyLinks = isHistorySection || isSubjectPicker ? [] : studyLinks;
   const visibleAccountLinks = isAdmin
     ? [...accountLinks, { href: "/admin/uyeler", label: "Üye Yönetimi" }]
     : accountLinks;
-  const mobileSections = [
-    {
-      title: "ANA",
-      links: [
-        { href: "/", label: "Ana Sayfa" },
-        { href: "/testler", label: "Test Modülü" },
-        { href: "/oyunlar/duello", label: "Canlı Düello" },
-        { href: "/siralamalar", label: "Sıralamalar" }
+
+  const mobileSections = isHistorySection
+    ? [
+        {
+          title: "DERSLER",
+          links: [{ href: "/", label: "Ders seçimi" }]
+        },
+        {
+          title: "TARİH",
+          links: [
+            { href: "/tarih", label: "Genel bakış" },
+            { href: "/tarih/konular", label: "Konu anlatımları" },
+            { href: "/tarih/kavramlar", label: "Kavramlar" },
+            { href: "/tarih/kronoloji", label: "Kronoloji" },
+            { href: "/tarih/haritalar", label: "Haritalar" }
+          ]
+        }
       ]
-    },
-    {
-      title: "ÇALIŞMA",
-      links: [
-        { href: "/konular", label: "Konular" },
-        { href: "/ozetler", label: "Konu Özetleri" },
-        { href: "/donemler", label: "Edebiyat Dönemleri" },
-        { href: "/yazarlar", label: "Yazarlar" },
-        { href: "/eserler", label: "Eserler" },
-        { href: "/akimlar", label: "Edebî Akımlar" },
-        { href: "/sozluk", label: "Kavramlar" },
-        { href: "/yanlislarim", label: "Hatalarım" },
-        { href: "/notlarim", label: "Notlarım" }
-      ]
-    },
-    {
-      title: "ARAÇLAR",
-      links: [
-        { href: "/flash-kartlar", label: "Bilgi Kartları" },
-        { href: "/oyunlar", label: "Tüm oyunlar" },
-        { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
-        { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
-        { href: "/istatistikler", label: "İstatistikler" },
-        { href: "/cevrimdisi", label: "Çevrimdışı içerikler" },
-        { href: "/topluluk", label: "Topluluk" }
-      ]
-    }
-  ];
-  const studyActive = studyLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
+    : isSubjectPicker
+      ? [{
+          title: "DERSLER",
+          links: [
+            { href: "/edebiyat", label: "Edebiyat" },
+            { href: "/tarih", label: "Tarih" }
+          ]
+        }]
+      : [
+          {
+            title: "DERS SEÇİMİ",
+            links: [
+              { href: "/", label: "Ders seçimi" },
+              { href: "/edebiyat", label: "Edebiyat ana sayfası" }
+            ]
+          },
+          {
+            title: "ÇALIŞMA",
+            links: [
+              { href: "/konular", label: "Konular" },
+              { href: "/ozetler", label: "Konu Özetleri" },
+              { href: "/donemler", label: "Edebiyat Dönemleri" },
+              { href: "/yazarlar", label: "Yazarlar" },
+              { href: "/eserler", label: "Eserler" },
+              { href: "/akimlar", label: "Edebî Akımlar" },
+              { href: "/sozluk", label: "Edebiyat sözlüğü" },
+              { href: "/yanlislarim", label: "Hatalarım" },
+              { href: "/notlarim", label: "Notlarım" }
+            ]
+          },
+          {
+            title: "ARAÇLAR",
+            links: [
+              { href: "/testler", label: "Testler" },
+              { href: "/flash-kartlar", label: "Bilgi Kartları" },
+              { href: "/oyunlar", label: "Tüm oyunlar" },
+              { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
+              { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
+              { href: "/istatistikler", label: "İstatistikler" },
+              { href: "/cevrimdisi", label: "Çevrimdışı içerikler" },
+              { href: "/topluluk", label: "Topluluk" }
+            ]
+          }
+        ];
+  const studyActive = visibleStudyLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/"));
   const accountActive = accountLinks.some((link) => pathname === link.href || pathname.startsWith(link.href + "/")) ||
     (isAdmin && pathname.startsWith("/admin"));
 
@@ -206,23 +246,23 @@ export function SiteHeader() {
               <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">Edebiyat & Tarih</span>
               <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
             </span>
           </Link>
 
           <nav aria-label="Ana gezinme" className="hidden items-center gap-0.5 xl:flex">
-            {primaryLinks.map((link) => (
+            {visiblePrimaryLinks.map((link) => (
               <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass(link.href)}>
                 {link.label}
               </Link>
             ))}
-            <details className="group relative">
+            {visibleStudyLinks.length > 0 ? <details className="group relative">
               <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (studyActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
                 Çalışma araçları <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
               </summary>
               <div className={dropdownClass}>
-                {studyLinks.map((link) => {
+                {visibleStudyLinks.map((link) => {
                   const className = linkClass(link.href);
                   const offlineRoute = link.href === "/flash-kartlar" || link.href === "/notlarim" || link.href === "/cevrimdisi";
                   return offlineRoute
@@ -230,7 +270,7 @@ export function SiteHeader() {
                     : <Link key={link.href} href={link.href} className={className}>{link.label}</Link>;
                 })}
               </div>
-            </details>
+            </details> : null}
             <details className="group relative">
               <summary className={"flex cursor-pointer list-none items-center gap-1 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all hover:border-violet-200/80 hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-violet-300/15 dark:hover:bg-violet-400/10 " + (accountActive ? "border-violet-200/80 bg-violet-50 text-violet-800 dark:border-violet-300/15 dark:bg-violet-400/10 dark:text-violet-100" : "text-muted-foreground")}>
                 Hesap <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
@@ -244,10 +284,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <GlobalSearch />
-            <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>
-              Test çöz
-            </Link>
+            {!isHistorySection && !isSubjectPicker ? <GlobalSearch /> : null}
+            {!isHistorySection && !isSubjectPicker ? <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
             <div className="xl:hidden">
               <button
                 type="button"
@@ -276,7 +314,7 @@ export function SiteHeader() {
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="AYT Edebiyat menüsü"
+            aria-label="Çalışma menüsü"
             className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
@@ -285,7 +323,7 @@ export function SiteHeader() {
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">AYT Edebiyat</p>
+                  <p className="truncate text-lg font-black tracking-tight">Edebiyat & Tarih</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
