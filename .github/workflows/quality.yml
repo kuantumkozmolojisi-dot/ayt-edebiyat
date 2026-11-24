@@ -53,6 +53,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install npm dependencies for Deno's npm: resolver
+        run: npm install --no-audit --no-fund
+
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
