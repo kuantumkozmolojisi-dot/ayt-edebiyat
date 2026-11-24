@@ -39,7 +39,7 @@ Güncel kaynaklar:
 
 1. Cloudflare hesabı aç veya mevcut hesabına giriş yap.
 2. Hesap ID'sini Cloudflare dashboard'dan al.
-3. API Tokens bölümünden yalnızca Workers AI kullanımına yetecek kapsamda bir API token oluştur. Global API Key kullanma.
+3. Workers AI sayfasındaki **Use REST API → Create a Workers AI API Token** adımını kullan. Elle oluşturuyorsan resmi REST API rehberindeki Workers AI - Read ve Workers AI - Edit izinlerini ver. Global API Key kullanma.
 4. Projenin barındırma ortamında sunucu taraflı aşağıdaki değişkenleri tanımla:
    - \`CLOUDFLARE_ACCOUNT_ID\`
    - \`CLOUDFLARE_API_TOKEN\`
@@ -48,7 +48,7 @@ Güncel kaynaklar:
 6. \`supabase/migrations/20261124190000_ai_request_rate_limits.sql\` migration'ını Supabase projesine, incelendikten sonra uygula.
 7. Preview ortamında \`/ai-ogretmen\` sayfasını dene; sonrasında production ortamına ayrı bir yayın kararıyla geç.
 
-Cloudflare API token oluşturma ekranı ve hesap ID'si kullanıcı hesabına özeldir; bu depodan otomatik olarak oluşturulamaz. Anahtarları sohbet içinde paylaşma.
+Resmî kurulum rehberi: https://developers.cloudflare.com/workers-ai/get-started/rest-api/\n\nCloudflare API token oluşturma ekranı ve hesap ID'si kullanıcı hesabına özeldir; bu depodan otomatik olarak oluşturulamaz. Anahtarları sohbet içinde paylaşma.
 
 ## Başlangıç kotaları
 
