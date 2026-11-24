@@ -27,6 +27,8 @@ export function MobileBottomNav() {
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
   const items = isHistorySection ? historyItems : literatureItems;
 
+  if (pathname === "/") return null;
+
   return (
     <nav
       aria-label={isHistorySection ? "Tarih gezinmesi" : "Edebiyat gezinmesi"}

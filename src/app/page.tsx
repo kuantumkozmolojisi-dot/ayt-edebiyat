@@ -2,12 +2,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpenText,
+  ClipboardList,
   Feather,
   Landmark,
   LibraryBig,
-  ScrollText,
-  Clock3,
-  MapPinned
+  MapPinned,
+  ScrollText
 } from "lucide-react";
 
 export const metadata = {
@@ -21,20 +21,26 @@ const subjects = [
     name: "Edebiyat",
     eyebrow: "01 · EDEBİYAT",
     description: "Yazarları, eserleri, edebî dönemleri ve konu anlatımlarını tek bir yerde keşfet.",
-    features: ["Konu anlatımları ve özetler", "Yazarlar, eserler ve akımlar", "Sözlük ve testler"],
+    features: [
+      { label: "Konu anlatımları ve özetler", Icon: BookOpenText },
+      { label: "Yazarlar, eserler ve akımlar", Icon: LibraryBig },
+      { label: "Sözlük ve testler", Icon: ClipboardList }
+    ],
     accent: "literature",
-    Icon: Feather,
-    DetailIcon: BookOpenText
+    Icon: Feather
   },
   {
     href: "/tarih",
     name: "Tarih",
     eyebrow: "02 · TARİH",
     description: "Dönemleri, devletleri ve tarihî olayları kronoloji ve kavramlarla ilişkilendirerek öğren.",
-    features: ["Ünite ve konu rotası", "Tarih kavramları", "Kronoloji ve haritalar"],
+    features: [
+      { label: "Ünite ve konu rotası", Icon: BookOpenText },
+      { label: "Tarih kavramları", Icon: ScrollText },
+      { label: "Kronoloji ve haritalar", Icon: MapPinned }
+    ],
     accent: "history",
-    Icon: Landmark,
-    DetailIcon: Clock3
+    Icon: Landmark
   }
 ] as const;
 
@@ -55,7 +61,7 @@ export default function HomePage() {
       </header>
 
       <section aria-label="Ders seçimi" className="grid grid-cols-2 gap-3 sm:gap-5">
-        {subjects.map(({ href, name, eyebrow, description, features, accent, Icon, DetailIcon }) => (
+        {subjects.map(({ href, name, eyebrow, description, features, accent, Icon }) => (
           <Link
             key={href}
             href={href}
@@ -82,10 +88,10 @@ export default function HomePage() {
             </div>
 
             <ul className="relative mt-4 space-y-2 sm:mt-6 sm:space-y-2.5">
-              {features.map((feature) => (
-                <li key={feature} className="flex items-start gap-1.5 text-[9px] font-semibold leading-4 text-slate-700 sm:gap-2 sm:text-xs sm:leading-5 dark:text-slate-300">
-                  <DetailIcon className={"mt-0.5 h-3 w-3 shrink-0 sm:h-4 sm:w-4 " + (accent === "literature" ? "text-violet-600 dark:text-violet-300" : "text-amber-700 dark:text-amber-300")} />
-                  <span>{feature}</span>
+              {features.map(({ label, Icon: FeatureIcon }) => (
+                <li key={label} className="flex items-start gap-1.5 text-[9px] font-semibold leading-4 text-slate-700 sm:gap-2 sm:text-xs sm:leading-5 dark:text-slate-300">
+                  <FeatureIcon className={"mt-0.5 h-3 w-3 shrink-0 sm:h-4 sm:w-4 " + (accent === "literature" ? "text-violet-600 dark:text-violet-300" : "text-amber-700 dark:text-amber-300")} />
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>
