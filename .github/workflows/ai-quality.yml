@@ -1,0 +1,45 @@
+name: AI Assistant Quality
+
+on:
+  pull_request:
+    branches:
+      - main
+      - feature/app-style-student-home
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: AI and application checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://oguxglhdkicjdhkicjcu.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJub3RfdG8iLCJyZWYiOiJvZ3V4Z2xka2ljamhkaGtjaiIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk0Nzk1ODczLCJleHAiOjIxMTAzNzE4NzN9.invalid"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate question bank
+        run: npm run validate:questions
+
+      - name: Validate AI contract
+        run: npm run validate:ai
+
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Build application
+        run: npm run build
