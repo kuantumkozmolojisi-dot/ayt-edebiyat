@@ -10,7 +10,7 @@ export function SiteFooter() {
           <span className="flex size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-sky-500 text-white shadow-md shadow-violet-600/15 transition-transform group-hover:-rotate-3">
             <BookOpen className="size-5" />
           </span>
-          <span>AYT Edebiyat</span>
+          <span>Edebiyat & Tarih</span>
         </Link>
         <nav aria-label="Alt gezinme" className="flex flex-wrap gap-2 text-sm text-muted-foreground">
           <Link href="/hakkinda" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Hakkında</Link>
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <Link href="/oyunlar/duello" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Canlı Düello</Link>
           <PrivacyPreferencesTrigger />
         </nav>
-        <p className="text-xs leading-5 text-muted-foreground sm:max-w-48 sm:text-right">Bağımsız AYT Edebiyat çalışma platformu.</p>
+        <p className="text-xs leading-5 text-muted-foreground sm:max-w-48 sm:text-right">Edebiyat ve Tarih için bağımsız YKS çalışma platformu.</p>
       </div>
     </footer>
   );

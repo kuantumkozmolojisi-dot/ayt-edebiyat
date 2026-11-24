@@ -23,6 +23,7 @@ const studyLinks = [
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
   { href: "/sozluk", label: "Edebiyat sözlüğü" },
+  { href: "/tarih", label: "Tarih öğrenme alanı" },
   { href: "/oyunlar", label: "Tüm oyunlar" },
   { href: "/oyunlar/yazar-eser", label: "Yazar–eser eşleştirme" },
   { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
@@ -67,6 +68,7 @@ export function SiteHeader() {
         { href: "/eserler", label: "Eserler" },
         { href: "/akimlar", label: "Edebî Akımlar" },
         { href: "/sozluk", label: "Kavramlar" },
+        { href: "/tarih", label: "Tarih" },
         { href: "/yanlislarim", label: "Hatalarım" },
         { href: "/notlarim", label: "Notlarım" }
       ]
@@ -206,7 +208,7 @@ export function SiteHeader() {
               <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">Edebiyat & Tarih</span>
               <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
             </span>
           </Link>
@@ -276,7 +278,7 @@ export function SiteHeader() {
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="AYT Edebiyat menüsü"
+            aria-label="Edebiyat ve Tarih menüsü"
             className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
@@ -285,7 +287,7 @@ export function SiteHeader() {
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">AYT Edebiyat</p>
+                  <p className="truncate text-lg font-black tracking-tight">Edebiyat & Tarih</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>

@@ -13,7 +13,7 @@ const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.vercel.app"),
-  applicationName: "AYT Edebiyat",
+  applicationName: "YKS Edebiyat & Tarih",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }]
   },
-  appleWebApp: { capable: true, title: "AYT Edebiyat", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "YKS Edebiyat & Tarih", statusBarStyle: "black-translucent" },
   title: {
-    default: "AYT Edebiyat | Konular, Yazarlar, Eserler ve Testler",
-    template: "%s | AYT Edebiyat"
+    default: "YKS Edebiyat & Tarih | Konular, Tarih Arşivi ve Testler",
+    template: "%s | YKS Edebiyat & Tarih"
   },
-  description: "AYT Türk Dili ve Edebiyatı için dönemler, konular, yazarlar, eserler, edebi akımlar, sözlük ve çözümlü testler.",
-  keywords: ["AYT", "Türk Dili ve Edebiyatı", "AYT Edebiyat", "edebiyat testleri", "YKS"],
+  description: "YKS hazırlığı için Edebiyat konu anlatımları, yazar-eser arşivi, Tarih konuları, kavramlar, kronoloji ve ücretsiz öğrenme araçları.",
+  keywords: ["YKS", "AYT Edebiyat", "Türk Dili ve Edebiyatı", "AYT Tarih", "TYT Tarih", "Tarih konu anlatımı"],
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    title: "AYT Edebiyat",
-    description: "AYT Türk Dili ve Edebiyatı için konu anlatımı, yazar-eser arşivi ve çözümlü testler."
+    title: "YKS Edebiyat & Tarih",
+    description: "YKS için Edebiyat ve Tarih konu anlatımları, kavram arşivleri, kronoloji ve çalışma araçları."
   }
 };
 

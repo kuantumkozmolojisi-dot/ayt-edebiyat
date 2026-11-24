@@ -1,4 +1,4 @@
-# AYT Edebiyat — Ürün Kuralları ve Teknik Rehber
+# YKS Edebiyat ve Tarih Platformu — Ürün Kuralları ve Teknik Rehber
 
 Bu belge, projeye katkı veren herkesin uyması gereken ürün ve güvenlik sözleşmesidir. Bu kurallar değiştirilecekse önce ürün sahibi açıkça onaylamalı; kod, veritabanı ve arayüz birlikte güncellenmelidir.
 
@@ -6,7 +6,7 @@ Son doğrulama: 24 Kasım 2026. Sayısal içerik envanteri zamanla değişebilir
 
 ## 1. Ürünün amacı
 
-AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı konu arşivi, soru bankası, süreli testler ve kişisel çalışma araçları sunan bir eğitim platformudur. Temel öncelik: doğru bilgi, anlaşılır öğretim, güvenilir soru, hızlı ve mobil uyumlu kullanım.
+Platform, YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı ile Tarih alanlarında öğrenme içeriği sunar. Edebiyat modülü mevcut konu arşivi, soru bankası, süreli testler ve kişisel çalışma araçlarıyla çalışmayı sürdürür; Tarih modülü ayrı içerik tabloları ve rotalarıyla konu anlatımı, kavram, kronoloji ve harita arşivini sunar. Temel öncelik: doğru bilgi, anlaşılır öğretim, güvenilir içerik, hızlı ve mobil uyumlu kullanım.
 
 ## 2. Kesinlikle ihlal edilmeyecek ürün kuralları
 
@@ -85,3 +85,14 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 - Sorular özgün ifade ve özgün ölçme kurgusuyla yazılır; ÖSYM'nin soru mantığı/ölçme yaklaşımı örnek alınabilir, gerçek ÖSYM sorusuymuş gibi sunulamaz.
 - Kaynak, sorunun dayandığı bilgiyi doğrulamalı; yalnızca konuya genel olarak benzeyen bir URL eklenmemelidir.
 - Emin olunmayan bilgi yayımlanmaz; incelemeye alınır.
+
+
+## 9. Tarih modülü ve geriye uyumluluk
+
+1. Tarih içerikleri ayrı `history_*` tablolarında tutulur. Edebiyat'ın mevcut `topics`, `periods`, `questions`, `quizzes`, `quiz_questions`, `attempts` ve `answers` tabloları Tarih altyapısı için yeniden yorumlanmaz veya toplu biçimde değiştirilmez.
+2. Tarih'in ilk kapsamı konu anlatımları, dönemler, kavramlar, kronoloji ve harita arşividir. Bu aşamada Tarih için soru, test, deneme veya cevap anahtarı eklenmez.
+3. Mevcut `/testler`, `/testler/[slug]` rotaları ve `src/components/quiz-engine.tsx` içindeki tam ekran, süre, gezinme, cevaplama, otomatik bitiş ve sonuç davranışı korunur. Bu akış ancak ürün sahibinin ayrıca onayıyla değiştirilebilir.
+4. Tarih'te yayımlanan her konu/kavram/olay/harita kaynak doğrulaması ve editoryal inceleme kapısından geçmelidir. Taslak içerik varsayılan olarak `published=false`, `source_verified=false`, `needs_review=true` durumundadır.
+5. Temel Tarih öğrenme içerikleri ücretsiz erişim için tasarlanır; ilk veritabanı şemasında Premium kilidi veya ödeme koşulu bulunmaz.
+6. Tarih veritabanı tablolarında RLS açık kalır. Ziyaretçiler yalnızca yayımlanmış, kaynağı doğrulanmış ve inceleme bayrağı kapatılmış içeriği okuyabilir; yönetim işlemleri yalnızca `profiles.role = 'admin'` olan hesaplara açıktır.
+7. Tarih istatistikleri yalnızca gerçek veritabanı kayıtlarından hesaplanır. İçerik henüz eklenmediyse sıfır gösterilir; örnek içerik veya tahmini sayı gerçekmiş gibi sunulmaz.
