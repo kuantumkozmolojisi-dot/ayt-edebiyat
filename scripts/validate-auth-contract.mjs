@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const registrationPage = readFileSync("src/app/(auth)/kayit/page.tsx", "utf8");
+const loginPage = readFileSync("src/app/(auth)/giris/page.tsx", "utf8");
 const registrationFunction = readFileSync("supabase/functions/register-student/index.ts", "utf8");
 const authCallback = readFileSync("src/app/auth/callback/route.ts", "utf8");
 
@@ -41,6 +42,16 @@ requireMatch(
   /consume_signup_rate_limit/,
   "Kayıt hız sınırı kaldırılmamalı."
 );
+requireMatch(
+  loginPage,
+  /\.auth\.signInWithPassword\s*\(/,
+  "Giriş ekranı e-posta doğrulaması yerine e-posta/şifre oturumunu kullanmalı."
+);
+requireMatch(
+  loginPage,
+  /E-posta doğrulaması göndermiyoruz/,
+  "Eski doğrulanmamış hesap hatasında bile doğrulama e-postası gönderilmediği açıklanmalı."
+);
 
 // The registration flow must never regress to OTP, magic-link, email
 // verification, or the client-side Supabase signUp flow.
@@ -54,6 +65,7 @@ const forbiddenAuthCalls = [
 
 for (const [pattern, message] of forbiddenAuthCalls) {
   forbidMatch(registrationPage, pattern, message);
+  forbidMatch(loginPage, pattern, message);
   forbidMatch(registrationFunction, pattern, message);
   forbidMatch(authCallback, pattern, message);
 }
