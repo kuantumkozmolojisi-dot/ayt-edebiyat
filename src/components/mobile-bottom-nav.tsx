@@ -2,23 +2,34 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Swords } from "lucide-react";
+import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Swords, Landmark, ScrollText, Clock3, Map } from "lucide-react";
 
-const items = [
-  { href: "/", label: "Ana Sayfa", icon: Home },
-  { href: "/konular", label: "Dersler", icon: BookOpen },
+const literatureItems = [
+  { href: "/", label: "Ders seçimi", icon: Home },
+  { href: "/edebiyat", label: "Edebiyat", icon: BookOpen },
+  { href: "/konular", label: "Konular", icon: BookOpen },
   { href: "/yanlislarim", label: "Hatalar", icon: AlertCircle },
-  { href: "/oyunlar/duello", label: "Düello", icon: Swords },
   { href: "/testler", label: "Testler", icon: ClipboardList },
   { href: "/oyunlar", label: "Oyunlar", icon: Gamepad2 }
 ];
 
+const historyItems = [
+  { href: "/", label: "Ders seçimi", icon: Home },
+  { href: "/tarih", label: "Tarih", icon: Landmark },
+  { href: "/tarih/konular", label: "Konular", icon: BookOpen },
+  { href: "/tarih/kavramlar", label: "Kavramlar", icon: ScrollText },
+  { href: "/tarih/kronoloji", label: "Kronoloji", icon: Clock3 },
+  { href: "/tarih/haritalar", label: "Haritalar", icon: Map }
+];
+
 export function MobileBottomNav() {
   const pathname = usePathname();
+  const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
+  const items = isHistorySection ? historyItems : literatureItems;
 
   return (
     <nav
-      aria-label="Ana gezinme"
+      aria-label={isHistorySection ? "Tarih gezinmesi" : "Edebiyat gezinmesi"}
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
