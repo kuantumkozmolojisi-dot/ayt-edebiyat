@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { PREISLAMIC_PUBLIC_QUIZ } from "@/lib/preislamic-preview-quiz";
 
 const validOptions = new Set(["A", "B", "C", "D", "E"]);
 
@@ -43,49 +42,6 @@ export async function saveQuizAttempt(
 ) {
   if (!/^[0-9a-f-]{36}$/i.test(quizId) || !submittedAnswers || typeof submittedAnswers !== "object" || Array.isArray(submittedAnswers)) {
     throw new Error("Geçersiz test gönderimi.");
-  }
-
-  if (quizId === PREISLAMIC_PUBLIC_QUIZ.id) {
-    const previewQuestions: any[] = PREISLAMIC_PUBLIC_QUIZ.questions as any;
-    const questionIds = new Set(previewQuestions.map((question) => question.id));
-    for (const [questionId, option] of Object.entries(submittedAnswers)) {
-      if (!questionIds.has(questionId) || !validOptions.has(option)) {
-        throw new Error("Gönderilen cevaplardan biri geçersiz.");
-      }
-    }
-
-    const correct = previewQuestions.filter((question) =>
-      submittedAnswers[question.id] === question.correct_option
-    ).length;
-    const wrong = previewQuestions.filter((question) =>
-      Boolean(submittedAnswers[question.id]) && submittedAnswers[question.id] !== question.correct_option
-    ).length;
-    const blank = previewQuestions.length - correct - wrong;
-
-    return {
-      correct,
-      wrong,
-      blank,
-      net: correct - wrong / 4,
-      saved: false,
-      saveNotice: "Bu özel testin sonucu hesaplanır, ancak deneme geçmişine kaydedilmez.",
-      questionResults: Object.fromEntries(previewQuestions.map((question) => {
-        const selectedOption = submittedAnswers[question.id] ?? null;
-        const optionText = (key: string | null) => key
-          ? (question as any)[`option_${key.toLowerCase()}`]
-          : null;
-        return [question.id, {
-          correctOption: question.correct_option,
-          selectedOption,
-          correctText: optionText(question.correct_option),
-          selectedText: optionText(selectedOption),
-          explanation: question.explanation,
-          optionExplanations: question.option_explanations,
-          sourceTitle: question.source_title,
-          sourceUrl: question.source_url
-        }] as [string, any];
-      }))
-    };
   }
 
   const supabase = createSupabaseServerClient();
