@@ -8,6 +8,7 @@ import {
   Gamepad2,
   Lightbulb,
   LibraryBig,
+  Landmark,
   Swords,
   Target,
   Trophy
@@ -35,7 +36,8 @@ const studentTiles: Tile[] = [
 
 const extraTiles: Tile[] = [
   { href: "/sozluk", title: "Kavramlar", description: "Edebiyat terimlerini keşfet", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" },
-  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" }
+  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" },
+  { href: "/tarih", title: "Tarih", description: "Tarih konularını keşfet", eyebrow: "ÖĞREN", art: "🏛️", icon: Landmark, tone: "amber" }
 ];
 
 function turkeyDate(date: Date) {
@@ -167,7 +169,7 @@ function LearningHub({
             {signedIn ? initial : <LibraryBig className="h-8 w-8" />}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">AYT EDEBİYAT ÇALIŞMA MERKEZİ</p>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">YKS EDEBİYAT & TARİH ÇALIŞMA MERKEZİ</p>
             <h1 className="mt-1.5 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">
               {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
             </h1>
@@ -213,7 +215,7 @@ function LearningHub({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {studentTiles.map((tile) => <DashboardTile key={tile.href} tile={tile} />)}
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
           {extraTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
         </div>
       </section>
@@ -304,7 +306,7 @@ function LearningHub({
       )}
 
       <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
-        AYT Edebiyat · Öğren · Tekrar et · Başar
+        Edebiyat & Tarih · Öğren · Tekrar et · Başar
       </footer>
     </div>
   );
