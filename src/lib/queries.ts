@@ -1,6 +1,5 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
-import { PREISLAMIC_PUBLIC_QUIZ } from "@/lib/preislamic-preview-quiz";
 
 // Published study content is public and changes infrequently. Cache it on the
 // server so every visitor does not repeat the same Supabase round trips.
@@ -290,44 +289,9 @@ async function query_getQuizzes() {
     .order("created_at", { ascending: true })
     .order("slug", { ascending: true });
 
-  const quizzes = data ?? [];
-  const publicQuizListItem = {
-    id: PREISLAMIC_PUBLIC_QUIZ.id,
-    title: PREISLAMIC_PUBLIC_QUIZ.title,
-    slug: PREISLAMIC_PUBLIC_QUIZ.slug,
-    description: PREISLAMIC_PUBLIC_QUIZ.description,
-    duration_minutes: PREISLAMIC_PUBLIC_QUIZ.duration_minutes,
-    kind: PREISLAMIC_PUBLIC_QUIZ.kind,
-    topics: [{ title: "İslamiyet Öncesi Türk Edebiyatı", slug: "islamiyet-oncesi-turk-edebiyati" }],
-    quiz_questions: [{ count: PREISLAMIC_PUBLIC_QUIZ.questions.length }]
-  };
-
-  return [publicQuizListItem, ...quizzes.filter((quiz) => quiz.slug !== PREISLAMIC_PUBLIC_QUIZ.slug)];
-}
+  return data ?? [];
 
 async function query_getQuiz(slug: string) {
-  if (slug === PREISLAMIC_PUBLIC_QUIZ.slug) {
-    return {
-      id: PREISLAMIC_PUBLIC_QUIZ.id,
-      title: PREISLAMIC_PUBLIC_QUIZ.title,
-      slug: PREISLAMIC_PUBLIC_QUIZ.slug,
-      description: PREISLAMIC_PUBLIC_QUIZ.description,
-      duration_minutes: PREISLAMIC_PUBLIC_QUIZ.duration_minutes,
-      kind: PREISLAMIC_PUBLIC_QUIZ.kind,
-      questions: PREISLAMIC_PUBLIC_QUIZ.questions.map((question) => ({
-        id: question.id,
-        body: question.body,
-        option_a: question.option_a,
-        option_b: question.option_b,
-        option_c: question.option_c,
-        option_d: question.option_d,
-        option_e: question.option_e,
-        source_title: question.source_title,
-        source_url: question.source_url,
-        difficulty: question.difficulty
-      }))
-    };
-  }
   const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
@@ -368,5 +332,5 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v5", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v5", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);
