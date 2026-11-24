@@ -1,0 +1,46 @@
+name: AI Assistant Quality
+
+on:
+  pull_request:
+    branches:
+      - main
+      - feature/app-style-student-home
+  push:
+    branches:
+      - main
+      - feat/cloudflare-ai-teacher-20261124
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: AI and application checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://oguxglhdkicjdhkicjcu.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ndXhnbGhka2ljamRoa2ljamN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3OTU4NzMsImV4cCI6MjExMDM3MTg3M30.bN-oxGMvjQ_lszunljPJhAotevjG5PCQJgVvZ3R2aaQ"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate question bank
+        run: npm run validate:questions
+
+      - name: Validate AI contract
+        run: npm run validate:ai
+
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Build application
+        run: npm run build
