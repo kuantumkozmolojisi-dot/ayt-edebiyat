@@ -246,12 +246,12 @@ export function SiteHeader() {
               <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">Edebiyat & Tarih</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{isSubjectPicker ? "YKS Çalışma Alanı" : isHistorySection ? "Tarih" : "Edebiyat"}</span>
+              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">{isSubjectPicker ? "İKİ ALAN · TEK PLATFORM" : isHistorySection ? "KEŞFET · ÖĞREN · PEKİŞTİR" : "ÖĞREN · TEKRAR ET · BAŞAR"}</span>
             </span>
           </Link>
 
-          <nav aria-label="Ana gezinme" className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label="Ana gezinme" className={isSubjectPicker ? "hidden" : "hidden items-center gap-0.5 xl:flex"}>
             {visiblePrimaryLinks.map((link) => (
               <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={linkClass(link.href)}>
                 {link.label}
@@ -286,7 +286,7 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2">
             {!isHistorySection && !isSubjectPicker ? <GlobalSearch /> : null}
             {!isHistorySection && !isSubjectPicker ? <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
-            <div className="xl:hidden">
+            {!isSubjectPicker ? <div className="xl:hidden">
               <button
                 type="button"
                 aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
@@ -297,7 +297,7 @@ export function SiteHeader() {
               >
                 {menuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
               </button>
-            </div>
+            </div> : null}
           </div>
         </div>
       </header>
