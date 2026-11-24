@@ -1,0 +1,66 @@
+name: Quality Gates
+
+on:
+  push:
+    branches:
+      - main
+      - feature/app-style-student-home
+      - "hardening/**"
+  pull_request:
+    branches:
+      - main
+      - feature/app-style-student-home
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-\${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  application:
+    name: Application checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # This repository currently has no lockfile. Keep installs explicit and
+      # avoid caching an incomplete dependency graph until a lockfile is added.
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Validate question bank
+        run: npm run validate:questions
+
+      - name: Validate authentication contract
+        run: npm run validate:auth
+
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Build application
+        run: npm run build
+
+  edge-functions:
+    name: Supabase Edge Function type checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Type-check signup and admin Edge Functions
+        run: deno check supabase/functions/register-student/index.ts supabase/functions/admin-delete-user/index.ts
