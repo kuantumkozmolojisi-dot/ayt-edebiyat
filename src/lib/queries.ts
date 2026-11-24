@@ -290,6 +290,7 @@ async function query_getQuizzes() {
     .order("slug", { ascending: true });
 
   return data ?? [];
+}
 
 async function query_getQuiz(slug: string) {
   const supabase = createPublicSupabaseClient();
