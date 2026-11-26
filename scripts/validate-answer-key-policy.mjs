@@ -15,7 +15,12 @@ const periodQueryStart = queries.indexOf("async function query_getPeriodQuestion
 const periodQueryEnd = queries.indexOf("async function query_getTopic(", periodQueryStart);
 assert.ok(periodQueryStart >= 0 && periodQueryEnd > periodQueryStart, "Period question query must exist.");
 const publicPeriodQuery = queries.slice(periodQueryStart, periodQueryEnd);
-assert.ok(!/correct_option|option_explanations|explanation/.test(publicPeriodQuery), "Public period queries must not fetch answer keys or explanations.");
+// Ignore comments: this check is intended to inspect executable query text,
+// not explanatory prose that may mention restricted column names.
+const publicPeriodQueryCode = publicPeriodQuery
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\/\/.*$/gm, "");
+assert.ok(!/correct_option|option_explanations|explanation/.test(publicPeriodQueryCode), "Public period queries must not fetch answer keys or explanations.");
 assert.ok(
   queries.includes('supabase.from("questions").select("id", { count: "exact", head: true })'),
   "Question counts must not use SELECT * after column privileges are restricted."
