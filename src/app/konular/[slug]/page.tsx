@@ -6,6 +6,7 @@ import { PageHeading } from "@/components/page-heading";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
 import { getTopicLesson } from "@/lib/topic-lessons";
+import { ReadingMode } from "@/components/reading-mode";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const topic = await getTopic(params.slug);
@@ -54,7 +55,8 @@ export default async function TopicPage({
         ))}
       </nav>
 
-      {tab === "ozet" && (
+      {tab === "ozet" && <ReadingMode title={topic.title}>(
+
         <Card className="overflow-hidden border-violet-100 dark:border-violet-900">
           <div className="h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-400" />
           <CardHeader className="px-6 pb-2 pt-7 sm:px-9 sm:pt-9">
@@ -76,9 +78,10 @@ export default async function TopicPage({
             </div>
           </CardContent>
         </Card>
-      )}
+      )</ReadingMode>}
 
-      {tab === "detay" && (
+      {tab === "detay" && <ReadingMode title={topic.title}>(
+
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -89,9 +92,10 @@ export default async function TopicPage({
           </div>
           <TopicLessonContent content={topic.detail} />
         </section>
-      )}
+      )</ReadingMode>}
 
-      {tab === "sinav" && (
+      {tab === "sinav" && <ReadingMode title={topic.title}>(
+
         <section className="space-y-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Hızlı tekrar</p>
@@ -99,7 +103,7 @@ export default async function TopicPage({
           </div>
           <TopicExamNotes content={topic.exam_note} />
         </section>
-      )}
+      )</ReadingMode>}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
         <Link href="/konular" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
