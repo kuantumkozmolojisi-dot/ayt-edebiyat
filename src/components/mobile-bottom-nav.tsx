@@ -32,7 +32,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label={isHistorySection ? "Tarih gezinmesi" : "Edebiyat gezinmesi"}
-      className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
+      className="mobile-bottom-nav fixed inset-x-0 bottom-0 lg:hidden z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
       <div className="mx-auto grid max-w-xl grid-cols-6 gap-0.5">
