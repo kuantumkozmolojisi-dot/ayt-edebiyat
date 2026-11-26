@@ -1,14 +1,16 @@
 name: Quality Gates
 
 on:
-  # Run on the production branch after merges. Pull-request events cover all
-  # feature/hardening branches without running the same checks twice per push.
+  # Run checks on main and on the active Vercel production branch.
+  # Pull requests into either production branch must pass the same gates.
   push:
     branches:
       - main
+      - fix/production-privacy-cache-20261126
   pull_request:
     branches:
       - main
+      - fix/production-privacy-cache-20261126
       - feature/app-style-student-home
       - hardening/auth-contract-guard-20261124
 
