@@ -35,7 +35,7 @@ export function OfflineFlashcardSaver({ periods }: { periods: FlashcardPeriod[] 
           const worker = navigator.serviceWorker.controller ?? registration.active;
           worker?.postMessage({
             type: "CACHE_URLS",
-            urls: ["/", "/flash-kartlar", "/cevrimdisi", "/notlarim"]
+            urls: ["/flash-kartlar", "/cevrimdisi"]
           });
         }).catch(() => undefined);
       }
