@@ -5,6 +5,8 @@ import { getHistoryTopic } from "@/lib/history-queries";
 import { PageHeading } from "@/components/page-heading";
 import { HistoryArticleContent } from "@/components/history-article-content";
 import { ReadingMode } from "@/components/reading-mode";
+import { HistoryTopicPractice } from "@/components/history-topic-practice";
+import { HISTORY_QUESTION_BANK } from "@/lib/history-question-bank";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -64,6 +66,8 @@ export default async function HistoryTopicPage({
       {tab === "ozet" ? <ReadingMode title={topic.title}><HistoryArticleContent summary={topic.summary} mode="summary" /></ReadingMode> : null}
       {tab === "detay" ? <ReadingMode title={topic.title}><HistoryArticleContent content={topic.lesson_content} sources={topic.sources} mode="lesson" /></ReadingMode> : null}
       {tab === "sinav" ? <ReadingMode title={topic.title}><HistoryArticleContent examNotes={topic.exam_notes} sources={topic.sources} mode="exam" /></ReadingMode> : null}
+
+      {HISTORY_QUESTION_BANK[topic.slug]?.length ? <HistoryTopicPractice questions={HISTORY_QUESTION_BANK[topic.slug]} topicTitle={topic.title} /> : null}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
         <Link href="/tarih/konular" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
