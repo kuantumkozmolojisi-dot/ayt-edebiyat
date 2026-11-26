@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 
 const serviceWorker = readFileSync("public/sw.js", "utf8");
 const flashcardSaver = readFileSync("src/components/offline-flashcard-saver.tsx", "utf8");
+const pwaFeatures = readFileSync("src/components/pwa-client-features.tsx", "utf8");
 
 const policyStart = serviceWorker.indexOf("function isPublicPage(");
 const policyEnd = serviceWorker.indexOf("\n}", policyStart);
@@ -24,4 +25,14 @@ assert.ok(cacheUrlsLine, "Flashcard saver must declare its offline cache URL lis
 assert.ok(!cacheUrlsLine.includes('"/"'), "Flashcard saving must not request the personalized homepage for caching.");
 assert.ok(!cacheUrlsLine.includes('"/notlarim"'), "Flashcard saving must not request the personal notes page for caching.");
 
-console.log("Offline privacy policy passed: personalized pages are excluded from the shared page cache.");
+// The install CTA must not depend on the browser dispatching beforeinstallprompt.
+// Supported browsers without that event should still receive manual install guidance.
+assert.ok(
+  pwaFeatures.includes('window.isSecureContext && "serviceWorker" in navigator') &&
+    pwaFeatures.includes("const canOfferInstall = installAvailable && !installed;"),
+  "PWA install action must remain visible in secure Service Worker-capable browsers until installed."
+);
+assert.ok(pwaFeatures.includes('window.addEventListener("beforeinstallprompt", captureInstallPrompt)'), "Native install prompt must be used when the browser provides it.");
+assert.ok(pwaFeatures.includes('window.addEventListener("appinstalled", onInstalled)'), "Installed apps must hide the install action.");
+
+console.log("Offline privacy and PWA install policy checks passed.");
