@@ -220,7 +220,7 @@ $$- Site: Sümer şehir devleti; polis: Yunan şehir devleti.
 - Geniş imparatorluklarda vergi, ordu, eyalet ve haberleşme ağı önemlidir.$$,
 '[{"title":"OGM Materyal - İnsanlığın İlk Dönemleri","url":"https://ogmmateryal.eba.gov.tr/panel/panel/EKitapUniteOnizle.aspx?Id=177","kind":"Resmî ders kitabı ünitesi"},{"title":"OGM Materyal - Tarih 9 ders materyalleri","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî ders materyalleri"}]'::jsonb),
 ('orta-cag-siyasi-yapilar',
-'Orta Çağ'da Avrupa, Asya ve Akdeniz çevresindeki başlıca siyasi yapıları; feodalite, merkezî krallık, imparatorluk ve bozkır devletlerinin yönetim özelliklerini karşılaştıracaksın.',
+'Orta Çağ''da Avrupa, Asya ve Akdeniz çevresindeki başlıca siyasi yapıları; feodalite, merkezî krallık, imparatorluk ve bozkır devletlerinin yönetim özelliklerini karşılaştıracaksın.',
 $$## Orta Çağ'a genel bakış
 Orta Çağ, geleneksel Avrupa merkezli dönemlendirmede 375 Kavimler Göçü ile 1453 İstanbul'un Fethi arasındaki dönem olarak tanımlanır. Bu sınırlar bütün dünya için tek ve kesin bir dönem çizgisi değildir. Orta Çağ boyunca Avrupa, Asya ve Afrika'da farklı siyasi ve ekonomik sistemler aynı anda varlığını sürdürdü. Bu nedenle dönemi yalnızca Avrupa feodalitesi üzerinden açıklamak eksik olur.
 
@@ -245,9 +245,9 @@ $$- 476 Batı Roma'nın yıkılışı; 1453 İstanbul'un Fethi geleneksel çağ 
 - Feodalite toprak, himaye ve bağlılık ilişkilerine dayanır; her yerde aynı değildir.
 - Bizans merkezî bürokrasi ve Roma hukuk mirasını sürdürmüştür.
 - Orta Çağ yalnızca Avrupa'dan ibaret değildir; Asya ve İslam dünyası da değerlendirilmelidir.$$,
-'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ'da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"},{"title":"MEB - 2026 YKS Ortaöğretim Tarih Dersi Öğretim Programı","url":"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf","kind":"Resmî öğretim programı"}]'::jsonb),
+'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ''da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"},{"title":"MEB - 2026 YKS Ortaöğretim Tarih Dersi Öğretim Programı","url":"https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_11/26164023_2026_yks.pdf","kind":"Resmî öğretim programı"}]'::jsonb),
 ('orta-cag-ekonomi-ve-ticaret',
-'Orta Çağ'da tarımın, zanaatın, şehirlerin ve uzun mesafeli ticaret yollarının siyasi güç ve kültürel etkileşim üzerindeki etkilerini öğreneceksin.',
+'Orta Çağ''da tarımın, zanaatın, şehirlerin ve uzun mesafeli ticaret yollarının siyasi güç ve kültürel etkileşim üzerindeki etkilerini öğreneceksin.',
 $$## Tarım ve üretim
 Orta Çağ toplumlarının büyük bölümünde tarım temel ekonomik faaliyetti. Üretim; iklim, toprak, sulama, kullanılan araçlar ve emek örgütlenmesine bağlıydı. Avrupa'nın bazı bölgelerinde malikâne düzeni, senyörün toprağı çevresinde örgütlenen tarımsal üretimi belirledi. Köylüler ürün, emek veya farklı yükümlülüklerle senyöre bağlı olabiliyordu. Asya ve İslam dünyasında ise sulama sistemleri, büyük tarım alanları, köylü üretimi ve devletin vergi düzeni farklı biçimlerde gelişti.
 
@@ -271,9 +271,9 @@ $$- İpek Yolu tek bir yol değil, farklı dönemlerde değişen güzergâhlar a
 - Ticaret yolları mal, teknoloji, din, bilim ve kültür aktarımını sağlar.
 - Kervansaraylar ve limanlar ticaret güvenliğini ve sürekliliğini destekler.
 - Ticaretin denetimi vergi geliri ve siyasi güç kazandırabilir.$$,
-'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"MEB Tarih Dersi Öğretim Programı - Orta Çağ Medeniyetleri","url":"https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ'da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"}]'::jsonb),
+'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"MEB Tarih Dersi Öğretim Programı - Orta Çağ Medeniyetleri","url":"https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ''da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"}]'::jsonb),
 ('orta-cag-ordu-ve-savas',
-'Orta Çağ'da farklı toplumların askerî örgütlenmesini, ordunun devlet ve ekonomiyle ilişkisini, savaş teknolojisi ve stratejisinin değişimini karşılaştıracaksın.',
+'Orta Çağ''da farklı toplumların askerî örgütlenmesini, ordunun devlet ve ekonomiyle ilişkisini, savaş teknolojisi ve stratejisinin değişimini karşılaştıracaksın.',
 $$## Ordu neden devletin temel kurumlarındandır?
 Orta Çağ'da ordular sınırları korumak, isyanları bastırmak, ticaret yollarını güvenceye almak ve siyasi nüfuz kurmak için kullanıldı. Ordunun büyüklüğü ve niteliği devletin vergi toplama kapasitesi, nüfusu, üretim kaynakları, lojistik ağı ve teknoloji düzeyiyle yakından ilişkiliydi. Askerî örgütlenme her toplumda aynı değildi.
 
@@ -298,7 +298,7 @@ $$- Feodal Avrupa'da askerî hizmet toprak ve bağlılık ilişkileriyle bağlan
 - Bozkır ordularında atlı hareketlilik, okçuluk ve manevra önemlidir.
 - Bizans'ta surlar ve donanma stratejik rol oynar.
 - Ordu gücü vergi, lojistik, nüfus, teknoloji ve coğrafyayla ilişkilidir.$$,
-'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"MEB Tarih Dersi Öğretim Programı - Orta Çağ Medeniyetleri","url":"https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ'da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"}]'::jsonb)
+'[{"title":"MEB Türkiye Yüzyılı Maarif Modeli - Orta Çağ Medeniyetleri","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/29","kind":"Resmî öğretim programı"},{"title":"MEB Tarih Dersi Öğretim Programı - Orta Çağ Medeniyetleri","url":"https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf","kind":"Resmî öğretim programı"},{"title":"OGM Materyal - Orta Çağ''da Dünya","url":"https://ogmmateryal.eba.gov.tr/dersler-cepte?ders=Tarih&sinif=9","kind":"Resmî konu materyalleri"}]'::jsonb)
 )
 update public.history_topics t
 set summary = c.summary,
