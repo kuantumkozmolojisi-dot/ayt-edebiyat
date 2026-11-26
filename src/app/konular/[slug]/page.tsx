@@ -55,9 +55,8 @@ export default async function TopicPage({
         ))}
       </nav>
 
-      {tab === "ozet" && <ReadingMode title={topic.title}>(
-
-        <Card className="overflow-hidden border-violet-100 dark:border-violet-900">
+      {tab === "ozet" && <ReadingMode title={topic.title}>
+<Card className="overflow-hidden border-violet-100 dark:border-violet-900">
           <div className="h-1.5 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-amber-400" />
           <CardHeader className="px-6 pb-2 pt-7 sm:px-9 sm:pt-9">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Önce büyük resmi gör</p>
@@ -78,11 +77,10 @@ export default async function TopicPage({
             </div>
           </CardContent>
         </Card>
-      )</ReadingMode>}
+      </ReadingMode>}
 
-      {tab === "detay" && <ReadingMode title={topic.title}>(
-
-        <section className="space-y-4">
+      {tab === "detay" && <ReadingMode title={topic.title}>
+<section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Ders notu</p>
@@ -92,18 +90,17 @@ export default async function TopicPage({
           </div>
           <TopicLessonContent content={topic.detail} />
         </section>
-      )</ReadingMode>}
+      </ReadingMode>}
 
-      {tab === "sinav" && <ReadingMode title={topic.title}>(
-
-        <section className="space-y-4">
+      {tab === "sinav" && <ReadingMode title={topic.title}>
+<section className="space-y-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Hızlı tekrar</p>
             <h2 className="mt-1 text-xl font-extrabold">AYT’de karıştırmaman gerekenler</h2>
           </div>
           <TopicExamNotes content={topic.exam_note} />
         </section>
-      )</ReadingMode>}
+      </ReadingMode>}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
         <Link href="/konular" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
