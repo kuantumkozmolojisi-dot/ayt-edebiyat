@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "validate:offline-cache": "node scripts/validate-offline-cache-policy.mjs",
     "validate:history": "node scripts/validate-history-content.mjs",
-    "validate:history-questions": "node scripts/validate-history-content.mjs"
+    "validate:history-questions": "node scripts/validate-history-questions.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
