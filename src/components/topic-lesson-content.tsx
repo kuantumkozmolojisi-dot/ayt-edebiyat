@@ -51,7 +51,7 @@ export function TopicLessonContent({ content }: { content: string | null }) {
         <BookOpenCheck size={18} className="shrink-0" />
         <span>Konuyu bölüm bölüm çalış. Önemli ayrımları ve örnekleri özellikle not al.</span>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="reading-lesson-grid grid gap-4 lg:grid-cols-2">
         {sections.map((section, index) => (
           <section key={section.title} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-3 flex items-start gap-3">
