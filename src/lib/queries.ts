@@ -26,7 +26,7 @@ async function query_getHomeData() {
       supabase.from("topics").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("authors").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("works").select("*", { count: "exact", head: true }).eq("published", true),
-      supabase.from("questions").select("*", { count: "exact", head: true }).eq("published", true)
+      supabase.from("questions").select("id", { count: "exact", head: true }).eq("published", true)
     ]);
 
   const { data: latestTopics } = await supabase
@@ -129,29 +129,37 @@ async function query_getTopics() {
 
 async function query_getPeriodQuestions(slug: string) {
   const supabase = createPublicSupabaseClient();
-  const { data: period } = await supabase.from("periods").select("id").eq("slug", slug).eq("published", true).maybeSingle();
+  const { data: period } = await supabase
+    .from("periods")
+    .select("id")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
   if (!period) return [];
+
+  // Only question text and options are public. Correct answers and explanations
+  // are obtained after a learner chooses an option via a server-side RPC.
   const { data, error } = await supabase
     .from("questions")
-    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, difficulty, source_title")
+    .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title")
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
     .order("created_at", { ascending: true })
     .limit(20);
+
   if (error) {
     console.error("Dönem soruları alınamadı:", error.message);
     return [];
   }
-  return (data ?? []).map((q) => ({
-    id: q.id,
-    body: q.body,
-    options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
-    answer: ["A", "B", "C", "D", "E"].indexOf(q.correct_option.trim()),
-    explanation: q.explanation,
-    difficulty: q.difficulty,
-    source: q.source_title
-  })).filter((q) => q.answer >= 0);
+
+  return (data ?? []).map((question) => ({
+    id: question.id,
+    body: question.body,
+    options: [question.option_a, question.option_b, question.option_c, question.option_d, question.option_e],
+    difficulty: question.difficulty,
+    source: question.source_title
+  }));
 }
 
 async function query_getTopic(slug: string) {
