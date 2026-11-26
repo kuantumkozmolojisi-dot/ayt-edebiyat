@@ -1,7 +1,7 @@
 "use strict";
 
-const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 const serviceWorker = readFileSync("public/sw.js", "utf8");
 const flashcardSaver = readFileSync("src/components/offline-flashcard-saver.tsx", "utf8");
