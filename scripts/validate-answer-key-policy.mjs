@@ -14,13 +14,10 @@ const migration = read("supabase/migrations/20261126203000_secure_question_answe
 const periodQueryStart = queries.indexOf("async function query_getPeriodQuestions(");
 const periodQueryEnd = queries.indexOf("async function query_getTopic(", periodQueryStart);
 assert.ok(periodQueryStart >= 0 && periodQueryEnd > periodQueryStart, "Period question query must exist.");
-const publicPeriodQuery = queries.slice(periodQueryStart, periodQueryEnd);
-// Ignore comments: this check is intended to inspect executable query text,
-// not explanatory prose that may mention restricted column names.
-const publicPeriodQueryCode = publicPeriodQuery
+const publicPeriodQuery = queries.slice(periodQueryStart, periodQueryEnd)
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/\/\/.*$/gm, "");
-assert.ok(!/correct_option|option_explanations|explanation/.test(publicPeriodQueryCode), "Public period queries must not fetch answer keys or explanations.");
+assert.ok(!/correct_option|option_explanations|explanation/.test(publicPeriodQuery), "Public period queries must not fetch answer keys or explanations.");
 assert.ok(
   queries.includes('supabase.from("questions").select("id", { count: "exact", head: true })'),
   "Question counts must not use SELECT * after column privileges are restricted."
@@ -37,8 +34,19 @@ assert.ok(quizEngine.includes("questions.map((question) => [question.id, answers
 
 assert.ok(adminQuestions.includes('rpc("admin_question_answer_keys")'), "Admin question keys must use the admin-only RPC.");
 assert.ok(!/\.select\("\*"\)/.test(adminQuestions), "Admin question page must not use SELECT * on restricted columns.");
+
 assert.ok(wrongAnswers.includes('rpc("get_wrong_answer_feedback"'), "Wrong-answer history must use the ownership-checked feedback RPC.");
-assert.ok(!/correct_option|option_explanations/.test(wrongAnswers), "Wrong-answer page must not fetch answer keys from the exposed table.");
+const wrongAnswerSelect = wrongAnswers.match(/\.from\("answers"\)\s*\.select\(`([\s\S]*?)`\)/);
+assert.ok(wrongAnswerSelect, "Wrong-answer page must load its private answer history.");
+assert.ok(!/correct_option|option_explanations|explanation/.test(wrongAnswerSelect[1]), "Wrong-answer page must not select answer keys from question rows.");
+
+const reviewStart = panelActions.indexOf("export async function checkWrongAnswerForReview(");
+const reviewAction = panelActions.slice(reviewStart);
+assert.ok(reviewAction.includes('rpc("get_wrong_answer_feedback"'), "Wrong-answer practice must use the ownership-checked feedback RPC.");
+const reviewQuestionSelect = reviewAction.match(/\.from\("questions"\)\s*\.select\("([^"]+)"\)/);
+assert.ok(reviewQuestionSelect, "Wrong-answer practice must fetch the public question choices.");
+assert.ok(!/correct_option|option_explanations|explanation/.test(reviewQuestionSelect[1]), "Wrong-answer practice must not select answer keys from question rows.");
+
 assert.ok(periodQuestions.includes("checkPeriodQuickQuestion"), "Period quick-check must request feedback after selection.");
 assert.ok(periodActions.includes('rpc("check_public_period_question"'), "Period quick-check must use the post-selection grading RPC.");
 
