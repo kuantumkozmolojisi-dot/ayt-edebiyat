@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpenText, ClipboardList, Landmark } from "lucide-react";
 import { getHistoryTopic } from "@/lib/history-queries";
 import { PageHeading } from "@/components/page-heading";
 import { HistoryArticleContent } from "@/components/history-article-content";
+import { ReadingMode } from "@/components/reading-mode";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -60,9 +61,9 @@ export default async function HistoryTopicPage({
         })}
       </nav>
 
-      {tab === "ozet" ? <HistoryArticleContent summary={topic.summary} mode="summary" /> : null}
-      {tab === "detay" ? <HistoryArticleContent content={topic.lesson_content} sources={topic.sources} mode="lesson" /> : null}
-      {tab === "sinav" ? <HistoryArticleContent examNotes={topic.exam_notes} sources={topic.sources} mode="exam" /> : null}
+      {tab === "ozet" ? <ReadingMode title={topic.title}><HistoryArticleContent summary={topic.summary} mode="summary" /></ReadingMode> : null}
+      {tab === "detay" ? <ReadingMode title={topic.title}><HistoryArticleContent content={topic.lesson_content} sources={topic.sources} mode="lesson" /></ReadingMode> : null}
+      {tab === "sinav" ? <ReadingMode title={topic.title}><HistoryArticleContent examNotes={topic.exam_notes} sources={topic.sources} mode="exam" /></ReadingMode> : null}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
         <Link href="/tarih/konular" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
