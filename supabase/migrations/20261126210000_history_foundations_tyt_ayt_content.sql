@@ -306,25 +306,23 @@ set summary = c.summary,
     exam_notes = c.exam_notes,
     sources = c.sources,
     source_verified = true,
-    needs_review = false,
-    published = true,
+    needs_review = true,
+    published = false,
     updated_at = now()
 from content c
 where t.slug = c.slug;
 
--- Publish only the three periods whose topic content is included in this release.
+-- Keep the populated periods private until an authorised human editor approves them.
 update public.history_periods p
 set source_verified = true,
-    needs_review = false,
-    published = true,
+    needs_review = true,
+    published = false,
     updated_at = now()
 where p.slug in ('tarih-ve-zaman','insanligin-ilk-donemleri','orta-cagda-dunya')
   and exists (
     select 1 from public.history_topics t
     where t.period_id = p.id
-      and t.published = true
       and t.source_verified = true
-      and t.needs_review = false
   );
 
 commit;
