@@ -24,7 +24,7 @@ export default async function WrongAnswersPage() {
   if (!current) redirect("/giris");
 
   const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
+  const { data: answerRows, error: answerRowsError } = await supabase
     .from("answers")
     .select(`
       id,
@@ -33,7 +33,7 @@ export default async function WrongAnswersPage() {
       attempts!inner(id, finished_at, quizzes(title, slug)),
       questions!inner(
         id, body, option_a, option_b, option_c, option_d, option_e,
-        correct_option, explanation, topics(title, slug), periods(name, slug)
+        topics(title, slug), periods(name, slug)
       )
     `)
     .eq("attempts.user_id", current.user.id)
@@ -41,8 +41,34 @@ export default async function WrongAnswersPage() {
     .not("selected_option", "is", null)
     .limit(1000);
 
-  const wrongAnswers = ((data ?? []) as unknown as WrongAnswer[])
-    .sort((a, b) => new Date(b.attempts?.finished_at ?? 0).getTime() - new Date(a.attempts?.finished_at ?? 0).getTime());
+  const questionIds = [...new Set((answerRows ?? []).map((answer: any) => {
+    const question = Array.isArray(answer.questions) ? answer.questions[0] : answer.questions;
+    return question?.id;
+  }).filter(Boolean))] as string[];
+
+  const { data: feedbackRows, error: feedbackError } = questionIds.length
+    ? await supabase.rpc("get_wrong_answer_feedback", { p_question_ids: questionIds })
+    : { data: [], error: null };
+
+  const feedbackById = new Map<string, any>(
+    (feedbackRows ?? []).map((feedback: any) => [feedback.question_id, feedback])
+  );
+  const error = answerRowsError || feedbackError;
+
+  const wrongAnswers = ((answerRows ?? []) as unknown as WrongAnswer[])
+    .map((answer) => {
+      const question = Array.isArray(answer.questions) ? answer.questions[0] : answer.questions;
+      const feedback = question?.id ? feedbackById.get(question.id) : null;
+      return {
+        ...answer,
+        questions: question ? {
+          ...question,
+          correct_option: feedback?.correct_option ?? null,
+          explanation: feedback?.explanation ?? null
+        } : null
+      };
+    })
+    .sort((a, b) => new Date(a.attempts?.finished_at ?? 0).getTime() - new Date(b.attempts?.finished_at ?? 0).getTime());
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
