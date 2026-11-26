@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { Maximize2, Minimize2, X } from "lucide-react";
+import { Maximize2, X } from "lucide-react";
 
 export function ReadingMode({ children, label = "Okuma alanı" }: { children: ReactNode; label?: string }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,7 +23,7 @@ export function ReadingMode({ children, label = "Okuma alanı" }: { children: Re
 
   if (isOpen) {
     return (
-      <div className="reading-mode-overlay fixed inset-0 z-[100] overflow-y-auto bg-[hsl(var(--background))] px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6" role="region" aria-label={label} aria-modal="true">
+      <div className="reading-mode-overlay fixed inset-0 z-[100] overflow-y-auto bg-[hsl(var(--background))] px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6" role="dialog" aria-label={label} aria-modal="true">
         <div className="reading-mode-content mx-auto w-full max-w-4xl">
           <div className="sticky top-0 z-10 -mx-2 mb-6 flex items-center justify-between gap-3 border-b border-violet-200/60 bg-[hsl(var(--background)/.94)] px-2 py-3 backdrop-blur-xl dark:border-violet-300/10">
             <div className="min-w-0">
