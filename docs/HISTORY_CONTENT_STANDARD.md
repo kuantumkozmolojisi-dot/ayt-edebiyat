@@ -22,6 +22,7 @@ Her konu kaydında mümkün olduğunca şu alanlar kullanılır:
 - Dönem/ünite ve gerekiyorsa üst konu bağlantısı
 - Kısa özet
 - Ayrıntılı anlatım ( `##` bölüm başlıkları ve `-` maddeleri kullanılabilir)
+- TYT temel düzey ve AYT derinleştirme bölümleri; her konu için sınav düzeyi ayrı ayrı belirtilir
 - Sınavda dikkat edilmesi gereken notlar
 - Kaynaklar dizisi: her kaynakta `title`, `url` ve uygun olduğunda `kind`
 - Kaynak doğrulama, inceleme ve yayın durumu
@@ -72,3 +73,12 @@ Tarih modülünün temel konu, kavram, kronoloji ve harita içeriği ücretsiz e
 - Mevcut `/testler` ve `/testler/[slug]` rotaları ile `QuizEngine` tam ekran, süre, gezinme, cevaplama ve sonuç davranışı korunur.
 - Tarih için bu aşamada soru veya test üretilmez.
 - Edebiyat'ın `QUESTION_BANK_STANDARD.md` standardı ve mevcut öğrenci verileri aynen korunur.
+
+
+## 8. TYT–AYT sunum ilkesi
+
+- TYT bölümü temel kavram, kronoloji, doğrudan bilgi ve ana neden-sonuç ilişkilerini açıklar.
+- AYT bölümü aynı konuyu daha derin tarihsel bağlam, kurum karşılaştırması, çok nedenli açıklama, değişim-süreklilik ve kanıt yorumlama üzerinden genişletir.
+- TYT/AYT etiketleri anlatımın pedagojik derinliğini gösterir; tek başına ÖSYM'nin ilgili yıl için yayımladığı kesin konu listesi anlamına gelmez.
+- 2027-YKS gibi gelecek sınav yıllarının resmî kapsamı yayımlanmadan, bir başlık kesin olarak “sınavda çıkar/çıkmaz” diye işaretlenmez. MEB öğretim programı, OGM materyalleri ve ilgili yılın resmî ÖSYM/MEB duyuruları ayrı ayrı kontrol edilir.
+- Aynı temel bilgi iki kez kopyalanmaz; TYT anlatımı temel kurulur, AYT anlatımı yeni bağlam ve analiz ekleyerek derinleştirir.
