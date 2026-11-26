@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, Feather, Landmark, Sparkles } from "lucide-react";
+import { CompactExamCountdown } from "@/components/compact-exam-countdown";
 
 export const metadata = {
   title: "Çalışma Alanını Seç",
@@ -51,6 +52,8 @@ export default function HomePage() {
           </div>
         </div>
       </header>
+
+      <CompactExamCountdown />
 
       <section aria-label="Çalışma alanını seç" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
         {subjects.map(({ href, number, name, subtitle, description, features, Icon, tone }) => {
