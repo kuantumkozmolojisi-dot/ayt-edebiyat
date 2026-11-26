@@ -318,11 +318,6 @@ set source_verified = false,
     needs_review = true,
     updated_at = now()
 where p.slug in ('tarih-ve-zaman','insanligin-ilk-donemleri','orta-cagda-dunya')
-  and p.published = false
-  and exists (
-    select 1 from public.history_topics t
-    where t.period_id = p.id
-      and t.source_verified = true
-  );
+  and p.published = false;
 
 commit;
