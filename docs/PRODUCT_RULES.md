@@ -6,7 +6,7 @@ Son doğrulama: 24 Kasım 2026. Sayısal içerik envanteri zamanla değişebilir
 
 ## 1. Ürünün amacı
 
-Platform, YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı ile Tarih alanlarında öğrenme içeriği sunar. Edebiyat modülü mevcut konu arşivi, soru bankası, süreli testler ve kişisel çalışma araçlarıyla çalışmayı sürdürür; Tarih modülü ayrı içerik tabloları ve rotalarıyla konu anlatımı, kavram, kronoloji ve harita arşivini sunar. Temel öncelik: doğru bilgi, anlaşılır öğretim, güvenilir içerik, hızlı ve mobil uyumlu kullanım.
+Platform, YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı ile Tarih alanlarında öğrenme içeriği sunar. Edebiyat modülü mevcut konu arşivi, soru bankası, süreli testler ve kişisel çalışma araçlarıyla çalışmayı sürdürür; Tarih modülü ayrı içerik tabloları ve rotalarıyla konu anlatımı, kaynaklı konu alıştırmaları, kavram, kronoloji ve harita arşivini sunar. Temel öncelik: doğru bilgi, anlaşılır öğretim, güvenilir içerik, hızlı ve mobil uyumlu kullanım.
 
 ## 2. Kesinlikle ihlal edilmeyecek ürün kuralları
 
@@ -38,7 +38,8 @@ Platform, YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı ile Tar
 - **İçerik arşivi:** dönemler, konular, yazarlar, eserler, edebî akımlar ve sözlük.
 - **Konu çalışması:** konu özetleri, detaylar, sınav notları ve ilişkili içerikler.
 - **Arama:** Ctrl/⌘ + K ile açılan birleşik arama; yayımlanmış konu, yazar, eser, dönem, akım, kavram ve testleri tarar.
-- **Soru bankası:** beceri türü, zorluk, kazanım, konu/dönem ve kaynak bilgisi olan beş seçenekli sorular.
+- **Edebiyat soru bankası:** beceri türü, zorluk, kazanım, konu/dönem ve kaynak bilgisi olan beş seçenekli sorular.
+- **Tarih konu alıştırmaları:** Her yayımlanan konuya özel, kaynakları belirtilmiş özgün beş seçenekli soru paketleri; Edebiyat test bankasından ayrı tutulur.
 - **Test motoru:** tek soru odaklı ekran, A–E cevapları, ileri/geri gezinme, soru listesi, süre, otomatik bitiş ve sonuç/çözüm ekranı. Dört yanlış bir doğruyu götürür; net = doğru − yanlış/4.
 - **Öğrenci paneli:** son çalışmalar, net/doğruluk, konu ilerlemesi, haftalık etkinlik, zayıf konular ve çalışma serisi.
 - **Kişisel araçlar:** yanlışlar defteri, yanlış tekrar turu, flash kartlar, notlar, favoriler ve çevrimdışı materyaller.
@@ -90,8 +91,8 @@ Platform, YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı ile Tar
 ## 9. Tarih modülü ve geriye uyumluluk
 
 1. Tarih içerikleri ayrı `history_*` tablolarında tutulur. Edebiyat'ın mevcut `topics`, `periods`, `questions`, `quizzes`, `quiz_questions`, `attempts` ve `answers` tabloları Tarih altyapısı için yeniden yorumlanmaz veya toplu biçimde değiştirilmez.
-2. Tarih'in ilk kapsamı konu anlatımları, dönemler, kavramlar, kronoloji ve harita arşividir. Bu aşamada Tarih için soru, test, deneme veya cevap anahtarı eklenmez.
-3. Mevcut `/testler`, `/testler/[slug]` rotaları ve `src/components/quiz-engine.tsx` içindeki tam ekran, süre, gezinme, cevaplama, otomatik bitiş ve sonuç davranışı korunur. Bu akış ancak ürün sahibinin ayrıca onayıyla değiştirilebilir.
+2. Tarih'in kapsamı konu anlatımları, dönemler, konuya özel kaynaklı alıştırmalar, kavramlar, kronoloji ve harita arşividir. Tarih soru paketleri ayrı `src/lib/history-question-bank.ts` kaynağında tutulur; Edebiyat'ın soru, test ve deneme tablolarına bağlanmaz.
+3. Mevcut `/testler`, `/testler/[slug]` rotaları ve `src/components/quiz-engine.tsx` içindeki tam ekran, süre, gezinme, cevaplama, otomatik bitiş ve sonuç davranışı korunur. Tarih konu alıştırmaları bu motoru değiştirmez; ilk sürümde kullanıcı deneme geçmişine yazılmaz.
 4. Tarih'te yayımlanan her konu/kavram/olay/harita kaynak doğrulaması ve editoryal inceleme kapısından geçmelidir. Taslak içerik varsayılan olarak `published=false`, `source_verified=false`, `needs_review=true` durumundadır.
 5. Temel Tarih öğrenme içerikleri ücretsiz erişim için tasarlanır; ilk veritabanı şemasında Premium kilidi veya ödeme koşulu bulunmaz.
 6. Tarih veritabanı tablolarında RLS açık kalır. Ziyaretçiler yalnızca yayımlanmış, kaynağı doğrulanmış ve inceleme bayrağı kapatılmış içeriği okuyabilir; yönetim işlemleri yalnızca `profiles.role = 'admin'` olan hesaplara açıktır.
