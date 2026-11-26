@@ -4,7 +4,7 @@ Bu belge, YKS platformunun Tarih alanında dönem, konu, kavram, kronoloji ve ha
 
 ## 1. Kapsam
 
-İlk Tarih sürümü şu içerik türlerini destekler:
+Tarih modülü şu içerik türlerini destekler:
 
 - Dönemler ve üniteler (`history_periods`)
 - Konu anlatımları ve alt konular (`history_topics`)
@@ -77,7 +77,7 @@ Tarih modülünün temel konu, kavram, kronoloji ve harita içeriği ücretsiz e
 
 ## 8. Tarih konu alıştırmaları
 
-- Her yayımlanan konu için hedef paket 10 özgün, beş seçenekli sorudur; soru sayısını doldurmak için zayıf veya tekrar eden soru eklenmez.
+- Alıştırma paketi hazırlanan her yayımlanmış konu için hedef 10 özgün, beş seçenekli sorudur. Henüz soru paketi hazırlanmamış yayımlanmış konularda alıştırma alanı gösterilmez; soru sayısını doldurmak için zayıf veya tekrar eden soru eklenmez.
 - Her soruda tek bir açık doğru cevap ve doğru cevabı gerekçelendiren açıklama bulunur.
 - Soruların dayandığı bilgi, ilgili konu kaydındaki kaynaklar tarafından doğrudan desteklenmelidir.
 - Soru kökü ve seçenekler sıfırdan yazılır; MEB/OGM veya ÖSYM materyallerinden soru metni kopyalanmaz.
