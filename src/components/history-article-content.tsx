@@ -52,7 +52,11 @@ export function HistoryArticleContent({ summary, content, examNotes, sources }: 
         {sections.length ? sections.map((section, index) => <section key={section.title + index} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-3 flex items-start gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-xs font-black text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">{String(index + 1).padStart(2, "0")}</span>
-            <h2 className="pt-1 font-black">{section.title}</h2>
+            <div className="min-w-0 flex-1">
+              {section.title.startsWith("TYT ") ? <span className="mb-1 inline-flex rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">TYT · Temel düzey</span> : null}
+              {section.title.startsWith("AYT ") ? <span className="mb-1 inline-flex rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">AYT · Derinleştirme</span> : null}
+              <h2 className="pt-1 font-black">{section.title}</h2>
+            </div>
           </div>
           <div className="space-y-2.5">{section.lines.map((line, lineIndex) => <ContentLine key={lineIndex} value={line} />)}</div>
         </section>) : <p className="rounded-2xl border border-dashed p-5 text-sm text-slate-500">Bu bölümün anlatımı hazırlanıyor.</p>}
