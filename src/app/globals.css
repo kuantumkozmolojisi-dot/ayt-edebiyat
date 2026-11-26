@@ -523,3 +523,34 @@ body:has(.quiz-ready) main.container > div:first-child {
   .dashboard-welcome { border-radius: 1.35rem; }
   .dashboard-tile-art { font-size: 2.8rem; }
 }
+
+
+/* Modern Akademi visual system */
+:root { --background: 38 42% 97%; --foreground: 255 28% 15%; --border: 34 24% 88%; --input: 34 20% 86%; }
+.dark { --background: 252 27% 9%; --foreground: 245 25% 96%; --border: 250 19% 23%; --input: 250 18% 25%; }
+body {
+  background-image: radial-gradient(ellipse at 7% 0%, rgba(139,92,246,.075), transparent 30rem), radial-gradient(ellipse at 96% 8%, rgba(217,169,92,.075), transparent 28rem);
+}
+.dark body {
+  background-image: radial-gradient(ellipse at 7% 0%, rgba(139,92,246,.12), transparent 30rem), radial-gradient(ellipse at 96% 8%, rgba(217,169,92,.045), transparent 28rem);
+}
+.modern-academy-hero {
+  background: radial-gradient(ellipse at 92% 8%, rgba(196,181,253,.42), transparent 38%), radial-gradient(ellipse at 76% 100%, rgba(231,208,164,.25), transparent 36%), linear-gradient(125deg,#fffdf9 0%,#f6f2ff 58%,#f7f4eb 100%);
+}
+.dark .modern-academy-hero {
+  background: radial-gradient(ellipse at 92% 8%, rgba(124,58,237,.24), transparent 38%), radial-gradient(ellipse at 76% 100%, rgba(180,130,60,.08), transparent 36%), linear-gradient(125deg,#171526 0%,#1c1a31 58%,#211e1a 100%);
+}
+.modern-academy-title-accent { background: linear-gradient(90deg,#6941c6 0%,#8a62d6 52%,#a87938 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.modern-subject-card { box-shadow: 0 18px 55px -42px rgba(42,30,78,.36); }
+.modern-subject-literature { color:#382767; border-color:#ded2f2; background:radial-gradient(ellipse at 88% 0%,rgba(185,160,236,.36),transparent 46%),linear-gradient(145deg,#fcfaff,#f1ecfb 64%,#eeeaf7); }
+.modern-subject-history { color:#563f25; border-color:#e8dbc3; background:radial-gradient(ellipse at 88% 0%,rgba(215,180,119,.32),transparent 46%),linear-gradient(145deg,#fffdf8,#f8f1e5 64%,#f3ebdc); }
+.dark .modern-subject-literature { color:#e8dcff; border-color:rgba(167,139,250,.20); background:radial-gradient(ellipse at 88% 0%,rgba(124,58,237,.2),transparent 46%),linear-gradient(145deg,#211b35,#1d1c30 64%,#1b2233); }
+.dark .modern-subject-history { color:#f3e4c9; border-color:rgba(217,180,119,.18); background:radial-gradient(ellipse at 88% 0%,rgba(180,130,60,.16),transparent 46%),linear-gradient(145deg,#2a241b,#24202a 64%,#24202c); }
+.compact-exam-countdown { backdrop-filter: blur(18px); }
+.reading-mode-content { font-size:1.04rem; line-height:1.9; }
+.reading-mode-content h2,.reading-mode-content h3 { line-height:1.4; }
+.reading-mode-content .reading-lesson-grid { grid-template-columns:minmax(0,1fr); }
+.reading-mode-content > * { max-width:100%; }
+@media (min-width: 768px) {
+  .reading-mode-content { font-size:1.08rem; line-height:2; }
+}
