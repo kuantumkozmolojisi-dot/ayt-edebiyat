@@ -305,20 +305,20 @@ set summary = c.summary,
     lesson_content = c.lesson_content,
     exam_notes = c.exam_notes,
     sources = c.sources,
-    source_verified = true,
+    source_verified = false,
     needs_review = true,
-    published = false,
     updated_at = now()
 from content c
-where t.slug = c.slug;
+where t.slug = c.slug
+  and t.published = false;
 
 -- Keep the populated periods private until an authorised human editor approves them.
 update public.history_periods p
-set source_verified = true,
+set source_verified = false,
     needs_review = true,
-    published = false,
     updated_at = now()
 where p.slug in ('tarih-ve-zaman','insanligin-ilk-donemleri','orta-cagda-dunya')
+  and p.published = false
   and exists (
     select 1 from public.history_topics t
     where t.period_id = p.id
