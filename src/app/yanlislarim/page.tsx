@@ -39,6 +39,13 @@ export default async function WrongAnswersPage() {
     .eq("attempts.user_id", current.user.id)
     .eq("is_correct", false)
     .not("selected_option", "is", null)
+    .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
+    .not("questions.reviewed_at", "is", null)
+    .not("questions.source_title", "is", null)
+    .neq("questions.source_title", "")
+    .ilike("questions.source_url", "https://%")
     .limit(1000);
 
   const wrongAnswers = ((data ?? []) as unknown as WrongAnswer[])
