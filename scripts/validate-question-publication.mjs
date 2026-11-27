@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 const queries = readFileSync("src/lib/queries.ts", "utf8");
 const panelActions = readFileSync("src/app/panel/actions.ts", "utf8");
 const wrongAnswerPage = readFileSync("src/app/yanlislarim/tekrar/page.tsx", "utf8");
+const wrongAnswerArchive = readFileSync("src/app/yanlislarim/page.tsx", "utf8");
+const periodQuickCheck = readFileSync("src/components/period-quick-check.tsx", "utf8");
 const adminActions = readFileSync("src/app/admin/actions.ts", "utf8");
 const migration = readFileSync(
   "supabase/migrations/20261127130000_enforce_verified_question_publication.sql",
@@ -35,7 +37,8 @@ for (const filter of [
 ]) {
   assert.ok(queries.includes(filter), "Public quiz query is missing nested filter: " + filter);
   assert.ok(panelActions.includes(filter), "Quiz submission is missing nested filter: " + filter);
-  assert.ok(wrongAnswerPage.includes(filter), "Wrong-answer history is missing nested filter: " + filter);
+  assert.ok(wrongAnswerPage.includes(filter), "Wrong-answer practice is missing nested filter: " + filter);
+  assert.ok(wrongAnswerArchive.includes(filter), "Wrong-answer archive is missing nested filter: " + filter);
 }
 
 assert.ok(
@@ -62,6 +65,13 @@ for (const required of [
 ]) {
   assert.ok(migration.toLowerCase().includes(required.toLowerCase()), "Migration is missing publication control: " + required);
 }
+
+assert.ok(
+  !periodQuickCheck.includes("const fallback") &&
+  !periodQuickCheck.includes("const fallback:") &&
+  periodQuickCheck.includes("questions.slice(0, 5)"),
+  "Period quick check must use only database-backed verified questions and must not append local fallback questions."
+);
 
 assert.ok(
   packageJson.scripts.build.includes("validate:publication") &&
