@@ -11,6 +11,10 @@ const migration = readFileSync(
   "supabase/migrations/20261127130000_enforce_verified_question_publication.sql",
   "utf8"
 );
+const compatibilityMigration = readFileSync(
+  "supabase/migrations/20261127140000_backward_compatible_question_review_timestamp.sql",
+  "utf8"
+);
 const packageJson = JSON.parse(readFileSync("package.json", "utf8"));
 
 const requiredQueryFilters = [
@@ -44,7 +48,11 @@ for (const filter of [
 assert.ok(
   adminActions.includes("values.source_verified && !values.needs_review") &&
   adminActions.includes("values.reviewed_at"),
-  "Admin publishing must record review completion and timestamp."
+  "Updated admin publishing must record review completion and timestamp."
+);
+assert.ok(
+  compatibilityMigration.includes("new.reviewed_at := coalesce(new.reviewed_at, now())"),
+  "The database trigger must stamp the review timestamp for the existing production admin form."
 );
 assert.ok(
   adminActions.includes("values.published && (!values.source_verified || values.needs_review)"),
