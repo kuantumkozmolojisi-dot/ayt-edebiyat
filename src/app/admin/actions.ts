@@ -106,8 +106,14 @@ function getValues(resource: Resource, formData: FormData) {
     values.published = formData.get("published") === "on";
 
     if (values.published && (!values.source_verified || values.needs_review)) {
-      throw new Error("Yayın için kaynak doğrulanmış olmalı ve inceleme bayrağı kapalı olmalıdır.");
+      throw new Error("Yayın için kaynak doğrulanmış olmalı ve editoryal inceleme tamamlanmış olmalıdır.");
     }
+
+    // Store an audit timestamp only when the administrator explicitly marks
+    // the source as verified and the review flag as complete.
+    values.reviewed_at = values.source_verified && !values.needs_review
+      ? new Date().toISOString()
+      : null;
   }
 
   return values;
