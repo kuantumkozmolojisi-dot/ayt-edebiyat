@@ -53,6 +53,12 @@ export async function saveQuizAttempt(
     .select("id, slug, duration_minutes")
     .eq("id", quizId)
     .eq("published", true)
+    .eq("source_verified", true)
+    .eq("needs_review", false)
+    .not("reviewed_at", "is", null)
+    .not("source_title", "is", null)
+    .neq("source_title", "")
+    .ilike("source_url", "https://%")
     .maybeSingle();
   if (quizError || !quiz) throw new Error("Test bulunamadı veya yayında değil.");
 
@@ -60,7 +66,13 @@ export async function saveQuizAttempt(
     .from("quiz_questions")
     .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url, question_type, learning_objective)")
     .eq("quiz_id", quiz.id)
-    .eq("questions.published", true);
+    .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
+    .not("questions.reviewed_at", "is", null)
+    .not("questions.source_title", "is", null)
+    .neq("questions.source_title", "")
+    .ilike("questions.source_url", "https://%");
   if (questionError) throw new Error(questionError.message);
 
   const questions = (links ?? [])
