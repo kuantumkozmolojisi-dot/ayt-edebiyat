@@ -26,7 +26,14 @@ async function query_getHomeData() {
       supabase.from("topics").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("authors").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("works").select("*", { count: "exact", head: true }).eq("published", true),
-      supabase.from("questions").select("*", { count: "exact", head: true }).eq("published", true)
+      supabase.from("questions").select("*", { count: "exact", head: true })
+        .eq("published", true)
+        .eq("source_verified", true)
+        .eq("needs_review", false)
+        .not("reviewed_at", "is", null)
+        .not("source_title", "is", null)
+        .neq("source_title", "")
+        .ilike("source_url", "https://%")
     ]);
 
   const { data: latestTopics } = await supabase
@@ -137,6 +144,11 @@ async function query_getPeriodQuestions(slug: string) {
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
+    .eq("needs_review", false)
+    .not("reviewed_at", "is", null)
+    .not("source_title", "is", null)
+    .neq("source_title", "")
+    .ilike("source_url", "https://%")
     .order("created_at", { ascending: true })
     .limit(20);
   if (error) {
@@ -309,6 +321,12 @@ async function query_getQuiz(slug: string) {
     .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
+    .not("questions.reviewed_at", "is", null)
+    .not("questions.source_title", "is", null)
+    .neq("questions.source_title", "")
+    .ilike("questions.source_url", "https://%")
     .order("position");
 
   return {
@@ -321,11 +339,11 @@ async function query_getQuiz(slug: string) {
 
 
 // Public catalogue and quiz data: 5-minute server-side cache.
-export const getHomeData = cachePublicQuery("getHomeData-v1", query_getHomeData);
+export const getHomeData = cachePublicQuery("getHomeData-v2", query_getHomeData);
 export const getPeriods = cachePublicQuery("getPeriods-v1", query_getPeriods);
 export const getPeriod = cachePublicQuery("getPeriod-v1", query_getPeriod);
 export const getTopics = cachePublicQuery("getTopics-v1", query_getTopics);
-export const getPeriodQuestions = cachePublicQuery("getPeriodQuestions-v1", query_getPeriodQuestions);
+export const getPeriodQuestions = cachePublicQuery("getPeriodQuestions-v2", query_getPeriodQuestions);
 export const getTopic = cachePublicQuery("getTopic-v1", query_getTopic);
 export const getAuthors = cachePublicQuery("getAuthors-v1", query_getAuthors);
 export const getAuthor = cachePublicQuery("getAuthor-v1", query_getAuthor);
@@ -333,5 +351,5 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v7", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v7", query_getQuiz);
