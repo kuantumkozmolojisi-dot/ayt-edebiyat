@@ -14,7 +14,7 @@ type QuizQuestion = {
 };
 type Props = { periodName: string; periodSlug: string; questions: QuizQuestion[] };
 
-export function PeriodQuickCheck({ periodName, periodSlug: _periodSlug, questions }: Props) {
+export function PeriodQuickCheck({ periodName, questions }: Props) {
   // Never substitute hard-coded questions without source/review metadata.
   const quiz = useMemo(() => questions.slice(0, 5), [questions]);
   const [index, setIndex] = useState(0);
@@ -34,7 +34,7 @@ export function PeriodQuickCheck({ periodName, periodSlug: _periodSlug, question
     );
   }
 
-  const current = quiz[index];
+  const current = quiz[index]!;
 
   const next = () => {
     if (selected === null) return;
