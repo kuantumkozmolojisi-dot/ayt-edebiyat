@@ -114,8 +114,8 @@ export default function TytBiologyPage() {
                 {unit.topics.map((topic) => (
                   <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                     <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
-                    <span className="min-w-0 flex-1 text-xs font-semibold leading-5">{topic.title}</span>
-                    <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">Hazırlanıyor</span>
+                    <Link href={`/tyt-biyoloji/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-emerald-700 hover:underline dark:text-slate-100 dark:hover:text-emerald-300">{topic.title}</Link>
+                    <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">İçerik hazırlanıyor</span>
                   </li>
                 ))}
               </ul>
