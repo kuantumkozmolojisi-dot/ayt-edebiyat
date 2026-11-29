@@ -5,7 +5,7 @@ import { DuelShareCard } from "@/components/duel-share-card";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Düello Sonucu | AYT Edebiyat",
-  description: "AYT Edebiyat canlı düello sonuç kartı.",
+  description: "Canlı düello sonuç kartı.",
   robots: { index: false, follow: false }
 };
 

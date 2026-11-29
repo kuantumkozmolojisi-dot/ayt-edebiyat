@@ -11,6 +11,8 @@ type CreateInput = {
   difficulty: "all" | "easy" | "medium" | "hard";
   questionCount: 5 | 10 | 15;
   timeLimitSeconds: 15 | 20 | 30;
+  /** 2-100 oyuncu; 0 = sınırsız. */
+  maxPlayers: number;
 };
 
 async function authenticatedClient() {
@@ -25,7 +27,7 @@ export async function createDuelAction(input: CreateInput) {
   const { data, error } = await supabase.rpc("create_subject_duel", {
     p_subject: input.subject, p_mode: input.mode, p_period_id: input.periodId, p_topic_id: input.topicId,
     p_difficulty: input.difficulty, p_question_count: input.questionCount,
-    p_time_limit_seconds: input.timeLimitSeconds
+    p_time_limit_seconds: input.timeLimitSeconds, p_max_players: input.maxPlayers
   });
   if (error || !data) return { ok: false as const, error: error?.message ?? "Düello odası oluşturulamadı." };
   return { ok: true as const, data };
@@ -52,6 +54,14 @@ export async function setDuelReadyAction(code: string) {
   if (!supabase) return { ok: false as const, error: authError };
   const { data, error } = await supabase.rpc("set_duel_ready", { p_code: code.trim().toUpperCase() });
   if (error || !data) return { ok: false as const, error: error?.message ?? "Hazır durumu kaydedilemedi." };
+  return { ok: true as const, data };
+}
+
+export async function startDuelAction(code: string) {
+  const { supabase, error: authError } = await authenticatedClient();
+  if (!supabase) return { ok: false as const, error: authError };
+  const { data, error } = await supabase.rpc("start_duel", { p_code: code.trim().toUpperCase() });
+  if (error || !data) return { ok: false as const, error: error?.message ?? "Düello başlatılamadı." };
   return { ok: true as const, data };
 }
 

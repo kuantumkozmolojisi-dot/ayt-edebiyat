@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Canlı Düello | AYT Edebiyat",
-  description: "AYT Edebiyat veya TYT Biyoloji seç; üç kişilik canlı düelloda aynı soruları birlikte çöz."
+  description: "AYT Edebiyat veya TYT Biyoloji seç; oyuncu sayısını belirle ve canlı düelloda aynı soruları birlikte çöz."
 };
 
 type QuestionCount = { all: number; easy: number; medium: number; hard: number };
@@ -18,13 +18,15 @@ function emptyCounts(): QuestionCount { return { all: 0, easy: 0, medium: 0, har
 
 export default async function DuelLobbyPage() {
   const [current, supabase] = await Promise.all([getCurrentUser(), Promise.resolve(createSupabaseServerClient())]);
-  const [{ data: periodRows }, { data: topicRows }, { data: questionRows }, { data: historyRows }] = await Promise.all([
+  const [{ data: periodRows }, { data: topicRows }, { data: questionRows, error: questionError }, { data: historyRows }] = await Promise.all([
     supabase.from("periods").select("id, name, sort_order").eq("published", true).order("sort_order"),
     supabase.from("topics").select("id, title, period_id, sort_order").eq("published", true).order("sort_order"),
     supabase.from("questions").select("subject, period_id, topic_id, difficulty")
       .eq("published", true).eq("needs_review", false).eq("source_verified", true),
     current ? supabase.rpc("get_my_duel_history", { p_limit: 10 }) : Promise.resolve({ data: [] })
   ]);
+
+  if (questionError) console.error("Düello soru havuzu okunamadı:", questionError.message);
 
   const periodCounts = new Map<string, QuestionCount>();
   const topicCounts = new Map<string, QuestionCount>();
@@ -59,6 +61,6 @@ export default async function DuelLobbyPage() {
     .filter((topic) => topic.counts.all >= 5);
 
   return <div className="mx-auto max-w-6xl space-y-8 pb-10">
-    <DuelLobby isAuthenticated={Boolean(current)} literatureCounts={literatureCounts} biologyCounts={biologyCounts} periods={periods} topics={topics} history={(historyRows ?? []) as any[]}/>
+    <DuelLobby loadError={Boolean(questionError)} isAuthenticated={Boolean(current)} literatureCounts={literatureCounts} biologyCounts={biologyCounts} periods={periods} topics={topics} history={(historyRows ?? []) as any[]}/>
   </div>;
 }

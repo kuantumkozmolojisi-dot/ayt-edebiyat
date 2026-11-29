@@ -24,6 +24,8 @@ type DuelHistory = {
   opponentName: string | null;
   opponentNames?: string[];
   opponents?: { displayName: string; score: number; correctCount: number }[];
+  opponentTotal?: number;
+  maxPlayers?: number;
   subject?: "ayt_edebiyat" | "tyt_biyoloji";
   opponentScore: number | null;
   opponentCorrect: number | null;
@@ -31,7 +33,7 @@ type DuelHistory = {
   isWinner: boolean;
   shareToken: string | null;
 };
-type Props = { isAuthenticated: boolean; literatureCounts: Counts; biologyCounts: Counts; periods: Period[]; topics: Topic[]; history: DuelHistory[] };
+type Props = { loadError?: boolean; isAuthenticated: boolean; literatureCounts: Counts; biologyCounts: Counts; periods: Period[]; topics: Topic[]; history: DuelHistory[] };
 type Subject = "ayt_edebiyat" | "tyt_biyoloji";
 type Mode = "all" | "period" | "topic";
 type Difficulty = "all" | "easy" | "medium" | "hard";
@@ -39,8 +41,10 @@ type Difficulty = "all" | "easy" | "medium" | "hard";
 const difficultyNames: Record<Difficulty,string> = { all: "Karışık", easy: "Kolay", medium: "Orta", hard: "Zor" };
 const questionOptions = [5,10,15] as const;
 const timeOptions = [15,20,30] as const;
+const playerOptions = [2,3,4,5,6,8,10] as const;
+const UNLIMITED = 0;
 
-export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,periods,topics,history}:Props) {
+export function DuelLobby({loadError,isAuthenticated,literatureCounts,biologyCounts,periods,topics,history}:Props) {
   const [subject,setSubject]=useState<Subject>("ayt_edebiyat");
   const [mode,setMode]=useState<Mode>("all");
   const [periodId,setPeriodId]=useState("");
@@ -49,6 +53,8 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
   const [questionCount,setQuestionCount]=useState<5|10|15>(10);
   const [timeLimit,setTimeLimit]=useState<15|20|30>(20);
   const [roomCode,setRoomCode]=useState("");
+  const [playerCount,setPlayerCount]=useState<number>(3);
+  const [customPlayers,setCustomPlayers]=useState("");
   const [loading,setLoading]=useState(false);
   const [quickLoading,setQuickLoading]=useState(false);
   const [error,setError]=useState("");
@@ -68,16 +74,21 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
   const validQuestionOptions=questionOptions.filter(x=>x<=available);
   const effectiveQuestionCount=(validQuestionOptions.includes(questionCount)?questionCount:validQuestionOptions.at(-1)??5) as 5|10|15;
 
+  const unlimited=playerCount===UNLIMITED;
+  const playersValid=unlimited||(Number.isInteger(playerCount)&&playerCount>=2&&playerCount<=100);
+  const playerLabel=unlimited?"Sınırsız oyunculu":playersValid?playerCount+" kişilik":"Canlı";
+
   async function createRoom(){
     setError("");
     if(!isAuthenticated){window.location.assign("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
     if(available<5){setError("Bu filtrede en az 5 doğrulanmış soru bulunmalı.");return;}
+    if(!playersValid){setError("Oyuncu sayısı 2 ile 100 arasında olmalı ya da Sınırsız seçilmeli.");return;}
     setLoading(true);
     try{
       const result=await createDuelAction({
         subject,mode,periodId:mode==="period"?(chosenPeriod?.id??null):null,
         topicId:mode==="topic"?(chosenTopic?.id??null):null,
-        difficulty,questionCount:effectiveQuestionCount,timeLimitSeconds:timeLimit
+        difficulty,questionCount:effectiveQuestionCount,timeLimitSeconds:timeLimit,maxPlayers:playerCount
       });
       if(!result.ok){setError(result.error??"Düello odası oluşturulamadı.");return;}
       const code=String(result.data.code??"");
@@ -91,11 +102,12 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
     setError("");
     if(!isAuthenticated){window.location.assign("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
     if(totalCounts.all<10){setError("Hızlı düello için en az 10 doğrulanmış soru bulunmalı.");return;}
+    if(!playersValid){setError("Oyuncu sayısı 2 ile 100 arasında olmalı ya da Sınırsız seçilmeli.");return;}
     setQuickLoading(true);
     try{
       const result=await createDuelAction({
         subject,mode:"all",periodId:null,topicId:null,difficulty:"all",
-        questionCount:10,timeLimitSeconds:20
+        questionCount:10,timeLimitSeconds:20,maxPlayers:playerCount
       });
       if(!result.ok){setError(result.error??"Hızlı düello odası oluşturulamadı.");return;}
       const code=String(result.data.code??"");
@@ -125,9 +137,9 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
       <div className="relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-violet-700 shadow-sm dark:border-violet-300/15 dark:bg-slate-900/80 dark:text-violet-200"><Radio className="h-3.5 w-3.5 text-emerald-500" /> CANLI 3 KİŞİLİK YARIŞ</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-violet-700 shadow-sm dark:border-violet-300/15 dark:bg-slate-900/80 dark:text-violet-200"><Radio className="h-3.5 w-3.5 text-emerald-500" /> CANLI ÇOK OYUNCULU YARIŞ</span>
             <h1 className="mt-3 flex items-center gap-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white"><Swords className="h-8 w-8 text-violet-600 dark:text-violet-300" /> Düello</h1>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">AYT Edebiyat veya TYT Biyoloji dersini seç. Üç oyuncu aynı soruları aynı anda çözsün; doğru cevap ve hız puan kazandırsın.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">AYT Edebiyat veya TYT Biyoloji dersini ve oyuncu sayısını seç. Herkes aynı soruları aynı anda çözsün; doğru cevap ve hız puan kazandırsın.</p>
           </div>
           <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-300/15 dark:bg-amber-400/10 dark:text-amber-200">⚔️ {totalCounts.all} doğrulanmış soru</span>
         </div>
@@ -159,6 +171,8 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
             {quickLoading ? "Oda hazırlanıyor..." : "Hızlı düello · 10 soru"}
           </button>
         </div>
+        {error&&<p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
+        {loadError&&<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-400/10 dark:text-amber-100">Soru havuzu şu anda yüklenemedi. Lütfen sayfayı yenile.</p>}
         {!isAuthenticated && <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Maç geçmişini kaydetmek ve oda oluşturmak için ücretsiz hesabınla giriş yap.</p>}
       </div>
     </section>
@@ -167,10 +181,21 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
       <section id="duel-create" className="scroll-mt-24 rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><Swords className="h-5 w-5"/></span>
-          <div><p className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Yeni oda</p><h2 className="mt-1 text-xl font-extrabold">Düello ayarlarını seç</h2><p className="mt-1 text-sm text-muted-foreground">Üç oyuncu için aynı soru seti hazırlanacak.</p></div>
+          <div><p className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Yeni oda</p><h2 className="mt-1 text-xl font-extrabold">Düello ayarlarını seç</h2><p className="mt-1 text-sm text-muted-foreground">{playerLabel} oda: herkes için aynı soru seti hazırlanacak.</p></div>
         </div>
 
         <div className="mt-6 space-y-5">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Oyuncu sayısı</p>
+            <div className="grid grid-cols-4 gap-2">
+              {playerOptions.map(value=><button key={value} type="button" aria-pressed={playerCount===value&&customPlayers===""} onClick={()=>{setPlayerCount(value);setCustomPlayers("");setError("");}} className={"rounded-xl border py-3 text-sm font-bold transition "+(playerCount===value&&customPlayers===""?"border-violet-400 bg-violet-50 text-violet-800 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:text-violet-100 dark:ring-violet-400/10":"hover:border-violet-200")}>{value}</button>)}
+              <button type="button" aria-pressed={unlimited&&customPlayers===""} onClick={()=>{setPlayerCount(UNLIMITED);setCustomPlayers("");setError("");}} className={"rounded-xl border py-3 text-sm font-bold transition "+(unlimited&&customPlayers===""?"border-violet-400 bg-violet-50 text-violet-800 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:text-violet-100 dark:ring-violet-400/10":"hover:border-violet-200")}>Sınırsız</button>
+            </div>
+            <label htmlFor="duel-custom-players" className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">Farklı bir sayı (2–100):
+              <input id="duel-custom-players" inputMode="numeric" value={customPlayers} onChange={e=>{const raw=e.target.value.replace(/[^0-9]/g,"").slice(0,3);setCustomPlayers(raw);setPlayerCount(raw===""?3:Number(raw)||1);setError("");}} placeholder="örn. 25" className="h-10 w-24 rounded-xl border bg-background px-3 text-center text-sm font-bold text-foreground outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"/>
+            </label>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">{unlimited?"Davet kodunu alan herkes katılır; en az 2 kişi olunca düelloyu sen başlatırsın.":playersValid?playerCount+" oyuncu katılıp hazır olunca otomatik başlar. İstersen 2 kişi olunca oda sahibi olarak erken de başlatabilirsin.":"2 ile 100 arasında bir sayı gir."}</p>
+          </div>
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Ders seçimi</p>
             <div className="grid grid-cols-2 gap-2">
@@ -231,9 +256,10 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
             </div></div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. Üç oyuncu aynı soru sırasını ve sunucu saatine bağlı süreyi alır. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
+          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. Tüm oyuncular aynı soru sırasını ve sunucu saatine bağlı süreyi alır. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
           {error&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
-          <Button type="button" onClick={createRoom} disabled={loading||available<5} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":"Düello odası oluştur"} <ArrowRight className="h-4 w-4"/></Button>
+          {available<5&&<p className="text-center text-xs font-semibold text-amber-700 dark:text-amber-300">Bu seçimde en az 5 doğrulanmış soru yok; farklı bir konu veya zorluk seç.</p>}
+          <Button type="button" onClick={createRoom} disabled={loading||quickLoading||available<5||!playersValid} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":playerLabel+" oda oluştur"} <ArrowRight className="h-4 w-4"/></Button>
           {!isAuthenticated&&<p className="text-center text-xs text-muted-foreground">Oda açmak ve katılmak için hesabınla giriş yapmalısın.</p>}
         </div>
       </section>
@@ -296,7 +322,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
             return <article key={item.code} className="rounded-2xl border bg-card p-4 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate font-bold">{item.opponentName ? "vs. " + item.opponentName : "Diğer oyuncu bekleniyor"}</p>
+                  <p className="truncate font-bold">{item.opponentName ? "vs. " + item.opponentName + ((item.opponentTotal ?? 0) > 3 ? " +" + ((item.opponentTotal ?? 0) - 3) : "") : "Diğer oyuncu bekleniyor"}</p>
                   <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground"><CalendarDays className="h-3 w-3"/>{date} · {item.questionCount} soru</p>
                 </div>
                 <span className={"shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-extrabold " + tone}>{label}</span>
@@ -317,6 +343,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
                           <span className="shrink-0 tabular-nums text-muted-foreground">{opponent.score} puan · {opponent.correctCount}/{item.questionCount} doğru</span>
                         </div>
                       ))}
+                      {(item.opponentTotal ?? 0) > item.opponents.length && <p className="text-[10px] text-muted-foreground">+{(item.opponentTotal ?? 0) - item.opponents.length} oyuncu daha</p>}
                     </div>
                   ) : (
                     <>

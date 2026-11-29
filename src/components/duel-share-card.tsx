@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 
 type DuelResult = {
   code: string;
+  subject?: "ayt_edebiyat" | "tyt_biyoloji";
   mode: "all" | "period" | "topic";
   questionCount: number;
   difficulty: string;
@@ -17,11 +18,17 @@ type DuelResult = {
     score: number;
     correctCount: number;
     winner: boolean;
+    hasLeft?: boolean;
   }[];
   completedAt: string;
 };
 
-function modeText(mode: DuelResult["mode"]) {
+function subjectText(subject: DuelResult["subject"]) {
+  return subject === "tyt_biyoloji" ? "TYT BİYOLOJİ" : "AYT EDEBİYAT";
+}
+
+function modeText(mode: DuelResult["mode"], subject?: DuelResult["subject"]) {
+  if (subject === "tyt_biyoloji") return "BİYOLOJİ · 1. ÜNİTE";
   if (mode === "topic") return "KONU DÜELLOSU";
   if (mode === "period") return "DÖNEM DÜELLOSU";
   return "GENEL EDEBİYAT";
@@ -62,7 +69,7 @@ function drawCard(result: DuelResult) {
   ctx.fillStyle = "#C4B5FD";
   ctx.font = "800 28px Arial";
   ctx.textAlign = "center";
-  ctx.fillText("AYT EDEBİYAT", 540, 95);
+  ctx.fillText(subjectText(result.subject), 540, 95);
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "900 64px Arial";
@@ -74,10 +81,33 @@ function drawCard(result: DuelResult) {
 
   ctx.fillStyle = "#E0E7FF";
   ctx.font = "700 24px Arial";
-  ctx.fillText(modeText(result.mode) + "  ·  " + result.questionCount + " SORU", 540, 315);
+  ctx.fillText(modeText(result.mode, result.subject) + "  ·  " + result.questionCount + " SORU  ·  " + result.players.length + " OYUNCU", 540, 315);
 
   const playerX = [90, 560];
-  result.players.slice(0, 2).forEach((player, index) => {
+  // Üç ve daha fazla oyuncu: sıralama listesi (ilk 8).
+  if (result.players.length > 2) {
+    result.players.slice(0, 8).forEach((player, index) => {
+      const y = 360 + index * 78;
+      const isWinner = player.slot === result.winnerSlot;
+      ctx.fillStyle = isWinner ? "rgba(251,191,36,0.22)" : "rgba(255,255,255,0.10)";
+      roundRect(ctx, 90, y, 900, 66, 20);
+      ctx.fill();
+      ctx.fillStyle = isWinner ? "#FDE68A" : "#FFFFFF";
+      ctx.font = "800 30px Arial";
+      ctx.textAlign = "left";
+      const name = player.displayName.length > 24 ? player.displayName.slice(0, 23) + "…" : player.displayName;
+      ctx.fillText((index + 1) + ".  " + name, 125, y + 44);
+      ctx.textAlign = "right";
+      ctx.fillText(player.score + " puan · " + player.correctCount + "/" + result.questionCount, 955, y + 44);
+    });
+    ctx.textAlign = "center";
+    if (result.players.length > 8) {
+      ctx.fillStyle = "#C7D2FE";
+      ctx.font = "700 22px Arial";
+      ctx.fillText("+" + (result.players.length - 8) + " oyuncu daha", 540, 1010);
+    }
+  }
+  (result.players.length > 2 ? [] : result.players).forEach((player, index) => {
     const x = playerX[index];
     const isWinner = player.slot === result.winnerSlot;
     ctx.fillStyle = isWinner ? "rgba(251,191,36,0.19)" : "rgba(255,255,255,0.10)";
@@ -107,7 +137,7 @@ function drawCard(result: DuelResult) {
 
   ctx.fillStyle = "#E0E7FF";
   ctx.font = "700 23px Arial";
-  ctx.fillText("DOĞRU BİLGİ · HIZLI REFLEKS · TEMİZ REKABET", 540, 1035);
+  ctx.fillText("DOĞRU BİLGİ · HIZLI REFLEKS · TEMİZ REKABET", 540, 1060);
 
   ctx.fillStyle = "rgba(255,255,255,0.12)";
   roundRect(ctx, 170, 1100, 740, 105, 26);
@@ -142,7 +172,7 @@ export function DuelShareCard({ result }: { result: DuelResult }) {
       });
       const file = new File([blob], "ayt-edebiyat-duello.png", { type: "image/png" });
       if (navigator.share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: "AYT Edebiyat düello sonucu", text: "Canlı AYT Edebiyat düellosu sonucu!" });
+        await navigator.share({ files: [file], title: "AYT Edebiyat düello sonucu", text: "Canlı düello sonucu!" });
         setMessage("Kart paylaşım menüsü açıldı.");
       } else {
         const url = URL.createObjectURL(blob);
@@ -179,19 +209,19 @@ export function DuelShareCard({ result }: { result: DuelResult }) {
     <div className="space-y-6">
       <section className="overflow-hidden rounded-[2rem] border border-violet-200 bg-gradient-to-br from-[#171338] via-[#292363] to-[#0C5269] p-5 text-white shadow-2xl shadow-indigo-950/15 sm:p-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-violet-200">AYT EDEBİYAT</p>
+          <p className="text-xs font-extrabold tracking-[0.2em] text-violet-200">{subjectText(result.subject)}</p>
           <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">DÜELLO SONUCU</h1>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-black text-amber-200">
             <Trophy className="h-4 w-4"/>
             {winner ? winner.displayName + " kazandı!" : "Mücadele berabere bitti!"}
           </div>
-          <p className="mt-3 text-xs text-indigo-100">{modeText(result.mode)} · {result.questionCount} soru · {dateLabel}</p>
+          <p className="mt-3 text-xs text-indigo-100">{modeText(result.mode, result.subject)} · {result.questionCount} soru · {result.players.length} oyuncu · {dateLabel}</p>
         </div>
 
         <div className="mx-auto mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
-          {result.players.map((player) => (
+          {result.players.map((player, index) => (
             <div key={player.slot} className={"rounded-3xl border p-5 text-center " + (player.winner ? "border-amber-300 bg-amber-300/15" : "border-white/15 bg-white/10")}>
-              <p className={"text-xs font-extrabold tracking-wider " + (player.winner ? "text-amber-200" : "text-cyan-100")}>{player.winner ? "👑 KAZANAN" : "OYUNCU " + player.slot}</p>
+              <p className={"text-xs font-extrabold tracking-wider " + (player.winner ? "text-amber-200" : "text-cyan-100")}>{player.winner ? "👑 KAZANAN" : player.hasLeft ? "AYRILDI" : (index + 1) + ". SIRA"}</p>
               <h2 className="mt-3 truncate text-xl font-black">{player.displayName}</h2>
               <p className="mt-3 text-5xl font-black tabular-nums">{player.score}</p>
               <p className="mt-2 text-sm text-indigo-100">{player.correctCount}/{result.questionCount} doğru cevap</p>
