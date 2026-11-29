@@ -23,13 +23,17 @@ type DuelHistory = {
   myScore: number;
   myCorrect: number;
   opponentName: string | null;
+  opponentNames?: string[];
+  opponents?: { displayName: string; score: number; correctCount: number }[];
+  subject?: "ayt_edebiyat" | "tyt_biyoloji";
   opponentScore: number | null;
   opponentCorrect: number | null;
   winnerSlot: number | null;
   isWinner: boolean;
   shareToken: string | null;
 };
-type Props = { isAuthenticated: boolean; totalCounts: Counts; periods: Period[]; topics: Topic[]; history: DuelHistory[] };
+type Props = { isAuthenticated: boolean; literatureCounts: Counts; biologyCounts: Counts; periods: Period[]; topics: Topic[]; history: DuelHistory[] };
+type Subject = "ayt_edebiyat" | "tyt_biyoloji";
 type Mode = "all" | "period" | "topic";
 type Difficulty = "all" | "easy" | "medium" | "hard";
 
@@ -37,8 +41,9 @@ const difficultyNames: Record<Difficulty,string> = { all: "Karışık", easy: "K
 const questionOptions = [5,10,15] as const;
 const timeOptions = [15,20,30] as const;
 
-export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:Props) {
+export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,periods,topics,history}:Props) {
   const router=useRouter();
+  const [subject,setSubject]=useState<Subject>("ayt_edebiyat");
   const [mode,setMode]=useState<Mode>("all");
   const [periodId,setPeriodId]=useState("");
   const [topicId,setTopicId]=useState("");
@@ -50,15 +55,17 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
   const [quickLoading,setQuickLoading]=useState(false);
   const [error,setError]=useState("");
 
+  const totalCounts = subject === "tyt_biyoloji" ? biologyCounts : literatureCounts;
   const chosenPeriod=periods.find(x=>x.id===periodId)??periods[0];
   const activePeriodId=periodId||periods[0]?.id||"";
   const visibleTopics=topics.filter(x=>x.period_id===activePeriodId);
   const chosenTopic=visibleTopics.find(x=>x.id===topicId)??visibleTopics[0];
   const selectedCounts=useMemo(()=>{
-    if(mode==="period") return chosenPeriod?.counts??totalCounts;
-    if(mode==="topic") return chosenTopic?.counts??totalCounts;
-    return totalCounts;
-  },[mode,chosenPeriod,chosenTopic,totalCounts]);
+    if(subject==="tyt_biyoloji") return biologyCounts;
+    if(mode==="period") return chosenPeriod?.counts??literatureCounts;
+    if(mode==="topic") return chosenTopic?.counts??literatureCounts;
+    return literatureCounts;
+  },[subject,mode,chosenPeriod,chosenTopic,literatureCounts,biologyCounts]);
   const available=selectedCounts[difficulty];
   const validQuestionOptions=questionOptions.filter(x=>x<=available);
   const effectiveQuestionCount=(validQuestionOptions.includes(questionCount)?questionCount:validQuestionOptions.at(-1)??5) as 5|10|15;
@@ -70,7 +77,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
     setLoading(true);
     try{
       const result=await createDuelAction({
-        mode,periodId:mode==="period"?(chosenPeriod?.id??null):null,
+        subject,mode,periodId:mode==="period"?(chosenPeriod?.id??null):null,
         topicId:mode==="topic"?(chosenTopic?.id??null):null,
         difficulty,questionCount:effectiveQuestionCount,timeLimitSeconds:timeLimit
       });
@@ -89,7 +96,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
     setQuickLoading(true);
     try{
       const result=await createDuelAction({
-        mode:"all",periodId:null,topicId:null,difficulty:"all",
+        subject,mode:"all",periodId:null,topicId:null,difficulty:"all",
         questionCount:10,timeLimitSeconds:20
       });
       if(!result.ok){setError(result.error??"Hızlı düello odası oluşturulamadı.");return;}
@@ -120,11 +127,11 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
       <div className="relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-violet-700 shadow-sm dark:border-violet-300/15 dark:bg-slate-900/80 dark:text-violet-200"><Radio className="h-3.5 w-3.5 text-emerald-500" /> CANLI 1’E 1 YARIŞ</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-[.18em] text-violet-700 shadow-sm dark:border-violet-300/15 dark:bg-slate-900/80 dark:text-violet-200"><Radio className="h-3.5 w-3.5 text-emerald-500" /> CANLI 3 KİŞİLİK YARIŞ</span>
             <h1 className="mt-3 flex items-center gap-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white"><Swords className="h-8 w-8 text-violet-600 dark:text-violet-300" /> Düello</h1>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">Edebiyat bilgini rakibinle test et. Aynı soruları aynı anda çöz; doğru cevap ve hız puan kazandırsın.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">AYT Edebiyat veya TYT Biyoloji dersini seç. Üç oyuncu aynı soruları aynı anda çözsün; doğru cevap ve hız puan kazandırsın.</p>
           </div>
-          <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-300/15 dark:bg-amber-400/10 dark:text-amber-200">⚔️ {totalCounts.all} soru havuzu</span>
+          <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-extrabold text-amber-800 dark:border-amber-300/15 dark:bg-amber-400/10 dark:text-amber-200">⚔️ {totalCounts.all} doğrulanmış soru</span>
         </div>
 
         <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
@@ -162,18 +169,29 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
       <section id="duel-create" className="scroll-mt-24 rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><Swords className="h-5 w-5"/></span>
-          <div><p className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Yeni oda</p><h2 className="mt-1 text-xl font-extrabold">Düello ayarlarını seç</h2><p className="mt-1 text-sm text-muted-foreground">İkiniz için aynı soru seti hazırlanacak.</p></div>
+          <div><p className="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">Yeni oda</p><h2 className="mt-1 text-xl font-extrabold">Düello ayarlarını seç</h2><p className="mt-1 text-sm text-muted-foreground">Üç oyuncu için aynı soru seti hazırlanacak.</p></div>
         </div>
 
         <div className="mt-6 space-y-5">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Ders seçimi</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={()=>{setSubject("ayt_edebiyat");setMode("all");setPeriodId("");setTopicId("");setQuestionCount(10);setError("");}} className={"rounded-xl border p-3 text-left transition "+(subject==="ayt_edebiyat"?"border-violet-400 bg-violet-50 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:ring-violet-400/10":"bg-background hover:border-violet-200")}>
+                <span className="block text-sm font-bold">AYT Edebiyat</span><span className="mt-1 block text-[10px] text-muted-foreground">{literatureCounts.all} doğrulanmış soru</span>
+              </button>
+              <button type="button" onClick={()=>{setSubject("tyt_biyoloji");setMode("all");setPeriodId("");setTopicId("");setQuestionCount(10);setError("");}} className={"rounded-xl border p-3 text-left transition "+(subject==="tyt_biyoloji"?"border-emerald-400 bg-emerald-50 ring-2 ring-emerald-100 dark:bg-emerald-400/10 dark:ring-emerald-400/10":"bg-background hover:border-emerald-200")}>
+                <span className="block text-sm font-bold">TYT Biyoloji</span><span className="mt-1 block text-[10px] text-muted-foreground">{biologyCounts.all} doğrulanmış soru</span>
+              </button>
+            </div>
+          </div>
           <div><p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">Soru alanı</p>
-            <div className="grid grid-cols-3 gap-2">
+            {subject==="ayt_edebiyat" ? <div className="grid grid-cols-3 gap-2">
               {([["all","Genel","Tüm edebiyat"],["period","Dönem","Dönem seç"],["topic","Konu","Konu seç"]] as const).map(([value,label,detail])=>
                 <button key={value} type="button" onClick={()=>{setMode(value);setError("");}} className={"rounded-xl border p-3 text-left transition "+(mode===value?"border-violet-400 bg-violet-50 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:ring-violet-400/10":"bg-background hover:border-violet-200")}>
                   <span className="block text-sm font-bold">{label}</span><span className="mt-1 block text-[10px] leading-4 text-muted-foreground">{detail}</span>
                 </button>
               )}
-            </div>
+            </div> : <p className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs leading-5 text-emerald-900 dark:border-emerald-400/15 dark:bg-emerald-400/5 dark:text-emerald-100">TYT Biyoloji · 1. Ünite: Yaşam Bilimi Biyoloji ve canlıların yapısındaki temel bileşikler</p>}
           </div>
 
           {mode==="period"&&<div><label htmlFor="duel-period" className="mb-2 block text-xs font-bold uppercase tracking-wider text-muted-foreground">Dönem</label>
@@ -215,7 +233,7 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
             </div></div>
           </div>
 
-          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. İkiniz aynı soru sırasını ve sunucu saatine bağlı süreyi alırsınız. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
+          <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. Üç oyuncu aynı soru sırasını ve sunucu saatine bağlı süreyi alır. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
           {error&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
           <Button onClick={createRoom} disabled={loading||available<5} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":"Düello odası oluştur"} <ArrowRight className="h-4 w-4"/></Button>
           {!isAuthenticated&&<p className="text-center text-xs text-muted-foreground">Oda açmak ve katılmak için hesabınla giriş yapmalısın.</p>}
@@ -280,21 +298,34 @@ export function DuelLobby({isAuthenticated,totalCounts,periods,topics,history}:P
             return <article key={item.code} className="rounded-2xl border bg-card p-4 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate font-bold">{item.opponentName ? "vs. " + item.opponentName : "Rakip bekleniyor"}</p>
+                  <p className="truncate font-bold">{item.opponentName ? "vs. " + item.opponentName : "Diğer oyuncu bekleniyor"}</p>
                   <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground"><CalendarDays className="h-3 w-3"/>{date} · {item.questionCount} soru</p>
                 </div>
                 <span className={"shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-extrabold " + tone}>{label}</span>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_2fr]">
                 <div className="rounded-xl bg-muted/70 p-3">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Sen</p>
                   <p className="mt-1 text-2xl font-black tabular-nums">{item.myScore}</p>
                   <p className="text-[10px] text-muted-foreground">{item.myCorrect}/{item.questionCount} doğru</p>
                 </div>
                 <div className="rounded-xl bg-muted/70 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Rakip</p>
-                  <p className="mt-1 text-2xl font-black tabular-nums">{item.opponentScore ?? "—"}</p>
-                  <p className="text-[10px] text-muted-foreground">{item.opponentCorrect === null ? "Henüz katılmadı" : item.opponentCorrect + "/" + item.questionCount + " doğru"}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Diğer oyuncular</p>
+                  {item.opponents?.length ? (
+                    <div className="mt-2 space-y-2">
+                      {item.opponents.map((opponent, index) => (
+                        <div key={opponent.displayName + "-" + index} className="flex items-center justify-between gap-2 text-xs">
+                          <span className="min-w-0 truncate font-semibold">{opponent.displayName}</span>
+                          <span className="shrink-0 tabular-nums text-muted-foreground">{opponent.score} puan · {opponent.correctCount}/{item.questionCount} doğru</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <p className="mt-1 text-2xl font-black tabular-nums">{item.opponentScore ?? "—"}</p>
+                      <p className="text-[10px] text-muted-foreground">{item.opponentCorrect === null ? "Henüz katılmadı" : item.opponentCorrect + "/" + item.questionCount + " doğru"}</p>
+                    </>
+                  )}
                 </div>
               </div>
               <Link href={target} className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border text-xs font-bold transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-100">{targetLabel}<ArrowRight className="h-3.5 w-3.5"/></Link>

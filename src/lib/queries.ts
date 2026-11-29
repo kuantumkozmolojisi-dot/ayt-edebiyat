@@ -283,7 +283,7 @@ async function query_getQuizzes() {
   const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
+    .select("id, title, slug, description, duration_minutes, kind, subject, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
     .order("display_order", { ascending: false })
     .order("created_at", { ascending: true })
@@ -333,5 +333,5 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
+export const getQuizzes = cachePublicQuery("getQuizzes-v7", query_getQuizzes);
 export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);
