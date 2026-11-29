@@ -288,27 +288,30 @@ async function query_getGlossary() {
   return data ?? [];
 }
 
-async function query_getQuizzes() {
+async function query_getQuizzes(subject?: string) {
   const supabase = createPublicSupabaseClient();
-  const { data } = await supabase
+  let query = supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
-    .eq("published", true)
+    .select("id, title, slug, description, duration_minutes, kind, subject, topics(title, slug), quiz_questions(count)")
+    .eq("published", true);
+  if (subject) query = query.eq("subject", subject);
+  const { data } = await query
     .order("display_order", { ascending: false })
     .order("created_at", { ascending: true })
     .order("slug", { ascending: true });
 
-  // RLS only counts publishable questions; do not list tests that would open empty.
+  // RLS and the public publication gates must not expose tests that would open empty.
   return (data ?? []).filter((quiz: any) => (quiz.quiz_questions?.[0]?.count ?? 0) > 0);
 }
 
-async function query_getQuiz(slug: string) {
+async function query_getQuiz(slug: string, subject = "ayt_edebiyat") {
   const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind")
+    .select("id, title, slug, description, duration_minutes, kind, subject")
     .eq("slug", slug)
     .eq("published", true)
+    .eq("subject", subject)
     .maybeSingle();
 
   if (!quiz) return null;
@@ -349,5 +352,7 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v7", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v7", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v8", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v8", query_getQuiz);
+export const getBiologyQuizzes = cachePublicQuery("getBiologyQuizzes-v1", () => query_getQuizzes("tyt_biyoloji"));
+export const getBiologyQuiz = cachePublicQuery("getBiologyQuiz-v1", (slug: string) => query_getQuiz(slug, "tyt_biyoloji"));

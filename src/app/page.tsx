@@ -1,86 +1,402 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpenText, Feather, Landmark, Sparkles } from "lucide-react";
-import { CompactExamCountdown } from "@/components/compact-exam-countdown";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ClipboardList,
+  Dna,
+  Flame,
+  Gamepad2,
+  Lightbulb,
+  LibraryBig,
+  Landmark,
+  Swords,
+  Target,
+  Trophy
+} from "lucide-react";
+import { getHomeData } from "@/lib/queries";
+import { getCurrentUser } from "@/lib/auth";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const metadata = {
-  title: "Çalışma Alanını Seç",
-  description: "YKS hazırlığında Edebiyat ve Tarih çalışma alanlarını keşfet."
+type Tile = {
+  href: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  art: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tone: "violet" | "blue" | "amber" | "rose" | "green" | "indigo";
 };
 
-const subjects = [
-  {
-    href: "/edebiyat",
-    number: "01",
-    name: "Edebiyat",
-    subtitle: "Sözcüklerden eserlere, dönemlerden yazarlara.",
-    description: "Konu anlatımları, yazar-eser arşivi, özetler ve mevcut test sistemiyle çalış.",
-    features: ["Konu anlatımları ve dönemler", "Yazarlar, eserler ve edebî akımlar", "Testler, tekrar ve kişisel ilerleme"],
-    Icon: Feather,
-    tone: "literature"
-  },
-  {
-    href: "/tarih",
-    number: "02",
-    name: "Tarih",
-    subtitle: "Olayları ezberleme, aralarındaki bağı kur.",
-    description: "Tarihî dönemleri; kaynaklı konu anlatımları, kavramlar, kronoloji ve haritalarla keşfet.",
-    features: ["Dönem ve konu rotaları", "Tarihî kavramlar ve olaylar", "Kronoloji ve tarih haritaları"],
-    Icon: Landmark,
-    tone: "history"
+const subjectTiles: Tile[] = [
+  { href: "/konular", title: "AYT Edebiyat", description: "Edebiyat konuları ve testleri", eyebrow: "AYT", art: "📚", icon: BookOpen, tone: "violet" },
+  { href: "/tarih", title: "Tarih", description: "Tarih çalışma alanı", eyebrow: "TYT · AYT", art: "🏛️", icon: Landmark, tone: "amber" },
+  { href: "/tyt-biyoloji", title: "Biyoloji", description: "TYT Biyoloji çalışma alanı", eyebrow: "TYT", art: "🧬", icon: Dna, tone: "green" }
+];
+
+const studentTiles: Tile[] = [
+  { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
+  { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
+  { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
+];
+
+const extraTiles: Tile[] = [
+  { href: "/sozluk", title: "Kavramlar", description: "Edebiyat terimlerini keşfet", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" },
+  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" }
+];
+
+function turkeyDate(date: Date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Istanbul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(date);
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return part("year") + "-" + part("month") + "-" + part("day");
+}
+
+function shiftDate(date: string, amount: number) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + amount)).toISOString().slice(0, 10);
+}
+
+export default async function HomePage() {
+  const current = await getCurrentUser();
+  const { stats, latestTopics, featuredQuizzes } = await getHomeData();
+
+  if (!current) {
+    return (
+      <LearningHub
+        displayName={null}
+        publicStats={stats}
+        topicTotal={stats.topics}
+        attemptTotal={0}
+        completedTopics={0}
+        streak={0}
+        activeDays={0}
+        latestTopics={latestTopics}
+        featuredQuizzes={featuredQuizzes}
+      />
+    );
   }
-] as const;
 
-export default function HomePage() {
+  const supabase = createSupabaseServerClient();
+  const [attemptResult, progressResult, activityResult] = await Promise.all([
+    supabase.from("attempts")
+      .select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)", { count: "exact" })
+      .eq("user_id", current.user.id)
+      .order("finished_at", { ascending: false })
+      .limit(4),
+    supabase.from("progress")
+      .select("status, last_viewed_at, completed_at, topics(title, slug)")
+      .eq("user_id", current.user.id)
+      .order("last_viewed_at", { ascending: false }),
+    supabase.from("user_activity_days")
+      .select("activity_date")
+      .eq("user_id", current.user.id)
+      .order("activity_date", { ascending: false })
+      .limit(370)
+  ]);
+
+  const progressRows = progressResult.data ?? [];
+  const activityDays = (activityResult.data ?? []).map((item) => String(item.activity_date));
+  const activitySet = new Set(activityDays);
+  const today = turkeyDate(new Date());
+  let cursor = activitySet.has(today) ? today : shiftDate(today, -1);
+  let streak = 0;
+  while (activitySet.has(cursor)) {
+    streak += 1;
+    cursor = shiftDate(cursor, -1);
+  }
+
   return (
-    <div className="mx-auto flex min-h-[calc(100svh-10rem)] w-full max-w-6xl flex-col justify-center gap-8 pb-8 pt-3 sm:gap-10 sm:pt-6">
-      <header className="relative overflow-hidden rounded-[2rem] border border-violet-200/70 bg-[radial-gradient(ellipse_at_85%_5%,rgba(196,181,253,.38),transparent_36%),linear-gradient(120deg,#fffdfb_0%,#f7f3ff_55%,#f0f5ff_100%)] px-5 py-8 shadow-[0_24px_70px_-48px_rgba(67,45,130,.38)] dark:border-violet-300/15 dark:bg-[radial-gradient(ellipse_at_85%_5%,rgba(139,92,246,.2),transparent_36%),linear-gradient(120deg,#171626_0%,#1b1930_55%,#111e31_100%)] sm:px-9 sm:py-11 lg:px-12">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-violet-300/40 shadow-[0_0_0_24px_rgba(139,92,246,.035),0_0_0_54px_rgba(139,92,246,.025)]" />
-        <div className="relative max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-200/80 bg-white/75 px-3 py-1.5 text-[10px] font-extrabold tracking-[.16em] text-violet-800 shadow-sm dark:border-violet-300/15 dark:bg-white/5 dark:text-violet-200">
-            <Sparkles className="h-3.5 w-3.5" /> YKS ÇALIŞMA PLATFORMU
-          </div>
-          <h1 className="mt-5 font-serif text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl lg:text-5xl">
-            Hedefine giden yolu <span className="text-violet-700 dark:text-violet-300">bilgiyle</span> kur.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
-            Edebiyat ve Tarih için düzenli öğrenme alanları. Önce öğren, sonra pekiştir; ilerlemeni kendi ritminde takip et.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-            <span className="rounded-full border border-white/80 bg-white/65 px-3 py-1.5 dark:border-white/10 dark:bg-white/5">Odaklı çalışma</span>
-            <span className="rounded-full border border-white/80 bg-white/65 px-3 py-1.5 dark:border-white/10 dark:bg-white/5">Kaynak kontrollü içerik</span>
-            <span className="rounded-full border border-white/80 bg-white/65 px-3 py-1.5 dark:border-white/10 dark:bg-white/5">Telefon · Tablet · Bilgisayar</span>
-          </div>
-        </div>
-      </header>
+    <LearningHub
+      displayName={current.profile?.display_name || "Öğrenci"}
+      topicTotal={stats.topics}
+      attemptTotal={attemptResult.count ?? 0}
+      completedTopics={progressRows.filter((item) => item.status === "completed").length}
+      streak={streak}
+      activeDays={activitySet.size}
+      attempts={attemptResult.data ?? []}
+      progressRows={progressRows}
+      latestTopics={latestTopics}
+      featuredQuizzes={featuredQuizzes}
+    />
+  );
+}
 
-      <CompactExamCountdown />
+function LearningHub({
+  displayName,
+  publicStats,
+  topicTotal,
+  attemptTotal,
+  completedTopics,
+  streak,
+  activeDays,
+  attempts = [],
+  progressRows = [],
+  latestTopics,
+  featuredQuizzes
+}: {
+  displayName: string | null;
+  publicStats?: { topics: number; authors: number; works: number; questions: number };
+  topicTotal: number;
+  attemptTotal: number;
+  completedTopics: number;
+  streak: number;
+  activeDays: number;
+  attempts?: any[];
+  progressRows?: any[];
+  latestTopics: any[];
+  featuredQuizzes: any[];
+}) {
+  const signedIn = Boolean(displayName);
+  const firstName = displayName?.trim().split(/\s+/)[0] || "Öğrenci";
+  const initial = firstName.charAt(0).toLocaleUpperCase("tr-TR") || "A";
+  const topicProgress = topicTotal ? Math.min(100, Math.round((completedTopics / topicTotal) * 100)) : 0;
 
-      <section aria-label="Çalışma alanını seç" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-        {subjects.map(({ href, number, name, subtitle, description, features, Icon, tone }) => {
-          const literature = tone === "literature";
-          return (
-            <Link key={href} href={href} className={"group relative flex min-h-[330px] flex-col overflow-hidden rounded-[1.8rem] border p-5 shadow-[0_18px_50px_-40px_rgba(30,27,75,.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-36px_rgba(67,45,130,.3)] focus-visible:outline-none focus-visible:ring-4 sm:min-h-[370px] sm:p-7 " + (literature
-              ? "border-violet-200/80 bg-gradient-to-br from-white via-[#fbfaff] to-[#f0edff] focus-visible:ring-violet-300/40 dark:border-violet-300/15 dark:from-slate-900 dark:via-slate-900 dark:to-violet-950/40"
-              : "border-amber-200/80 bg-gradient-to-br from-white via-[#fffdf8] to-[#f7f0e4] focus-visible:ring-amber-300/40 dark:border-amber-200/15 dark:from-slate-900 dark:via-slate-900 dark:to-amber-950/25")}>
-              <span aria-hidden="true" className={"pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border opacity-60 shadow-[0_0_0_22px_currentColor,0_0_0_48px_currentColor] " + (literature ? "border-violet-300/50 text-violet-200/20 dark:border-violet-200/10 dark:text-violet-300/[.025]" : "border-amber-300/50 text-amber-200/20 dark:border-amber-200/10 dark:text-amber-200/[.025]")} />
-              <div className="relative flex items-center justify-between">
-                <span className={"rounded-full px-3 py-1.5 text-[10px] font-black tracking-[.14em] " + (literature ? "bg-violet-100 text-violet-800 dark:bg-violet-400/10 dark:text-violet-200" : "bg-amber-100 text-amber-900 dark:bg-amber-400/10 dark:text-amber-200")}>{number} · {name.toLocaleUpperCase("tr-TR")}</span>
-                <span className={"flex h-14 w-14 items-center justify-center rounded-2xl bg-white/90 shadow-sm sm:h-16 sm:w-16 " + (literature ? "text-violet-700 dark:bg-slate-800 dark:text-violet-200" : "text-amber-800 dark:bg-slate-800 dark:text-amber-200")}><Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.55} /></span>
-              </div>
-              <div className="relative mt-7">
-                <h2 className="font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">{name}</h2>
-                <p className={"mt-2 text-sm font-bold sm:text-base " + (literature ? "text-violet-800 dark:text-violet-200" : "text-amber-900 dark:text-amber-200")}>{subtitle}</p>
-                <p className="mt-3 max-w-lg text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
-              </div>
-              <ul className="relative mt-5 space-y-2.5 border-t border-slate-200/80 pt-5 dark:border-slate-700/80">
-                {features.map((feature) => <li key={feature} className="flex items-center gap-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200"><BookOpenText className={"h-4 w-4 shrink-0 " + (literature ? "text-violet-600 dark:text-violet-300" : "text-amber-700 dark:text-amber-300")} />{feature}</li>)}
-              </ul>
-              <span className={"relative mt-7 flex min-h-12 items-center justify-between rounded-xl px-4 py-3 text-sm font-extrabold text-white transition " + (literature ? "bg-violet-700 shadow-lg shadow-violet-900/15 group-hover:bg-violet-800" : "bg-[#80602f] shadow-lg shadow-amber-900/10 group-hover:bg-[#694b25]")}>Çalışmaya başla <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+  const inProgressRow = progressRows.find((item) => item.status === "in_progress") ?? progressRows[0] ?? null;
+  const activeTopic = inProgressRow
+    ? (Array.isArray(inProgressRow.topics) ? inProgressRow.topics[0] : inProgressRow.topics)
+    : null;
+  const latestAttempt = attempts[0] ?? null;
+  const latestQuiz = latestAttempt
+    ? (Array.isArray(latestAttempt.quizzes) ? latestAttempt.quizzes[0] : latestAttempt.quizzes)
+    : null;
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-5 pb-8 sm:space-y-7">
+      <section className="dashboard-welcome relative overflow-hidden rounded-[1.65rem] border border-violet-100 bg-gradient-to-br from-[#faf8ff] via-white to-[#f0f8ff] p-4 shadow-[0_18px_55px_-38px_rgba(91,65,180,.38)] dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 sm:p-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border border-violet-200/70 shadow-[0_0_0_18px_rgba(139,92,246,.035),0_0_0_38px_rgba(139,92,246,.025)] dark:border-violet-400/10" />
+        <div className="relative flex items-center gap-3.5 sm:gap-5">
+          <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-2xl font-black text-white shadow-xl shadow-violet-700/20 sm:h-20 sm:w-20 sm:text-3xl">
+            {signedIn ? initial : <LibraryBig className="h-8 w-8" />}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">YKS ÇALIŞMA PLATFORMU</p>
+            <h1 className="mt-1.5 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">
+              {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
+            </h1>
+            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm">
+              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Edebiyat, Tarih ve Biyoloji çalışma alanlarına tek dokunuşla ulaş."}
+            </p>
+          </div>
+          {signedIn ? (
+            <Link href="/panel" aria-label="Hesabım" className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-violet-200 bg-white/90 text-violet-700 shadow-sm transition hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-800 dark:text-violet-200">
+              <Trophy className="h-[18px] w-[18px]" />
             </Link>
-          );
-        })}
+          ) : (
+            <Link href="/giris" className="relative z-10 rounded-xl border border-violet-200 bg-white/90 px-3 py-2 text-xs font-extrabold text-violet-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-violet-200">
+              Giriş yap
+            </Link>
+          )}
+        </div>
       </section>
-      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">Dersini istediğin zaman değiştirebilirsin. Her çalışma alanı kendi araçlarıyla açılır.</p>
+
+      <section className="space-y-3">
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">DERSLER</p>
+            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Hangi dersten çalışacaksın?</h2>
+          </div>
+          {signedIn && <Link href="/istatistikler" className="text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
+        </div>
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {subjectTiles.map((tile) => <SubjectTile key={tile.href} tile={tile} />)}
+        </div>
+      </section>
+
+      {signedIn ? (
+        <section className="grid grid-cols-3 gap-2 sm:gap-3">
+          <MiniMetric title="Günlük seri" value={streak + " gün"} detail={activeDays + " aktif gün kaydedildi"} icon={<Flame className="h-4 w-4" />} tone="orange" />
+          <MiniMetric title="Konu ilerlemesi" value={completedTopics + "/" + topicTotal} icon={<BookOpen className="h-4 w-4" />} tone="green" />
+          <MiniMetric title="Çözülen test" value={attemptTotal.toLocaleString("tr-TR")} icon={<Target className="h-4 w-4" />} tone="violet" />
+        </section>
+      ) : (
+        <section className="grid grid-cols-4 gap-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <PublicMetric label="Konu" value={publicStats?.topics} />
+          <PublicMetric label="Yazar" value={publicStats?.authors} />
+          <PublicMetric label="Eser" value={publicStats?.works} />
+          <PublicMetric label="Soru" value={publicStats?.questions} />
+        </section>
+      )}
+
+      <section className="space-y-3">
+        <div>
+          <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">HIZLI ERİŞİM</p>
+          <h2 className="mt-1 text-base font-black tracking-tight">Çalışma araçları</h2>
+        </div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {studentTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          {extraTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
+        </div>
+      </section>
+
+      {signedIn ? (
+        <>
+          <section className="dashboard-continue flex items-center gap-3 rounded-2xl border border-sky-100 bg-gradient-to-r from-sky-50 to-violet-50 p-4 dark:border-slate-700 dark:from-slate-900 dark:to-violet-950/20 sm:p-5">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sky-700 shadow-sm dark:bg-slate-800 dark:text-sky-200">
+              <BookOpen className="h-5 w-5" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[9px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">KALDIĞIN YERDEN</p>
+              <p className="mt-1 truncate text-sm font-extrabold sm:text-base">{activeTopic?.title ?? (latestQuiz?.title ? "Son testine dön" : "İlk konunu seç")}</p>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                {activeTopic?.title ? (inProgressRow?.status === "completed" ? "Konuyu tekrar aç" : "Konu çalışmana devam et") : latestQuiz?.title ? "Son testini yeniden çöz" : "İlk çalışma adımını başlat"}
+              </p>
+            </div>
+            <Link
+              href={activeTopic?.slug ? "/konular/" + activeTopic.slug : latestQuiz?.slug ? "/testler/" + latestQuiz.slug : "/konular"}
+              aria-label="Kaldığın yerden devam et"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-700 text-white shadow-md transition hover:bg-sky-800"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
+
+          <section className="grid gap-3 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between gap-2">
+                <div><p className="text-[9px] font-black tracking-[.15em] text-violet-700 dark:text-violet-300">SON DENEMELER</p><h2 className="mt-1 text-sm font-black">Test geçmişin</h2></div>
+                <Link href="/testler" className="text-[10px] font-bold text-violet-700 dark:text-violet-300">Tüm testler</Link>
+              </div>
+              {attempts.length ? (
+                <div className="mt-3 space-y-2.5">
+                  {attempts.slice(0, 2).map((attempt: any) => {
+                    const quiz = Array.isArray(attempt.quizzes) ? attempt.quizzes[0] : attempt.quizzes;
+                    const total = (attempt.correct_count ?? 0) + (attempt.wrong_count ?? 0) + (attempt.blank_count ?? 0);
+                    return (
+                      <div key={attempt.id} className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                        <p className="min-w-0 flex-1 truncate text-xs font-bold">{quiz?.title ?? "Test"}</p>
+                        <span className="shrink-0 text-xs font-black tabular-nums">{Number(attempt.net ?? 0).toFixed(2)} net</span>
+                        <span className="shrink-0 text-[9px] text-slate-500">{attempt.correct_count}/{total}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">İlk testini çözdüğünde sonuçların burada görünecek.</p>}
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between gap-2">
+                <div><p className="text-[9px] font-black tracking-[.15em] text-violet-700 dark:text-violet-300">KONU İLERLEMEN</p><h2 className="mt-1 text-sm font-black">Çalıştığın konular</h2></div>
+                <span className="text-[10px] font-bold text-slate-500">{completedTopics}/{topicTotal}</span>
+              </div>
+              {progressRows.length ? (
+                <div className="mt-3 space-y-2">
+                  {progressRows.slice(0, 2).map((row: any, index: number) => {
+                    const topic = Array.isArray(row.topics) ? row.topics[0] : row.topics;
+                    if (!topic?.slug) return null;
+                    return (
+                      <Link key={topic.slug} href={"/konular/" + topic.slug} className="flex items-center gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-xs font-black text-violet-700 dark:bg-violet-400/15 dark:text-violet-200">{row.status === "completed" ? "✓" : index + 1}</span>
+                        <span className="min-w-0 flex-1 truncate text-xs font-bold">{topic.title}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : <p className="mt-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">Bir konu açtığında ilerlemen burada listelenecek.</p>}
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-4 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900">
+            <p className="text-[9px] font-black tracking-[.15em] text-violet-700 dark:text-violet-300">YENİ BAŞLAYANLAR İÇİN</p>
+            <h2 className="mt-1 text-base font-black">Konu özetleriyle başla</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">Önce kısa özetleri incele, ardından testlerle öğrendiklerini kontrol et.</p>
+            <Link href="/ozetler" className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-violet-700 dark:text-violet-300">Özetlere git <ArrowRight className="h-3.5 w-3.5" /></Link>
+          </div>
+          <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-4 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900">
+            <p className="text-[9px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">KİŞİSEL İLERLEME</p>
+            <h2 className="mt-1 text-base font-black">Çalışmanı kaydet</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">Hesap oluşturarak test geçmişini, konu ilerlemeni ve yanlışlarını sakla.</p>
+            <Link href="/kayit" className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-sky-700 dark:text-sky-300">Ücretsiz kayıt ol <ArrowRight className="h-3.5 w-3.5" /></Link>
+          </div>
+        </section>
+      )}
+
+      <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
+        YKS Çalışma Platformu · Öğren · Tekrar et · Başar
+      </footer>
+    </div>
+  );
+}
+
+function SubjectTile({ tile }: { tile: Tile }) {
+  const Icon = tile.icon;
+  return (
+    <Link href={tile.href} className={"dashboard-launch-tile dashboard-tone-" + tile.tone + " group relative flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-2.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[.985] sm:rounded-[1.5rem] sm:p-5"}>
+      <div aria-hidden="true" className="absolute -right-5 -top-6 h-20 w-20 rounded-full border border-current opacity-[.09] shadow-[0_0_0_10px_currentColor,0_0_0_20px_currentColor] sm:-right-6 sm:-top-7 sm:h-24 sm:w-24 sm:shadow-[0_0_0_12px_currentColor,0_0_0_24px_currentColor]" />
+      <div className="relative flex items-start justify-between gap-1">
+        <span className="text-2xl sm:text-4xl">{tile.art}</span>
+        <span className="dashboard-tile-icon"><Icon className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+      </div>
+      <div className="relative min-w-0">
+        <p className="mb-1 text-[7px] font-black tracking-[.12em] opacity-65 sm:text-[9px] sm:tracking-[.17em]">{tile.eyebrow}</p>
+        <h3 className="break-words text-[11px] font-black leading-tight tracking-tight sm:text-xl">{tile.title}</h3>
+        <p className="mt-1 hidden text-xs font-medium leading-4 opacity-75 sm:block">{tile.description}</p>
+      </div>
+      <span className="absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white/70 shadow-sm transition group-hover:translate-x-0.5 dark:bg-slate-950/25 sm:bottom-5 sm:right-5 sm:h-7 sm:w-7">
+        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+      </span>
+    </Link>
+  );
+}
+
+function DashboardTile({ tile }: { tile: Tile }) {
+  const Icon = tile.icon;
+  return (
+    <Link href={tile.href} className={"dashboard-launch-tile dashboard-tone-" + tile.tone + " group relative flex aspect-[1.06/1] min-h-[148px] flex-col justify-between overflow-hidden rounded-[1.35rem] border p-3.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[.985] sm:min-h-[190px] sm:p-5"}>
+      <div aria-hidden="true" className="absolute -right-6 -top-7 h-24 w-24 rounded-full border border-current opacity-[.09] shadow-[0_0_0_12px_currentColor,0_0_0_24px_currentColor]" />
+      <div className="relative flex items-start justify-between gap-2">
+        <span className="dashboard-tile-art">{tile.art}</span>
+        <span className="dashboard-tile-icon"><Icon className="h-4 w-4" /></span>
+      </div>
+      <div className="relative">
+        <p className="mb-1 text-[8px] font-black tracking-[.17em] opacity-60 sm:text-[9px]">{tile.eyebrow}</p>
+        <h3 className="text-base font-black leading-tight tracking-tight sm:text-xl">{tile.title}</h3>
+        <p className="mt-1 text-[10px] font-medium leading-4 opacity-75 sm:text-xs">{tile.description}</p>
+      </div>
+      <span className="absolute bottom-3.5 right-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/70 shadow-sm transition group-hover:translate-x-0.5 dark:bg-slate-950/25 sm:bottom-5 sm:right-5">
+        <ArrowRight className="h-3.5 w-3.5" />
+      </span>
+    </Link>
+  );
+}
+
+function CompactTile({ tile }: { tile: Tile }) {
+  const Icon = tile.icon;
+  return (
+    <Link href={tile.href} className="flex min-h-[62px] items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm transition hover:border-violet-200 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
+      <span className={"flex h-9 w-9 shrink-0 items-center justify-center rounded-lg dashboard-icon-" + tile.tone}>
+        <Icon className="h-[18px] w-[18px]" />
+      </span>
+      <span className="min-w-0 flex-1"><span className="block text-xs font-extrabold">{tile.title}</span><span className="mt-0.5 block truncate text-[9px] text-slate-500 dark:text-slate-400">{tile.description}</span></span>
+      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+    </Link>
+  );
+}
+
+function MiniMetric({ title, value, detail, icon, tone }: { title: string; value: string; detail?: string; icon: React.ReactNode; tone: "orange" | "green" | "violet" }) {
+  const toneClass = tone === "orange" ? "text-orange-600 bg-orange-50 dark:bg-orange-400/10 dark:text-orange-200" : tone === "green" ? "text-emerald-700 bg-emerald-50 dark:bg-emerald-400/10 dark:text-emerald-200" : "text-violet-700 bg-violet-50 dark:bg-violet-400/10 dark:text-violet-200";
+  return (
+    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900 sm:p-3">
+      <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg " + toneClass}>{icon}</span>
+      <span className="min-w-0"><span className="block truncate text-[9px] font-semibold text-slate-500 dark:text-slate-400">{title}</span><span className="mt-0.5 block truncate text-sm font-black tabular-nums sm:text-base">{value}</span>{detail && <span className="mt-0.5 block truncate text-[8px] text-slate-400">{detail}</span>}</span>
+    </div>
+  );
+}
+
+function PublicMetric({ label, value }: { label: string; value?: number }) {
+  return (
+    <div className="min-w-0 text-center">
+      <p className="truncate text-lg font-black tabular-nums text-slate-900 dark:text-white sm:text-xl">{value === undefined ? "—" : value.toLocaleString("tr-TR")}</p>
+      <p className="mt-0.5 truncate text-[9px] font-semibold text-slate-500 dark:text-slate-400">{label}</p>
     </div>
   );
 }

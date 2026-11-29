@@ -27,8 +27,14 @@ const historyPrimaryLinks = [
   { href: "/tarih/kronoloji", label: "Kronoloji" },
   { href: "/tarih/haritalar", label: "Haritalar" }
 ];
+const biologyPrimaryLinks = [
+  { href: "/", label: "Ders seçimi" },
+  { href: "/tyt-biyoloji", label: "Genel bakış" },
+  { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
+];
 
 const studyLinks = [
+  { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
   { href: "/", label: "Ders seçimi" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
@@ -56,9 +62,10 @@ export function SiteHeader() {
   const pathname = usePathname();
   const recordedDate = useRef<string | null>(null);
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
+  const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
   const isSubjectPicker = pathname === "/";
-  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
-  const visibleStudyLinks = isHistorySection || isSubjectPicker ? [] : studyLinks;
+  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
+  const visibleStudyLinks = isHistorySection || isBiologySection || isSubjectPicker ? [] : studyLinks;
   const visibleAccountLinks = isAdmin
     ? [...accountLinks, { href: "/admin/uyeler", label: "Üye Yönetimi" }]
     : accountLinks;
@@ -80,12 +87,31 @@ export function SiteHeader() {
           ]
         }
       ]
-    : isSubjectPicker
+    : isBiologySection
+      ? [
+          {
+            title: "DERSLER",
+            links: [
+              { href: "/", label: "Ders seçimi" },
+              { href: "/konular", label: "AYT Edebiyat" },
+              { href: "/tarih", label: "Tarih" }
+            ]
+          },
+          {
+            title: "BİYOLOJİ",
+            links: [
+              { href: "/tyt-biyoloji", label: "Genel bakış" },
+              { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
+            ]
+          }
+        ]
+      : isSubjectPicker
       ? [{
           title: "DERSLER",
           links: [
             { href: "/edebiyat", label: "Edebiyat" },
-            { href: "/tarih", label: "Tarih" }
+            { href: "/tarih", label: "Tarih" },
+            { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
           ]
         }]
       : [
@@ -93,7 +119,8 @@ export function SiteHeader() {
             title: "DERS SEÇİMİ",
             links: [
               { href: "/", label: "Ders seçimi" },
-              { href: "/edebiyat", label: "Edebiyat ana sayfası" }
+              { href: "/edebiyat", label: "Edebiyat ana sayfası" },
+              { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
             ]
           },
           {
@@ -246,8 +273,8 @@ export function SiteHeader() {
               <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{isSubjectPicker ? "YKS Çalışma Alanı" : isHistorySection ? "Tarih" : "Edebiyat"}</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">{isSubjectPicker ? "İKİ ALAN · TEK PLATFORM" : isHistorySection ? "KEŞFET · ÖĞREN · PEKİŞTİR" : "ÖĞREN · TEKRAR ET · BAŞAR"}</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{isSubjectPicker ? "YKS Çalışma Alanı" : isHistorySection ? "Tarih" : isBiologySection ? "Biyoloji" : "Edebiyat"}</span>
+              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">{isSubjectPicker ? "ÜÇ DERS · TEK PLATFORM" : isHistorySection ? "KEŞFET · ÖĞREN · PEKİŞTİR" : isBiologySection ? "KEŞFET · ÖĞREN · PEKİŞTİR" : "ÖĞREN · TEKRAR ET · BAŞAR"}</span>
             </span>
           </Link>
 
@@ -323,7 +350,7 @@ export function SiteHeader() {
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">Edebiyat & Tarih</p>
+                  <p className="truncate text-lg font-black tracking-tight">YKS Çalışma Alanları</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
