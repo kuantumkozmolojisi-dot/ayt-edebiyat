@@ -15,6 +15,92 @@ create index if not exists questions_subject_published_idx
 create index if not exists quizzes_subject_published_idx
   on public.quizzes(subject,published,display_order desc);
 
+-- Keep the existing AYT Literature duel pool isolated from other curricula.
+create or replace function private.create_duel(
+  p_mode text, p_period_id uuid, p_topic_id uuid, p_difficulty text,
+  p_question_count integer, p_time_limit_seconds integer
+)
+returns jsonb language plpgsql security definer set search_path = ''
+as $function$
+declare
+  v_user_id uuid := auth.uid();
+  v_period_id uuid := p_period_id;
+  v_room_id uuid;
+  v_code text;
+  v_available integer;
+  v_display_name text;
+begin
+  if v_user_id is null then raise exception 'Düello oluşturmak için giriş yapmalısın.'; end if;
+  if p_mode not in ('all','period','topic') then raise exception 'Düello konu türü geçersiz.'; end if;
+  if p_difficulty not in ('all','easy','medium','hard') then raise exception 'Zorluk seçimi geçersiz.'; end if;
+  if p_question_count not in (5,10,15) then raise exception 'Soru sayısı 5, 10 veya 15 olmalıdır.'; end if;
+  if p_time_limit_seconds not in (15,20,30) then raise exception 'Soru süresi geçersiz.'; end if;
+
+  if p_mode = 'all' then
+    v_period_id := null; p_topic_id := null;
+  elsif p_mode = 'period' then
+    if p_period_id is null or not exists (
+      select 1 from public.periods p where p.id = p_period_id and p.published = true
+    ) then raise exception 'Seçilen dönem bulunamadı.'; end if;
+    p_topic_id := null;
+  else
+    if p_topic_id is null or not exists (
+      select 1 from public.topics t join public.periods p on p.id = t.period_id
+      where t.id = p_topic_id and t.published = true and p.published = true
+    ) then raise exception 'Seçilen konu bulunamadı.'; end if;
+    select period_id into v_period_id from public.topics where id = p_topic_id;
+  end if;
+
+  select count(*) into v_available
+  from public.questions q
+  where q.subject = 'ayt_edebiyat'
+    and q.published = true and q.needs_review = false and q.source_verified = true
+    and (p_difficulty = 'all' or q.difficulty::text = p_difficulty)
+    and (v_period_id is null or q.period_id = v_period_id)
+    and (p_topic_id is null or q.topic_id = p_topic_id);
+
+  if v_available < p_question_count then
+    raise exception 'Bu seçimde yalnızca % doğrulanmış soru var. Daha az soru veya farklı bir konu seç.', v_available;
+  end if;
+
+  select coalesce(nullif(left(btrim(pr.display_name), 40), ''), 'Oyuncu')
+    into v_display_name from public.profiles pr where pr.id = v_user_id;
+  v_display_name := coalesce(v_display_name, 'Oyuncu');
+
+  loop
+    v_code := substring(replace(upper(gen_random_uuid()::text), '-', '') from 1 for 8);
+    exit when not exists (select 1 from private.duel_rooms where room_code = v_code);
+  end loop;
+
+  insert into private.duel_rooms (
+    room_code, created_by, question_mode, period_id, topic_id, difficulty, question_count, time_limit_seconds
+  ) values (v_code, v_user_id, p_mode, v_period_id, p_topic_id, p_difficulty, p_question_count, p_time_limit_seconds)
+  returning id into v_room_id;
+
+  insert into private.duel_players(room_id, user_id, slot, display_name)
+  values (v_room_id, v_user_id, 1, v_display_name);
+
+  with chosen as (
+    select q.id, q.correct_option::text as correct_option
+    from public.questions q
+    where q.subject = 'ayt_edebiyat'
+      and q.published = true and q.needs_review = false and q.source_verified = true
+      and (p_difficulty = 'all' or q.difficulty::text = p_difficulty)
+      and (v_period_id is null or q.period_id = v_period_id)
+      and (p_topic_id is null or q.topic_id = p_topic_id)
+    order by random() limit p_question_count
+  ),
+  ordered as (
+    select id, correct_option, row_number() over (order by random())::smallint as position
+    from chosen
+  )
+  insert into private.duel_questions(room_id, position, question_id, correct_option)
+  select v_room_id, position, id, correct_option from ordered;
+
+  return jsonb_build_object('roomId', v_room_id, 'code', v_code, 'status', 'waiting', 'questionCount', p_question_count);
+end;
+$function$;
+
 insert into public.quizzes(slug,title,description,kind,duration_minutes,published,display_order,subject)
 values
 ('tyt-biyoloji-yasam-bilimi-test-1','TYT Biyoloji – Biyoloji ve Canlıların Ortak Özellikleri','Yaşam Bilimi Biyoloji ünitesinin biyoloji ve canlıların ortak özellikleri konusu için 6 özgün soru. Süre: 8 dakika.','test',8,true,2000,'tyt_biyoloji'),
