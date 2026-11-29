@@ -50,6 +50,8 @@ type DuelQuestion = {
   deadlineAt: string;
   yourAnswer: string | null;
   opponentAnswered: boolean;
+  opponentAnsweredCount?: number;
+  opponentsTotal?: number;
   isResolved: boolean;
   resolvedAt: string | null;
   correctOption: string | null;
@@ -62,6 +64,8 @@ type DuelState = {
     id: string;
     code: string;
     status: "waiting" | "active" | "completed" | "cancelled" | "expired";
+    subject: "ayt_edebiyat" | "tyt_biyoloji";
+    maxPlayers: 2 | 3;
     mode: "all" | "period" | "topic";
     difficulty: "all" | "easy" | "medium" | "hard";
     questionCount: number;
@@ -97,6 +101,7 @@ function formatDuelMode(state: DuelState) {
   const question = state.question;
   if (room.mode === "topic") return question?.topic ?? "Konu düellosu";
   if (room.mode === "period") return question?.period ?? "Dönem düellosu";
+  if (room.subject === "tyt_biyoloji") return "TYT Biyoloji · 1. Ünite";
   return "Genel edebiyat";
 }
 
@@ -221,7 +226,6 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   }, []);
 
   const me = useMemo(() => state?.players.find((player) => player.isMe) ?? null, [state]);
-  const opponent = useMemo(() => state?.players.find((player) => !player.isMe) ?? null, [state]);
   const question = state?.question ?? null;
   const deadlineMs = question?.deadlineAt ? new Date(question.deadlineAt).getTime() : 0;
   const remainingMs = Math.max(0, deadlineMs - now);
@@ -288,7 +292,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   }
 
   async function leaveDuel() {
-    if (!window.confirm("Düellodan ayrılırsan rakibin galip sayılacak. Devam etmek istiyor musun?")) return;
+    if (!window.confirm("Düellodan ayrılırsan kalan oyuncular arasında mevcut puan durumu belirleyici olacak. Devam etmek istiyor musun?")) return;
     setBusy(true);
     const result = await forfeitDuelAction(code);
     if (!result.ok) setError(result.error ?? "Düellodan çıkılamadı.");
@@ -301,6 +305,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
     setRematchLoading(true);
     setError("");
     const result = await createDuelAction({
+      subject: state.room.subject,
       mode: "all",
       periodId: null,
       topicId: null,
@@ -343,7 +348,8 @@ export function DuelRoom({ code, userId, displayName }: Props) {
     const url = window.location.origin + "/duello/" + code;
     if (navigator.share) {
       try {
-        await navigator.share({ title: "AYT Edebiyat düellom", text: "Benimle canlı AYT Edebiyat düellosuna katıl!", url });
+        const subjectName = state?.room.subject === "tyt_biyoloji" ? "TYT Biyoloji" : "AYT Edebiyat";
+        await navigator.share({ title: subjectName + " düellom", text: "Benimle üç kişilik canlı " + subjectName + " düellosuna katıl!", url });
         return;
       } catch {
         // The user may close the native share sheet; offer clipboard fallback.
@@ -381,9 +387,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   const isActive = state.room.status === "active";
   const isComplete = state.room.status === "completed";
   const myAnswer = question?.yourAnswer ?? null;
-  const mySlot = me?.slot ?? 1;
-  const myRound = question?.answers?.find((answer) => answer.slot === mySlot);
-  const opponentRound = question?.answers?.find((answer) => answer.slot !== mySlot);
+  const roundAnswers = question?.answers ?? [];
   const remainingReviewSeconds = question?.resolvedAt
     ? Math.max(0, 8 - Math.floor((now - new Date(question.resolvedAt).getTime()) / 1000))
     : 0;
@@ -395,15 +399,15 @@ export function DuelRoom({ code, userId, displayName }: Props) {
         <div className="flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-xs font-semibold">
           <span className={"h-2 w-2 rounded-full " + (realtimeOnline ? "bg-emerald-500" : "bg-amber-500")}/>
           {realtimeOnline ? "Canlı bağlantı" : "Yeniden bağlanıyor"}
-          {onlineCount > 0 && <span className="text-muted-foreground">· {onlineCount}/2 çevrimiçi</span>}
+          {onlineCount > 0 && <span className="text-muted-foreground">· {onlineCount}/{state.room.maxPlayers} çevrimiçi</span>}
         </div>
       </div>
 
       <section className="overflow-hidden rounded-3xl border border-violet-200 bg-gradient-to-br from-[#171338] via-[#28215E] to-[#12506C] p-5 text-white shadow-xl shadow-indigo-950/10 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">AYT EDEBİYAT · CANLI DÜELLO</p>
-            <h1 className="mt-1 text-2xl font-black sm:text-3xl">{isWaiting ? "Rakibini bekle" : isComplete ? "Düello tamamlandı" : "Mücadele başladı"}</h1>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-200">{state.room.subject === "tyt_biyoloji" ? "TYT BİYOLOJİ" : "AYT EDEBİYAT"} · {state.room.maxPlayers} KİŞİLİK CANLI DÜELLO</p>
+            <h1 className="mt-1 text-2xl font-black sm:text-3xl">{isWaiting ? (state.room.maxPlayers - state.players.length) + " oyuncu bekleniyor" : isComplete ? "Düello tamamlandı" : "Mücadele başladı"}</h1>
           </div>
           <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-2 text-center">
             <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-200">Oda kodu</p>
@@ -411,23 +415,17 @@ export function DuelRoom({ code, userId, displayName }: Props) {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
-          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3 text-center sm:p-4">
-            <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-300/20 text-sm font-black text-white">{initials(me?.displayName ?? displayName)}</span>
-            <p className="mt-2 truncate text-sm font-extrabold">{me?.displayName ?? displayName}</p>
-            <p className="mt-1 text-2xl font-black tabular-nums">{me?.score ?? 0}</p>
-            <p className="text-[10px] text-indigo-100">{me?.correctCount ?? 0} doğru</p>
-          </div>
-          <div className="px-1 text-center">
-            <span className="block text-xs font-black italic text-cyan-200">VS</span>
-            <Swords className="mx-auto mt-1 h-6 w-6 text-white/80"/>
-          </div>
-          <div className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3 text-center sm:p-4">
-            <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-300/20 text-sm font-black text-white">{opponent ? initials(opponent.displayName) : "?"}</span>
-            <p className="mt-2 truncate text-sm font-extrabold">{opponent?.displayName ?? "Rakip bekleniyor"}</p>
-            <p className="mt-1 text-2xl font-black tabular-nums">{opponent?.score ?? "—"}</p>
-            <p className="text-[10px] text-indigo-100">{opponent ? opponent.correctCount + " doğru" : "Henüz katılmadı"}</p>
-          </div>
+        <div className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {Array.from({ length: state.room.maxPlayers }, (_, index) => {
+            const player = state.players.find((item) => item.slot === index + 1);
+            const isSelf = player?.isMe ?? false;
+            return <div key={index + 1} className="min-w-0 rounded-2xl border border-white/15 bg-white/10 p-3 text-center sm:p-4">
+              <span className={"mx-auto flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-black text-white " + (isSelf ? "bg-violet-300/25" : "bg-cyan-300/20")}>{player ? initials(player.displayName) : "?"}</span>
+              <p className="mt-2 truncate text-sm font-extrabold">{player ? player.displayName + (isSelf ? " (Sen)" : "") : "Oyuncu " + (index + 1) + " bekleniyor"}</p>
+              <p className="mt-1 text-2xl font-black tabular-nums">{player?.score ?? "—"}</p>
+              <p className="text-[10px] text-indigo-100">{player ? player.correctCount + " doğru" : "Henüz katılmadı"}</p>
+            </div>;
+          })}
         </div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15">
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-violet-300 transition-all duration-500" style={{ width: progress + "%" }}/>
@@ -444,7 +442,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
         <div className="grid gap-4 md:grid-cols-[1.1fr_0.9fr]">
           <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2 text-violet-700 dark:text-violet-200"><Radio className="h-5 w-5"/><h2 className="font-extrabold">Oda hazır</h2></div>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">Davet bağlantısını arkadaşına gönder. İkiniz de hazır olduğunuzda ilk soru aynı anda açılacak.</p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Davet bağlantısını iki arkadaşına gönder. Üç oyuncu da hazır olduğunda ilk soru aynı anda açılacak.</p>
             <div className="mt-4 rounded-2xl border border-dashed border-violet-300 bg-violet-50/70 p-4 text-center dark:border-violet-400/25 dark:bg-violet-400/10">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-200">8 karakterli davet kodu</p>
               <p className="mt-2 font-mono text-3xl font-black tracking-[0.22em] text-slate-900 dark:text-white">{state.room.code}</p>
@@ -460,20 +458,20 @@ export function DuelRoom({ code, userId, displayName }: Props) {
                   <span className={"rounded-full px-3 py-1 text-[10px] font-bold " + (player.isReady ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>{player.isReady ? "Hazır" : "Bekliyor"}</span>
                 </div>
               ))}
-              {!opponent && <p className="rounded-xl bg-slate-50 p-3 text-xs text-muted-foreground dark:bg-slate-900">Rakip bağlantıyı açtığında burada görünecek.</p>}
+              {state.players.length < state.room.maxPlayers && <p className="rounded-xl bg-slate-50 p-3 text-xs text-muted-foreground dark:bg-slate-900">{state.room.maxPlayers - state.players.length} oyuncu daha bekleniyor. Davet bağlantısını paylaşabilirsin.</p>}
             </div>
-            <Button onClick={markReady} disabled={busy || !opponent || Boolean(me?.isReady)} className="mt-4 h-12 w-full">
-              {me?.isReady ? "Hazırsın · Rakip bekleniyor" : busy ? "Kaydediliyor..." : "Ben hazırım"}
+            <Button onClick={markReady} disabled={busy || state.players.length < state.room.maxPlayers || Boolean(me?.isReady)} className="mt-4 h-12 w-full">
+              {me?.isReady ? "Hazırsın · Diğer oyuncular bekleniyor" : busy ? "Kaydediliyor..." : "Ben hazırım"}
               {!me?.isReady && <Check className="h-4 w-4"/>}
             </Button>
           </section>
           <aside className="rounded-3xl border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-400/15 dark:bg-cyan-400/5">
             <h3 className="font-extrabold text-cyan-950 dark:text-cyan-100">Düello kuralları</h3>
             <ul className="mt-3 space-y-3 text-sm leading-6 text-cyan-950 dark:text-cyan-100">
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> İki oyuncu da hazır olduğunda aynı soru sırası ve sunucu başlangıç saatiyle başlar.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Odadaki tüm oyuncular hazır olduğunda aynı soru sırası ve sunucu başlangıç saatiyle başlar.</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Her soru için {state.room.timeLimitSeconds} saniye vardır; süre dolunca cevap boş kabul edilir.</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Doğru cevap 100 temel puan ve kalan her saniye için +1 puan kazandırır. Hız bonusu en fazla {state.room.timeLimitSeconds} puandır.</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Yanlış ve boş cevap 0 puandır. İki cevap kilitlenmeden doğru seçenek gösterilmez.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Yanlış ve boş cevap 0 puandır. Tüm cevaplar kilitlenmeden doğru seçenek gösterilmez.</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0"/> Puan eşitliğinde toplam cevap süresi kısa olan kazanır; o da eşitse maç berabere biter.</li>
             </ul>
           </aside>
@@ -529,7 +527,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
           {!question.isResolved && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-violet-50/80 p-3 dark:bg-violet-400/10">
               <p className="text-xs leading-5 text-violet-900 dark:text-violet-100">
-                {answered ? "Cevabın kilitlendi. Rakibin yanıtı bekleniyor." : question.opponentAnswered ? "Rakibin cevap verdi. Senin süren devam ediyor." : "Cevaplarınız birbirinizden gizlidir."}
+                {answered ? "Cevabın kilitlendi. Diğer oyuncuların yanıtları bekleniyor." : question.opponentAnswered ? (question.opponentAnsweredCount ?? 1) + "/" + (question.opponentsTotal ?? state.room.maxPlayers - 1) + " rakip cevap verdi. Senin süren devam ediyor." : "Cevaplarınız birbirinizden gizlidir."}
               </p>
               <span className="inline-flex items-center gap-1 text-[10px] font-bold text-violet-800 dark:text-violet-200"><Radio className="h-3.5 w-3.5"/> Canlı eşleşme</span>
             </div>
@@ -541,8 +539,8 @@ export function DuelRoom({ code, userId, displayName }: Props) {
                 <div className="flex items-center gap-2 font-extrabold text-emerald-950 dark:text-emerald-100"><CheckCircle2 className="h-5 w-5"/> Doğru cevap: {question.correctOption}</div>
                 {question.explanation && <p className="mt-2 text-sm leading-7 text-emerald-950 dark:text-emerald-100">{question.explanation}</p>}
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {[myRound, opponentRound].filter(Boolean).map((answer) => (
+              <div className="grid gap-2 sm:grid-cols-3">
+                {roundAnswers.map((answer) => (
                   <div key={answer!.slot} className="rounded-xl border p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold">{answer!.displayName}</span>
@@ -555,7 +553,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
               </div>
               <div className="flex flex-col gap-3 rounded-xl bg-muted/70 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs leading-5 text-muted-foreground">
-                  {me?.readyNext ? "Hazırsın. Rakibin de devam etmesi bekleniyor." : "Açıklamayı incelediğinde devam edebilirsin."}
+                  {me?.readyNext ? "Hazırsın. Diğer oyuncuların da devam etmesi bekleniyor." : "Açıklamayı incelediğinde devam edebilirsin."}
                   {remainingReviewSeconds > 0 ? " · Otomatik geçiş " + remainingReviewSeconds + " sn içinde." : " · Şimdi devam edebilirsin."}
                 </p>
                 <Button onClick={nextQuestion} disabled={busy || Boolean(me?.readyNext)} className="shrink-0">
@@ -576,7 +574,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {state.room.completionReason === "forfeit" ? "Oyunculardan biri düellodan ayrıldı." : "Sonuç puan ve toplam cevap süresine göre hesaplandı."}
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 text-left">
+            <div className="mt-5 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
               {state.players.map((player) => (
                 <div key={player.slot} className={"rounded-2xl border p-4 " + (player.slot === state.room.winnerSlot ? "border-amber-300 bg-amber-50 dark:border-amber-400/25 dark:bg-amber-400/10" : "bg-card")}>
                   <div className="flex items-center gap-2">
