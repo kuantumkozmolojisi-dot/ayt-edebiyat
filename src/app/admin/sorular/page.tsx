@@ -12,11 +12,19 @@ export default async function AdminQuestionsPage() {
   if (current.profile?.role !== "admin") redirect("/panel");
 
   const supabase = createSupabaseServerClient();
-  const { data } = await supabase
-    .from("questions")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(50);
+  const [{ data, error }, { data: answerKeys, error: answerKeyError }] = await Promise.all([
+    supabase
+      .from("questions")
+      .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, published, needs_review, created_at, source_title, source_verified, question_type, learning_objective")
+      .order("created_at", { ascending: false })
+      .limit(50),
+    supabase.rpc("admin_question_answer_keys")
+  ]);
+
+  if (error) console.error("Sorular alınamadı:", error.message);
+  if (answerKeyError) console.error("Soru cevap anahtarı yönetici görünümü alınamadı:", answerKeyError.message);
+  const answerKeyById = new Map((answerKeys ?? []).map((row: any) => [row.id, row]));
+  const rows = (data ?? []).map((row: any) => ({ ...row, ...(answerKeyById.get(row.id) ?? {}) }));
 
   return (
     <div className="space-y-6">
@@ -55,7 +63,7 @@ export default async function AdminQuestionsPage() {
       </div>
       <ResourceTable
         resource="questions"
-        rows={data ?? []}
+        rows={rows}
         columns={[
           { key: "body", label: "Soru" },
           { key: "correct_option", label: "Cevap" },

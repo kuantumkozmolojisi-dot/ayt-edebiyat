@@ -53,6 +53,10 @@ jobs:
       - name: Build application
         run: npm run build
 
+      # Read-only: exercises the guest flows with the public key.
+      - name: Smoke-test public study flows against the database
+        run: npm run smoke:public
+
   edge-functions:
     name: Supabase Edge Function type checks
     runs-on: ubuntu-latest
