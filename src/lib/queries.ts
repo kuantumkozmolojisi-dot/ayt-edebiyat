@@ -40,6 +40,7 @@ async function query_getHomeData() {
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind")
     .eq("published", true)
+    .eq("subject", "ayt_edebiyat")
     .order("created_at", { ascending: false })
     .limit(4);
 
