@@ -19,6 +19,7 @@ const primaryLinks = [
 ];
 
 const studyLinks = [
+  { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -60,7 +61,8 @@ export function SiteHeader() {
     {
       title: "ÇALIŞMA",
       links: [
-        { href: "/konular", label: "Konular" },
+        { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+        { href: "/konular", label: "Edebiyat Konuları" },
         { href: "/ozetler", label: "Konu Özetleri" },
         { href: "/donemler", label: "Edebiyat Dönemleri" },
         { href: "/yazarlar", label: "Yazarlar" },
