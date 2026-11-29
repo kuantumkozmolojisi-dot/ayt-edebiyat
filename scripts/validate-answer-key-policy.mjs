@@ -78,4 +78,17 @@ for (const file of sourceFiles) {
   }
 }
 
+
+const signedInSubmissionMigration = read("supabase/migrations/20261129144400_expose_signed_in_quiz_submission_rpc.sql");
+assert.ok(
+  signedInSubmissionMigration.includes("create or replace function public.submit_quiz_attempt("),
+  "Signed-in quiz submission must have a PostgREST public-schema entry point."
+);
+assert.ok(
+  signedInSubmissionMigration.includes("security invoker")
+    && signedInSubmissionMigration.includes("grant execute on function public.submit_quiz_attempt(uuid, jsonb, integer)\n  to authenticated")
+    && signedInSubmissionMigration.includes("from public, anon, authenticated"),
+  "Signed-in grading RPC must be SECURITY INVOKER and authenticated-only."
+);
+
 console.log("Answer-key access checks passed: exposed queries contain no keys; grading/review uses guarded database functions.");
