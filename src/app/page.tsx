@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  Dna,
   Flame,
   Gamepad2,
   Lightbulb,
@@ -27,7 +28,8 @@ type Tile = {
 };
 
 const studentTiles: Tile[] = [
-  { href: "/konular", title: "Dersler", description: "TYT ve AYT konu anlatımları", eyebrow: "ÖĞREN", art: "📚", icon: BookOpen, tone: "blue" },
+  { href: "/konular", title: "Dersler", description: "AYT Edebiyat konu anlatımları", eyebrow: "AYT", art: "📚", icon: BookOpen, tone: "blue" },
+  { href: "/tyt-biyoloji", title: "TYT Biyoloji", description: "Biyoloji çalışma merkezini keşfet", eyebrow: "TYT", art: "🧬", icon: Dna, tone: "green" },
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
   { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
