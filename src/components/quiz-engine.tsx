@@ -74,7 +74,7 @@ function formatTime(totalSeconds: number) {
   return minutes + ":" + String(seconds).padStart(2, "0");
 }
 
-export function QuizEngine({ quiz }: { quiz: any }) {
+export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; returnHref?: string }) {
   const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [started, setStarted] = useState(false);
@@ -241,7 +241,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{quiz.title}</p>
             </div>
             <Link
-              href="/testler"
+              href={returnHref}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <ArrowLeft className="h-4 w-4" /> Testlere dön
@@ -390,7 +390,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
   if (questions.length === 0 || !currentQuestion) {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
-        Bu testte gösterilecek yayınlanmış soru bulunamadı. <Link href="/testler" className="font-bold underline">Test listesine dön</Link>.
+        Bu testte gösterilecek yayınlanmış soru bulunamadı. <Link href={returnHref} className="font-bold underline">Test listesine dön</Link>.
       </div>
     );
   }
@@ -400,7 +400,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       <div className="quiz-ready flex min-h-[100svh] flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <header className="border-b border-slate-200/80 bg-white/95 px-4 py-4 dark:border-slate-800 dark:bg-slate-950">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
-            <Link href="/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+            <Link href={returnHref} className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
               <ArrowLeft className="h-5 w-5" /> Testlere dön
             </Link>
             <span className="text-xs font-black tracking-[.14em] text-violet-700 dark:text-violet-300">AYT EDEBİYAT</span>
@@ -456,7 +456,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
-            href="/testler"
+            href={returnHref}
             className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-violet-700 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ArrowLeft className="h-5 w-5" /> <span className="hidden xs:inline">Testlerden çık</span><span className="xs:hidden">Çık</span>
