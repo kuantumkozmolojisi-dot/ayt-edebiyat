@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
 
 type CreateInput = {
+  subject: "ayt_edebiyat" | "tyt_biyoloji";
   mode: "all" | "period" | "topic";
   periodId: string | null;
   topicId: string | null;
@@ -21,8 +22,8 @@ async function authenticatedClient() {
 export async function createDuelAction(input: CreateInput) {
   const { supabase, error: authError } = await authenticatedClient();
   if (!supabase) return { ok: false as const, error: authError };
-  const { data, error } = await supabase.rpc("create_duel", {
-    p_mode: input.mode, p_period_id: input.periodId, p_topic_id: input.topicId,
+  const { data, error } = await supabase.rpc("create_subject_duel", {
+    p_subject: input.subject, p_mode: input.mode, p_period_id: input.periodId, p_topic_id: input.topicId,
     p_difficulty: input.difficulty, p_question_count: input.questionCount,
     p_time_limit_seconds: input.timeLimitSeconds
   });
