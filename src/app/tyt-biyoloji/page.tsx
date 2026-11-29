@@ -17,6 +17,14 @@ export const metadata = {
   description: "TYT Biyoloji konu başlıklarını düzenli bir çalışma alanında keşfet."
 };
 
+const topicQuizSlugs: Record<string, string> = {
+  "biyoloji-ve-canlilarin-ortak-ozellikleri": "tyt-biyoloji-yasam-bilimi-test-1",
+  "inorganik-bilesikler": "tyt-biyoloji-inorganik-bilesikler-test-1",
+  "organik-bilesikler": "tyt-biyoloji-organik-bilesikler-test-1",
+  "enzimler-vitaminler-hormonlar": "tyt-biyoloji-enzimler-vitaminler-hormonlar-test-1",
+  "nukleik-asitler-atp": "tyt-biyoloji-nukleik-asitler-atp-test-1"
+};
+
 const learningAreas = [
   {
     title: "Konu anlatımları",
@@ -26,9 +34,9 @@ const learningAreas = [
   },
   {
     title: "Testler ve denemeler",
-    description: "Konu testleri, karma testler ve süreli TYT biyoloji denemeleri.",
+    description: "İlk ünitenin beş konusu için açıklamalı, süreli konu testleri.",
     icon: ClipboardList,
-    status: "Ortak test motoruna bağlanacak"
+    status: "5 konu testi hazır"
   },
   {
     title: "Tekrar ve ilerleme",
@@ -90,11 +98,11 @@ export default function TytBiologyPage() {
           <div>
             <p className="text-[10px] font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">DERSİN İÇERİK HARİTASI</p>
             <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konular</h2>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Ünite ve konu sıralaması OGM Materyal içindekileriyle uyumludur. İlk ünitenin beş konusu ayrıntılı anlatımla açılmıştır.</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">İlk ünitenin beş konusu için ayrıntılı anlatım ve konu testi hazır.</p>
           </div>
-          <span className="rounded-xl border bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-            {tytBiologyTopicCount} konu
-          </span>
+          <Link href="/tyt-biyoloji/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-800">
+            <ClipboardList className="h-4 w-4" /> Konu testleri
+          </Link>
         </div>
 
         <div className="grid gap-3 md:grid-cols-2">
@@ -115,7 +123,10 @@ export default function TytBiologyPage() {
                   <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                     <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
                     <Link href={`/tyt-biyoloji/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-emerald-700 hover:underline dark:text-slate-100 dark:hover:text-emerald-300">{topic.title}</Link>
-                    <span className={`shrink-0 rounded-md px-2 py-1 text-[9px] font-bold ${index === 0 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"}`}>{index === 0 ? "Anlatım hazır" : "İçerik hazırlanıyor"}</span>
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <span className={`rounded-md px-2 py-1 text-[9px] font-bold ${index === 0 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"}`}>{index === 0 ? "Anlatım hazır" : "İçerik hazırlanıyor"}</span>
+                      {topicQuizSlugs[topic.slug] && <Link href={`/tyt-biyoloji/testler/${topicQuizSlugs[topic.slug]}`} className="text-[10px] font-extrabold text-emerald-700 underline underline-offset-2 dark:text-emerald-300">Testi çöz</Link>}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -127,7 +138,7 @@ export default function TytBiologyPage() {
       <section className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-4 dark:border-emerald-400/15 dark:bg-emerald-400/5 sm:p-5">
         <h2 className="text-sm font-extrabold text-emerald-950 dark:text-emerald-100">İçerik kalite standardı</h2>
         <p className="mt-1 text-xs leading-6 text-emerald-950/80 dark:text-emerald-100/80">
-          İlk ünitenin beş konusu MEB/OGM kaynakları esas alınarak özgün anlatımla hazırlandı. Konu testleri henüz ortak soru motoruna bağlanmadı; soru bankası kaynak ve editoryal inceleme tamamlanmadan yayımlanmayacak.
+          İlk ünitenin beş konusu için anlatım, tekrar notları ve toplam 30 özgün soru içeren beş konu testi hazırlandı. Testler mevcut ortak soru motorunu kullanır; sonuçlar hesaplanır ve oturum açan öğrenciler için kişisel geçmişe kaydedilir.
         </p>
         <Link
           href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/konu-pekistirme/tyt/biyoloji/files/basic-html/page6.html"
