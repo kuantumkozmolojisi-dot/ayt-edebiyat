@@ -37,7 +37,7 @@ const subjectTiles: Tile[] = [
 const studentTiles: Tile[] = [
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
-  { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
+  { href: "/oyunlar/duello", title: "3 Kişilik Düello", description: "İki arkadaşını davet et, canlı yarışa katıl", eyebrow: "CANLI YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
 ];
 
 const extraTiles: Tile[] = [
