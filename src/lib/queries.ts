@@ -324,7 +324,7 @@ async function query_getQuiz(slug: string, subject = "ayt_edebiyat") {
 
 
 // Public catalogue and quiz data: 5-minute server-side cache.
-export const getHomeData = cachePublicQuery("getHomeData-v1", query_getHomeData);
+export const getHomeData = cachePublicQuery("getHomeData-v2", query_getHomeData);
 export const getPeriods = cachePublicQuery("getPeriods-v1", query_getPeriods);
 export const getPeriod = cachePublicQuery("getPeriod-v1", query_getPeriod);
 export const getTopics = cachePublicQuery("getTopics-v1", query_getTopics);
