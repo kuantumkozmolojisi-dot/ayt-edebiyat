@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ClipboardList, Clock3, Target } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
+import { getBiologyQuizzes } from "@/lib/queries";
+
+export const metadata = {
+  title: "TYT Biyoloji Konu Testleri",
+  description: "Yaşam Bilimi Biyoloji ünitesinin beş konu testini çöz ve açıklamalı sonuçlarını incele."
+};
+
+export default async function BiologyQuizzesPage() {
+  const quizzes = await getBiologyQuizzes();
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
+      <Link href="/tyt-biyoloji" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-emerald-700 dark:text-emerald-300">
+        <ArrowLeft className="h-4 w-4" /> Biyoloji çalışma merkezine dön
+      </Link>
+      <PageHeading
+        eyebrow="TYT BİYOLOJİ · ÜNİTE 1"
+        title="Yaşam Bilimi Biyoloji – Konu Testleri"
+        description="Her test tek bir konuya odaklanır. Cevaplarını verdikten sonra doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
+        icon={<ClipboardList />}
+        meta={`${quizzes.length} konu testi · ${quizzes.length * 6} soru`}
+      />
+      {quizzes.length === 0 ? (
+        <div className="rounded-2xl border bg-white p-5 text-sm text-muted-foreground dark:border-slate-800 dark:bg-slate-900">
+          Testler henüz veritabanına aktarılmadı. Migration uygulandıktan sonra burada görünecek.
+        </div>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {quizzes.map((quiz: any, index: number) => {
+            const count = quiz.quiz_questions?.[0]?.count ?? 0;
+            return (
+              <article key={quiz.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-sm font-black text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">Konu testi</span>
+                </div>
+                <h2 className="mt-4 text-base font-extrabold leading-6">{quiz.title}</h2>
+                <p className="mt-2 min-h-12 text-xs leading-5 text-muted-foreground">{quiz.description}</p>
+                <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1.5"><ClipboardList className="h-3.5 w-3.5" /> {count} soru</span>
+                  <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> {quiz.duration_minutes} dakika</span>
+                </div>
+                <Link href={`/tyt-biyoloji/testler/${quiz.slug}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800">
+                  Teste başla <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+      )}
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs leading-6 text-emerald-950 dark:border-emerald-400/15 dark:bg-emerald-400/5 dark:text-emerald-100">
+        <p className="font-extrabold">Test sistemi</p>
+        <p className="mt-1">Bu testler mevcut ortak test motorunu kullanır. Giriş yapmadan da çözebilirsin; oturum açtığında sonuçların mevcut kişisel deneme geçmişine kaydedilir. Dört yanlış bir doğruyu götürür.</p>
+      </div>
+    </div>
+  );
+}
