@@ -105,7 +105,10 @@ export function QuizEngine({ quiz }: { quiz: any }) {
         (Number(quiz.duration_minutes) || 0) * 60,
         Math.max(0, Math.floor((Date.now() - startedAt.current) / 1000))
       );
-      const saved = await saveQuizAttempt(quiz.id, answers, elapsedSeconds);
+      const completeAnswers = Object.fromEntries(
+        questions.map((question) => [question.id, answers[question.id] ?? null])
+      );
+      const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
       setResult(saved);
       setSubmitted(true);
       if (document.fullscreenElement && document.exitFullscreen) {

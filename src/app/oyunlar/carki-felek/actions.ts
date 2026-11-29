@@ -39,7 +39,7 @@ export async function getWheelQuestionAction(
     : [];
 
   const supabase = createSupabaseServerClient();
-  const selectFields = "id, body, option_a, option_b, option_c, option_d, option_e, correct_option, difficulty, source_title, source_url, topics(title), periods(name)";
+  const selectFields = "id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title, source_url, topics(title), periods(name)";
 
   async function loadCandidates(useCategory: boolean) {
     let query = supabase
@@ -58,7 +58,7 @@ export async function getWheelQuestionAction(
     if (used.length) query = query.not("id", "in", `(${used.join(",")})`);
     const { data, error } = await query.limit(250);
     if (error) throw new Error("Soru havuzuna erişilemedi: " + error.message);
-    return (data ?? []).filter((item) => [item.option_a, item.option_b, item.option_c, item.option_d, item.option_e].every((value) => typeof value === "string" && value.trim().length > 0) && ["A", "B", "C", "D", "E"].includes(String(item.correct_option ?? "")) && typeof item.body === "string" && item.body.trim().length > 0);
+    return (data ?? []).filter((item) => [item.option_a, item.option_b, item.option_c, item.option_d, item.option_e].every((value) => typeof value === "string" && value.trim().length > 0) && typeof item.body === "string" && item.body.trim().length > 0);
   }
 
   try {
@@ -99,20 +99,31 @@ export async function getWheelQuestionAction(
   }
 }
 
+// Answer keys are not readable from the questions table. The guarded database
+// function returns them for one published, reviewed question at a time.
+async function checkWheelQuestion(questionId: string, selectedOption: string) {
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("check_public_period_question", {
+    p_question_id: questionId,
+    p_selected_option: selectedOption
+  });
+  if (error || !data) return null;
+  return data as {
+    correctOption: string;
+    explanation: string | null;
+    optionExplanations?: Record<string, string> | null;
+    sourceTitle: string | null;
+    sourceUrl?: string | null;
+  };
+}
+
 export async function useWheelFiftyFiftyAction(questionId: string) {
   if (!UUID_PATTERN.test(questionId)) return { ok: false as const, error: "Soru bilgisi geçersiz." };
-  const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("questions")
-    .select("correct_option")
-    .eq("id", questionId)
-    .eq("published", true)
-    .eq("needs_review", false)
-    .eq("source_verified", true)
-    .maybeSingle();
 
-  if (error || !data) return { ok: false as const, error: "Joker şu anda kullanılamıyor." };
-  const correct = String(data.correct_option).trim();
+  // Only two wrong letters leave the server; the correct one is never returned here.
+  const result = await checkWheelQuestion(questionId, "A");
+  if (!result) return { ok: false as const, error: "Joker şu anda kullanılamıyor." };
+  const correct = String(result.correctOption).trim();
   const wrong = OPTION_KEYS.filter((option) => option !== correct);
   for (let index = wrong.length - 1; index > 0; index--) {
     const swap = Math.floor(Math.random() * (index + 1));
@@ -127,29 +138,21 @@ export async function submitWheelAnswerAction(questionId: string, selectedOption
     return { ok: false as const, error: "Cevap seçeneği geçersiz." };
   }
 
-  const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("questions")
-    .select("correct_option, explanation, option_explanations, source_title, source_url")
-    .eq("id", questionId)
-    .eq("published", true)
-    .eq("needs_review", false)
-    .eq("source_verified", true)
-    .maybeSingle();
+  // A timeout or pass has no selection; any valid letter fetches the feedback.
+  const result = await checkWheelQuestion(questionId, selectedOption ?? "A");
+  if (!result) return { ok: false as const, error: "Bu soru artık kullanılamıyor. Yeni tur başlat." };
 
-  if (error || !data) return { ok: false as const, error: "Bu soru artık kullanılamıyor. Yeni tur başlat." };
-
-  const correctOption = String(data.correct_option).trim();
+  const correctOption = String(result.correctOption).trim();
   return {
     ok: true as const,
     data: {
       isCorrect: selectedOption !== null && selectedOption === correctOption,
       correctOption,
       selectedOption,
-      explanation: data.explanation ?? "",
-      optionExplanations: data.option_explanations ?? {},
-      sourceTitle: data.source_title,
-      sourceUrl: data.source_url
+      explanation: result.explanation ?? "",
+      optionExplanations: result.optionExplanations ?? {},
+      sourceTitle: result.sourceTitle,
+      sourceUrl: result.sourceUrl ?? null
     }
   };
 }

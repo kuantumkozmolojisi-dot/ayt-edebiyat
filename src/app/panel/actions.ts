@@ -37,7 +37,7 @@ export async function toggleBookmark(kind: string, targetId: string) {
 
 export async function saveQuizAttempt(
   quizId: string,
-  submittedAnswers: Record<string, string>,
+  submittedAnswers: Record<string, string | null>,
   elapsedSeconds: number
 ) {
   if (!/^[0-9a-f-]{36}$/i.test(quizId) || !submittedAnswers || typeof submittedAnswers !== "object" || Array.isArray(submittedAnswers)) {
@@ -46,7 +46,6 @@ export async function saveQuizAttempt(
 
   const supabase = createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-  // Guests can complete and receive a score; only signed-in users get a saved history entry.
 
   const { data: quiz, error: quizError } = await supabase
     .from("quizzes")
@@ -56,11 +55,20 @@ export async function saveQuizAttempt(
     .maybeSingle();
   if (quizError || !quiz) throw new Error("Test bulunamadı veya yayında değil.");
 
+  // Fetch only public question text and metadata. Answer keys are never read
+  // from the exposed questions table, even by this server action.
   const { data: links, error: questionError } = await supabase
     .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url, question_type, learning_objective)")
+    .select("question_id, questions!inner(id, option_a, option_b, option_c, option_d, option_e, source_title, source_url, question_type, learning_objective)")
     .eq("quiz_id", quiz.id)
-    .eq("questions.published", true);
+    .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
+    .not("questions.reviewed_at", "is", null)
+    .not("questions.source_title", "is", null)
+    .neq("questions.source_title", "")
+    .ilike("questions.source_url", "https://%")
+    .order("position");
   if (questionError) throw new Error(questionError.message);
 
   const questions = (links ?? [])
@@ -70,70 +78,47 @@ export async function saveQuizAttempt(
 
   const questionIds = new Set(questions.map((question: any) => question.id));
   for (const [questionId, option] of Object.entries(submittedAnswers)) {
-    if (!questionIds.has(questionId) || !validOptions.has(option)) {
+    if (!questionIds.has(questionId) || (option !== null && !validOptions.has(option))) {
       throw new Error("Gönderilen cevaplardan biri geçersiz.");
     }
   }
 
-  const answerRows = questions.map((question: any) => {
-    const selected = submittedAnswers[question.id] ?? null;
-    return {
-      question_id: question.id,
-      selected_option: selected,
-      is_correct: selected !== null && selected === question.correct_option
-    };
-  });
+  // Always submit one entry per question. Unanswered questions are represented
+  // explicitly as null so the database can validate a complete test attempt.
+  const completeAnswers = Object.fromEntries(
+    questions.map((question: any) => [question.id, submittedAnswers[question.id] ?? null])
+  );
+  const duration = Math.max(
+    0,
+    Math.min(quiz.duration_minutes * 60, Math.floor(Number(elapsedSeconds) || 0))
+  );
 
-  const correct = answerRows.filter((answer: any) => answer.is_correct).length;
-  const wrong = answerRows.filter((answer: any) => answer.selected_option !== null && !answer.is_correct).length;
-  const blank = answerRows.length - correct - wrong;
-  const net = correct - wrong / 4;
-  const duration = Math.max(0, Math.min(quiz.duration_minutes * 60, Math.floor(Number(elapsedSeconds) || 0)));
-
-  if (!user) {
-    return {
-      correct,
-      wrong,
-      blank,
-      net,
-      saved: false,
-      questionResults: Object.fromEntries(questions.map((question: any) => [
-        question.id,
-        {
-          correctOption: question.correct_option,
-          selectedOption: submittedAnswers[question.id] ?? null,
-          correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
-          selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
-          explanation: question.explanation,
-          optionExplanations: question.option_explanations ?? {},
-          sourceTitle: question.source_title ?? null,
-          sourceUrl: question.source_url ?? null,
-          questionType: question.question_type ?? null,
-          learningObjective: question.learning_objective ?? null
-        }
-      ]))
-    };
-  }
-
-  const { data: savedResult, error: saveError } = await supabase.rpc("submit_quiz_attempt", {
+  const rpcArgs = {
     p_quiz_id: quiz.id,
-    p_submitted_answers: submittedAnswers,
+    p_submitted_answers: completeAnswers,
     p_elapsed_seconds: duration
-  });
-  if (saveError || !savedResult) {
-    throw new Error(saveError?.message ?? "Test sonucu kaydedilemedi.");
+  };
+  const { data: result, error: resultError } = user
+    ? await supabase.rpc("submit_quiz_attempt", rpcArgs)
+    : await supabase.rpc("grade_guest_quiz_attempt", rpcArgs);
+
+  if (resultError || !result) {
+    throw new Error(resultError?.message ?? "Test sonucu hesaplanamadı.");
   }
 
-  revalidatePath("/panel");
-  revalidatePath("/yanlislarim");
-  revalidatePath("/yanlislarim/tekrar");
+  if (user) {
+    revalidatePath("/panel");
+    revalidatePath("/yanlislarim");
+    revalidatePath("/yanlislarim/tekrar");
+  }
+
   const questionById = new Map<string, any>(questions.map((question: any): [string, any] => [question.id, question]));
-  const withSources = {
-    ...savedResult,
-    questionResults: Object.fromEntries(Object.entries(savedResult.questionResults ?? {}).map(([questionId, result]: [string, any]) => {
-      const question = questionById.get(questionId) as any;
+  return {
+    ...result,
+    questionResults: Object.fromEntries(Object.entries(result.questionResults ?? {}).map(([questionId, feedback]: [string, any]) => {
+      const question = questionById.get(questionId);
       return [questionId, {
-        ...result,
+        ...feedback,
         sourceTitle: question?.source_title ?? null,
         sourceUrl: question?.source_url ?? null,
         questionType: question?.question_type ?? null,
@@ -141,7 +126,6 @@ export async function saveQuizAttempt(
       }];
     }))
   };
-  return withSources;
 }
 
 
@@ -154,28 +138,25 @@ export async function checkWrongAnswerForReview(questionId: string, selectedOpti
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Yanlışlarını tekrar çözmek için giriş yapmalısın.");
 
-  const { data: previousWrong, error: historyError } = await supabase
-    .from("answers")
-    .select("id, attempts!inner(user_id)")
-    .eq("question_id", questionId)
-    .eq("is_correct", false)
-    .eq("attempts.user_id", user.id)
-    .limit(1)
-    .maybeSingle();
-
-  if (historyError) throw new Error("Yanlış soru kaydın doğrulanamadı.");
-  if (!previousWrong) throw new Error("Bu soru kişisel yanlış defterinde bulunmuyor.");
+  // The database verifies that this question belongs to the signed-in user's
+  // wrong-answer history before returning any answer-key material.
+  const { data: feedbackRows, error: feedbackError } = await supabase.rpc("get_wrong_answer_feedback", {
+    p_question_ids: [questionId]
+  });
+  const feedback = feedbackRows?.[0];
+  if (feedbackError || !feedback) {
+    throw new Error("Bu soru kişisel yanlış defterinde bulunmuyor veya artık erişilebilir değil.");
+  }
 
   const { data: question, error: questionError } = await supabase
     .from("questions")
-    .select("id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e")
+    .select("id, option_a, option_b, option_c, option_d, option_e")
     .eq("id", questionId)
     .eq("published", true)
     .maybeSingle();
-
   if (questionError || !question) throw new Error("Soru artık erişilebilir değil.");
 
-  const correctOption = String(question.correct_option).trim();
+  const correctOption = String(feedback.correct_option).trim();
   const selectedText = question[`option_${selectedOption.toLowerCase()}` as keyof typeof question];
   const correctText = question[`option_${correctOption.toLowerCase()}` as keyof typeof question];
 
@@ -185,7 +166,7 @@ export async function checkWrongAnswerForReview(questionId: string, selectedOpti
     correctText: String(correctText ?? ""),
     selectedOption,
     selectedText: String(selectedText ?? ""),
-    explanation: question.explanation ?? "",
-    optionExplanations: question.option_explanations ?? {}
+    explanation: feedback.explanation ?? "",
+    optionExplanations: feedback.option_explanations ?? {}
   };
 }

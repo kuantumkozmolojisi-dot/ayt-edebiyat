@@ -12,7 +12,7 @@ Before publishing a change:
 
 1. Work in a dedicated feature branch; never edit Production directly.
 2. Read `docs/PRODUCT_RULES.md`, `docs/HISTORY_CONTENT_STANDARD.md`, and the affected feature's standards.
-3. Keep the production build checks enabled: question-bank integrity, auth contract, offline/privacy cache contract, History publication/content integrity, and the Next.js build.
+3. Keep the production build checks enabled: question-bank integrity, auth contract, offline/privacy cache contract, answer-key exposure policy, History publication/content integrity, and the Next.js build.
 4. Review the Vercel Preview deployment and its build output.
 5. Verify the target routes are present in the build manifest, the deployment uses the expected Supabase public environment configuration, and the RLS publication gates remain intact.
 6. Merge only after the Preview build is READY and the change set has been reviewed.
