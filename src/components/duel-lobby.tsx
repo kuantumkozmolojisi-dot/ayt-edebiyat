@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, History, Loader2, Medal, Radio, ShieldCheck, Swords, Trophy, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -42,7 +41,6 @@ const questionOptions = [5,10,15] as const;
 const timeOptions = [15,20,30] as const;
 
 export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,periods,topics,history}:Props) {
-  const router=useRouter();
   const [subject,setSubject]=useState<Subject>("ayt_edebiyat");
   const [mode,setMode]=useState<Mode>("all");
   const [periodId,setPeriodId]=useState("");
@@ -72,7 +70,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
 
   async function createRoom(){
     setError("");
-    if(!isAuthenticated){router.push("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
+    if(!isAuthenticated){window.location.assign("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
     if(available<5){setError("Bu filtrede en az 5 doğrulanmış soru bulunmalı.");return;}
     setLoading(true);
     try{
@@ -84,14 +82,14 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
       if(!result.ok){setError(result.error??"Düello odası oluşturulamadı.");return;}
       const code=String(result.data.code??"");
       if(!code){setError("Davet kodu oluşturulamadı.");return;}
-      router.push("/duello/"+code);
+      window.location.assign("/duello/"+encodeURIComponent(code));
     }catch{setError("Düello oluşturulurken bağlantı hatası oluştu.");}
     finally{setLoading(false);}
   }
 
   async function quickDuel(){
     setError("");
-    if(!isAuthenticated){router.push("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
+    if(!isAuthenticated){window.location.assign("/giris?next="+encodeURIComponent("/oyunlar/duello"));return;}
     if(totalCounts.all<10){setError("Hızlı düello için en az 10 doğrulanmış soru bulunmalı.");return;}
     setQuickLoading(true);
     try{
@@ -102,7 +100,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
       if(!result.ok){setError(result.error??"Hızlı düello odası oluşturulamadı.");return;}
       const code=String(result.data.code??"");
       if(!code){setError("Davet kodu oluşturulamadı.");return;}
-      router.push("/duello/"+code);
+      window.location.assign("/duello/"+encodeURIComponent(code));
     }catch{
       setError("Hızlı düello oluşturulurken bağlantı hatası oluştu.");
     }finally{
@@ -113,7 +111,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
   function joinRoom(){
     const code=roomCode.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,8);
     if(code.length!==8){setError("Davet kodu 8 karakter olmalı.");return;}
-    router.push("/duello/"+code);
+    window.location.assign("/duello/"+encodeURIComponent(code));
   }
 
   const completedMatches = history.filter((item) => item.status === "completed");
@@ -235,7 +233,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
 
           <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0"/><p>Yalnızca yayımlanmış, kaynak doğrulaması tamamlanmış sorular kullanılır. Üç oyuncu aynı soru sırasını ve sunucu saatine bağlı süreyi alır. Cevap kilitlenmeden doğru seçenek açıklanmaz; geç gelen cevap kabul edilmez.</p></div>
           {error&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
-          <Button onClick={createRoom} disabled={loading||available<5} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":"Düello odası oluştur"} <ArrowRight className="h-4 w-4"/></Button>
+          <Button type="button" onClick={createRoom} disabled={loading||available<5} className="h-12 w-full text-base">{loading?"Düello odası hazırlanıyor...":"Düello odası oluştur"} <ArrowRight className="h-4 w-4"/></Button>
           {!isAuthenticated&&<p className="text-center text-xs text-muted-foreground">Oda açmak ve katılmak için hesabınla giriş yapmalısın.</p>}
         </div>
       </section>
@@ -246,7 +244,7 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
           <p className="mt-3 text-sm leading-6 text-muted-foreground">Arkadaşının gönderdiği 8 karakterli kodu yaz.</p>
           <label htmlFor="duel-room-code" className="mt-4 block text-xs font-bold uppercase tracking-wider text-muted-foreground">Davet kodu</label>
           <input id="duel-room-code" value={roomCode} onChange={e=>setRoomCode(e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,8))} maxLength={8} placeholder="ÖRN: 8A3F2C1D" autoCapitalize="characters" className="mt-2 h-12 w-full rounded-xl border bg-background px-4 text-center font-mono text-xl font-extrabold tracking-[0.28em] outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"/>
-          <Button variant="outline" onClick={joinRoom} className="mt-3 h-11 w-full">Odaya katıl <ArrowRight className="h-4 w-4"/></Button>
+          <Button type="button" variant="outline" onClick={joinRoom} className="mt-3 h-11 w-full">Odaya katıl <ArrowRight className="h-4 w-4"/></Button>
         </section>
 
         <section className="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-sky-50 p-5 dark:border-violet-400/15 dark:from-violet-400/10 dark:to-sky-400/10">
