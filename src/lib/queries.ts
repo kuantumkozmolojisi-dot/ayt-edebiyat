@@ -137,6 +137,7 @@ async function query_getPeriodQuestions(slug: string) {
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
+    .eq("needs_review", false)
     .order("created_at", { ascending: true })
     .limit(20);
   if (error) {
@@ -309,6 +310,8 @@ async function query_getQuiz(slug: string) {
     .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
     .order("position");
 
   return {
