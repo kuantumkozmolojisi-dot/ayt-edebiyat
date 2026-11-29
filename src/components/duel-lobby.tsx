@@ -24,6 +24,7 @@ type DuelHistory = {
   myCorrect: number;
   opponentName: string | null;
   opponentNames?: string[];
+  opponents?: { displayName: string; score: number; correctCount: number }[];
   subject?: "ayt_edebiyat" | "tyt_biyoloji";
   opponentScore: number | null;
   opponentCorrect: number | null;
@@ -302,16 +303,29 @@ export function DuelLobby({isAuthenticated,literatureCounts,biologyCounts,period
                 </div>
                 <span className={"shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-extrabold " + tone}>{label}</span>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_2fr]">
                 <div className="rounded-xl bg-muted/70 p-3">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Sen</p>
                   <p className="mt-1 text-2xl font-black tabular-nums">{item.myScore}</p>
                   <p className="text-[10px] text-muted-foreground">{item.myCorrect}/{item.questionCount} doğru</p>
                 </div>
                 <div className="rounded-xl bg-muted/70 p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Rakip</p>
-                  <p className="mt-1 text-2xl font-black tabular-nums">{item.opponentScore ?? "—"}</p>
-                  <p className="text-[10px] text-muted-foreground">{item.opponentCorrect === null ? "Henüz katılmadı" : item.opponentCorrect + "/" + item.questionCount + " doğru"}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Diğer oyuncular</p>
+                  {item.opponents?.length ? (
+                    <div className="mt-2 space-y-2">
+                      {item.opponents.map((opponent, index) => (
+                        <div key={opponent.displayName + "-" + index} className="flex items-center justify-between gap-2 text-xs">
+                          <span className="min-w-0 truncate font-semibold">{opponent.displayName}</span>
+                          <span className="shrink-0 tabular-nums text-muted-foreground">{opponent.score} puan · {opponent.correctCount}/{item.questionCount} doğru</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <p className="mt-1 text-2xl font-black tabular-nums">{item.opponentScore ?? "—"}</p>
+                      <p className="text-[10px] text-muted-foreground">{item.opponentCorrect === null ? "Henüz katılmadı" : item.opponentCorrect + "/" + item.questionCount + " doğru"}</p>
+                    </>
+                  )}
                 </div>
               </div>
               <Link href={target} className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border text-xs font-bold transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-100">{targetLabel}<ArrowRight className="h-3.5 w-3.5"/></Link>

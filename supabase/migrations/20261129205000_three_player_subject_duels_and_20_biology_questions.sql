@@ -595,6 +595,12 @@ begin
           select jsonb_agg(dp.display_name order by dp.slot)
           from private.duel_players dp where dp.room_id = r.id and dp.user_id <> v_user_id
         ), '[]'::jsonb),
+        'opponents', coalesce((
+          select jsonb_agg(jsonb_build_object(
+            'displayName', dp.display_name, 'score', dp.score, 'correctCount', dp.correct_count
+          ) order by dp.slot)
+          from private.duel_players dp where dp.room_id = r.id and dp.user_id <> v_user_id
+        ), '[]'::jsonb),
         'opponentName', (
           select string_agg(dp.display_name, ' · ' order by dp.slot)
           from private.duel_players dp where dp.room_id = r.id and dp.user_id <> v_user_id
