@@ -279,12 +279,13 @@ async function query_getGlossary() {
   return data ?? [];
 }
 
-async function query_getQuizzes() {
+async function query_getQuizzes(subject = "ayt_edebiyat") {
   const supabase = createPublicSupabaseClient();
   const { data } = await supabase
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
     .eq("published", true)
+    .eq("subject", subject)
     .order("display_order", { ascending: false })
     .order("created_at", { ascending: true })
     .order("slug", { ascending: true });
@@ -292,13 +293,14 @@ async function query_getQuizzes() {
   return data ?? [];
 }
 
-async function query_getQuiz(slug: string) {
+async function query_getQuiz(slug: string, subject = "ayt_edebiyat") {
   const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
     .select("id, title, slug, description, duration_minutes, kind")
     .eq("slug", slug)
     .eq("published", true)
+    .eq("subject", subject)
     .maybeSingle();
 
   if (!quiz) return null;
@@ -333,5 +335,7 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v7", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v7", query_getQuiz);
+export const getBiologyQuizzes = cachePublicQuery("getBiologyQuizzes-v1", () => query_getQuizzes("tyt_biyoloji"));
+export const getBiologyQuiz = cachePublicQuery("getBiologyQuiz-v1", (slug: string) => query_getQuiz(slug, "tyt_biyoloji"));
