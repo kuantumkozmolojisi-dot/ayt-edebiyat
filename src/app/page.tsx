@@ -9,6 +9,7 @@ import {
   Gamepad2,
   Lightbulb,
   LibraryBig,
+  Landmark,
   Swords,
   Target,
   Trophy
@@ -27,9 +28,13 @@ type Tile = {
   tone: "violet" | "blue" | "amber" | "rose" | "green" | "indigo";
 };
 
+const subjectTiles: Tile[] = [
+  { href: "/konular", title: "AYT Edebiyat", description: "Edebiyat konuları ve testleri", eyebrow: "AYT", art: "📚", icon: BookOpen, tone: "violet" },
+  { href: "/tarih", title: "Tarih", description: "Tarih çalışma alanı", eyebrow: "TYT · AYT", art: "🏛️", icon: Landmark, tone: "amber" },
+  { href: "/tyt-biyoloji", title: "Biyoloji", description: "TYT Biyoloji çalışma alanı", eyebrow: "TYT", art: "🧬", icon: Dna, tone: "green" }
+];
+
 const studentTiles: Tile[] = [
-  { href: "/konular", title: "Dersler", description: "AYT Edebiyat konu anlatımları", eyebrow: "AYT", art: "📚", icon: BookOpen, tone: "blue" },
-  { href: "/tyt-biyoloji", title: "TYT Biyoloji", description: "Biyoloji çalışma merkezini keşfet", eyebrow: "TYT", art: "🧬", icon: Dna, tone: "green" },
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
   { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
@@ -169,7 +174,7 @@ function LearningHub({
             {signedIn ? initial : <LibraryBig className="h-8 w-8" />}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">AYT EDEBİYAT ÇALIŞMA MERKEZİ</p>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">YKS ÇALIŞMA PLATFORMU</p>
             <h1 className="mt-1.5 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">
               {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
             </h1>
@@ -207,13 +212,23 @@ function LearningHub({
       <section className="space-y-3">
         <div className="flex items-end justify-between gap-2">
           <div>
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">HIZLI ERİŞİM</p>
-            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Çalışma alanlarını seç</h2>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">DERSLER</p>
+            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Hangi dersten çalışacaksın?</h2>
           </div>
           {signedIn && <Link href="/istatistikler" className="text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {studentTiles.map((tile) => <DashboardTile key={tile.href} tile={tile} />)}
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {subjectTiles.map((tile) => <SubjectTile key={tile.href} tile={tile} />)}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">HIZLI ERİŞİM</p>
+          <h2 className="mt-1 text-base font-black tracking-tight">Çalışma araçları</h2>
+        </div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {studentTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
         </div>
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {extraTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
@@ -306,9 +321,30 @@ function LearningHub({
       )}
 
       <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
-        AYT Edebiyat · Öğren · Tekrar et · Başar
+        YKS Çalışma Platformu · Öğren · Tekrar et · Başar
       </footer>
     </div>
+  );
+}
+
+function SubjectTile({ tile }: { tile: Tile }) {
+  const Icon = tile.icon;
+  return (
+    <Link href={tile.href} className={"dashboard-launch-tile dashboard-tone-" + tile.tone + " group relative flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-2.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[.985] sm:rounded-[1.5rem] sm:p-5"}>
+      <div aria-hidden="true" className="absolute -right-5 -top-6 h-20 w-20 rounded-full border border-current opacity-[.09] shadow-[0_0_0_10px_currentColor,0_0_0_20px_currentColor] sm:-right-6 sm:-top-7 sm:h-24 sm:w-24 sm:shadow-[0_0_0_12px_currentColor,0_0_0_24px_currentColor]" />
+      <div className="relative flex items-start justify-between gap-1">
+        <span className="text-2xl sm:text-4xl">{tile.art}</span>
+        <span className="dashboard-tile-icon"><Icon className="h-4 w-4 sm:h-5 sm:w-5" /></span>
+      </div>
+      <div className="relative min-w-0">
+        <p className="mb-1 text-[7px] font-black tracking-[.12em] opacity-65 sm:text-[9px] sm:tracking-[.17em]">{tile.eyebrow}</p>
+        <h3 className="break-words text-[11px] font-black leading-tight tracking-tight sm:text-xl">{tile.title}</h3>
+        <p className="mt-1 hidden text-xs font-medium leading-4 opacity-75 sm:block">{tile.description}</p>
+      </div>
+      <span className="absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white/70 shadow-sm transition group-hover:translate-x-0.5 dark:bg-slate-950/25 sm:bottom-5 sm:right-5 sm:h-7 sm:w-7">
+        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+      </span>
+    </Link>
   );
 }
 
