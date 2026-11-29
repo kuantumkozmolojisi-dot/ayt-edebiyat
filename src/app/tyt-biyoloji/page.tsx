@@ -22,19 +22,19 @@ const learningAreas = [
     title: "Konu anlatımları",
     description: "Ünite ve konu bazında düzenlenmiş anlatımlar ve sınav notları.",
     icon: BookOpenText,
-    status: "Altyapı hazırlanıyor"
+    status: "İlk ünite hazır"
   },
   {
     title: "Testler ve denemeler",
     description: "Konu testleri, karma testler ve süreli TYT biyoloji denemeleri.",
     icon: ClipboardList,
-    status: "Soru bankası hazırlanıyor"
+    status: "Ortak test motoruna bağlanacak"
   },
   {
     title: "Tekrar ve ilerleme",
     description: "Tamamlanan konularını, çözdüğün soruları ve tekrar ihtiyaçlarını takip et.",
     icon: CheckCircle2,
-    status: "Sonraki geliştirme"
+    status: "İlerleme takibi sıradaki aşama"
   }
 ];
 
@@ -44,7 +44,7 @@ export default function TytBiologyPage() {
       <PageHeading
         eyebrow="TYT · FEN BİLİMLERİ"
         title="TYT Biyoloji Çalışma Merkezi"
-        description="Konuları sırayla keşfet, temel bilgileri öğren ve testlerle pekiştir. Bu alan, Edebiyat bölümünden bağımsız bir ders alanı olarak geliştiriliyor."
+        description="Üniteleri sırayla çalış, kaynak temelli konu anlatımlarını oku ve testlerle pekiştir. Biyoloji, Edebiyat ve Tarih gibi bağımsız bir ders alanıdır."
         icon={<Dna />}
         meta={`${tytBiologyUnits.length} ünite · ${tytBiologyTopicCount} konu başlığı`}
       />
@@ -57,7 +57,7 @@ export default function TytBiologyPage() {
           </span>
           <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Biyolojiyi adım adım öğren.</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-50/85">
-            Edebiyat bölümündeki gibi konu merkezli bir yapı kuruyoruz. Önce dersin ünite haritasını oluşturuyor, ardından kaynak kontrolü yapılmış anlatım ve soruları ekliyoruz.
+            İlk ünite olan Yaşam Bilimi Biyoloji için beş konu anlatımı, öğrenme hedefleri ve sınav tekrar notları hazır. Sonraki üniteler aynı kaynak ve kalite standardıyla aşamalı olarak eklenecek.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-emerald-50">
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">TYT kapsamı</span>
@@ -90,7 +90,7 @@ export default function TytBiologyPage() {
           <div>
             <p className="text-[10px] font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">DERSİN İÇERİK HARİTASI</p>
             <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konular</h2>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">Konu başlıkları OGM Materyal TYT Biyoloji içindekilerinden düzenlenmiştir.</p>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">Ünite ve konu sıralaması OGM Materyal içindekileriyle uyumludur. İlk ünitenin beş konusu ayrıntılı anlatımla açılmıştır.</p>
           </div>
           <span className="rounded-xl border bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             {tytBiologyTopicCount} konu
@@ -115,7 +115,7 @@ export default function TytBiologyPage() {
                   <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                     <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
                     <Link href={`/tyt-biyoloji/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-emerald-700 hover:underline dark:text-slate-100 dark:hover:text-emerald-300">{topic.title}</Link>
-                    <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">İçerik hazırlanıyor</span>
+                    <span className={`shrink-0 rounded-md px-2 py-1 text-[9px] font-bold ${index === 0 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200" : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"}`}>{index === 0 ? "Anlatım hazır" : "İçerik hazırlanıyor"}</span>
                   </li>
                 ))}
               </ul>
@@ -127,7 +127,7 @@ export default function TytBiologyPage() {
       <section className="rounded-2xl border border-emerald-200/70 bg-emerald-50/60 p-4 dark:border-emerald-400/15 dark:bg-emerald-400/5 sm:p-5">
         <h2 className="text-sm font-extrabold text-emerald-950 dark:text-emerald-100">İçerik kalite standardı</h2>
         <p className="mt-1 text-xs leading-6 text-emerald-950/80 dark:text-emerald-100/80">
-          Bu sayfa şimdilik dersin iskeletidir. Henüz konu anlatımı veya soru yayımlanmamıştır. Her içerik güvenilir kaynakla doğrulanıp editoryal kontrolden geçmeden öğrencilere açık hâle getirilmeyecektir.
+          İlk ünitenin beş konusu MEB/OGM kaynakları esas alınarak özgün anlatımla hazırlandı. Konu testleri henüz ortak soru motoruna bağlanmadı; soru bankası kaynak ve editoryal inceleme tamamlanmadan yayımlanmayacak.
         </p>
         <Link
           href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/konu-pekistirme/tyt/biyoloji/files/basic-html/page6.html"
