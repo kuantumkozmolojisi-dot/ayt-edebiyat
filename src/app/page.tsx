@@ -179,7 +179,7 @@ function LearningHub({
               {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
             </h1>
             <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm">
-              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Derslere, testlere ve edebiyat oyunlarına tek dokunuşla ulaş."}
+              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Edebiyat, Tarih ve Biyoloji çalışma alanlarına tek dokunuşla ulaş."}
             </p>
           </div>
           {signedIn ? (
@@ -191,6 +191,19 @@ function LearningHub({
               Giriş yap
             </Link>
           )}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">DERSLER</p>
+            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Hangi dersten çalışacaksın?</h2>
+          </div>
+          {signedIn && <Link href="/istatistikler" className="text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
+        </div>
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {subjectTiles.map((tile) => <SubjectTile key={tile.href} tile={tile} />)}
         </div>
       </section>
 
@@ -208,19 +221,6 @@ function LearningHub({
           <PublicMetric label="Soru" value={publicStats?.questions} />
         </section>
       )}
-
-      <section className="space-y-3">
-        <div className="flex items-end justify-between gap-2">
-          <div>
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">DERSLER</p>
-            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Hangi dersten çalışacaksın?</h2>
-          </div>
-          {signedIn && <Link href="/istatistikler" className="text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
-        </div>
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-          {subjectTiles.map((tile) => <SubjectTile key={tile.href} tile={tile} />)}
-        </div>
-      </section>
 
       <section className="space-y-3">
         <div>
