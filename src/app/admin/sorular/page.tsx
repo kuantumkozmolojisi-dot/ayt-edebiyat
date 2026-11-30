@@ -52,10 +52,7 @@ export default async function AdminQuestionsPage() {
           { name: "explanation", label: "Genel Çözüm", required: true, multiline: true },
           { name: "option_explanations", label: "Seçenek Açıklamaları (A-E anahtarlı JSON; doğru seçeneğin metni Doğru: ile başlamalı)", required: true, multiline: true },
           { name: "source_title", label: "Kaynak başlığı", required: true },
-          { name: "source_url", label: "HTTPS kaynak bağlantısı", type: "url", required: true },
-          { name: "source_verified", label: "Kaynak doğrulandı", type: "checkbox" },
-          { name: "needs_review", label: "İkinci inceleme bekliyor", type: "checkbox", defaultChecked: true },
-          { name: "published", label: "Yayımla", type: "checkbox" }
+          { name: "source_url", label: "HTTPS kaynak bağlantısı", type: "url", required: true }
         ]}
       />
       {answerKeyError ? (
