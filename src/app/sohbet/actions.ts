@@ -1,6 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/auth";
 export type ChatCursor = { created_at: string; id: string };
 
 export async function sendGlobalChatMessage(rawBody: string) {
@@ -43,5 +44,23 @@ export async function deleteGlobalChatMessage(messageId: string) {
     console.error("Genel sohbet mesajı silinemedi:", error?.message ?? "Yetki yok veya mesaj bulunamadı");
     throw new Error("Bu mesajı silemezsin veya mesaj artık mevcut değil.");
   }
+  revalidatePath("/sohbet");
+}
+
+
+export async function deleteGlobalChatMessageAsAdmin(formData: FormData) {
+  await requireAdmin();
+  const messageId = String(formData.get("message_id") ?? "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(messageId)) {
+    throw new Error("Geçersiz mesaj kimliği.");
+  }
+
+  const supabase = createSupabaseServerClient();
+  const { data, error } = await supabase.from("global_chat_messages")
+    .delete().eq("id", messageId).select("id").maybeSingle();
+  if (error || !data) {
+    throw new Error("Mesaj silinemedi. Yönetici yetkisini ve veritabanı RLS politikasını kontrol et.");
+  }
+  revalidatePath("/admin/sohbet");
   revalidatePath("/sohbet");
 }
