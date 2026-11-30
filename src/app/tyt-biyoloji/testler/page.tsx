@@ -17,8 +17,8 @@ export default async function BiologyQuizzesPage() {
         <ArrowLeft className="h-4 w-4" /> Biyoloji çalışma merkezine dön
       </Link>
       <PageHeading
-        eyebrow="TYT BİYOLOJİ · ÜNİTE 1"
-        title="Yaşam Bilimi Biyoloji – Konu Testleri"
+        eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2"
+        title="Yaşam Bilimi ve Hücre – Konu Testleri"
         description="Her test tek bir konuya odaklanır. Cevaplarını verdikten sonra doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
         icon={<ClipboardList />}
         meta={`${quizzes.length} konu testi · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} soru`}
