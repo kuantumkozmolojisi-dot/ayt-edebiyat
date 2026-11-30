@@ -1,92 +1,105 @@
 import Link from "next/link";
-import { BookOpen, ClipboardList, Dna, Target } from "lucide-react";
+import { ArrowRight, BookOpen, ClipboardList, Clock3, Dna, Landmark } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getQuizzes } from "@/lib/queries";
+import {
+  groupLiteratureQuizzes, questionCount, quizHref, type CatalogQuiz, type QuizGroup
+} from "@/lib/quiz-catalog";
 
 export const metadata = { title: "Testler ve Denemeler" };
 
-type QuizItem = {
-  id: string;
-  title: string;
-  slug: string;
-  description: string;
-  duration_minutes: number;
-  kind: string;
-  subject?: string | null;
-  quiz_questions?: { count: number }[];
-};
+type Tab = "edebiyat" | "biyoloji" | "tarih";
 
-function QuizCards({ quizzes }: { quizzes: QuizItem[] }) {
-  if (quizzes.length === 0) {
-    return <p className="rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">Bu derste henüz yayımlanmış test bulunmuyor.</p>;
-  }
-
+function QuizList({ group }: { group: QuizGroup }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {quizzes.map((quiz) => (
-        <Card key={quiz.id} className="study-directory-card group">
-          <CardHeader>
-            <CardTitle><Link href={quiz.subject === "tyt_biyoloji" ? `/tyt-biyoloji/testler/${quiz.slug}` : `/testler/${quiz.slug}`}>{quiz.title}</Link></CardTitle>
-            <CardDescription>
-              {quiz.kind === "deneme" ? "Deneme sınavı" : "Konu testi"} · {quiz.quiz_questions?.[0]?.count ?? 0} soru · {quiz.duration_minutes} dakika
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="relative z-10 mt-1 p-0">
-            <p className="text-sm leading-6 text-muted-foreground">{quiz.description}</p>
-            <Link className="directory-link inline-flex items-center gap-2" href={`/testler/${quiz.slug}`}>Teste başla <Target className="h-4 w-4"/></Link>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
+    <section aria-labelledby={`grup-${group.id}`} className="space-y-3">
+      <div>
+        <h2 id={`grup-${group.id}`} className="text-lg font-extrabold tracking-tight">
+          {group.title} <span className="text-sm font-semibold text-muted-foreground">({group.quizzes.length})</span>
+        </h2>
+        <p className="text-xs leading-5 text-muted-foreground">{group.description}</p>
+      </div>
+      <ol className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
+        {group.quizzes.map((quiz, index) => (
+          <li key={quiz.id}>
+            <Link href={quizHref(quiz)} className="group flex min-h-[68px] items-center gap-3 p-3 transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-4">
+              <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xs font-black text-primary">{index + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold leading-5">{quiz.title}</span>
+                <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-muted-foreground">
+                  <span className="inline-flex items-center gap-1"><ClipboardList className="h-3 w-3" /> {questionCount(quiz)} soru</span>
+                  <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" /> {quiz.duration_minutes} dakika</span>
+                </span>
+              </span>
+              <span className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-primary px-3 text-xs font-extrabold text-primary-foreground">
+                Başla <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
-export default async function QuizzesPage() {
-  const quizzes = await getQuizzes() as QuizItem[];
+export default async function QuizzesPage({ searchParams }: { searchParams?: { ders?: string } }) {
+  const quizzes = (await getQuizzes()) as CatalogQuiz[];
   const literature = quizzes.filter((quiz) => !quiz.subject || quiz.subject === "ayt_edebiyat");
   const biology = quizzes.filter((quiz) => quiz.subject === "tyt_biyoloji");
-  const totalQuestions = quizzes.reduce((sum, quiz) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0);
+  const active: Tab = searchParams?.ders === "biyoloji" || searchParams?.ders === "tarih" ? searchParams.ders : "edebiyat";
+
+  const tabs = [
+    { id: "edebiyat" as const, label: "Edebiyat", note: `${literature.length} test`, icon: BookOpen },
+    { id: "biyoloji" as const, label: "Biyoloji", note: `${biology.length} test`, icon: Dna },
+    { id: "tarih" as const, label: "Tarih", note: "Konu içinde", icon: Landmark }
+  ];
+
+  const groups: QuizGroup[] = active === "biyoloji"
+    ? biology.length
+      ? [{ id: "biyoloji", title: "1. Ünite · Yaşam Bilimi Biyoloji", description: "Konu sırasına göre ilerle.", quizzes: biology }]
+      : []
+    : active === "edebiyat" ? groupLiteratureQuizzes(literature) : [];
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-4xl space-y-6">
       <PageHeading
-        eyebrow="DERS SEÇİMİ"
-        title="Testler ve Denemeler"
-        description="Önce dersini seç; AYT Edebiyat ve TYT Biyoloji testleri ayrı bölümlerde listelenir."
+        eyebrow="ÖLÇ VE PEKİŞTİR"
+        title="Testler"
+        description="Dersini seç, listeden bir teste dokun ve başla."
         icon={<ClipboardList />}
-        meta={`${quizzes.length} yayımlanmış test · ${totalQuestions} soru`}
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Link href="#ayt-edebiyat" className="group rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 to-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-400 dark:border-violet-400/20 dark:from-violet-400/10 dark:to-slate-900">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><BookOpen className="h-6 w-6"/></span>
-            <div><p className="text-lg font-extrabold">AYT Edebiyat</p><p className="text-xs text-muted-foreground">{literature.length} yayımlanmış test</p></div>
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">Edebiyat dönemleri, yazarlar, eserler ve şiir bilgisi testleri.</p>
-          <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-violet-700 dark:text-violet-200">Edebiyat testlerine git <Target className="h-4 w-4"/></span>
-        </Link>
+      <nav aria-label="Ders seçimi" className="grid grid-cols-3 gap-2 rounded-2xl border bg-card p-2 shadow-sm">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const selected = tab.id === active;
+          return (
+            <Link
+              key={tab.id}
+              href={`/testler?ders=${tab.id}`}
+              scroll={false}
+              aria-current={selected ? "page" : undefined}
+              className={"flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-xl px-2 text-center transition " + (selected ? "bg-primary text-primary-foreground shadow" : "text-muted-foreground hover:bg-muted")}
+            >
+              <span className="inline-flex items-center gap-1.5 text-sm font-extrabold"><Icon className="h-4 w-4" /> {tab.label}</span>
+              <span className="text-[10px] font-semibold opacity-80">{tab.note}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
-        <Link href="#tyt-biyoloji" className="group rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 dark:border-emerald-400/20 dark:from-emerald-400/10 dark:to-slate-900">
-          <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-200"><Dna className="h-6 w-6"/></span>
-            <div><p className="text-lg font-extrabold">TYT Biyoloji</p><p className="text-xs text-muted-foreground">{biology.length} yayımlanmış test</p></div>
-          </div>
-          <p className="mt-3 text-sm text-muted-foreground">Yaşam Bilimi Biyoloji, temel bileşikler ve diğer biyoloji konuları.</p>
-          <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-700 dark:text-emerald-200">Biyoloji testlerine git <Target className="h-4 w-4"/></span>
-        </Link>
-      </div>
-
-      <section id="ayt-edebiyat" className="scroll-mt-24 space-y-4">
-        <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-extrabold">AYT Edebiyat testleri</h2><span className="text-xs text-muted-foreground">{literature.length} test</span></div>
-        <QuizCards quizzes={literature}/>
-      </section>
-
-      <section id="tyt-biyoloji" className="scroll-mt-24 space-y-4">
-        <div className="flex items-center justify-between gap-3"><h2 className="text-xl font-extrabold">TYT Biyoloji testleri</h2><span className="text-xs text-muted-foreground">{biology.length} test</span></div>
-        <QuizCards quizzes={biology}/>
-      </section>
+      {active === "tarih" ? (
+        <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
+          <Landmark className="mx-auto h-8 w-8 text-amber-600" />
+          <h2 className="mt-3 text-lg font-extrabold">Tarih soruları konu sayfalarında</h2>
+          <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">Bir Tarih konusu aç; alıştırması hazır olan konularda sorular anlatımın içinde yer alır.</p>
+          <Link href="/tarih/konular" className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl bg-amber-700 px-5 text-sm font-extrabold text-white hover:bg-amber-800">Tarih konularına git <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+      ) : groups.length ? (
+        groups.map((group) => <QuizList key={group.id} group={group} />)
+      ) : (
+        <p className="rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">Bu derste henüz yayımlanmış test bulunmuyor.</p>
+      )}
     </div>
   );
 }

@@ -222,14 +222,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     linear-gradient(125deg,#10142f 0%,#29205e 52%,#075568 100%);
   box-shadow:0 28px 70px -42px rgba(30,27,75,.75),inset 0 1px 0 rgba(255,255,255,.14);
 }
-.wheel-disc {
-  box-shadow:0 0 0 5px rgba(255,255,255,.12),0 18px 45px rgba(15,23,42,.3),inset 0 0 0 2px rgba(255,255,255,.3);
-  will-change:transform;
-}
-.wheel-disc:after {
-  position:absolute;inset:0;border-radius:inherit;content:"";pointer-events:none;
-  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.2),transparent 34%),linear-gradient(135deg,rgba(255,255,255,.1),transparent 48%,rgba(15,23,42,.16));
-}
 .wheel-hub {
   background:radial-gradient(circle at 35% 25%,#3d3b72,#11142c 72%);
   box-shadow:0 0 0 5px rgba(255,255,255,.16),0 8px 25px rgba(2,6,23,.4),inset 0 1px 5px rgba(255,255,255,.3);
@@ -237,17 +229,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .wheel-spin-button {background:linear-gradient(105deg,#6d4ae8,#4f46e5 48%,#0891b2);box-shadow:0 12px 28px -12px rgba(79,70,229,.75),inset 0 1px 0 rgba(255,255,255,.25)}
 .wheel-spin-button:hover {filter:brightness(1.1);box-shadow:0 16px 34px -12px rgba(79,70,229,.85)}
 .wheel-game-shell section.rounded-3xl {box-shadow:0 12px 32px -28px rgba(30,41,59,.35)}
-@media(max-width:420px) {
-  .wheel-segment-label {width:52px;font-size:7px}
-}
 @media(prefers-reduced-motion:reduce) {
-  .wheel-disc {will-change:auto}
   .wheel-spin-button {transition:none}
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .wheel-disc { transition: none !important; }
 }
 
 
