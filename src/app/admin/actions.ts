@@ -119,6 +119,16 @@ export async function createResource(resource: Resource, formData: FormData) {
   const supabase = createSupabaseServerClient();
   const values = getValues(resource, formData);
 
+  // New questions must never be published from the creation form.
+  // They enter the editorial queue as drafts and can only be published
+  // through publishQuestionAfterReview after the full quality gate passes.
+  if (resource === "questions") {
+    values.published = false;
+    values.source_verified = false;
+    values.needs_review = true;
+    values.reviewed_at = null;
+  }
+
   if (resource !== "questions" && !values.slug) {
     values.slug = slugify(String(values.title || values.name || "kayit"));
   }
