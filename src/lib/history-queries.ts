@@ -139,6 +139,13 @@ async function maps(): Promise<HistoryMap[]> {
   }));
 }
 
+// Konuları önce dönem sırasına, sonra dönem içindeki sıraya göre dizer.
+export function sortHistoryTopics(rows: HistoryTopic[]): HistoryTopic[] {
+  return rows
+    .filter((row) => row.period)
+    .sort((a, b) => (a.period!.sort_order - b.period!.sort_order) || (a.sort_order - b.sort_order));
+}
+
 // Do not cache empty results for five minutes: the archive is edited in Supabase.
 // A database failure must not masquerade as a missing article (404) or empty archive.
 export const getHistoryOverview = overview;

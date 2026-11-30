@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { BookOpenText, Clock3, Landmark, Map, ScrollText } from "lucide-react";
+import { ArrowRight, BookOpenText, Clock3, Landmark, Map, ScrollText } from "lucide-react";
+import { HISTORY_LEVELS } from "@/lib/history-level";
+import { HISTORY_CURRICULUM_TOPIC_COUNT } from "@/lib/history-curriculum";
 import { getHistoryOverview, getHistoryTopics } from "@/lib/history-queries";
 import { HistoryCurriculumMap } from "@/components/history-curriculum-map";
 
@@ -31,6 +33,15 @@ export default async function HistoryHomePage() {
         </div>
       </section>
 
+      <section className="grid gap-3 sm:grid-cols-2" aria-label="Sınav düzeyine göre Tarih">
+        {HISTORY_LEVELS.map((level) => (
+          <Link key={level.id} href={"/tarih/konular?duzey=" + level.id} className={`flex min-h-24 items-center justify-between gap-4 rounded-2xl p-5 text-white shadow-md transition hover:-translate-y-0.5 ${level.id === "tyt" ? "bg-sky-700 hover:bg-sky-800" : "bg-violet-600 hover:bg-violet-700"}`}>
+            <span><span className="block text-xl font-black">{level.label}</span><span className="mt-1 block text-sm text-white/85">{level.caption}</span></span>
+            <ArrowRight className="h-5 w-5 shrink-0" />
+          </Link>
+        ))}
+      </section>
+
       <section className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3" aria-label="Yayımlanmış Tarih içerikleri">
         {[
           ["Dönem", overview.periodCount],
@@ -58,7 +69,7 @@ export default async function HistoryHomePage() {
         </div>
       </section>
 
-      <HistoryCurriculumMap publishedTopics={topics} />
+      {topics.length < HISTORY_CURRICULUM_TOPIC_COUNT ? <HistoryCurriculumMap publishedTopics={topics} /> : null}
       <p className="text-center text-xs text-slate-500">Temel Tarih öğrenme içerikleri ücretsiz erişim için hazırlanır. Yayınlanmamış başlıklar ders içeriği yerine geçmez.</p>
     </div>
   );
