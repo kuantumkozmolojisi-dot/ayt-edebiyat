@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ClipboardList, Clock3, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardList, Clock3 } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { getBiologyQuizzes } from "@/lib/queries";
 
 export const metadata = {
-  title: "TYT Biyoloji Konu Testleri",
-  description: "Yaşam Bilimi Biyoloji ünitesinin beş konu testini çöz ve açıklamalı sonuçlarını incele."
+  title: "TYT Biyoloji Konu Testleri – Ünite 1 ve 2",
+  description: "TYT Biyoloji Yaşam Bilimi ve Hücre ünitelerinin konu testlerini çöz; cevap ve seçenek açıklamalarını incele."
 };
 
 export default async function BiologyQuizzesPage() {
@@ -19,7 +19,7 @@ export default async function BiologyQuizzesPage() {
       <PageHeading
         eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2"
         title="Yaşam Bilimi ve Hücre – Konu Testleri"
-        description="Her test tek bir konuya odaklanır. Cevaplarını verdikten sonra doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
+        description="Yaşam Bilimi ve Hücre ünitelerindeki konu testlerini çöz. Sonuç ekranında doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
         icon={<ClipboardList />}
         meta={`${quizzes.length} konu testi · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} soru`}
       />
