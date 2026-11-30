@@ -32,7 +32,8 @@ export function ResourceForm({
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const formData = new FormData(formElement);
     const id = initial?.id;
 
     startTransition(async () => {
@@ -40,7 +41,7 @@ export function ResourceForm({
         if (id) await updateResource(resource, id, formData);
         else await createResource(resource, formData);
         onSaved?.();
-        if (!id) event.currentTarget.reset();
+        if (!id) formElement.reset();
       } catch (cause) {
         onError?.(cause instanceof Error ? cause.message : "Kayıt sırasında beklenmeyen bir hata oluştu.");
       }
