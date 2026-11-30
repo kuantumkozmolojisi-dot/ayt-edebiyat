@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { ResourceForm } from "@/components/admin/resource-form";
-import { ResourceTable } from "@/components/admin/resource-table";
+import { QuestionManager } from "@/components/admin/question-manager";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -15,7 +15,7 @@ export default async function AdminQuestionsPage() {
   const [{ data, error }, { data: answerKeys, error: answerKeyError }] = await Promise.all([
     supabase
       .from("questions")
-      .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, published, needs_review, created_at, source_title, source_verified, question_type, learning_objective")
+       .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, published, needs_review, created_at, source_title, source_url, source_verified, question_type, learning_objective")
       .order("created_at", { ascending: false })
       .limit(50),
     supabase.rpc("admin_question_answer_keys")
@@ -37,6 +37,7 @@ export default async function AdminQuestionsPage() {
       </div>
       <ResourceForm
         resource="questions"
+        idPrefix="new-question"
         fields={[
           { name: "body", label: "Soru Metni", required: true, multiline: true },
           { name: "option_a", label: "A Seçeneği", required: true },
@@ -57,25 +58,12 @@ export default async function AdminQuestionsPage() {
           { name: "published", label: "Yayımla", type: "checkbox" }
         ]}
       />
-      <div className="rounded-xl border p-4">
-        <h2 className="font-semibold">Son eklenen 50 soru</h2>
-        <p className="mt-1 text-xs text-muted-foreground">Yayın, kaynak doğrulama ve inceleme durumlarını birlikte kontrol et.</p>
-      </div>
-      <ResourceTable
-        resource="questions"
-        rows={rows}
-        columns={[
-          { key: "body", label: "Soru" },
-          { key: "correct_option", label: "Cevap" },
-          { key: "difficulty", label: "Zorluk" },
-          { key: "question_type", label: "Beceri türü" },
-          { key: "learning_objective", label: "Kazanım" },
-          { key: "source_title", label: "Kaynak" },
-          { key: "source_verified", label: "Doğrulandı" },
-          { key: "needs_review", label: "İnceleme" },
-          { key: "published", label: "Yayında" }
-        ]}
-      />
+      {answerKeyError ? (
+        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">
+          Güvenli cevap anahtarı servisi yanıt vermedi. Yayın ve düzenleme işlemleri için önce veritabanı erişimini kontrol et.
+        </p>
+      ) : null}
+      <QuestionManager rows={rows} answerDataAvailable={!answerKeyError} />
     </div>
   );
 }
