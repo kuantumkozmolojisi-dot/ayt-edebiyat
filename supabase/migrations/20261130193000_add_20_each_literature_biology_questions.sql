@@ -1266,7 +1266,7 @@ INSERT INTO public.quiz_questions (quiz_id, question_id, position)
 SELECT q.id, e.question_id, e.position
 FROM expanded e
 JOIN public.quizzes q ON q.slug = e.slug
-ON CONFLICT (quiz_id, question_id) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 DO $checks$
 BEGIN
