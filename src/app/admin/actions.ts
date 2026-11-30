@@ -173,7 +173,7 @@ export async function publishQuestionAfterReview(questionId: string) {
   const supabase = createSupabaseServerClient();
   const [{ data: question, error: questionError }, { data: answerKeys, error: keyError }] = await Promise.all([
     supabase.from("questions")
-      .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, explanation, source_title, source_url, question_type, learning_objective")
+      .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title, source_url, question_type, learning_objective")
       .eq("id", questionId)
       .maybeSingle(),
     supabase.rpc("admin_question_answer_keys")
@@ -197,7 +197,7 @@ export async function publishQuestionAfterReview(questionId: string) {
   if (!difficulties.has(String(question.difficulty ?? ""))) throw new Error("Yayın engellendi: zorluk seviyesi eksik.");
   if (!questionTypes.has(String(question.question_type ?? ""))) throw new Error("Yayın engellendi: beceri türü eksik.");
   if (!String(question.learning_objective ?? "").trim()) throw new Error("Yayın engellendi: ölçülen kazanım eksik.");
-  if (!String(question.explanation ?? "").trim()) throw new Error("Yayın engellendi: genel çözüm eksik.");
+  if (!String(answer.explanation ?? "").trim()) throw new Error("Yayın engellendi: genel çözüm eksik.");
   if (!String(question.source_title ?? "").trim() || !/^https:\/\//i.test(String(question.source_url ?? ""))) {
     throw new Error("Yayın engellendi: doğrulanabilir HTTPS kaynak başlığı ve bağlantısı zorunludur.");
   }
