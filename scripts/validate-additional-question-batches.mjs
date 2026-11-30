@@ -45,7 +45,11 @@ assert.equal(questions.filter((q) => q.subject === "ayt_edebiyat").length, 20, "
 assert.equal(questions.filter((q) => q.subject === "tyt_biyoloji").length, 20, "Expected 20 Biology questions.");
 assert.ok(questions.every((q) => q.subject === "ayt_edebiyat" || q.subject === "tyt_biyoloji"), "Unexpected subject in this quiz-engine batch.");
 
-const mappedIds = [...sql.matchAll(/'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'::uuid/g)]
+const mappingStart = sql.indexOf("WITH test_map(slug, question_ids) AS (");
+const mappingEnd = sql.indexOf("ON CONFLICT DO NOTHING;", mappingStart);
+assert.ok(mappingStart >= 0 && mappingEnd > mappingStart, "Quiz mapping CTE is missing.");
+const mappingSql = sql.slice(mappingStart, mappingEnd);
+const mappedIds = [...mappingSql.matchAll(/'([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'::uuid/g)]
   .map((m) => m[1]).filter((id) => ids.has(id));
 assert.equal(mappedIds.length, 40, "All 40 questions must be linked to a quiz.");
 assert.equal(new Set(mappedIds).size, 40, "A new question must not be linked twice in the migration.");
