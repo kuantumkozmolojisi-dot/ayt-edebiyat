@@ -454,7 +454,7 @@ FROM jsonb_to_recordset($new_questions$[
       "E": "Yaprak, Garip hareketinin dergisi olarak bilinir; Millî Edebiyat'ın başlangıcı değildir."
     },
     "difficulty": "medium",
-    "question_type": "kronoloji",
+    "question_type": "bilgi",
     "learning_objective": "Millî Edebiyat'ın zamanını ve yayın çevresini kronolojik olarak ilişkilendirir.",
     "topic_id": "3392dea1-de35-49ea-a455-8ed6b4ae3518",
     "period_id": "45179ce2-495f-4175-aab6-a2448a89783b",
