@@ -16,11 +16,17 @@ type Field = {
 export function ResourceForm({
   resource,
   fields,
-  initial
+  initial,
+  idPrefix,
+  onSaved,
+  onError
 }: {
   resource: "topics" | "authors" | "works" | "questions";
   fields: Field[];
   initial?: Record<string, any>;
+  idPrefix?: string;
+  onSaved?: () => void;
+  onError?: (message: string) => void;
 }) {
   const [pending, startTransition] = useTransition();
 
@@ -30,8 +36,14 @@ export function ResourceForm({
     const id = initial?.id;
 
     startTransition(async () => {
-      if (id) await updateResource(resource, id, formData);
-      else await createResource(resource, formData);
+      try {
+        if (id) await updateResource(resource, id, formData);
+        else await createResource(resource, formData);
+        onSaved?.();
+        if (!id) event.currentTarget.reset();
+      } catch (cause) {
+        onError?.(cause instanceof Error ? cause.message : "Kayıt sırasında beklenmeyen bir hata oluştu.");
+      }
     });
   }
 
@@ -40,9 +52,9 @@ export function ResourceForm({
       {fields.map((field) => (
         <div key={field.name} className="space-y-1">
           {field.type === "checkbox" ? (
-            <label className="flex items-center gap-2 text-sm font-medium" htmlFor={field.name}>
+            <label className="flex items-center gap-2 text-sm font-medium" htmlFor={idPrefix ? `${idPrefix}-${field.name}` : field.name}>
               <input
-                id={field.name}
+                id={idPrefix ? `${idPrefix}-${field.name}` : field.name}
                 name={field.name}
                 type="checkbox"
                 defaultChecked={initial ? Boolean(initial[field.name]) : field.defaultChecked}
@@ -52,10 +64,10 @@ export function ResourceForm({
             </label>
           ) : (
             <>
-              <label className="text-sm font-medium" htmlFor={field.name}>{field.label}</label>
+              <label className="text-sm font-medium" htmlFor={idPrefix ? `${idPrefix}-${field.name}` : field.name}>{field.label}</label>
               {field.multiline ? (
                 <textarea
-                  id={field.name}
+                  id={idPrefix ? `${idPrefix}-${field.name}` : field.name}
                   name={field.name}
                   required={field.required}
                   defaultValue={initial?.[field.name] ?? ""}
@@ -65,7 +77,7 @@ export function ResourceForm({
                 />
               ) : (
                 <input
-                  id={field.name}
+                  id={idPrefix ? `${idPrefix}-${field.name}` : field.name}
                   name={field.name}
                   type={field.type ?? "text"}
                   required={field.required}
