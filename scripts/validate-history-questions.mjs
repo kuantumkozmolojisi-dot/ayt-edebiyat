@@ -6,7 +6,7 @@ const historyPage = readFileSync("src/app/tarih/konular/[slug]/page.tsx", "utf8"
 const historyPractice = readFileSync("src/components/history-topic-practice.tsx", "utf8");
 const literaturePage = readFileSync("src/app/konular/[slug]/page.tsx", "utf8");
 
-const slugs = ["islamiyetin-dogusu-yayilisi", "turklerin-islamiyeti-kabulu", "karahanlilar-gazneliler"];
+const slugs = ["islamiyetin-dogusu-yayilisi", "turklerin-islamiyeti-kabulu", "karahanlilar-gazneliler", "tarim-devrimi-ve-yerlesik-hayat", "ilk-cag-inanc-bilim-sanat"];
 let total = 0;
 for (const slug of slugs) {
   const marker = '"' + slug + '": [';
@@ -29,7 +29,7 @@ for (const slug of slugs) {
   }
 }
 
-assert.equal(total, 30, "This release must contain 30 verified History practice questions.");
+assert.equal(total, 50, "This release must contain 50 verified History practice questions.");
 assert.ok(historyPage.includes("HistoryTopicPractice"), "History topic detail must render the separate practice component.");
 assert.ok(historyPage.includes("HISTORY_QUESTION_BANK[topic.slug]"), "Only matching topic question packs should render.");
 assert.ok(historyPage.includes("ReadingMode"), "History topics must provide immersive reading.");
