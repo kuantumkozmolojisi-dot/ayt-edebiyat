@@ -7,13 +7,14 @@ import { VisitorTracker } from "@/components/visitor-tracker";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { PwaClientFeatures } from "@/components/pwa-client-features";
+import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.vercel.app"),
-  applicationName: "YKS Edebiyat & Tarih",
+  applicationName: BRAND.name,
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -22,18 +23,18 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }]
   },
-  appleWebApp: { capable: true, title: "YKS Edebiyat & Tarih", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: BRAND.name, statusBarStyle: "black-translucent" },
   title: {
-    default: "YKS Edebiyat & Tarih | Konular, Tarih Arşivi ve Testler",
-    template: "%s | YKS Edebiyat & Tarih"
+    default: `${BRAND.name} | ${BRAND.tagline}`,
+    template: `%s | ${BRAND.name}`
   },
-  description: "YKS hazırlığı için Edebiyat konu anlatımları, yazar-eser arşivi, Tarih konuları, kavramlar, kronoloji ve ücretsiz öğrenme araçları.",
-  keywords: ["YKS", "AYT Edebiyat", "Türk Dili ve Edebiyatı", "AYT Tarih", "TYT Tarih", "Tarih konu anlatımı"],
+  description: BRAND.description,
+  keywords: ["NetRota", "YKS", "TYT Biyoloji", "AYT Edebiyat", "Türk Dili ve Edebiyatı", "AYT Tarih", "TYT Tarih", "Tarih konu anlatımı"],
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    title: "YKS Edebiyat & Tarih",
-    description: "YKS için Edebiyat ve Tarih konu anlatımları, kavram arşivleri, kronoloji ve çalışma araçları."
+    title: BRAND.name,
+    description: BRAND.description
   }
 };
 

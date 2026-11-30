@@ -306,7 +306,7 @@ function LearningHub({
       )}
 
       <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
-        Edebiyat & Tarih · Öğren · Tekrar et · Başar
+        NetRota · Edebiyat
       </footer>
     </div>
   );

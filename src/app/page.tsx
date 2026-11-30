@@ -4,16 +4,17 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  Disc3,
   Dna,
   Flame,
   Gamepad2,
   Lightbulb,
-  LibraryBig,
   Landmark,
   Swords,
   Target,
   Trophy
 } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 import { getHomeData } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -28,21 +29,19 @@ type Tile = {
   tone: "violet" | "blue" | "amber" | "rose" | "green" | "indigo";
 };
 
-const subjectTiles: Tile[] = [
-  { href: "/konular", title: "AYT Edebiyat", description: "Edebiyat konuları ve testleri", eyebrow: "AYT", art: "📚", icon: BookOpen, tone: "violet" },
-  { href: "/tarih", title: "Tarih", description: "Tarih çalışma alanı", eyebrow: "TYT · AYT", art: "🏛️", icon: Landmark, tone: "amber" },
-  { href: "/tyt-biyoloji", title: "Biyoloji", description: "TYT Biyoloji çalışma alanı", eyebrow: "TYT", art: "🧬", icon: Dna, tone: "green" }
-];
+const subjects = [
+  { href: "/edebiyat", title: "Edebiyat", eyebrow: "AYT", description: "Dönemler, yazarlar ve eserler", art: "📚", icon: BookOpen, tone: "violet", testsHref: "/testler?ders=edebiyat", testsLabel: "Testler" },
+  { href: "/tarih", title: "Tarih", eyebrow: "TYT · AYT", description: "Konular, kavramlar ve kronoloji", art: "🏛️", icon: Landmark, tone: "amber", testsHref: "/tarih/konular", testsLabel: "Konular" },
+  { href: "/tyt-biyoloji", title: "Biyoloji", eyebrow: "TYT", description: "Konu anlatımları ve ünite testleri", art: "🧬", icon: Dna, tone: "green", testsHref: "/testler?ders=biyoloji", testsLabel: "Testler" }
+] as const;
 
-const studentTiles: Tile[] = [
-  { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
-  { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
-  { href: "/oyunlar/duello", title: "Canlı Düello", description: "Kişi sayısını seç, arkadaşlarınla yarış", eyebrow: "CANLI YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
-];
-
-const extraTiles: Tile[] = [
-  { href: "/sozluk", title: "Kavramlar", description: "Edebiyat terimlerini keşfet", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" },
-  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" }
+const toolTiles: Tile[] = [
+  { href: "/testler", title: "Testler", description: "Süreli testlerle ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
+  { href: "/oyunlar/duello", title: "Canlı Düello", description: "Arkadaşlarınla yarış", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" },
+  { href: "/oyunlar/carki-felek", title: "Çarkıfelek", description: "Çevir, konunu bul", eyebrow: "OYNA", art: "🎡", icon: Disc3, tone: "blue" },
+  { href: "/yanlislarim", title: "Hatalarım", description: "Yanlışlarını tekrar çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
+  { href: "/oyunlar", title: "Tüm oyunlar", description: "Eğlenerek pekiştir", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" },
+  { href: "/sozluk", title: "Sözlük", description: "Edebiyat terimleri", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" }
 ];
 
 function turkeyDate(date: Date) {
@@ -153,7 +152,6 @@ function LearningHub({
 }) {
   const signedIn = Boolean(displayName);
   const firstName = displayName?.trim().split(/\s+/)[0] || "Öğrenci";
-  const initial = firstName.charAt(0).toLocaleUpperCase("tr-TR") || "A";
   const topicProgress = topicTotal ? Math.min(100, Math.round((completedTopics / topicTotal) * 100)) : 0;
 
   const inProgressRow = progressRows.find((item) => item.status === "in_progress") ?? progressRows[0] ?? null;
@@ -167,43 +165,54 @@ function LearningHub({
 
   return (
     <div className="mx-auto max-w-6xl space-y-5 pb-8 sm:space-y-7">
-      <section className="dashboard-welcome relative overflow-hidden rounded-[1.65rem] border border-violet-100 bg-gradient-to-br from-[#faf8ff] via-white to-[#f0f8ff] p-4 shadow-[0_18px_55px_-38px_rgba(91,65,180,.38)] dark:border-slate-700 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 sm:p-6">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border border-violet-200/70 shadow-[0_0_0_18px_rgba(139,92,246,.035),0_0_0_38px_rgba(139,92,246,.025)] dark:border-violet-400/10" />
-        <div className="relative flex items-center gap-3.5 sm:gap-5">
-          <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[1.25rem] bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-2xl font-black text-white shadow-xl shadow-violet-700/20 sm:h-20 sm:w-20 sm:text-3xl">
-            {signedIn ? initial : <LibraryBig className="h-8 w-8" />}
+      <section className="dashboard-welcome relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-indigo-700 to-sky-700 p-5 text-white shadow-xl shadow-violet-900/15 sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-52 w-52 rounded-full border border-white/15 shadow-[0_0_0_18px_rgba(255,255,255,.04),0_0_0_38px_rgba(255,255,255,.025)]" />
+        <div className="relative">
+          <p className="text-[10px] font-black tracking-[.18em] text-white/75">{BRAND.name.toLocaleUpperCase("tr-TR")} · {BRAND.tagline.toLocaleUpperCase("tr-TR")}</p>
+          <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
+            {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
+          </h1>
+          <p className="mt-1.5 text-sm leading-6 text-white/85">
+            {signedIn ? "Dersini seç ya da kaldığın yerden devam et." : "Dersini seç ve hemen başla. Hesap açarsan sonuçların kaydedilir."}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {signedIn ? (
+              <Link href="/panel" className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-extrabold text-violet-800"><Trophy className="h-4 w-4" /> Panelim</Link>
+            ) : (
+              <>
+                <Link href="/giris" className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-extrabold text-violet-800">Giriş yap</Link>
+                <Link href="/kayit" className="inline-flex h-11 items-center rounded-xl border border-white/40 bg-white/10 px-5 text-sm font-extrabold text-white">Ücretsiz kayıt ol</Link>
+              </>
+            )}
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">YKS ÇALIŞMA PLATFORMU</p>
-            <h1 className="mt-1.5 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">
-              {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
-            </h1>
-            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm">
-              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Edebiyat, Tarih ve Biyoloji çalışma alanlarına tek dokunuşla ulaş."}
-            </p>
-          </div>
-          {signedIn ? (
-            <Link href="/panel" aria-label="Hesabım" className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-violet-200 bg-white/90 text-violet-700 shadow-sm transition hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-800 dark:text-violet-200">
-              <Trophy className="h-[18px] w-[18px]" />
-            </Link>
-          ) : (
-            <Link href="/giris" className="relative z-10 rounded-xl border border-violet-200 bg-white/90 px-3 py-2 text-xs font-extrabold text-violet-700 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-violet-200">
-              Giriş yap
-            </Link>
-          )}
         </div>
       </section>
 
       <section className="space-y-3">
         <div className="flex items-end justify-between gap-2">
-          <div>
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">DERSLER</p>
-            <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Hangi dersten çalışacaksın?</h2>
-          </div>
-          {signedIn && <Link href="/istatistikler" className="text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
+          <h2 className="text-lg font-black tracking-tight sm:text-xl">Dersler</h2>
+          {signedIn && <Link href="/istatistikler" className="text-xs font-bold text-violet-700 hover:underline dark:text-violet-300">İstatistiklerim <ArrowRight className="ml-1 inline h-3 w-3" /></Link>}
         </div>
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-          {subjectTiles.map((tile) => <SubjectTile key={tile.href} tile={tile} />)}
+        <div className="grid gap-3 md:grid-cols-3">
+          {subjects.map((subject) => {
+            const Icon = subject.icon;
+            return (
+              <article key={subject.href} className={"dashboard-tone-" + subject.tone + " rounded-2xl border p-4 shadow-sm"}>
+                <Link href={subject.href} className="flex items-center gap-3 rounded-xl">
+                  <span aria-hidden="true" className="text-3xl">{subject.art}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[10px] font-black tracking-[.16em] opacity-70">{subject.eyebrow}</span>
+                    <span className="block text-lg font-black leading-tight">{subject.title}</span>
+                    <span className="mt-0.5 block text-xs font-medium opacity-80">{subject.description}</span>
+                  </span>
+                </Link>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <Link href={subject.href} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-white/85 text-xs font-extrabold shadow-sm dark:bg-slate-950/40"><Icon className="h-3.5 w-3.5" /> Derse gir</Link>
+                  <Link href={subject.testsHref} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-current text-xs font-extrabold">{subject.testsLabel} <ArrowRight className="h-3.5 w-3.5" /></Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -223,15 +232,9 @@ function LearningHub({
       )}
 
       <section className="space-y-3">
-        <div>
-          <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">HIZLI ERİŞİM</p>
-          <h2 className="mt-1 text-base font-black tracking-tight">Çalışma araçları</h2>
-        </div>
-        <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          {studentTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-3">
-          {extraTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
+        <h2 className="text-lg font-black tracking-tight sm:text-xl">Çalış ve yarış</h2>
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3">
+          {toolTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
         </div>
       </section>
 
@@ -303,69 +306,12 @@ function LearningHub({
             </div>
           </section>
         </>
-      ) : (
-        <section className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-4 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900">
-            <p className="text-[9px] font-black tracking-[.15em] text-violet-700 dark:text-violet-300">YENİ BAŞLAYANLAR İÇİN</p>
-            <h2 className="mt-1 text-base font-black">Konu özetleriyle başla</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">Önce kısa özetleri incele, ardından testlerle öğrendiklerini kontrol et.</p>
-            <Link href="/ozetler" className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-violet-700 dark:text-violet-300">Özetlere git <ArrowRight className="h-3.5 w-3.5" /></Link>
-          </div>
-          <div className="rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-4 dark:border-slate-800 dark:from-slate-900 dark:to-slate-900">
-            <p className="text-[9px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">KİŞİSEL İLERLEME</p>
-            <h2 className="mt-1 text-base font-black">Çalışmanı kaydet</h2>
-            <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">Hesap oluşturarak test geçmişini, konu ilerlemeni ve yanlışlarını sakla.</p>
-            <Link href="/kayit" className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-sky-700 dark:text-sky-300">Ücretsiz kayıt ol <ArrowRight className="h-3.5 w-3.5" /></Link>
-          </div>
-        </section>
-      )}
+      ) : null}
 
       <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
-        YKS Çalışma Platformu · Öğren · Tekrar et · Başar
+        {BRAND.name} · Öğren · Tekrar et · Başar
       </footer>
     </div>
-  );
-}
-
-function SubjectTile({ tile }: { tile: Tile }) {
-  const Icon = tile.icon;
-  return (
-    <Link href={tile.href} className={"dashboard-launch-tile dashboard-tone-" + tile.tone + " group relative flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-2.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[.985] sm:rounded-[1.5rem] sm:p-5"}>
-      <div aria-hidden="true" className="absolute -right-5 -top-6 h-20 w-20 rounded-full border border-current opacity-[.09] shadow-[0_0_0_10px_currentColor,0_0_0_20px_currentColor] sm:-right-6 sm:-top-7 sm:h-24 sm:w-24 sm:shadow-[0_0_0_12px_currentColor,0_0_0_24px_currentColor]" />
-      <div className="relative flex items-start justify-between gap-1">
-        <span className="text-2xl sm:text-4xl">{tile.art}</span>
-        <span className="dashboard-tile-icon"><Icon className="h-4 w-4 sm:h-5 sm:w-5" /></span>
-      </div>
-      <div className="relative min-w-0">
-        <p className="mb-1 text-[7px] font-black tracking-[.12em] opacity-65 sm:text-[9px] sm:tracking-[.17em]">{tile.eyebrow}</p>
-        <h3 className="break-words text-[11px] font-black leading-tight tracking-tight sm:text-xl">{tile.title}</h3>
-        <p className="mt-1 hidden text-xs font-medium leading-4 opacity-75 sm:block">{tile.description}</p>
-      </div>
-      <span className="absolute bottom-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-white/70 shadow-sm transition group-hover:translate-x-0.5 dark:bg-slate-950/25 sm:bottom-5 sm:right-5 sm:h-7 sm:w-7">
-        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-      </span>
-    </Link>
-  );
-}
-
-function DashboardTile({ tile }: { tile: Tile }) {
-  const Icon = tile.icon;
-  return (
-    <Link href={tile.href} className={"dashboard-launch-tile dashboard-tone-" + tile.tone + " group relative flex aspect-[1.06/1] min-h-[148px] flex-col justify-between overflow-hidden rounded-[1.35rem] border p-3.5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[.985] sm:min-h-[190px] sm:p-5"}>
-      <div aria-hidden="true" className="absolute -right-6 -top-7 h-24 w-24 rounded-full border border-current opacity-[.09] shadow-[0_0_0_12px_currentColor,0_0_0_24px_currentColor]" />
-      <div className="relative flex items-start justify-between gap-2">
-        <span className="dashboard-tile-art">{tile.art}</span>
-        <span className="dashboard-tile-icon"><Icon className="h-4 w-4" /></span>
-      </div>
-      <div className="relative">
-        <p className="mb-1 text-[8px] font-black tracking-[.17em] opacity-60 sm:text-[9px]">{tile.eyebrow}</p>
-        <h3 className="text-base font-black leading-tight tracking-tight sm:text-xl">{tile.title}</h3>
-        <p className="mt-1 text-[10px] font-medium leading-4 opacity-75 sm:text-xs">{tile.description}</p>
-      </div>
-      <span className="absolute bottom-3.5 right-3.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/70 shadow-sm transition group-hover:translate-x-0.5 dark:bg-slate-950/25 sm:bottom-5 sm:right-5">
-        <ArrowRight className="h-3.5 w-3.5" />
-      </span>
-    </Link>
   );
 }
 

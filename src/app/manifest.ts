@@ -1,11 +1,12 @@
+import { BRAND } from "@/lib/brand";
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "YKS Edebiyat & Tarih",
-    short_name: "YKS Edebiyat & Tarih",
-    description: "YKS Edebiyat & Tarih çalışma, tekrar ve kişisel not uygulaması.",
+    name: `${BRAND.name} · ${BRAND.tagline}`,
+    short_name: BRAND.name,
+    description: BRAND.description,
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
