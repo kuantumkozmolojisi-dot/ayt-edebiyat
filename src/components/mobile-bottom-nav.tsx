@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Swords, Landmark, ScrollText, Clock3, Map } from "lucide-react";
+import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Landmark, ScrollText, Clock3, Map, Dna } from "lucide-react";
 
 const literatureItems = [
-  { href: "/", label: "Ders seçimi", icon: Home },
+  { href: "/", label: "Ana sayfa", icon: Home },
   { href: "/edebiyat", label: "Edebiyat", icon: BookOpen },
   { href: "/konular", label: "Konular", icon: BookOpen },
   { href: "/yanlislarim", label: "Hatalar", icon: AlertCircle },
@@ -14,7 +14,7 @@ const literatureItems = [
 ];
 
 const historyItems = [
-  { href: "/", label: "Ders seçimi", icon: Home },
+  { href: "/", label: "Ana sayfa", icon: Home },
   { href: "/tarih", label: "Tarih", icon: Landmark },
   { href: "/tarih/konular", label: "Konular", icon: BookOpen },
   { href: "/tarih/kavramlar", label: "Kavramlar", icon: ScrollText },
@@ -22,22 +22,29 @@ const historyItems = [
   { href: "/tarih/haritalar", label: "Haritalar", icon: Map }
 ];
 
+const biologyItems = [
+  { href: "/", label: "Ana sayfa", icon: Home },
+  { href: "/tyt-biyoloji", label: "Biyoloji", icon: Dna },
+  { href: "/tyt-biyoloji/testler", label: "Testler", icon: ClipboardList }
+];
+
 export function MobileBottomNav() {
   const pathname = usePathname();
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
-  const items = isHistorySection ? historyItems : literatureItems;
+  const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
+  const items = isHistorySection ? historyItems : isBiologySection ? biologyItems : literatureItems;
 
   if (pathname === "/") return null;
 
   return (
     <nav
-      aria-label={isHistorySection ? "Tarih gezinmesi" : "Edebiyat gezinmesi"}
+      aria-label={isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : "Edebiyat gezinmesi"}
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto grid max-w-xl grid-cols-6 gap-0.5">
+      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isBiologySection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+          const active = href === "/" || href === "/tyt-biyoloji" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}
