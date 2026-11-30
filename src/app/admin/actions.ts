@@ -126,7 +126,7 @@ export async function createResource(resource: Resource, formData: FormData) {
   const { error } = await supabase.from(resource).insert(values);
   if (error) throw new Error(error.message);
 
-  revalidatePath(`/admin/${resource}`);
+  revalidatePath(resource === "questions" ? "/admin/sorular" : `/admin/${resource}`);
 }
 
 export async function updateResource(resource: Resource, id: string, formData: FormData) {
@@ -148,7 +148,7 @@ export async function updateResource(resource: Resource, id: string, formData: F
   const { error } = await supabase.from(resource).update(values).eq("id", id);
   if (error) throw new Error(error.message);
 
-  revalidatePath(`/admin/${resource}`);
+  revalidatePath(resource === "questions" ? "/admin/sorular" : `/admin/${resource}`);
 }
 
 export async function deleteResource(resource: Resource, id: string) {
@@ -160,7 +160,7 @@ export async function deleteResource(resource: Resource, id: string) {
   const { error } = await supabase.from(resource).delete().eq("id", id);
   if (error) throw new Error(error.message);
 
-  revalidatePath(`/admin/${resource}`);
+  revalidatePath(resource === "questions" ? "/admin/sorular" : `/admin/${resource}`);
 }
 
 
