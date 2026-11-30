@@ -1,6 +1,7 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { createResource, updateResource } from "@/app/admin/actions";
 
@@ -29,27 +30,35 @@ export function ResourceForm({
   onError?: (message: string) => void;
 }) {
   const [pending, startTransition] = useTransition();
+  const [formError, setFormError] = useState("");
+  const router = useRouter();
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formElement = event.currentTarget;
     const formData = new FormData(formElement);
     const id = initial?.id;
+    setFormError("");
 
     startTransition(async () => {
       try {
         if (id) await updateResource(resource, id, formData);
         else await createResource(resource, formData);
-        onSaved?.();
         if (!id) formElement.reset();
+        setFormError("");
+        router.refresh();
+        onSaved?.();
       } catch (cause) {
-        onError?.(cause instanceof Error ? cause.message : "Kayıt sırasında beklenmeyen bir hata oluştu.");
+        const message = cause instanceof Error ? cause.message : "Kayıt sırasında beklenmeyen bir hata oluştu.";
+        setFormError(message);
+        onError?.(message);
       }
     });
   }
 
   return (
     <form onSubmit={submit} className="space-y-3 rounded-lg border p-4">
+      {formError ? <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{formError}</p> : null}
       {fields.map((field) => (
         <div key={field.name} className="space-y-1">
           {field.type === "checkbox" ? (
