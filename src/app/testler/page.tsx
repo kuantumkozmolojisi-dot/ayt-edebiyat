@@ -31,7 +31,7 @@ function QuizList({ group }: { group: QuizGroup }) {
                   <span className="inline-flex items-center gap-1"><ClipboardList className="h-3 w-3" /> {questionCount(quiz)} soru</span>
                   <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" /> {quiz.duration_minutes} dakika</span>
                 </span>
-                <span className="mt-1 block text-[9px] font-black tracking-[.12em] text-primary/65" title={BRAND.contentNotice}>{BRAND.name} · ÖZGÜN TEST</span>
+                <span className="mt-1 block text-[9px] font-black tracking-[.12em] text-primary/65" title={BRAND.contentNotice}>{BRAND.name} üretimidir</span>
               </span>
               <span className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-primary px-3 text-xs font-extrabold text-primary-foreground">
                 Başla <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
@@ -95,7 +95,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-emerald-800 dark:border-emerald-400/20 dark:bg-slate-950/60 dark:text-emerald-200">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-800 text-[9px] font-black text-white">NR</span>
-              {BRAND.name} · ÖZGÜN TEST
+              {BRAND.name} üretimidir
             </span>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">YAYIN ÖNCESİ ÖNİZLEME</span>
           </div>
