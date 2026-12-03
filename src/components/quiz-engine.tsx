@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveQuizAttempt } from "@/app/panel/actions";
 import { BRAND } from "@/lib/brand";
+import { gradeCellDivisionPreview } from "@/app/tyt-biyoloji/testler/actions";
 import {
   ArrowLeft,
   ArrowRight,
@@ -32,10 +33,6 @@ type Question = {
   optionExplanations?: Record<string, string>;
   source_title?: string | null;
   source_url?: string | null;
-  correct_option?: string;
-  option_explanations?: Record<string, string>;
-  question_type?: string | null;
-  learning_objective?: string | null;
 };
 
 type QuestionResult = {
@@ -123,51 +120,11 @@ export function QuizEngine({
         questions.map((question) => [question.id, answers[question.id] ?? null])
       );
       if (previewOnly) {
-        let correct = 0;
-        let wrong = 0;
-        let blank = 0;
-        const questionResults: Record<string, QuestionResult> = {};
-
-        for (const question of questions) {
-          const correctOption = question.correct_option;
-          if (!correctOption) {
-            throw new Error("Önizleme soru paketinde cevap anahtarı eksik.");
-          }
-
-          const selectedOption = completeAnswers[question.id] as string | null;
-          const questionOptions = options(question);
-          const correctText = questionOptions.find((option) => option.key === correctOption)?.text ?? "";
-          const selectedText = selectedOption
-            ? questionOptions.find((option) => option.key === selectedOption)?.text ?? null
-            : null;
-
-          if (!selectedOption) blank += 1;
-          else if (selectedOption === correctOption) correct += 1;
-          else wrong += 1;
-
-          questionResults[question.id] = {
-            correctOption,
-            selectedOption,
-            correctText,
-            selectedText,
-            explanation: question.explanation,
-            optionExplanations: question.option_explanations ?? question.optionExplanations ?? {},
-            sourceTitle: question.source_title,
-            sourceUrl: question.source_url,
-            questionType: question.question_type,
-            learningObjective: question.learning_objective
-          };
-        }
-
-        setResult({
-          correct,
-          wrong,
-          blank,
-          net: correct - wrong / 4,
-          saved: false,
-          saveNotice: "Bu yayın öncesi önizlemede cevapların ve sonuçların öğrenci deneme geçmişine kaydedilmez.",
-          questionResults
-        });
+        const previewResult = await gradeCellDivisionPreview(
+          completeAnswers,
+          elapsedSeconds
+        );
+        setResult(previewResult);
       } else {
         const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
         setResult(saved);
