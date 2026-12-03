@@ -23,7 +23,7 @@ export default function PhysicsHomePage() {
         title="Fizik Öğrenme Alanı"
         description="Fizik konularını 9, 10, 11 ve 12. sınıf düzeylerine göre sırayla keşfet. Ünite ve konu başlıkları MEB öğretim programı temel alınarak düzenlenmiştir."
         icon={<Atom />}
-        meta={\`\${physicsGrades.length} sınıf düzeyi · \${physicsTopicCount} konu başlığı\`}
+        meta={`${physicsGrades.length} sınıf düzeyi · ${physicsTopicCount} konu başlığı`}
       />
 
       <section className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#082c48] via-[#123e70] to-[#264c9a] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-7">
@@ -53,8 +53,8 @@ export default function PhysicsHomePage() {
           {physicsGrades.map((grade) => (
             <Link
               key={grade.id}
-              href={\`#sinif-\${grade.id}\`}
-              className={\`flex min-h-24 items-center justify-between gap-4 rounded-2xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md \${gradeTone[grade.id]}\`}
+              href={`#sinif-${grade.id}`}
+              className={`flex min-h-24 items-center justify-between gap-4 rounded-2xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${gradeTone[grade.id]}`}
             >
               <span>
                 <span className="block text-xl font-black">{grade.title}</span>
@@ -74,7 +74,7 @@ export default function PhysicsHomePage() {
         </div>
 
         {physicsGrades.map((grade) => (
-          <section key={grade.id} id={\`sinif-\${grade.id}\`} className="scroll-mt-24 space-y-3">
+          <section key={grade.id} id={`sinif-${grade.id}`} className="scroll-mt-24 space-y-3">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <span className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.14em] text-sky-700 dark:text-sky-300">
@@ -101,7 +101,7 @@ export default function PhysicsHomePage() {
                     {unit.topics.map((topic) => (
                       <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                         <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-                        <Link href={\`/fizik/\${grade.id}/\${unit.slug}/\${topic.slug}\`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-100 dark:hover:text-sky-300">{topic.title}</Link>
+                        <Link href={`/fizik/${grade.id}/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-100 dark:hover:text-sky-300">{topic.title}</Link>
                         <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">Başlık eklendi</span>
                       </li>
                     ))}
