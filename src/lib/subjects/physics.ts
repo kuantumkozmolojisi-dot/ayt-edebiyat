@@ -62,7 +62,7 @@ export const physicsGrades: PhysicsGrade[] = [
         topics: [
           { slug: "basinc", title: "Basınç" },
           { slug: "sivilarda-basinc", title: "Sıvılarda Basınç" },
-          { slug: "acik-hava-bas inci".replace(" ", ""), title: "Açık Hava Basıncı" },
+          { slug: "acik-hava-basinci", title: "Açık Hava Basıncı" },
           { slug: "kaldirma-kuvveti", title: "Kaldırma Kuvveti" },
           { slug: "bernoulli-ilkesi", title: "Bernoulli İlkesi" }
         ]
@@ -150,7 +150,7 @@ export const physicsGrades: PhysicsGrade[] = [
         sourceUrl: "https://tymm.meb.gov.tr/fizik-dersi/unite/243",
         topics: [
           { slug: "newton-hareket-yasalari", title: "Newton'ın Hareket Yasaları" },
-          { slug: "sur tunme-kuvveti".replace(" ", ""), title: "Sürtünme Kuvveti" },
+          { slug: "surtunme-kuvveti", title: "Sürtünme Kuvveti" },
           { slug: "limit-hiz", title: "Limit Hız" },
           { slug: "cembersel-hareket", title: "Çembersel Hareket" }
         ]
@@ -209,7 +209,7 @@ export const physicsGrades: PhysicsGrade[] = [
         sourceUrl: "https://tymm.meb.gov.tr/ogretim-programlari/fizik-dersi/14",
         topics: [
           { slug: "yayda-esneklik-potansiyel-enerjisi", title: "Yayda Esneklik Potansiyel Enerjisi" },
-          { slug: "sur tunme-kuvvetinin-yaptigi-is".replaceAll(" ", ""), title: "Sürtünme Kuvvetinin Yaptığı İş" },
+          { slug: "surtunme-kuvvetinin-yaptigi-is", title: "Sürtünme Kuvvetinin Yaptığı İş" },
           { slug: "enerjinin-korunumu-ve-verim", title: "Enerjinin Korunumu ve Verim" }
         ]
       },
@@ -232,7 +232,7 @@ export const physicsGrades: PhysicsGrade[] = [
         sourceUrl: "https://tymm.meb.gov.tr/ogretim-programlari/fizik-dersi/14",
         topics: [
           { slug: "ozel-gorelilik", title: "Özel Görelilik" },
-          { slug: "siyah-cisim-is imasi".replaceAll(" ", ""), title: "Siyah Cisim Işıması" },
+          { slug: "siyah-cisim-isimasi", title: "Siyah Cisim Işıması" },
           { slug: "fotoelektrik-olay", title: "Fotoelektrik Olay" },
           { slug: "compton-sacilmasi-ve-de-broglie", title: "Compton Saçılması ve de Broglie Dalgası" },
           { slug: "yari-iletkenlik-ve-super-iletkenlik", title: "Yarı İletkenlik ve Süper İletkenlik" },
