@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardList, Clock3, Dna, Landmark } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { BRAND } from "@/lib/brand";
 import { getQuizzes } from "@/lib/queries";
 import {
   groupLiteratureQuizzes, questionCount, quizHref, type CatalogQuiz, type QuizGroup
@@ -30,6 +31,7 @@ function QuizList({ group }: { group: QuizGroup }) {
                   <span className="inline-flex items-center gap-1"><ClipboardList className="h-3 w-3" /> {questionCount(quiz)} soru</span>
                   <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" /> {quiz.duration_minutes} dakika</span>
                 </span>
+                <span className="mt-1 block text-[9px] font-black tracking-[.16em] text-primary/60">{BRAND.name}</span>
               </span>
               <span className="inline-flex h-10 shrink-0 items-center gap-1 rounded-xl bg-primary px-3 text-xs font-extrabold text-primary-foreground">
                 Başla <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
@@ -99,6 +101,22 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
         groups.map((group) => <QuizList key={group.id} group={group} />)
       ) : (
         <p className="rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">Bu derste henüz yayımlanmış test bulunmuyor.</p>
+      )}
+      {active === "biyoloji" && (
+        <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-400/20 dark:bg-amber-400/5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-xs font-black tracking-[.12em] text-primary">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[9px] text-primary-foreground">NR</span>
+              {BRAND.name}
+            </span>
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">YAYIN ÖNCESİ ÖNİZLEME</span>
+          </div>
+          <h2 className="mt-3 text-base font-black">Hücre Bölünmeleri – 20 Soru</h2>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Mitoz ve mayoz konularında, yayınlanmamış ve kaydedilmeyen 20 soruluk deneme önizlemesi.</p>
+          <Link href="/tyt-biyoloji/testler/hucre-bolunmeleri-20-soru-onizleme" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-extrabold text-primary-foreground">
+            Önizlemeyi aç <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
       )}
     </div>
   );
