@@ -5,8 +5,8 @@ import { BRAND } from "@/lib/brand";
 import { getBiologyQuizzes } from "@/lib/queries";
 
 export const metadata = {
-  title: "TYT Biyoloji Konu Testleri – Ünite 1 ve 2",
-  description: "TYT Biyoloji Yaşam Bilimi ve Hücre ünitelerinin konu testlerini çöz; cevap ve seçenek açıklamalarını incele."
+  title: "TYT Biyoloji Konu Testleri ve Önizleme",
+  description: "TYT Biyoloji için açıklamalı konu testlerini çöz; Hücre Bölünmeleri başlığındaki 20 soruluk NetRota önizlemesini dene."
 };
 
 export default async function BiologyQuizzesPage() {
@@ -18,11 +18,11 @@ export default async function BiologyQuizzesPage() {
         <ArrowLeft className="h-4 w-4" /> Biyoloji çalışma merkezine dön
       </Link>
       <PageHeading
-        eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2"
+        eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2 + HÜCRE BÖLÜNMELERİ ÖNİZLEME"
         title="Yaşam Bilimi ve Hücre – Konu Testleri"
-        description="Yaşam Bilimi ve Hücre ünitelerindeki konu testlerini çöz. Sonuç ekranında doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
+        description="Yaşam Bilimi ve Hücre ünitelerindeki yayımlanmış testleri çöz. Hücre Bölünmeleri için hazırlanan 20 soruluk yayın öncesi önizlemeyi de deneyebilirsin."
         icon={<ClipboardList />}
-        meta={`${quizzes.length} konu testi · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} soru`}
+        meta={`${quizzes.length} yayımlanmış test · 1 önizleme · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} yayımlanmış soru`}
       />
       <section className="relative overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 shadow-sm dark:border-emerald-400/20 dark:from-emerald-950/30 dark:via-slate-900 dark:to-teal-950/20">
         <div className="flex flex-wrap items-center justify-between gap-3">
