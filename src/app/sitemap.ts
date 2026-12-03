@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { quizHref } from "@/lib/quiz-catalog";
+import { physicsGrades } from "@/lib/subjects/physics";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -14,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from("history_topics").select("slug, updated_at").eq("published", true).eq("source_verified", true).eq("needs_review", false)
   ]);
 
-  const staticRoutes = ["", "/edebiyat", "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar", "/sozluk", "/testler", "/tarih", "/tarih/konular", "/tarih/kavramlar", "/tarih/kronoloji", "/tarih/haritalar"];
+  const staticRoutes = ["", "/edebiyat", "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar", "/sozluk", "/testler", "/tarih", "/tarih/konular", "/tarih/kavramlar", "/tarih/kronoloji", "/tarih/haritalar", "/fizik"];
 
   return [
     ...staticRoutes.map((route) => ({ url: `${base}${route}`, lastModified: new Date() })),
