@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ClipboardList, Clock3 } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { BRAND } from "@/lib/brand";
 import { getBiologyQuizzes } from "@/lib/queries";
 
 export const metadata = {
@@ -17,12 +18,31 @@ export default async function BiologyQuizzesPage() {
         <ArrowLeft className="h-4 w-4" /> Biyoloji çalışma merkezine dön
       </Link>
       <PageHeading
-        eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2"
+        eyebrow="TYT BİYOLOJİ · KONU TESTLERİ + ÖNİZLEME"
         title="Yaşam Bilimi ve Hücre – Konu Testleri"
-        description="Yaşam Bilimi ve Hücre ünitelerindeki konu testlerini çöz. Sonuç ekranında doğru, yanlış, boş ve net bilgini; her seçeneğin açıklamasını görebilirsin."
+        description="Yayımlanmış Yaşam Bilimi ve Hücre testlerini çöz; Hücre Bölünmeleri için hazırlanan yayın öncesi 20 soruluk önizlemeyi de deneyebilirsin."
         icon={<ClipboardList />}
-        meta={`${quizzes.length} konu testi · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} soru`}
+        meta={`${quizzes.length} yayımlanmış test · 1 önizleme · ${quizzes.reduce((sum: number, quiz: any) => sum + (quiz.quiz_questions?.[0]?.count ?? 0), 0)} yayımlanmış soru`}
       />
+      <section className="relative overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-5 shadow-sm dark:border-amber-400/20 dark:from-amber-950/25 dark:via-slate-900 dark:to-emerald-950/20">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-emerald-800 dark:border-emerald-400/20 dark:bg-slate-950/60 dark:text-emerald-200">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-800 text-[9px] text-white">NR</span>
+            {BRAND.name}
+          </span>
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">YAYIN ÖNCESİ ÖNİZLEME</span>
+        </div>
+        <h2 className="mt-4 text-lg font-black tracking-tight">Hücre Bölünmeleri – 20 Soru</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Mitoz ve mayoz konularını tek testte tekrar et. Sorular kaynaklıdır; editoryal inceleme tamamlanana kadar yayımlanmış soru bankasına eklenmeyecek.</p>
+        <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+          <span className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">20 soru</span>
+          <span className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">20 dakika</span>
+          <span className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">4 kolay · 12 orta · 4 zor</span>
+        </div>
+        <Link href="/tyt-biyoloji/testler/hucre-bolunmeleri-20-soru-onizleme" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 text-sm font-bold text-white hover:bg-emerald-900 sm:w-auto">
+          Önizlemeyi çöz <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
       {quizzes.length === 0 ? (
         <div className="rounded-2xl border bg-white p-5 text-sm text-muted-foreground dark:border-slate-800 dark:bg-slate-900">
           Testler henüz veritabanına aktarılmadı. Migration uygulandıktan sonra burada görünecek.
@@ -45,6 +65,7 @@ export default async function BiologyQuizzesPage() {
                   <span className="inline-flex items-center gap-1.5"><ClipboardList className="h-3.5 w-3.5" /> {count} soru</span>
                   <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> {quiz.duration_minutes} dakika</span>
                 </div>
+                <p className="mt-3 text-[9px] font-black tracking-[.16em] text-emerald-700/70 dark:text-emerald-300/70">{BRAND.name}</p>
                 <Link href={`/tyt-biyoloji/testler/${quiz.slug}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800">
                   Teste başla <ArrowRight className="h-4 w-4" />
                 </Link>
