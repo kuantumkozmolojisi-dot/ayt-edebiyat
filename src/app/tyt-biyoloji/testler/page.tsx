@@ -28,7 +28,7 @@ export default async function BiologyQuizzesPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-emerald-800 dark:border-emerald-400/20 dark:bg-slate-950/60 dark:text-emerald-200">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-800 text-[9px] font-black text-white">NR</span>
-            {BRAND.name} · ÖZGÜN TEST
+            {BRAND.name} üretimidir
           </span>
           <span className="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">YAYIN ÖNCESİ ÖNİZLEME</span>
         </div>
@@ -65,7 +65,7 @@ export default async function BiologyQuizzesPage() {
                   <span className="inline-flex items-center gap-1.5"><ClipboardList className="h-3.5 w-3.5" /> {count} soru</span>
                   <span className="inline-flex items-center gap-1.5"><Clock3 className="h-3.5 w-3.5" /> {quiz.duration_minutes} dakika</span>
                 </div>
-                <p className="mt-3 text-[9px] font-black tracking-[.14em] text-emerald-700/70 dark:text-emerald-300/70" title={BRAND.contentNotice}>{BRAND.name} · ÖZGÜN TEST</p>
+                <p className="mt-3 text-[9px] font-black tracking-[.14em] text-emerald-700/70 dark:text-emerald-300/70" title={BRAND.contentNotice}>{BRAND.name} üretimidir</p>
                 <Link href={`/tyt-biyoloji/testler/${quiz.slug}`} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800">
                   Teste başla <ArrowRight className="h-4 w-4" />
                 </Link>
