@@ -13,8 +13,16 @@ const previewQuiz = {
   duration_minutes: 20,
   subject: "tyt_biyoloji",
   questions: biologyCellDivisionPreview.map((question) => ({
-    ...question,
-    optionExplanations: question.option_explanations
+    id: question.id,
+    body: question.body,
+    option_a: question.option_a,
+    option_b: question.option_b,
+    option_c: question.option_c,
+    option_d: question.option_d,
+    option_e: question.option_e,
+    explanation: "",
+    source_title: null,
+    source_url: null
   }))
 };
 
