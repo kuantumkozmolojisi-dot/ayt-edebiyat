@@ -1,21 +1,14 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight, Eye, EyeOff, LockKeyhole,
   Mail, UserRound
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getSafeNextPath } from "@/lib/safe-next-path.mjs";
 import { Button } from "@/components/ui/button";
 import { AuthShell, authInputClass } from "@/components/auth-shell";
-
-function getSafeNextPath() {
-  const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
-    ? next
-    : "/panel";
-}
 
 function friendlyRegisterError(code?: string) {
   if (code === "RATE_LIMIT") {
@@ -42,7 +35,6 @@ async function getFunctionErrorCode(error: unknown): Promise<string | undefined>
 }
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -86,7 +78,7 @@ export default function RegisterPage() {
         setError(friendlyRegisterError(await getFunctionErrorCode(registerError)));
         return;
       }
-      if (!data?.ok || !data?.session) {
+      if (!data?.ok || !data?.session?.user?.id || !data?.session?.access_token || !data?.session?.refresh_token) {
         setError(friendlyRegisterError(data?.code));
         return;
       }
@@ -97,8 +89,16 @@ export default function RegisterPage() {
         return;
       }
 
-      router.replace(getSafeNextPath());
-      router.refresh();
+      // Verify the returned session is readable from the browser's cookie-backed
+      // storage before redirecting to protected server-rendered pages.
+      const { data: persisted, error: sessionCheckError } = await supabase.auth.getSession();
+      if (sessionCheckError || persisted.session?.user.id !== data.session.user.id) {
+        setError("Hesabın oluşturuldu ancak oturum bu cihazda saklanamadı. Giriş ekranından tekrar giriş yap.");
+        return;
+      }
+
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.replace(getSafeNextPath(next, window.location.origin));
     } catch {
       setError("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
