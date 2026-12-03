@@ -1,9 +1,14 @@
 import { readFileSync } from "node:fs";
+import { getSafeNextPath } from "../src/lib/safe-next-path.mjs";
 
 const registrationPage = readFileSync("src/app/(auth)/kayit/page.tsx", "utf8");
 const loginPage = readFileSync("src/app/(auth)/giris/page.tsx", "utf8");
 const registrationFunction = readFileSync("supabase/functions/register-student/index.ts", "utf8");
 const authCallback = readFileSync("src/app/auth/callback/route.ts", "utf8");
+const middleware = readFileSync("middleware.ts", "utf8");
+const forgotPasswordPage = readFileSync("src/app/sifre-sifirla/page.tsx", "utf8");
+const resetPasswordPage = readFileSync("src/app/sifre-yenile/page.tsx", "utf8");
+const safeNextPathSource = readFileSync("src/lib/safe-next-path.mjs", "utf8");
 
 const failures = [];
 
@@ -52,6 +57,61 @@ requireMatch(
   /E-posta doğrulaması göndermiyoruz/,
   "Eski doğrulanmamış hesap hatasında bile doğrulama e-postası gönderilmediği açıklanmalı."
 );
+requireMatch(
+  loginPage,
+  /auth\.getSession\s*\(/,
+  "Giriş sonrası tarayıcı oturumunun gerçekten saklandığı doğrulanmalı."
+);
+requireMatch(
+  loginPage,
+  /persisted\.session\.user\.id\s*!==\s*data\.user\.id/,
+  "Oturumun giriş yapan kullanıcıya ait olduğu doğrulanmalı."
+);
+requireMatch(
+  loginPage,
+  /window\.location\.replace\s*\(\s*getSafeNextPath/,
+  "Girişten sonra doğrulanmış oturumla tam sayfa yönlendirme kullanılmalı."
+);
+requireMatch(
+  registrationPage,
+  /auth\.getSession\s*\(/,
+  "Kayıt sonrası tarayıcı oturumu tekrar okunarak doğrulanmalı."
+);
+requireMatch(
+  registrationPage,
+  /window\.location\.replace\s*\(\s*getSafeNextPath/,
+  "Kayıt sonrası güvenli yönlendirme ortak yardımcıyı kullanmalı."
+);
+requireMatch(
+  middleware,
+  /try\s*\{[\s\S]*?supabase\.auth\.getClaims\s*\([\s\S]*?\}\s*catch/,
+  "Geçici Auth/ağ kesintisi herkese açık rotaları bozmamalı."
+);
+requireMatch(
+  forgotPasswordPage,
+  /finally\s*\{\s*setLoading\(false\)/,
+  "Şifre sıfırlama isteği hata alsa da yüklenme durumu kapanmalı."
+);
+requireMatch(
+  resetPasswordPage,
+  /auth\.getSession\s*\(/,
+  "Şifre yenilemeden önce geçerli parola yenileme oturumu doğrulanmalı."
+);
+requireMatch(
+  resetPasswordPage,
+  /finally\s*\{\s*setLoading\(false\)/,
+  "Şifre yenileme isteği hata alsa da yüklenme durumu kapanmalı."
+);
+requireMatch(
+  safeNextPathSource,
+  /destination\.origin\s*!==\s*base\.origin/,
+  "Kimlik doğrulama dönüş adresi aynı origin ile sınırlı olmalı."
+);
+requireMatch(
+  loginPage,
+  /Şifren başarıyla güncellendi/,
+  "Şifre yenileme sonrası kullanıcıya başarılı durum gösterilmeli."
+);
 
 // The registration flow must never regress to OTP, magic-link, email
 // verification, or the client-side Supabase signUp flow.
@@ -68,6 +128,30 @@ for (const [pattern, message] of forbiddenAuthCalls) {
   forbidMatch(loginPage, pattern, message);
   forbidMatch(registrationFunction, pattern, message);
   forbidMatch(authCallback, pattern, message);
+}
+
+// Exercise the shared redirect helper against common open-redirect and loop cases.
+const safeOrigin = "https://ayt-edebiyat.vercel.app";
+const safeRedirectCases = [
+  [null, "/panel"],
+  ["", "/panel"],
+  ["/panel", "/panel"],
+  ["/panel?tab=study#recent", "/panel?tab=study#recent"],
+  ["//attacker.example/path", "/panel"],
+  ["https://attacker.example/path", "/panel"],
+  ["/\\\\attacker.example", "/panel"],
+  ["/%2f%2fattacker.example", "/panel"],
+  ["/giris?next=/panel", "/panel"],
+  ["/kayit", "/panel"],
+  ["/auth/callback", "/panel"],
+  ["/%0d%0aX-Test:1", "/panel"],
+  ["/" + "a".repeat(2050), "/panel"]
+];
+for (const [requestedPath, expected] of safeRedirectCases) {
+  const actual = getSafeNextPath(requestedPath, safeOrigin);
+  if (actual !== expected) {
+    failures.push("Güvenli yönlendirme testi başarısız: " + String(requestedPath) + " → " + actual);
+  }
 }
 
 // The public registration payload must never choose its own authorization role.
