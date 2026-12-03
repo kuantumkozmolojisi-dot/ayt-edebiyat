@@ -27,7 +27,7 @@ assert.ok(!/\b(INSERT\s+INTO|UPDATE\s+public\.|DELETE\s+FROM|ALTER\s+TABLE)\b/i.
 
 const unitSlugs = [...source.matchAll(/slug:\s*"([^"]+)",\s*\n\s*title:\s*"[^"]+Ünite/g)].map((m) => m[1]);
 const topicSlugs = [...source.matchAll(/\{ slug:\s*"([^"]+)",\s*title:/g)].map((m) => m[1]);
-assert.equal(topicSlugs.length, 82, "Expected 75 initial Physics topic headings across grades 9–12.");
+assert.equal(topicSlugs.length, 82, "Expected 82 MEB Physics topic headings across grades 9–12.");
 assert.equal(new Set(topicSlugs).size, topicSlugs.length, "Topic slugs must be globally unique.");
 assert.equal(unitSlugs.length, 15, "Expected 15 Physics unit headings across grades 9–12.");
 
