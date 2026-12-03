@@ -19,6 +19,7 @@ export function SiteFooter() {
           <Link href="/tarih" className="rounded-full px-3 py-1.5 transition-colors hover:bg-amber-50 hover:text-amber-900 dark:hover:bg-amber-400/10 dark:hover:text-amber-200">Tarih</Link>
           <Link href="/hakkinda" className="rounded-full px-3 py-1.5 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">Hakkında</Link>
           <Link href="/tyt-biyoloji" className="rounded-full px-3 py-1.5 transition-colors hover:bg-emerald-50 hover:text-emerald-900 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-200">Biyoloji</Link>
+          <Link href="/fizik" className="rounded-full px-3 py-1.5 transition-colors hover:bg-sky-50 hover:text-sky-900 dark:hover:bg-sky-400/10 dark:hover:text-sky-200">Fizik</Link>
           <PrivacyPreferencesTrigger />
         </nav>
         <p className="text-xs leading-5 text-muted-foreground sm:max-w-48 sm:text-right">{BRAND.subjects} için bağımsız YKS çalışma platformu.</p>
