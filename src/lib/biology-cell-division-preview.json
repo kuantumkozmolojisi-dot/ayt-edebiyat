@@ -461,7 +461,10 @@
     "source_verified": true,
     "reviewed_at": null,
     "needs_review": true,
-    "published": false
+    "published": false,
+    "supporting_sources": [
+      "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/biyoloji/10/unite1/files/basic-html/page47.html"
+    ]
   },
   {
     "id": "d1b00000-0000-4000-8000-000000000017",
@@ -519,7 +522,11 @@
     "source_verified": true,
     "reviewed_at": null,
     "needs_review": true,
-    "published": false
+    "published": false,
+    "supporting_sources": [
+      "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/biyoloji/10/unite1/files/basic-html/page47.html",
+      "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/biyoloji/10/unite1/files/basic-html/page48.html"
+    ]
   },
   {
     "id": "d1b00000-0000-4000-8000-000000000019",
@@ -572,8 +579,8 @@
     "difficulty": "medium",
     "question_type": "cikarim",
     "learning_objective": "Mayoz ve döllenmenin kromozom sayısının nesiller boyunca korunmasındaki ilişkisini hesaplar.",
-    "source_title": "MEB OGM Materyal – Biyoloji 10, Mayoz ve Eşeyli Üreme",
-    "source_url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/biyoloji/10/unite1/files/basic-html/page41.html",
+    "source_title": "MEB OGM Materyal – Biyoloji 10, Döllenme ve Zigotun Diploit Yapısı",
+    "source_url": "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/biyoloji/10/unite1/files/basic-html/page56.html",
     "source_verified": true,
     "reviewed_at": null,
     "needs_review": true,
