@@ -261,7 +261,8 @@ export function QuizEngine({
               </span>
               <h1 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Sonuçların hazır</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{quiz.title}</p>
-              <p className="mt-2 text-[10px] font-semibold leading-5 text-violet-700 dark:text-violet-300">{BRAND.name} · Özgün test içeriği</p>
+              <p className="mt-2 text-[10px] font-semibold leading-5 text-violet-700 dark:text-violet-300">{BRAND.name} üretimidir.</p>
+              <p className="mt-1 text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
             </div>
             <Link
               href={returnHref}
@@ -439,7 +440,7 @@ export function QuizEngine({
             </div>
             <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-3 py-1.5 text-xs font-black tracking-[.12em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-700 text-[9px] font-black text-white">NR</span>
-              {BRAND.name} · ÖZGÜN TEST İÇERİĞİ
+              {BRAND.name} üretimidir · ÖZGÜN TEST
             </div>
             <p className="mt-3 text-center text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
             {previewOnly && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
@@ -578,7 +579,7 @@ export function QuizEngine({
           <h1 key={currentQuestion.id} aria-live="polite" className="text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
             {currentQuestion.body}
           </h1>
-          <p className="mt-3 text-[10px] font-bold tracking-wide text-violet-700/75 dark:text-violet-300/75">© 2026 {BRAND.name} · Özgün test içeriği</p>
+          <p className="mt-3 text-[10px] font-bold tracking-wide text-violet-700/75 dark:text-violet-300/75">{BRAND.name} üretimidir · İzinsiz kopyalanamaz</p>
 
           <div className="mt-7 space-y-3">
             {options(currentQuestion).map((option) => {
