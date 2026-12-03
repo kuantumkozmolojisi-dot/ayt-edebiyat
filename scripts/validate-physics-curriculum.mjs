@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const taxonomy = await import("../src/lib/subjects/physics.ts").catch(() => null);
 const source = readFileSync("src/lib/subjects/physics.ts", "utf8");
 const hub = readFileSync("src/app/fizik/page.tsx", "utf8");
 const topicRoute = readFileSync("src/app/fizik/[grade]/[unit]/[topic]/page.tsx", "utf8");
@@ -28,8 +27,8 @@ assert.ok(!/\b(INSERT\s+INTO|UPDATE\s+public\.|DELETE\s+FROM|ALTER\s+TABLE)\b/i.
 
 const unitSlugs = [...source.matchAll(/slug:\s*"([^"]+)",\s*\n\s*title:\s*"[^"]+Ünite/g)].map((m) => m[1]);
 const topicSlugs = [...source.matchAll(/\{ slug:\s*"([^"]+)",\s*title:/g)].map((m) => m[1]);
-assert.ok(topicSlugs.length >= 45, "The initial Physics topic map should cover the four school grades.");
+assert.equal(topicSlugs.length, 75, "Expected 75 initial Physics topic headings across grades 9–12.");
 assert.equal(new Set(topicSlugs).size, topicSlugs.length, "Topic slugs must be globally unique.");
-assert.ok(unitSlugs.length >= 12, "Expected grade-level Physics unit headings.");
+assert.equal(unitSlugs.length, 15, "Expected 15 Physics unit headings across grades 9–12.");
 
 console.log("Physics curriculum validation passed: grades 9–12, TYT/AYT mapping, source-backed units, unique topic slugs, hub/detail navigation and no database migrations.");
