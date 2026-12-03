@@ -5,8 +5,8 @@ import { BRAND } from "@/lib/brand";
 import { getBiologyQuizzes } from "@/lib/queries";
 
 export const metadata = {
-  title: "TYT Biyoloji Konu Testleri – Ünite 1 ve 2",
-  description: "TYT Biyoloji Yaşam Bilimi ve Hücre ünitelerinin konu testlerini çöz; cevap ve seçenek açıklamalarını incele."
+  title: "TYT Biyoloji Testleri ve Önizlemeler",
+  description: "TYT Biyoloji için açıklamalı konu testlerini çöz; Hücre Bölünmeleri başlığındaki 20 soruluk yayın öncesi önizlemeyi dene."
 };
 
 export default async function BiologyQuizzesPage() {
