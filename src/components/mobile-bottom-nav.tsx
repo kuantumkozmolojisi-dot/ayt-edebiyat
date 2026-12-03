@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Landmark, ScrollText, Clock3, Map, Dna } from "lucide-react";
+import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, ScrollText, Clock3, Map, Dna } from "lucide-react";
 
 const literatureItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
@@ -28,23 +28,30 @@ const biologyItems = [
   { href: "/tyt-biyoloji/testler", label: "Testler", icon: ClipboardList }
 ];
 
+const physicsItems = [
+  { href: "/", label: "Ana sayfa", icon: Home },
+  { href: "/fizik", label: "Fizik", icon: Atom },
+  { href: "/fizik#konular", label: "Konular", icon: BookOpen }
+];
+
 export function MobileBottomNav() {
   const pathname = usePathname();
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
   const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
-  const items = isHistorySection ? historyItems : isBiologySection ? biologyItems : literatureItems;
+  const isPhysicsSection = pathname === "/fizik" || pathname.startsWith("/fizik/");
+  const items = isHistorySection ? historyItems : isBiologySection ? biologyItems : isPhysicsSection ? physicsItems : literatureItems;
 
   if (pathname === "/") return null;
 
   return (
     <nav
-      aria-label={isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : "Edebiyat gezinmesi"}
+      aria-label={isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : isPhysicsSection ? "Fizik gezinmesi" : "Edebiyat gezinmesi"}
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
-      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isBiologySection ? "grid-cols-3" : "grid-cols-6")}>
+      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" || href === "/tyt-biyoloji" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+          const active = href.includes("#") ? false : href === "/" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}

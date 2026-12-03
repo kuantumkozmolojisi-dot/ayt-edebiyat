@@ -1,21 +1,14 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight, Eye, EyeOff, LockKeyhole, Mail
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getSafeNextPath } from "@/lib/safe-next-path.mjs";
 import { Button } from "@/components/ui/button";
 import { AuthShell, authInputClass } from "@/components/auth-shell";
-
-function getSafeNextPath() {
-  const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
-    ? next
-    : "/panel";
-}
 
 function friendlyLoginError(message: string) {
   const value = message.toLowerCase();
@@ -29,12 +22,21 @@ function friendlyLoginError(message: string) {
 }
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("password") === "updated") {
+      setNotice("Şifren başarıyla güncellendi. Yeni şifrenle giriş yapabilirsin.");
+      url.searchParams.delete("password");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+  }, []);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -54,13 +56,30 @@ export default function LoginPage() {
         return;
       }
 
-      if (!data.session) {
+      if (
+        !data.session?.access_token ||
+        !data.session?.refresh_token ||
+        !data.user?.id ||
+        data.session.user.id !== data.user.id
+      ) {
         setError("Giriş oturumu oluşturulamadı. Biraz sonra tekrar dene.");
         return;
       }
 
-      router.replace(getSafeNextPath());
-      router.refresh();
+      // Confirm the browser client can read back the cookie-backed session
+      // before navigating to a server-rendered, account-specific page.
+      const { data: persisted, error: sessionCheckError } = await supabase.auth.getSession();
+      if (
+        sessionCheckError ||
+        !persisted.session ||
+        persisted.session.user.id !== data.user.id
+      ) {
+        setError("Giriş bilgilerin alındı ancak oturum bu cihazda saklanamadı. Çerezleri etkinleştirip tekrar dene.");
+        return;
+      }
+
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.replace(getSafeNextPath(next, window.location.origin));
     } catch {
       setError("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
@@ -96,6 +115,8 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
+
+            {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm leading-6 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">{notice}</p>}
 
             {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
 

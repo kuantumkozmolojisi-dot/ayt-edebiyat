@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, Compass, Menu, ShieldCheck, X } from "lucide-react";
+import { Atom, BookOpen, ChevronDown, Compass, Menu, ShieldCheck, X } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
 import { BRAND } from "@/lib/brand";
 import { buttonVariants } from "@/components/ui/button";
@@ -33,9 +33,15 @@ const biologyPrimaryLinks = [
   { href: "/tyt-biyoloji", label: "Genel bakış" },
   { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
 ];
+const physicsPrimaryLinks = [
+  { href: "/", label: "Ana sayfa" },
+  { href: "/fizik", label: "Genel bakış" },
+  { href: "/fizik#konular", label: "Konu haritası" }
+];
 
 const studyLinks = [
   { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
+  { href: "/fizik", label: "Fizik Öğrenme Alanı" },
   { href: "/", label: "Ana sayfa" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
@@ -64,9 +70,10 @@ export function SiteHeader() {
   const recordedDate = useRef<string | null>(null);
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
   const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
+  const isPhysicsSection = pathname === "/fizik" || pathname.startsWith("/fizik/");
   const isSubjectPicker = pathname === "/";
-  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
-  const visibleStudyLinks = isHistorySection || isBiologySection || isSubjectPicker ? [] : studyLinks;
+  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isPhysicsSection ? physicsPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
+  const visibleStudyLinks = isHistorySection || isBiologySection || isPhysicsSection || isSubjectPicker ? [] : studyLinks;
   const visibleAccountLinks = isAdmin
     ? [...accountLinks, { href: "/admin", label: "Yönetim Paneli" }]
     : accountLinks;
@@ -95,7 +102,8 @@ export function SiteHeader() {
             links: [
               { href: "/", label: "Ana sayfa" },
               { href: "/edebiyat", label: "AYT Edebiyat" },
-              { href: "/tarih", label: "Tarih" }
+              { href: "/tarih", label: "Tarih" },
+              { href: "/fizik", label: "Fizik" }
             ]
           },
           {
@@ -106,13 +114,34 @@ export function SiteHeader() {
             ]
           }
         ]
+      : isPhysicsSection
+        ? [
+            {
+              title: "DERSLER",
+              links: [
+                { href: "/", label: "Ana sayfa" },
+                { href: "/edebiyat", label: "AYT Edebiyat" },
+                { href: "/tarih", label: "Tarih" },
+                { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
+              ]
+            },
+            {
+              title: "FİZİK",
+              links: [
+                { href: "/fizik", label: "Genel bakış" },
+                { href: "/fizik#siniflar", label: "Sınıf seçimi" },
+                { href: "/fizik#konular", label: "Konu haritası" }
+              ]
+            }
+          ]
       : isSubjectPicker
       ? [{
           title: "DERSLER",
           links: [
             { href: "/edebiyat", label: "Edebiyat" },
             { href: "/tarih", label: "Tarih" },
-            { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
+            { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+            { href: "/fizik", label: "Fizik" }
           ]
         }]
       : [
@@ -121,7 +150,8 @@ export function SiteHeader() {
             links: [
               { href: "/", label: "Ana sayfa" },
               { href: "/edebiyat", label: "Edebiyat ana sayfası" },
-              { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
+              { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+              { href: "/fizik", label: "Fizik" }
             ]
           },
           {
@@ -275,7 +305,7 @@ export function SiteHeader() {
             </span>
             <span className="leading-tight">
               <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{BRAND.name}</span>
-              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? "EDEBİYAT · TARİH · BİYOLOJİ" : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : "EDEBİYAT"}</span>
+              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? "EDEBİYAT · TARİH · BİYOLOJİ · FİZİK" : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "EDEBİYAT"}</span>
             </span>
           </Link>
 
@@ -313,7 +343,7 @@ export function SiteHeader() {
 
           <div className="flex shrink-0 items-center gap-2">
             {!isHistorySection && !isSubjectPicker ? <GlobalSearch /> : null}
-            {!isHistorySection && !isSubjectPicker ? <Link href={isBiologySection ? "/testler?ders=biyoloji" : "/testler"} className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
+            {!isHistorySection && !isPhysicsSection && !isSubjectPicker ? <Link href={isBiologySection ? "/testler?ders=biyoloji" : "/testler"} className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
             {isAdmin ? <Link href="/admin" aria-label="Yönetim paneli" title="Yönetim paneli" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"><ShieldCheck aria-hidden="true" className="h-5 w-5" /></Link> : null}
             {!isSubjectPicker ? <div className="xl:hidden">
               <button

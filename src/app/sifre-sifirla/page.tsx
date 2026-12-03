@@ -14,20 +14,33 @@ export default function ForgotPasswordPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading) return;
+
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!normalizedEmail || normalizedEmail.length > 254) {
+      setError("Geçerli bir e-posta adresi yaz.");
+      return;
+    }
+
     setLoading(true);
     setError("");
     setMessage("");
-    const supabase = createSupabaseBrowserClient();
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: baseUrl + "/sifre-yenile"
-    });
-    setLoading(false);
-    if (resetError) {
-      setError("Sıfırlama e-postası gönderilemedi. Biraz sonra tekrar dene.");
-      return;
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
+        redirectTo: baseUrl + "/sifre-yenile"
+      });
+      if (resetError) {
+        setError("Sıfırlama e-postası gönderilemedi. Biraz sonra tekrar dene.");
+        return;
+      }
+      setMessage("Eğer bu e-posta ile kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Gelen kutunu ve Spam klasörünü kontrol et.");
+    } catch {
+      setError("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.");
+    } finally {
+      setLoading(false);
     }
-    setMessage("Eğer bu e-posta ile kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Gelen kutunu ve Spam klasörünü kontrol et.");
   }
 
   return (
@@ -38,7 +51,7 @@ export default function ForgotPasswordPage() {
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={submit} className="space-y-4">
-          <input className="w-full rounded-md border bg-background px-3 py-2" type="email" autoComplete="email" placeholder="E-posta adresin" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          <input className="w-full rounded-md border bg-background px-3 py-2" type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="E-posta adresin" value={email} onChange={(event) => setEmail(event.target.value)} required />
           {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
           {message ? <p role="status" className="rounded-xl border border-green-600/30 bg-green-600/5 p-3 text-sm">{message}</p> : null}
           <Button className="w-full" disabled={loading}>{loading ? "Gönderiliyor..." : "Yenileme Bağlantısı Gönder"}</Button>

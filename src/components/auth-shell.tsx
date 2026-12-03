@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, CheckCircle2, Compass, Dna, Landmark } from "lucide-react";
+import { ArrowLeft, Atom, BookOpen, CheckCircle2, Compass, Dna, Landmark } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 
 export const authInputClass = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 sm:text-sm";
@@ -11,7 +11,8 @@ export const authInputClass = "w-full rounded-xl border border-slate-200 bg-whit
 const subjects = [
   { label: "Edebiyat", icon: BookOpen },
   { label: "Tarih", icon: Landmark },
-  { label: "Biyoloji", icon: Dna }
+  { label: "Biyoloji", icon: Dna },
+  { label: "Fizik", icon: Atom }
 ];
 
 const benefits = [
@@ -59,7 +60,7 @@ export function AuthShell({
             </Link>
 
             <div className="hidden lg:block">
-              <p className="text-3xl font-black leading-tight tracking-tight">Üç ders,<br />tek çalışma hesabı.</p>
+              <p className="text-3xl font-black leading-tight tracking-tight">Dört ders,<br />tek çalışma hesabı.</p>
               <ul className="mt-6 space-y-3">
                 {benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2.5 text-sm leading-6 text-white/90">
@@ -69,7 +70,7 @@ export function AuthShell({
               </ul>
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
               {subjects.map(({ label, icon: Icon }) => (
                 <span key={label} className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-2 py-2 text-xs font-bold">
                   <Icon className="h-3.5 w-3.5" /> {label}

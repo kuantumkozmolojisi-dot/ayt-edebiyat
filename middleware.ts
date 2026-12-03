@@ -40,7 +40,13 @@ export async function middleware(request: NextRequest) {
 
   // Validate the JWT and refresh the session when needed.
   // Keep this directly after client creation so cookies remain synchronized.
-  await supabase.auth.getClaims();
+  // A temporary Auth/network outage must not make every public route unavailable;
+  // private Server Actions and data queries still verify the user and rely on RLS.
+  try {
+    await supabase.auth.getClaims();
+  } catch {
+    // Keep the current response and let the next request retry session refresh.
+  }
 
   return response;
 }

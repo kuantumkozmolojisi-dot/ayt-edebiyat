@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     supabase.from("history_topics").select("slug, updated_at").eq("published", true).eq("source_verified", true).eq("needs_review", false)
   ]);
 
-  const staticRoutes = ["", "/edebiyat", "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar", "/sozluk", "/testler", "/tarih", "/tarih/konular", "/tarih/kavramlar", "/tarih/kronoloji", "/tarih/haritalar"];
+  const staticRoutes = ["", "/edebiyat", "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar", "/sozluk", "/testler", "/tarih", "/tarih/konular", "/tarih/kavramlar", "/tarih/kronoloji", "/tarih/haritalar", "/fizik"];
 
   return [
     ...staticRoutes.map((route) => ({ url: `${base}${route}`, lastModified: new Date() })),

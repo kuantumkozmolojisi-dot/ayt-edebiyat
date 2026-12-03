@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { saveQuizAttempt } from "@/app/panel/actions";
+import { BRAND } from "@/lib/brand";
+import { gradeCellDivisionPreview } from "@/app/tyt-biyoloji/testler/actions";
 import {
   ArrowLeft,
   ArrowRight,
@@ -74,7 +76,15 @@ function formatTime(totalSeconds: number) {
   return minutes + ":" + String(seconds).padStart(2, "0");
 }
 
-export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; returnHref?: string }) {
+export function QuizEngine({
+  quiz,
+  returnHref = "/testler",
+  previewOnly = false
+}: {
+  quiz: any;
+  returnHref?: string;
+  previewOnly?: boolean;
+}) {
   const questions: Question[] = quiz.questions ?? [];
   const subjectLabel = quiz.subject === "tyt_biyoloji" ? "TYT BİYOLOJİ" : "AYT EDEBİYAT";
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -109,8 +119,16 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
       const completeAnswers = Object.fromEntries(
         questions.map((question) => [question.id, answers[question.id] ?? null])
       );
-      const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
-      setResult(saved);
+      if (previewOnly) {
+        const previewResult = await gradeCellDivisionPreview(
+          completeAnswers,
+          elapsedSeconds
+        );
+        setResult(previewResult);
+      } else {
+        const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
+        setResult(saved);
+      }
       setSubmitted(true);
       if (document.fullscreenElement && document.exitFullscreen) {
         void document.exitFullscreen().catch(() => undefined);
@@ -121,7 +139,7 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
     } finally {
       setSaving(false);
     }
-  }, [answers, quiz.duration_minutes, quiz.id, started, submitted]);
+  }, [answers, previewOnly, questions, quiz.duration_minutes, quiz.id, started, submitted]);
 
   useEffect(() => {
     document.body.classList.toggle("quiz-taking", started && !submitted);
@@ -243,6 +261,8 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
               </span>
               <h1 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Sonuçların hazır</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{quiz.title}</p>
+              <p className="mt-2 text-[10px] font-semibold leading-5 text-violet-700 dark:text-violet-300">{BRAND.name} üretimidir.</p>
+              <p className="mt-1 text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
             </div>
             <Link
               href={returnHref}
@@ -407,7 +427,10 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
             <Link href={returnHref} className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
               <ArrowLeft className="h-5 w-5" /> Testlere dön
             </Link>
-            <span className="text-xs font-black tracking-[.14em] text-violet-700 dark:text-violet-300">{subjectLabel}</span>
+            <div className="flex items-center gap-2">
+              <span className="rounded-full border border-violet-100 bg-violet-50 px-2.5 py-1 text-[10px] font-black tracking-[.12em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200">{BRAND.name}</span>
+              <span className="text-xs font-black tracking-[.14em] text-violet-700 dark:text-violet-300">{subjectLabel}</span>
+            </div>
           </div>
         </header>
         <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
@@ -415,6 +438,12 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200">
               <BookOpen className="h-8 w-8" />
             </div>
+            <div className="mx-auto mt-6 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-3 py-1.5 text-xs font-black tracking-[.12em] text-violet-700 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-700 text-[9px] font-black text-white">NR</span>
+              {BRAND.name} üretimidir · ÖZGÜN TEST
+            </div>
+            <p className="mt-3 text-center text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
+            {previewOnly && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
             <p className="mt-6 text-center text-xs font-black tracking-[.18em] text-violet-600 dark:text-violet-300">SINAVA HAZIR MISIN?</p>
             <h1 className="mt-3 text-center text-2xl font-black tracking-tight sm:text-3xl">{quiz.title}</h1>
             {quiz.description && <p className="mx-auto mt-3 max-w-lg text-center text-sm leading-7 text-slate-500 dark:text-slate-400">{quiz.description}</p>}
@@ -466,7 +495,7 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
             <ArrowLeft className="h-5 w-5" /> <span className="hidden xs:inline">Testlerden çık</span><span className="xs:hidden">Çık</span>
           </Link>
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate text-sm font-black sm:text-base">AYT Edebiyat</p>
+            <p className="truncate text-sm font-black sm:text-base">{BRAND.name} · {subjectLabel}</p>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{quiz.title}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -550,6 +579,7 @@ export function QuizEngine({ quiz, returnHref = "/testler" }: { quiz: any; retur
           <h1 key={currentQuestion.id} aria-live="polite" className="text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
             {currentQuestion.body}
           </h1>
+          <p className="mt-3 text-[10px] font-bold tracking-wide text-violet-700/75 dark:text-violet-300/75">{BRAND.name} üretimidir · İzinsiz kopyalanamaz</p>
 
           <div className="mt-7 space-y-3">
             {options(currentQuestion).map((option) => {
