@@ -4,6 +4,9 @@ import { readFileSync } from "node:fs";
 const preview = JSON.parse(readFileSync("src/lib/biology-cell-division-preview.json", "utf8"));
 const firstPackSql = readFileSync("supabase/migrations/20261129120000_add_tyt_biology_unit_one.sql", "utf8");
 const laterPackSql = readFileSync("supabase/migrations/20261130193000_add_20_each_literature_biology_questions.sql", "utf8");
+const previewRoute = readFileSync("src/app/tyt-biyoloji/testler/[slug]/page.tsx", "utf8");
+const previewAction = readFileSync("src/app/tyt-biyoloji/testler/actions.ts", "utf8");
+const quizEngine = readFileSync("src/components/quiz-engine.tsx", "utf8");
 const letters = ["A", "B", "C", "D", "E"];
 const allowedTypes = new Set(["bilgi", "kavram", "yazar_eser", "metin_yorumlama", "siir_cozumleme", "karsilastirma", "cikarim"]);
 
@@ -78,5 +81,11 @@ const difficulty = Object.fromEntries(["easy", "medium", "hard"].map((level) => 
   level, preview.filter((q) => q.difficulty === level).length
 ]));
 assert.deepEqual(difficulty, { easy: 4, medium: 12, hard: 4 });
+assert.ok(preview.every((q) => q.source_url.startsWith("https://ogmmateryal.eba.gov.tr/")), "Every question must cite the official OGM Biology 10 materials.");
+assert.ok(!previewRoute.includes("correct_option") && !previewRoute.includes("option_explanations"), "Preview route must not send answer keys or explanations to the browser.");
+assert.ok(previewRoute.includes("previewOnly"), "Preview route must use the preview-only quiz mode.");
+assert.ok(previewAction.includes('"use server"') && previewAction.includes("gradeCellDivisionPreview"), "Preview grading must run in a server action.");
+assert.ok(!previewAction.includes("saveQuizAttempt") && !previewAction.includes("createClient") && !previewAction.includes(".from("), "Preview grading must not write to the database.");
+assert.ok(quizEngine.includes("gradeCellDivisionPreview") && quizEngine.includes("saveQuizAttempt"), "The shared quiz engine must keep regular attempt saving and use the local-preview grading branch.");
 
-console.log("NetRota cell division preview checks passed: 20 questions, 4 easy / 12 medium / 4 hard, A–E balanced, no exact duplicates, source metadata complete, unpublished and awaiting review.");
+console.log("NetRota cell division preview checks passed: 20 questions, 4 easy / 12 medium / 4 hard, A–E balanced, no exact duplicates, official OGM sources, keys hidden before submission, no attempt-history writes, unpublished and awaiting review.");
