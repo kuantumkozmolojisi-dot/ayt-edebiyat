@@ -58,7 +58,7 @@ export default function ResetPasswordPage() {
       <CardContent className="space-y-4">
         <form onSubmit={submit} className="space-y-3">
           <input className="w-full rounded-md border bg-background px-3 py-2" type="password" autoComplete="new-password" placeholder="Yeni şifre (en az 8 karakter)" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} maxLength={72} />
-          <input className="w-full rounded-md border bg-background px-3 py-2" type="password" autoComplete="new-password" placeholder="Yeni şifreyi tekrar yaz" value={confirm} onChange={(event) => setConfirm(event.target.value)} required minLength={8} />
+          <input className="w-full rounded-md border bg-background px-3 py-2" type="password" autoComplete="new-password" placeholder="Yeni şifreyi tekrar yaz" value={confirm} onChange={(event) => setConfirm(event.target.value)} required minLength={8} maxLength={72} />
           {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
           <Button className="w-full" disabled={loading}>{loading ? "Kaydediliyor..." : "Şifremi Güncelle"}</Button>
         </form>
