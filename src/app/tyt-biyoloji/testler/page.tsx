@@ -18,7 +18,7 @@ export default async function BiologyQuizzesPage() {
         <ArrowLeft className="h-4 w-4" /> Biyoloji çalışma merkezine dön
       </Link>
       <PageHeading
-        eyebrow="TYT BİYOLOJİ · KONU TESTLERİ + ÖNİZLEME"
+        eyebrow="TYT BİYOLOJİ · ÜNİTE 1–2 · HÜCRE BÖLÜNMELERİ ÖNİZLEME"
         title="Yaşam Bilimi ve Hücre – Konu Testleri"
         description="Yayımlanmış Yaşam Bilimi ve Hücre testlerini çöz; Hücre Bölünmeleri için hazırlanan yayın öncesi 20 soruluk önizlemeyi de deneyebilirsin."
         icon={<ClipboardList />}
