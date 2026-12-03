@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: { grade: string; un
   const unit = grade?.units.find((item) => item.slug === params.unit);
   const topic = unit?.topics.find((item) => item.slug === params.topic);
   return {
-    title: topic ? \`\${topic.title} | \${grade?.title} | Fizik\` : "Konu bulunamadı",
-    description: topic ? \`\${topic.title} fizik konu başlığı. Konu anlatımı ve sınav notları hazırlanıyor.\` : undefined
+    title: topic ? `${topic.title} | ${grade?.title} | Fizik` : "Konu bulunamadı",
+    description: topic ? `${topic.title} fizik konu başlığı. Konu anlatımı ve sınav notları hazırlanıyor.` : undefined
   };
 }
 
@@ -59,11 +59,11 @@ export default function PhysicsTopicPage({ params }: { params: { grade: string; 
       </Link>
 
       <PageHeading
-        eyebrow={\`\${grade.exam} FİZİK · \${grade.id}. SINIF · ÜNİTE \${unitIndex + 1}\`}
+        eyebrow={`${grade.exam} FİZİK · ${grade.id}. SINIF · ÜNİTE ${unitIndex + 1}`}
         title={topic.title}
         description={unit.title}
         icon={<BookOpenText />}
-        meta={\`Konu \${topicIndex + 1} / \${unit.topics.length}\`}
+        meta={`Konu ${topicIndex + 1} / ${unit.topics.length}`}
       />
 
       <section className="relative overflow-hidden rounded-3xl border border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 dark:border-sky-400/15 dark:from-sky-950/30 dark:via-slate-900 dark:to-indigo-950/20 sm:p-7">
@@ -84,13 +84,13 @@ export default function PhysicsTopicPage({ params }: { params: { grade: string; 
 
       <nav aria-label="Fizik konuları arasında gezin" className="grid gap-3 sm:grid-cols-2">
         {previous ? (
-          <Link href={\`/fizik/\${previous.grade.id}/\${previous.unit.slug}/\${previous.slug}\`} className="flex min-h-16 items-center gap-3 rounded-2xl border bg-white p-4 text-sm font-bold transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900">
+          <Link href={`/fizik/${previous.grade.id}/${previous.unit.slug}/${previous.slug}`} className="flex min-h-16 items-center gap-3 rounded-2xl border bg-white p-4 text-sm font-bold transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900">
             <ArrowLeft className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" />
             <span className="min-w-0"><span className="block text-[10px] font-semibold text-muted-foreground">ÖNCEKİ KONU</span><span className="block truncate">{previous.title}</span></span>
           </Link>
         ) : <div />}
         {next ? (
-          <Link href={\`/fizik/\${next.grade.id}/\${next.unit.slug}/\${next.slug}\`} className="flex min-h-16 items-center justify-end gap-3 rounded-2xl border bg-white p-4 text-right text-sm font-bold transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900">
+          <Link href={`/fizik/${next.grade.id}/${next.unit.slug}/${next.slug}`} className="flex min-h-16 items-center justify-end gap-3 rounded-2xl border bg-white p-4 text-right text-sm font-bold transition hover:border-sky-300 dark:border-slate-800 dark:bg-slate-900">
             <span className="min-w-0"><span className="block text-[10px] font-semibold text-muted-foreground">SONRAKİ KONU</span><span className="block truncate">{next.title}</span></span>
             <ArrowRight className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" />
           </Link>
