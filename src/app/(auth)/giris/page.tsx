@@ -56,7 +56,12 @@ export default function LoginPage() {
         return;
       }
 
-      if (!data.session || !data.user) {
+      if (
+        !data.session?.access_token ||
+        !data.session?.refresh_token ||
+        !data.user?.id ||
+        data.session.user.id !== data.user.id
+      ) {
         setError("Giriş oturumu oluşturulamadı. Biraz sonra tekrar dene.");
         return;
       }
