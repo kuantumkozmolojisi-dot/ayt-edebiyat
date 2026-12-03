@@ -1,26 +1,25 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const previewPath = "src/lib/biology-cell-division-preview.json";
-const preview = JSON.parse(readFileSync(previewPath, "utf8"));
+const preview = JSON.parse(readFileSync("src/lib/biology-cell-division-preview.json", "utf8"));
 const baseMigration = readFileSync("supabase/migrations/20261129120000_add_tyt_biology_unit_one.sql", "utf8");
 const newerMigration = readFileSync("supabase/migrations/20261130193000_add_20_each_literature_biology_questions.sql", "utf8");
 
-function extractJsonBlock(sql, startTag, endTag) {
-  const match = sql.match(new RegExp("\\\\$" + startTag + "\\\\$([\\s\\S]*?)\\\\$" + endTag + "\\\\$::jsonb"));
-  assert.ok(match, "Existing question payload is missing: " + startTag);
+function extractJsonBlock(sql, tag) {
+  const match = sql.match(new RegExp("\\$" + tag + "\\$([\\s\\S]*?)\\$" + tag + "\\$::jsonb"));
+  assert.ok(match, "Existing question payload is missing: " + tag);
   return JSON.parse(match[1]);
 }
 function normalize(value) {
   return String(value ?? "")
     .toLocaleLowerCase("tr-TR")
-    .replace(/[“”"'.,;:!?()\\[\\]{}]/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/[“”"'.,;:!?()\[\]{}]/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-const baseQuestions = extractJsonBlock(baseMigration, "questions", "questions");
-const additionalQuestions = extractJsonBlock(newerMigration, "new_questions", "new_questions")
+const baseQuestions = extractJsonBlock(baseMigration, "questions");
+const additionalQuestions = extractJsonBlock(newerMigration, "new_questions")
   .filter((question) => question.subject === "tyt_biyoloji");
 const existingBodies = new Set([...baseQuestions, ...additionalQuestions].map((question) => normalize(question.body)));
 const ids = new Set();
@@ -40,7 +39,7 @@ for (const [index, question] of preview.entries()) {
 
   const body = normalize(question.body);
   assert.ok(!bodies.has(body), label + ": duplicate stem inside the batch.");
-  assert.ok(!existingBodies.has(body), label + ": duplicates an existing published Biology question.");
+  assert.ok(!existingBodies.has(body), label + ": duplicates an existing Biology question.");
   bodies.add(body);
 
   const options = letters.map((letter) => String(question["option_" + letter.toLowerCase()] ?? "").trim());
@@ -52,7 +51,7 @@ for (const [index, question] of preview.entries()) {
   assert.ok(String(question.learning_objective ?? "").trim(), label + ": learning objective is required.");
   assert.ok(["easy", "medium", "hard"].includes(question.difficulty), label + ": invalid difficulty.");
   assert.ok(String(question.source_title ?? "").trim(), label + ": source title is required.");
-  assert.ok(/^https:\\/\\//.test(question.source_url ?? ""), label + ": HTTPS source is required.");
+  assert.ok(/^https:\/\//.test(question.source_url ?? ""), label + ": HTTPS source is required.");
   assert.equal(question.source_verified, true, label + ": source must be checked.");
   assert.equal(question.published, false, label + ": preview questions must remain unpublished.");
   assert.equal(question.needs_review, true, label + ": editorial review must remain pending.");
