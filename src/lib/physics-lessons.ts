@@ -90,16 +90,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Vektörün yönü seçilen eksene göre artı veya eksi işaretle gösterilebilir; işaret yön bilgisidir, büyüklüğün negatif olması anlamına gelmez.\n- Sürat-hız ve yol-yer değiştirme ikililerini birbirine karıştırma."
   },
   "vektorler": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Vektör, büyüklüğü ve yönü bulunan niceliği temsil eder. Birden çok kuvvet veya hareket vektörünü tek bir bileşke vektörle ifade etmek problemleri kolaylaştırır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nVektörler uç uca eklenebilir veya paralelkenar yöntemiyle toplanabilir. Dik bileşenlere ayırmada Ax=A cosθ ve Ay=A sinθ kullanılır; açı hangi eksenden ölçüldüyse buna dikkat edilir.\n\n## 2. Nasıl yorumlanır?\nBileşke vektörün yatay ve düşey bileşenleri ayrı bulunur; bileşkenin büyüklüğü kareler toplamının kareköküdür. Yön, tanjant oranı ve bölge bilgisiyle belirlenir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nAynı doğrultudaki zıt vektörler çıkarılır. Bir vektörün negatif işaretli bileşeni, seçilen eksenin ters yönünü belirtir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAYT mekanik ve elektrik sorularında vektör bileşenleri sık kullanılan altyapıdır; yön ve açı referansını çizimde göster.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Aynı doğrultudaki zıt vektörler çıkarılır. Bir vektörün negatif işaretli bileşeni, seçilen eksenin ters yönünü belirtir.\n- AYT mekanik ve elektrik sorularında vektör bileşenleri sık kullanılan altyapıdır; yön ve açı referansını çizimde göster."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Aynı doğrultudaki zıt vektörler çıkarılır. Bir vektörün negatif işaretli bileşeni, seçilen eksenin ters yönünü belirtir.\n- AYT mekanik ve elektrik sorularında vektör bileşenleri sık kullanılan altyapıdır; yön ve açı referansını çizimde göster."
   },
   "dogadaki-temel-kuvvetler": {
     "priority": "temel",
@@ -114,16 +114,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Temel destek\nÖncelik: temel destek. Tek başına tahmin etiketi değildir; başka fizik konularını anlamak ve MEB kazanımlarını tamamlamak için gereklidir.\n- Kütle çekim yalnızca çekicidir; elektromanyetik etkileşim çekme veya itme olabilir. Güçlü ve zayıf etkileşimler çekirdek ölçeğinde önemlidir.\n- Güçlü nükleer kuvvet ile zayıf nükleer kuvvetin görevlerini karıştırma."
   },
   "hareket-ve-hareket-turleri": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Hareket, bir cismin konumunun seçilen referans noktasına göre zamanla değişmesidir. Referans sistemi belirtilmeden hareket hakkında tam bir yargı kurulamaz.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nKonum, yer değiştirme, alınan yol, sürat, hız ve ivme farklı kavramlardır. Ortalama hız yer değiştirme/zaman; ortalama sürat toplam yol/toplam zamandır.\n\n## 2. Nasıl yorumlanır?\nHareket doğrusal, eğrisel, dönme veya titreşim hareketi olarak sınıflandırılabilir. Aynı cisim farklı referans sistemlerine göre farklı hareket durumlarında görülebilir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nKonum-zaman grafiğinin eğimi hız, hız-zaman grafiğinin eğimi ivmedir. Hız-zaman grafiğinin altında kalan işaretli alan yer değiştirmeyi verir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nGrafiklerde eğim ile alanın fiziksel anlamını birbirine karıştırma.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Konum-zaman grafiğinin eğimi hız, hız-zaman grafiğinin eğimi ivmedir. Hız-zaman grafiğinin altında kalan işaretli alan yer değiştirmeyi verir.\n- Grafiklerde eğim ile alanın fiziksel anlamını birbirine karıştırma."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Konum-zaman grafiğinin eğimi hız, hız-zaman grafiğinin eğimi ivmedir. Hız-zaman grafiğinin altında kalan işaretli alan yer değiştirmeyi verir.\n- Grafiklerde eğim ile alanın fiziksel anlamını birbirine karıştırma."
   },
   "basinc": {
     "priority": "orta",
@@ -138,16 +138,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Basınç skaler bir büyüklüktür; birimi pascal (Pa) = N/m²'dir.\n- Basıncı kuvvetle aynı şey sanma; alan etkisini mutlaka değerlendir."
   },
   "sivilarda-basinc": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Durgun sıvıda bir noktadaki basınç, sıvının yoğunluğuna, serbest yüzeyden derinliğe ve yer çekimi ivmesine bağlıdır. Aynı sıvıda aynı derinlikte basınç eşittir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nAçık yüzey basıncı ihmal edilirse sıvı basıncı P=hρg olur. Kabın şekli basıncı belirlemez; derinlik ve yoğunluk belirler.\n\n## 2. Nasıl yorumlanır?\nBirbirine bağlı kaplarda aynı sıvının serbest yüzeyleri aynı seviyeye gelir. Farklı yoğunluklu sıvı sütunlarında basınç eşitliği derinliklerle değerlendirilir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nSıvı basıncı kabın taban alanına veya sıvı miktarının tek başına değerine bağlı değildir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nDerinlik, yoğunluk ve g artarsa sıvı basıncı artar; kap şekline aldanma.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Sıvı basıncı kabın taban alanına veya sıvı miktarının tek başına değerine bağlı değildir.\n- Derinlik, yoğunluk ve g artarsa sıvı basıncı artar; kap şekline aldanma."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Sıvı basıncı kabın taban alanına veya sıvı miktarının tek başına değerine bağlı değildir.\n- Derinlik, yoğunluk ve g artarsa sıvı basıncı artar; kap şekline aldanma."
   },
   "acik-hava-basinci": {
     "priority": "orta",
@@ -162,16 +162,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Kapalı kaptaki gaz basıncı ile atmosfer basıncı aynı kavram değildir; kapalı gazın basıncı sıcaklık ve hacim gibi değişkenlere de bağlıdır.\n- Yükseklik-basınç ilişkisini ve basınç farkının oluşturduğu net etkiyi açıkla."
   },
   "kaldirma-kuvveti": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Sıvı veya gaz içindeki cisme akışkan tarafından yukarı yönlü kaldırma kuvveti uygulanır. Kaldırma kuvveti, yer değiştiren akışkanın ağırlığına eşittir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nFk=ρakışkan·g·Vbatan bağıntısında batan hacim ve akışkan yoğunluğu önemlidir. Cismin ağırlığı ile kaldırma kuvveti karşılaştırılarak batma, askıda kalma veya yüzme durumu bulunur.\n\n## 2. Nasıl yorumlanır?\nYüzen cisim dengedeyken kaldırma kuvveti ağırlığına eşittir. Tam batmış cisimde kaldırma kuvveti hacim ve akışkan yoğunluğuna bağlıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nCismin kütlesi artınca kaldırma kuvveti her durumda aynı oranda artmaz; batan hacim değişimini hesaba kat.\n\n## 4. Kısa bağıntı / anahtar bilgi\nYoğunluk karşılaştırması, batan hacim ve görünür ağırlık sorularını birlikte çalış.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Cismin kütlesi artınca kaldırma kuvveti her durumda aynı oranda artmaz; batan hacim değişimini hesaba kat.\n- Yoğunluk karşılaştırması, batan hacim ve görünür ağırlık sorularını birlikte çalış."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Cismin kütlesi artınca kaldırma kuvveti her durumda aynı oranda artmaz; batan hacim değişimini hesaba kat.\n- Yoğunluk karşılaştırması, batan hacim ve görünür ağırlık sorularını birlikte çalış."
   },
   "bernoulli-ilkesi": {
     "priority": "orta",
@@ -270,28 +270,28 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Sabit süratli ama yön değiştiren hareketin hızı sabit değildir; sabit hızlı hareket doğrusal doğrultuda yön değiştirmeden olmalıdır.\n- Grafik eğimi ve alanı, pozitif-negatif hız ve başlangıç konumunu birlikte değerlendir."
   },
   "bir-boyutta-sabit-ivmeli-hareket": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Sabit ivmeli doğrusal harekette hız eşit zaman aralıklarında eşit miktarda değişir. İvme, hız değişiminin zamana oranıdır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nv=v₀+at, x=x₀+v₀t+1/2 at² ve v²=v₀²+2aΔx bağıntıları kullanılabilir. Hız-zaman grafiğinin eğimi ivme, alanı yer değiştirmedir.\n\n## 2. Nasıl yorumlanır?\nİvme ve hız aynı yönde ise sürat artar; zıt yönde ise sürat azalabilir. Hareket yönü değiştiğinde işaretler yeniden yorumlanır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nNegatif ivme her zaman yavaşlama demek değildir; hızın işaretiyle birlikte değerlendirilir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nİşaretli eksen seç, sonra hız ve ivmenin yönlerini bu eksene göre yaz.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Negatif ivme her zaman yavaşlama demek değildir; hızın işaretiyle birlikte değerlendirilir.\n- İşaretli eksen seç, sonra hız ve ivmenin yönlerini bu eksene göre yaz."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Negatif ivme her zaman yavaşlama demek değildir; hızın işaretiyle birlikte değerlendirilir.\n- İşaretli eksen seç, sonra hız ve ivmenin yönlerini bu eksene göre yaz."
   },
   "is-enerji-ve-guc": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Mekanik iş, kuvvetin yer değiştirme doğrultusundaki bileşeninin yaptığı enerji aktarımıdır. Güç, işin veya enerji aktarımının zamana oranıdır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nW=F·x·cosθ ve P=W/t bağıntıları kullanılır. Sabit hızda kuvvetin yaptığı net iş sıfır olabilir; tek tek kuvvetlerin işleri sıfır olmak zorunda değildir.\n\n## 2. Nasıl yorumlanır?\nKuvvet yer değiştirmeye dikse iş sıfırdır. Sürtünme kuvveti çoğu mekanik durumda mekanik enerjiyi iç enerjiye dönüştürür.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nİş skaler büyüklüktür; kuvvetin yalnızca yer değiştirme doğrultusundaki bileşeni işe katkı verir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nKuvvet-yol açısı ve net işin kinetik enerji değişimine eşitliği kritik önemdedir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- İş skaler büyüklüktür; kuvvetin yalnızca yer değiştirme doğrultusundaki bileşeni işe katkı verir.\n- Kuvvet-yol açısı ve net işin kinetik enerji değişimine eşitliği kritik önemdedir."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- İş skaler büyüklüktür; kuvvetin yalnızca yer değiştirme doğrultusundaki bileşeni işe katkı verir.\n- Kuvvet-yol açısı ve net işin kinetik enerji değişimine eşitliği kritik önemdedir."
   },
   "enerji-bicimleri": {
     "priority": "temel",
@@ -306,16 +306,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Temel destek\nÖncelik: temel destek. Tek başına tahmin etiketi değildir; başka fizik konularını anlamak ve MEB kazanımlarını tamamlamak için gereklidir.\n- Enerji yoktan var olmaz veya yok olmaz; sistem ve çevre birlikte düşünülmelidir.\n- Enerji biçimi, enerji kaynağı ve enerji dönüşümünü farklı kavramlar olarak kullan."
   },
   "mekanik-enerji": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Mekanik enerji, kinetik enerji ile seçilen referans düzeyine göre potansiyel enerjinin toplamıdır. Sürtünmesiz sistemde toplam mekanik enerji korunur.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nEk=1/2 mv², yer çekimi potansiyel enerjisi Ep=mgh ve yay potansiyeli Ep=1/2 kx² olarak yazılır. Enerji dönüşümü hız, yükseklik ve sıkışma bilgisiyle incelenir.\n\n## 2. Nasıl yorumlanır?\nSürtünme veya dış kuvvet varsa mekanik enerji değişebilir; toplam enerji yine korunur. Referans seviyesinin seçimi potansiyel enerjinin sayısal değerini değiştirir, fiziksel sonucu değiştirmez.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nPotansiyel enerji sıfır seviyesi keyfî seçilebilir; enerji farkı fiziksel olarak önemlidir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nEnerji korunumu ile mekanik enerji korunumu koşullarını ayır.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Potansiyel enerji sıfır seviyesi keyfî seçilebilir; enerji farkı fiziksel olarak önemlidir.\n- Enerji korunumu ile mekanik enerji korunumu koşullarını ayır."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Potansiyel enerji sıfır seviyesi keyfî seçilebilir; enerji farkı fiziksel olarak önemlidir.\n- Enerji korunumu ile mekanik enerji korunumu koşullarını ayır."
   },
   "enerji-kaynaklari": {
     "priority": "temel",
@@ -354,28 +354,28 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Elektronların sürüklenme yönü geleneksel akım yönüne zıttır.\n- Akım yönü, yük işareti ve devre bağlantı tipini dikkatle ayırt et."
   },
   "ohm-yasasi": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Ohm yasası, sıcaklık ve fiziksel koşulları sabit tutulan ohmik iletkende gerilim ile akımın doğru orantılı olduğunu belirtir. Direnç bu orantı katsayısıdır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nV=I·R bağıntısı kullanılır. I-V grafiğinin eğimi eksen seçimine bağlıdır; V dikey ve I yatay ise eğim dirençtir.\n\n## 2. Nasıl yorumlanır?\nDirenç; malzeme özdirenci, uzunluk ve kesit alanına bağlıdır. R=ρL/A bağıntısında tel uzarsa direnç artar, kesit büyürse azalır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nOhm yasası tüm devre elemanları için her koşulda geçerli değildir; diyot gibi elemanlar doğrusal davranmayabilir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nGrafik eksenlerini kontrol ederek eğimin R mi 1/R mi olduğunu belirle.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Ohm yasası tüm devre elemanları için her koşulda geçerli değildir; diyot gibi elemanlar doğrusal davranmayabilir.\n- Grafik eksenlerini kontrol ederek eğimin R mi 1/R mi olduğunu belirle."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Ohm yasası tüm devre elemanları için her koşulda geçerli değildir; diyot gibi elemanlar doğrusal davranmayabilir.\n- Grafik eksenlerini kontrol ederek eğimin R mi 1/R mi olduğunu belirle."
   },
   "direnclerin-baglanmasi": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Seri bağlı dirençlerde eşdeğer direnç toplanır; paralel bağlı dirençlerde eşdeğer direnç, ters dirençlerin toplamının tersidir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nSeride akım aynıdır ve gerilim paylaşılır. Paralelde uçlar arasındaki gerilim aynıdır ve akım kollara bölünür. İki direnç paralelse Req=R1R2/(R1+R2).\n\n## 2. Nasıl yorumlanır?\nParalel kol eklemek eşdeğer direnci azaltır; seri direnç eklemek artırır. Karma devrelerde sadeleştirme içten dışa yapılır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nBir elemanın sökülmesi veya kısa devre edilmesi diğer kollardaki akım-gerilim değerlerini değiştirebilir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nSeri-paralel özelliğini yalnızca devre çiziminde yan yana durmaya göre değil, düğüm bağlantılarına göre belirle.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Bir elemanın sökülmesi veya kısa devre edilmesi diğer kollardaki akım-gerilim değerlerini değiştirebilir.\n- Seri-paralel özelliğini yalnızca devre çiziminde yan yana durmaya göre değil, düğüm bağlantılarına göre belirle."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Bir elemanın sökülmesi veya kısa devre edilmesi diğer kollardaki akım-gerilim değerlerini değiştirebilir.\n- Seri-paralel özelliğini yalnızca devre çiziminde yan yana durmaya göre değil, düğüm bağlantılarına göre belirle."
   },
   "ureteclerin-baglanmasi": {
     "priority": "orta",
@@ -498,28 +498,28 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Hava direnci varsa farklı şekil ve alanlı cisimlerin düşüşü değişebilir; ideal serbest düşme modeli kullanıldığını kontrol et.\n- En yüksek noktada v=0, a=g yönü aşağıdır; hız ile ivmeyi ayır."
   },
   "iki-boyutta-sabit-ivmeli-hareket": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "İki boyutta sabit ivmeli hareket, yatay ve düşey bileşenlerin birbirinden bağımsız incelenmesiyle çözümlenir. Hava direnci ihmal edilen eğik atış temel örnektir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nYatayda ivme sıfırsa hız sabit; düşeyde ivme g'dir. Aynı anda geçen süre iki eksen için ortaktır. Menzil, uçuş süresi ve maksimum yükseklik başlangıç hız bileşenlerinden bulunur.\n\n## 2. Nasıl yorumlanır?\nYatay atışta düşme süresi yalnızca düşey yükseklikten; yatay menzil yatay hız ve süreden etkilenir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nYatay ve düşey hareketi tek bir denklemde birleştirme; ortak zaman dışında bileşenleri ayrı kur.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAtışlarda x-y bileşenlerini, uçuş süresini ve en yüksek noktada düşey hızı sıfır alma koşulunu kullan.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Yatay ve düşey hareketi tek bir denklemde birleştirme; ortak zaman dışında bileşenleri ayrı kur.\n- Atışlarda x-y bileşenlerini, uçuş süresini ve en yüksek noktada düşey hızı sıfır alma koşulunu kullan."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Yatay ve düşey hareketi tek bir denklemde birleştirme; ortak zaman dışında bileşenleri ayrı kur.\n- Atışlarda x-y bileşenlerini, uçuş süresini ve en yüksek noktada düşey hızı sıfır alma koşulunu kullan."
   },
   "newton-hareket-yasalari": {
     "priority": "yüksek",
     "summary": "Newton'un birinci yasası net kuvvet sıfırken hızın sabit kaldığını; ikinci yasa net kuvvetin kütle ile ivmenin çarpımı olduğunu; üçüncü yasa etkileşen cisimlerin eşit büyüklükte zıt yönlü kuvvet uyguladığını belirtir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nΣF=ma bağıntısı her cisim için ayrı uygulanır. Serbest cisim diyagramında yalnızca cisme etki eden kuvvetler çizilir; etki-tepki kuvvetleri farklı cisimlere etki eder.\n\n## 2. Nasıl yorumlanır?\nDenge, cismin durması veya sabit hızlı hareket etmesidir. Normal kuvvet her zaman ağırlığa eşit değildir; yüzey ve ivme yönüne göre belirlenir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nEtki-tepki kuvvetleri aynı cisim üzerinde olmadığı için birbirini dengelemez.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAYT'nin temel mekanik bağıntısıdır; cisimleri ayırıp kuvvet diyagramı çizmeden işlem yapma.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Etki-tepki kuvvetleri aynı cisim üzerinde olmadığı için birbirini dengelemez.\n- AYT'nin temel mekanik bağıntısıdır; cisimleri ayırıp kuvvet diyagramı çizmeden işlem yapma."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Etki-tepki kuvvetleri aynı cisim üzerinde olmadığı için birbirini dengelemez.\n- AYT'nin temel mekanik bağıntısıdır; cisimleri ayırıp kuvvet diyagramı çizmeden işlem yapma."
   },
   "surtunme-kuvveti": {
     "priority": "orta",
@@ -548,62 +548,62 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
   "cembersel-hareket": {
     "priority": "yüksek",
     "summary": "Düzgün çembersel harekette süratin büyüklüğü sabit olsa da hız vektörünün yönü değiştiği için merkezcil ivme vardır. Merkezcil kuvvet, bu ivmeyi sağlayan net radyal kuvvettir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\naₘ=v²/r=ω²r ve Fₘ=mv²/r bağıntıları kullanılır. Periyot, frekans ve açısal hız arasında ω=2π/T=2πf ilişkisi vardır.\n\n## 2. Nasıl yorumlanır?\nMerkezcil kuvvet ayrı bir etkileşim türü değildir; ip gerilmesi, sürtünme, normal veya kütle çekim gibi kuvvetlerin merkez doğrultusundaki bileşkesidir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nSürat sabitken ivme sıfır değildir; merkezcil ivmenin yönü merkezedir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nDairesel hareket yüksek önceliklidir; kuvvet diyagramında merkeze doğru net bileşkeyi belirle.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Sürat sabitken ivme sıfır değildir; merkezcil ivmenin yönü merkezedir.\n- Dairesel hareket yüksek önceliklidir; kuvvet diyagramında merkeze doğru net bileşkeyi belirle."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Sürat sabitken ivme sıfır değildir; merkezcil ivmenin yönü merkezedir.\n- Dairesel hareket yüksek önceliklidir; kuvvet diyagramında merkeze doğru net bileşkeyi belirle."
   },
   "elektriksel-kuvvet-ve-elektriksel-alan": {
     "priority": "yüksek",
     "summary": "Elektriksel kuvvet yükler arasındaki etkileşimdir; elektrik alan, bir noktadaki birim pozitif test yüküne etki edecek kuvvet olarak tanımlanır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nCoulomb yasası F=k|q₁q₂|/r²; noktasal yük alanı E=k|q|/r²'dir. Alan yönü pozitif test yüküne etki edecek yöndür; pozitif yükten dışarı, negatif yüke doğrudur.\n\n## 2. Nasıl yorumlanır?\nBirden çok yükün elektrik alanı vektörel toplanır. Elektriksel kuvvet F=qE olduğundan negatif yükte kuvvet alanın ters yönündedir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nAlan ile kuvvet aynı kavram değildir; alan kaynak yüklerden, kuvvet test yükünün işaretinden de etkilenir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nElektrik alan ve potansiyel, AYT'de çoklu yük ve yön yorumları için yüksek önceliklidir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Alan ile kuvvet aynı kavram değildir; alan kaynak yüklerden, kuvvet test yükünün işaretinden de etkilenir.\n- Elektrik alan ve potansiyel, AYT'de çoklu yük ve yön yorumları için yüksek önceliklidir."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Alan ile kuvvet aynı kavram değildir; alan kaynak yüklerden, kuvvet test yükünün işaretinden de etkilenir.\n- Elektrik alan ve potansiyel, AYT'de çoklu yük ve yön yorumları için yüksek önceliklidir."
   },
   "manyetik-alan-ve-manyetik-kuvvet": {
     "priority": "yüksek",
     "summary": "Manyetik alan hareketli yükler ve akımlar tarafından oluşturulur; manyetik kuvvet hareketli yüklere veya akım taşıyan iletkenlere etki edebilir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nHareketli yüke F=|q|vB sinθ; tel parçasına F=BIL sinθ uygulanır. Sağ el kuralı pozitif yük veya geleneksel akım yönüne göre kullanılır.\n\n## 2. Nasıl yorumlanır?\nHız manyetik alanla paralelse manyetik kuvvet sıfır; dikse maksimumdur. Manyetik kuvvet hızın yönüne dik olduğundan tek başına iş yapmaz ve süratin büyüklüğünü değiştirmez.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nNegatif yükte kuvvet yönü pozitif yük için bulunan yönün tersidir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAçı, yükün işareti ve sağ el kuralını birlikte kontrol et.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Negatif yükte kuvvet yönü pozitif yük için bulunan yönün tersidir.\n- Açı, yükün işareti ve sağ el kuralını birlikte kontrol et."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Negatif yükte kuvvet yönü pozitif yük için bulunan yönün tersidir.\n- Açı, yükün işareti ve sağ el kuralını birlikte kontrol et."
   },
   "induksiyon-akimi": {
     "priority": "yüksek",
     "summary": "Elektromanyetik indüksiyon, bir devreden geçen manyetik akının değişmesiyle indüksiyon elektromotor kuvveti oluşmasıdır. Akı; alan, yüzey yönelimi ve manyetik alanla ilişkilidir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nFaraday yasası indüklenen emk büyüklüğünü akı değişim hızına bağlar. Lenz yasası oluşan akımın, kendisini doğuran akı değişimine karşı koyacak yönde olduğunu belirtir.\n\n## 2. Nasıl yorumlanır?\nMıknatısı bobine yaklaştırma-uzaklaştırma veya bobini alan içinde döndürme akıyı değiştirebilir. Akı değişmiyorsa indüksiyon emk'si oluşmaz.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nLenz yasası manyetik alanın kendisine değil, akıdaki değişime karşı koyar.\n\n## 4. Kısa bağıntı / anahtar bilgi\nİndüksiyon yön sorularında önce akı artıyor mu azalıyor mu belirle, sonra Lenz kuralını uygula.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Lenz yasası manyetik alanın kendisine değil, akıdaki değişime karşı koyar.\n- İndüksiyon yön sorularında önce akı artıyor mu azalıyor mu belirle, sonra Lenz kuralını uygula."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Lenz yasası manyetik alanın kendisine değil, akıdaki değişime karşı koyar.\n- İndüksiyon yön sorularında önce akı artıyor mu azalıyor mu belirle, sonra Lenz kuralını uygula."
   },
   "transformatorler": {
     "priority": "yüksek",
     "summary": "Transformatör, alternatif akımda değişen manyetik akı aracılığıyla bir bobinden diğerine enerji aktararak gerilimi yükselten veya düşüren aygıttır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nİdeal transformatörde Vs/Vp=Ns/Np ve güç korunumu nedeniyle VsIs≈VpIp'dir. Sarım sayısı fazla olan bobinde gerilim büyük, akım küçüktür.\n\n## 2. Nasıl yorumlanır?\nTransformatörler frekansı değiştirmez; doğru akımda sürekli değişen manyetik akı oluşmadığı için normal çalışma gerçekleşmez.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nGerilimi yükselten transformatörde akımın ideal koşulda azaldığını unutma.\n\n## 4. Kısa bağıntı / anahtar bilgi\nSarım-gerilim ve akım-güç ilişkilerini birlikte yorumla.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Gerilimi yükselten transformatörde akımın ideal koşulda azaldığını unutma.\n- Sarım-gerilim ve akım-güç ilişkilerini birlikte yorumla."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Gerilimi yükselten transformatörde akımın ideal koşulda azaldığını unutma.\n- Sarım-gerilim ve akım-güç ilişkilerini birlikte yorumla."
   },
   "isik-siddeti-isik-akisi-ve-aydinlanma": {
     "priority": "orta",
@@ -642,16 +642,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Çukur aynada cisim odakla ayna arasındaysa görüntü sanaldır ve büyüktür; tümsek aynada görüntü daima küçüktür.\n- Işın çizimleri ile ayna bağıntısını birlikte öğren; işaret kuralını soruda sabitle."
   },
   "kirilma": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Işık bir ortamdan başka ortama geçerken hızı değiştiği için doğrultusu değişebilir; bu olaya kırılma denir. Frekans kaynak tarafından belirlendiği için sınırda değişmez.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nSnell yasası n₁sinθ₁=n₂sinθ₂. Kırılma indisi n=c/v'dir. Işık optikçe yoğun ortama geçerken normale yaklaşır; az yoğun ortama geçerken normalden uzaklaşır.\n\n## 2. Nasıl yorumlanır?\nNormal doğrultusunda gelen ışığın doğrultusu değişmez ama hızı ve dalga boyu değişebilir. Tam yansıma için ışık optikçe yoğun ortamdan az yoğun ortama gitmeli ve kritik açı aşılmalıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nAçıları yüzeyden değil normale göre ölç; hız ve dalga boyunun aynı anda nasıl değiştiğini unutma.\n\n## 4. Kısa bağıntı / anahtar bilgi\nSnell yasası, kritik açı ve tam yansıma kavramlarını ilişkilendir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Açıları yüzeyden değil normale göre ölç; hız ve dalga boyunun aynı anda nasıl değiştiğini unutma.\n- Snell yasası, kritik açı ve tam yansıma kavramlarını ilişkilendir."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Açıları yüzeyden değil normale göre ölç; hız ve dalga boyunun aynı anda nasıl değiştiğini unutma.\n- Snell yasası, kritik açı ve tam yansıma kavramlarını ilişkilendir."
   },
   "gorunur-derinlik": {
     "priority": "orta",
@@ -690,64 +690,64 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Prizma ışığı yalnızca renklere ayırmaz; tek renk ışığın da doğrultusunu değiştirir.\n- Kırmızı-mor kırılma ve sapma karşılaştırmasında normal dispersiyon koşulunu belirt."
   },
   "mercekler": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "İnce kenarlı mercek ışınları toplar, kalın kenarlı mercek dağıtır. Merceğin görüntü türü cismin odak uzaklığına göre konumuna bağlıdır.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nMercek bağıntısı 1/f=1/do+1/di; büyütme M=−di/do. İnce kenarlı mercekte cisim odak dışında gerçek görüntü verebilir; odak içinde sanal ve büyütülmüş görüntü oluşur.\n\n## 2. Nasıl yorumlanır?\nKalın kenarlı mercek gerçek cisim için daima sanal, düz ve küçültülmüş görüntü oluşturur. İşaret kuralları aynalarla benzer biçimde tutarlı kullanılmalıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nGörüntü konumu, büyüklüğü ve yönü birlikte bulunmalıdır; yalnızca gerçek/sanal demek yeterli değildir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nMercek ışınları ve bağıntı soruları yüksek önceliklidir; odak noktası durumlarını çizerek öğren.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Görüntü konumu, büyüklüğü ve yönü birlikte bulunmalıdır; yalnızca gerçek/sanal demek yeterli değildir.\n- Mercek ışınları ve bağıntı soruları yüksek önceliklidir; odak noktası durumlarını çizerek öğren."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Görüntü konumu, büyüklüğü ve yönü birlikte bulunmalıdır; yalnızca gerçek/sanal demek yeterli değildir.\n- Mercek ışınları ve bağıntı soruları yüksek önceliklidir; odak noktası durumlarını çizerek öğren."
   },
   "tork": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Tork, kuvvetin bir eksen çevresinde döndürme etkisidir. Kuvvetin büyüklüğü kadar dönme eksenine olan dik uzaklığı ve kuvvet doğrultusu da önemlidir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nτ=rFsinθ veya kuvvet kolu × dik kuvvet bileşeni kullanılır. Denge için net tork sıfır olmalıdır; saat yönü ve tersi için işaret seçilir.\n\n## 2. Nasıl yorumlanır?\nAynı kuvvet daha uzun moment koluyla daha büyük tork oluşturur. Kuvvetin doğrultusu eksenden geçiyorsa tork sıfırdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nTorku kuvvet ile uzaklığın her durumda düz çarpımı olarak alma; dik bileşen gerekir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nTork, denge ve kaldıraç problemlerinin temelidir; ekseni seçip moment kollarını çiz.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Torku kuvvet ile uzaklığın her durumda düz çarpımı olarak alma; dik bileşen gerekir.\n- Tork, denge ve kaldıraç problemlerinin temelidir; ekseni seçip moment kollarını çiz."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Torku kuvvet ile uzaklığın her durumda düz çarpımı olarak alma; dik bileşen gerekir.\n- Tork, denge ve kaldıraç problemlerinin temelidir; ekseni seçip moment kollarını çiz."
   },
   "denge": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Bir cismin öteleme ve dönme dengesi için net kuvvet ve seçilen eksene göre net tork sıfır olmalıdır. Denge hâlinde cisim durabilir veya sabit hızla hareket edebilir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nΣF=0 ve Στ=0 koşulları kullanılır. Bir eksen etrafındaki torkları yazmak, bilinmeyen kuvvetleri azaltabilir; ağırlığın uygulama noktası kütle merkezidir.\n\n## 2. Nasıl yorumlanır?\nDestek kuvvetleri cismin temas ettiği yüzeye diktir; ip gerilmesi ip doğrultusundadır. Devrilme sınırında destek alanının kenarı dönme ekseni olur.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nYalnızca ΣF=0 yazmak dönme dengesini garanti etmez; iki denge koşulu birlikte sağlanmalıdır.\n\n## 4. Kısa bağıntı / anahtar bilgi\nDenge sorularında kuvvet diyagramı, kütle merkezi ve tork işaretleri yüksek önceliktedir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Yalnızca ΣF=0 yazmak dönme dengesini garanti etmez; iki denge koşulu birlikte sağlanmalıdır.\n- Denge sorularında kuvvet diyagramı, kütle merkezi ve tork işaretleri yüksek önceliktedir."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Yalnızca ΣF=0 yazmak dönme dengesini garanti etmez; iki denge koşulu birlikte sağlanmalıdır.\n- Denge sorularında kuvvet diyagramı, kütle merkezi ve tork işaretleri yüksek önceliktedir."
   },
   "itme-ve-momentum": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Momentum, kütle ile hızın çarpımı olan vektörel büyüklüktür. İtme, net kuvvetin zaman boyunca etkisinin momentum değişimine eşit ölçüsüdür.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\np=mv ve J=FnetΔt=Δp bağıntısı sabit kuvvette kullanılır. Kuvvet-zaman grafiğinin altında kalan işaretli alan itmedir.\n\n## 2. Nasıl yorumlanır?\nÇarpışma ve patlama olaylarında dış kuvvetin etkisi kısa sürede küçükse sistem momentumu yaklaşık korunur.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nMomentum vektördür; hızın yönü değişirse momentumun yönü de değişir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nİtme-momentum grafikleri ve vektörel işaretler AYT'de sık kullanılan yorumlardır.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Momentum vektördür; hızın yönü değişirse momentumun yönü de değişir.\n- İtme-momentum grafikleri ve vektörel işaretler AYT'de sık kullanılan yorumlardır."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Momentum vektördür; hızın yönü değişirse momentumun yönü de değişir.\n- İtme-momentum grafikleri ve vektörel işaretler AYT'de sık kullanılan yorumlardır."
   },
   "momentumun-korunumu": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Bir sisteme etki eden net dış kuvvet sıfırsa sistemin toplam momentumu korunur. Çarpışma ve patlamalarda iç kuvvetler sistem toplam momentumunu değiştirmez.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nÖnce sistemi belirle, sonra seçilen eksende başlangıç ve son momentum toplamlarını eşitle. Esnek çarpışmada momentum ve kinetik enerji korunur; esnek olmayan çarpışmada kinetik enerji korunmayabilir.\n\n## 2. Nasıl yorumlanır?\nBirlikte hareket eden cisimlerde ortak son hız bulunur. Patlamada başlangıçta durgun sistemin toplam son momentumu sıfır kalır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nMomentum korunumu için dış kuvvetin sıfır olması veya olay süresince itmesinin ihmal edilebilir olması gerekir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nSistem sınırı ve dış itme kontrolü yap; momentum ve kinetik enerji korunumu aynı koşul değildir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Momentum korunumu için dış kuvvetin sıfır olması veya olay süresince itmesinin ihmal edilebilir olması gerekir.\n- Sistem sınırı ve dış itme kontrolü yap; momentum ve kinetik enerji korunumu aynı koşul değildir."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Momentum korunumu için dış kuvvetin sıfır olması veya olay süresince itmesinin ihmal edilebilir olması gerekir.\n- Sistem sınırı ve dış itme kontrolü yap; momentum ve kinetik enerji korunumu aynı koşul değildir."
   },
   "eylemsizlik-momenti": {
     "priority": "orta",
@@ -810,16 +810,16 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Sürtünme, toplam enerjiyi yok etmez; mekanik enerjiyi farklı enerji biçimlerine dönüştürür.\n- Mekanik enerji korunumu uygulanırken sürtünme işini ayrı terim olarak ekle."
   },
   "enerjinin-korunumu": {
-    "priority": "yüksek",
+    "priority": "orta",
     "summary": "Enerji korunumu, kapalı bir sistemde toplam enerjinin sabit kaldığını ifade eder. Kinetik, potansiyel, iç ve diğer enerji türleri birbirine dönüşebilir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nWnet=ΔEk ve sistem enerji bilançosu birlikte kullanılabilir. Sürtünme varsa mekanik enerji azalırken iç enerji artabilir; dışarıdan iş veya ısı aktarımı hesaba katılır.\n\n## 2. Nasıl yorumlanır?\nSistem sınırını çizmek, hangi enerjilerin içeride ve hangi aktarımın sınırdan geçtiğini belirlemeyi sağlar.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nMekanik enerjinin korunması için ek koşullar gerekir; toplam enerji korunumu daha genel ilkedir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nEnerji hesabında sistemi ve başlangıç-son durumları açıkça tanımla.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Mekanik enerjinin korunması için ek koşullar gerekir; toplam enerji korunumu daha genel ilkedir.\n- Enerji hesabında sistemi ve başlangıç-son durumları açıkça tanımla."
+    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Mekanik enerjinin korunması için ek koşullar gerekir; toplam enerji korunumu daha genel ilkedir.\n- Enerji hesabında sistemi ve başlangıç-son durumları açıkça tanımla."
   },
   "verim": {
     "priority": "temel",
@@ -834,64 +834,64 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Temel destek\nÖncelik: temel destek. Tek başına tahmin etiketi değildir; başka fizik konularını anlamak ve MEB kazanımlarını tamamlamak için gereklidir.\n- Verim yüzde olarak ifade edilebilir; 100%'ü aşan sonuç, sistem sınırı veya birimlerin yanlış kurulduğunu gösterir.\n- Girdi-çıktı ve kayıp enerjiyi ayır; verimi enerji korunumu ile ilişkilendir."
   },
   "su-dalgalarinda-kirinim": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Kırınım, dalganın dar bir aralıktan geçerken veya engel kenarından dolaşırken yayılma doğrultusunun genişlemesidir. Aralık genişliği dalga boyuna yaklaştıkça belirginleşir.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nKırınımın belirginliği λ/a oranı büyüdükçe artar. Dalga boyu aralık genişliğinden çok küçükse yayılma daha doğrusal görünür.\n\n## 2. Nasıl yorumlanır?\nKırınım bir ortam değişimi olmadan da gerçekleşebilir; yansıma ve kırılmadan farklıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nKırınımda dalga yeni bir dalga kaynağı gibi açıklık boyunca yayılır; frekans değişmez.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAralık genişliği ile dalga boyunu karşılaştır; λ/a oranını yorumla.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Kırınımda dalga yeni bir dalga kaynağı gibi açıklık boyunca yayılır; frekans değişmez.\n- Aralık genişliği ile dalga boyunu karşılaştır; λ/a oranını yorumla."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Kırınımda dalga yeni bir dalga kaynağı gibi açıklık boyunca yayılır; frekans değişmez.\n- Aralık genişliği ile dalga boyunu karşılaştır; λ/a oranını yorumla."
   },
   "isikta-kirinim": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Işık da dalga karakteri nedeniyle dar açıklıklarda veya engel kenarlarında kırınım gösterir. Kırınım, geometrik optiğin ışın yaklaşımının sınırlarını açıklar.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nTek yarıkta açıklık daraldıkça desenin merkez maksimumu genişler. Işığın dalga boyu ve yarık genişliği desenin açısal yayılımını belirler.\n\n## 2. Nasıl yorumlanır?\nKırınımın gözlenmesi ışığın dalga doğasına kanıt oluşturur; desen dalga boyuna bağlıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nKırınımı kırılma ile karıştırma; ortam değişmeden de gerçekleşebilir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAçıklık boyutu ve dalga boyu kıyasını, desen genişliğiyle ilişkilendir.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Kırınımı kırılma ile karıştırma; ortam değişmeden de gerçekleşebilir.\n- Açıklık boyutu ve dalga boyu kıyasını, desen genişliğiyle ilişkilendir."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Kırınımı kırılma ile karıştırma; ortam değişmeden de gerçekleşebilir.\n- Açıklık boyutu ve dalga boyu kıyasını, desen genişliğiyle ilişkilendir."
   },
   "su-dalgalarinda-girisim": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Girişim, aynı ortamda karşılaşan dalgaların üst üste binmesiyle yapıcı veya yıkıcı sonuçlar oluşturmasıdır. Faz farkı ve yol farkı desenin türünü belirler.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nAynı fazlı kaynaklarda yol farkı tam dalga boylarının katıysa yapıcı; yarım dalga boylarının tek katıysa yıkıcı girişim oluşabilir.\n\n## 2. Nasıl yorumlanır?\nDüğüm çizgilerinde genlik minimum, karın çizgilerinde maksimumdur. Kaynakların aynı frekansta ve koherent olması kararlı desen için önemlidir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nGirişim dalgaların birbirini kalıcı olarak yok etmesi değildir; süperpozisyon ilkesiyle anlık bileşke oluşur.\n\n## 4. Kısa bağıntı / anahtar bilgi\nYol farkı koşullarını ve kaynak fazını beraber değerlendir.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Girişim dalgaların birbirini kalıcı olarak yok etmesi değildir; süperpozisyon ilkesiyle anlık bileşke oluşur.\n- Yol farkı koşullarını ve kaynak fazını beraber değerlendir."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Girişim dalgaların birbirini kalıcı olarak yok etmesi değildir; süperpozisyon ilkesiyle anlık bileşke oluşur.\n- Yol farkı koşullarını ve kaynak fazını beraber değerlendir."
   },
   "isikta-girisim": {
     "priority": "yüksek",
     "summary": "Işık girişimi, aynı frekanslı ve koherent ışık dalgalarının üst üste binmesiyle aydınlık ve karanlık saçakların oluşmasıdır. Young çift yarık deneyi ışığın dalga doğasını gösterir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nYapıcı girişimde yol farkı mλ; yıkıcı girişimde (m+1/2)λ'dir. Küçük açıda saçak aralığı Δy≈λL/d bağıntısıyla bulunur.\n\n## 2. Nasıl yorumlanır?\nDalga boyu veya ekran uzaklığı artarsa saçak aralığı artar; yarıklar arası uzaklık artarsa azalır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nKararlı girişim için koherent kaynaklar gerekir; bağımsız lambalarla aynı desen beklenmez.\n\n## 4. Kısa bağıntı / anahtar bilgi\nÇift yarık sorularında λ, L ve d arasındaki oranı doğru kur.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Kararlı girişim için koherent kaynaklar gerekir; bağımsız lambalarla aynı desen beklenmez.\n- Çift yarık sorularında λ, L ve d arasındaki oranı doğru kur."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Kararlı girişim için koherent kaynaklar gerekir; bağımsız lambalarla aynı desen beklenmez.\n- Çift yarık sorularında λ, L ve d arasındaki oranı doğru kur."
   },
   "elektromanyetik-dalgalar": {
     "priority": "yüksek",
     "summary": "Elektromanyetik dalgalar, değişen elektrik ve manyetik alanların birbirini destekleyerek uzayda yayılmasıdır. Boşlukta ışık hızıyla ilerler ve yayılmak için maddesel ortama ihtiyaç duymaz.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nRadyo, mikrodalga, kızılötesi, görünür, morötesi, X ve gama ışınları elektromanyetik tayfın farklı frekans aralıklarıdır. Frekans arttıkça foton enerjisi artar, dalga boyu azalır.\n\n## 2. Nasıl yorumlanır?\nElektromanyetik tayfta kullanım alanları dalga boyu ve maddeyle etkileşim biçimine göre değişir; iyonlaştırıcı ışınımın biyolojik etkileri ayrıca değerlendirilmelidir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nTüm elektromanyetik dalgalar boşlukta aynı hızla yayılır; frekans ve dalga boyları farklıdır.\n\n## 4. Kısa bağıntı / anahtar bilgi\nTayf sıralaması, enerji-frekans ve dalga boyu ilişkisi yüksek önceliklidir.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Tüm elektromanyetik dalgalar boşlukta aynı hızla yayılır; frekans ve dalga boyları farklıdır.\n- Tayf sıralaması, enerji-frekans ve dalga boyu ilişkisi yüksek önceliklidir."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Tüm elektromanyetik dalgalar boşlukta aynı hızla yayılır; frekans ve dalga boyları farklıdır.\n- Tayf sıralaması, enerji-frekans ve dalga boyu ilişkisi yüksek önceliklidir."
   },
   "isik-renkleri": {
     "priority": "temel",
@@ -918,28 +918,28 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Temel destek\nÖncelik: temel destek. Tek başına tahmin etiketi değildir; başka fizik konularını anlamak ve MEB kazanımlarını tamamlamak için gereklidir.\n- Ultrason iyonlaştırıcı elektromanyetik ışınım değildir; ses dalgasıdır.\n- Cihaz- dalga türü- fiziksel olay eşleştirmesini gerekçesiyle yap."
   },
   "siyah-cisim-isimasi": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Siyah cisim, üzerine düşen tüm elektromanyetik ışınımı soğuran ideal modeldir; ısıl ışınım spektrumu sıcaklığına bağlıdır. Klasik fizik yüksek frekans davranışını açıklamakta yetersiz kalmıştır.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nPlanck enerji alışverişinin kuantalanmış olmasını önererek siyah cisim ışımasını açıkladı. Sıcaklık arttıkça toplam yayılan güç artar ve tepe dalga boyu kısalır.\n\n## 2. Nasıl yorumlanır?\nModel ideal bir yüzeyi anlatır; gerçek cisimler yaklaşık siyah cisim davranışı gösterebilir.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nWien yasasına göre sıcaklık arttıkça maksimum şiddetin dalga boyu azalır; Stefan-Boltzmann yasasında güç T⁴ ile değişir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nKlasik fizik- kuantum fiziği geçişini ve sıcaklık-spektrum ilişkisini bil.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Wien yasasına göre sıcaklık arttıkça maksimum şiddetin dalga boyu azalır; Stefan-Boltzmann yasasında güç T⁴ ile değişir.\n- Klasik fizik- kuantum fiziği geçişini ve sıcaklık-spektrum ilişkisini bil."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Wien yasasına göre sıcaklık arttıkça maksimum şiddetin dalga boyu azalır; Stefan-Boltzmann yasasında güç T⁴ ile değişir.\n- Klasik fizik- kuantum fiziği geçişini ve sıcaklık-spektrum ilişkisini bil."
   },
   "fotoelektrik-etki": {
     "priority": "yüksek",
     "summary": "Fotoelektrik olay, yeterli frekanslı ışık metal yüzeye düştüğünde elektronların yüzeyden kopmasıdır. Işık enerjisinin foton paketleri hâlinde aktarıldığını gösterir.",
-    "priorityReason": "Öncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nFoton enerjisi E=hf; elektronun maksimum kinetik enerjisi Ek,max=hf−W; eşik frekansı f₀=W/h'dir. Frekans eşik değerin altındaysa ışık şiddetini artırmak elektron koparmaz.\n\n## 2. Nasıl yorumlanır?\nFrekans elektronların maksimum kinetik enerjisini, ışık şiddeti ise uygun frekansın üzerinde koparılan elektron sayısını etkiler.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nFotoelektrik olayda enerji tek tek fotonlarla aktarılır; klasik dalga modeli eşik frekansı ve anlık emisyonu açıklayamaz.\n\n## 4. Kısa bağıntı / anahtar bilgi\nAYT modern fizikte yüksek önceliklidir; eşik frekansı, iş fonksiyonu ve şiddet etkisini karıştırma.",
-    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. AYT konu dağılımlarının 2018–2025 dönemini sınıflandıran bağımsız derlemelerinde bu alanla ilişkili soru örüntüleri düzenli görülür. Bu etiket kesin çıkma garantisi veya sayısal olasılık değildir.\n- Fotoelektrik olayda enerji tek tek fotonlarla aktarılır; klasik dalga modeli eşik frekansı ve anlık emisyonu açıklayamaz.\n- AYT modern fizikte yüksek önceliklidir; eşik frekansı, iş fonksiyonu ve şiddet etkisini karıştırma."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Fotoelektrik olayda enerji tek tek fotonlarla aktarılır; klasik dalga modeli eşik frekansı ve anlık emisyonu açıklayamaz.\n- AYT modern fizikte yüksek önceliklidir; eşik frekansı, iş fonksiyonu ve şiddet etkisini karıştırma."
   },
   "yari-iletkenlik": {
     "priority": "orta",
@@ -978,28 +978,28 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
     "exam_note": "Öncelik: Temel destek\nÖncelik: temel destek. Tek başına tahmin etiketi değildir; başka fizik konularını anlamak ve MEB kazanımlarını tamamlamak için gereklidir.\n- Proton ve nötron temel parçacık değil, kuarklardan oluşan hadronlardır.\n- Parçacık grubu ve etkileşim eşleştirmelerini temel düzeyde bil."
   },
   "modern-atom-teorisi": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Modern atom teorisi, elektronların belirli yörüngelerde gezegen gibi dolaşmadığını; olasılık dağılımları ve orbitallerle tanımlandığını kabul eder.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nKuantum sayıları elektronun enerji düzeyi, orbital türü, uzaysal yönelimi ve spin durumunu belirtir. Enerji düzeyleri kuantalanmıştır; elektron geçişinde foton soğurulabilir veya yayımlanabilir.\n\n## 2. Nasıl yorumlanır?\nBelirsizlik ilkesi, elektronun konum ve momentumunun aynı anda sınırsız kesinlikle belirlenemeyeceğini ifade eder.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nBohr modeli hidrojen için yararlı bir basitleştirmedir; modern modelin tam karşılığı değildir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nOrbital, yörünge ve enerji düzeyi kavramlarını ayır.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Bohr modeli hidrojen için yararlı bir basitleştirmedir; modern modelin tam karşılığı değildir.\n- Orbital, yörünge ve enerji düzeyi kavramlarını ayır."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Bohr modeli hidrojen için yararlı bir basitleştirmedir; modern modelin tam karşılığı değildir.\n- Orbital, yörünge ve enerji düzeyi kavramlarını ayır."
   },
   "nukleer-enerji": {
-    "priority": "orta",
+    "priority": "yüksek",
     "summary": "Nükleer enerji, atom çekirdeğinin bağlanma enerjisi ve dönüşümleriyle ilişkilidir. Fisyon ağır çekirdeğin bölünmesi; füzyon hafif çekirdeklerin birleşmesidir.",
-    "priorityReason": "Öncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.",
+    "priorityReason": "Öncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.",
     "objectives": [
       "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.",
       "İlgili ilke, grafik veya bağıntıyı uygun koşullarda kullanmak.",
       "Verilen fiziksel durumu modelleyerek sık yapılan kavram hatalarından kaçınmak."
     ],
     "detail": "## 1. Temel fikir\nKütle-enerji eşdeğerliği E=mc², kütle farkının enerjiye karşılık geldiğini açıklar. Radyoaktif bozunmada alfa, beta ve gama ışımaları farklı özellik taşır.\n\n## 2. Nasıl yorumlanır?\nNükleer santrallerde kontrollü fisyon enerjisi ısıya, ardından elektrik enerjisine dönüştürülür. Füzyon yıldızlarda enerji üretiminin temel mekanizmasıdır.\n\n## 3. Sınavda dikkat edilmesi gereken ayrım\nFisyon ve füzyon ters süreçler olarak düşünülmemeli; her ikisinde de bağlanma enerjisi değişir.\n\n## 4. Kısa bağıntı / anahtar bilgi\nKütle kusuru, bağlanma enerjisi, fisyon-füzyon ve radyasyon türlerini karşılaştır.",
-    "exam_note": "Öncelik: Orta\nÖncelik: orta. MEB kazanımları ve farklı konulara geçişteki kavramsal rolü nedeniyle düzenli tekrar önerilir. Sınavda çıkacağına dair garanti veya yüzde ifade etmez.\n- Fisyon ve füzyon ters süreçler olarak düşünülmemeli; her ikisinde de bağlanma enerjisi değişir.\n- Kütle kusuru, bağlanma enerjisi, fisyon-füzyon ve radyasyon türlerini karşılaştır."
+    "exam_note": "Öncelik: Yüksek\nÖncelik: yüksek. 2018–2025 AYT fizik soru dağılımını inceleyen bağımsız konu sınıflandırmalarında bu konunun bağlı olduğu ana grup tekrar eden ve öne çıkan alanlar arasındadır. Sınıflandırmalar kaynaklara göre değişebilir; bu etiket resmî ÖSYM tahmini, kesin çıkma olasılığı veya garanti değildir.\n- Fisyon ve füzyon ters süreçler olarak düşünülmemeli; her ikisinde de bağlanma enerjisi değişir.\n- Kütle kusuru, bağlanma enerjisi, fisyon-füzyon ve radyasyon türlerini karşılaştır."
   }
 };
 

@@ -180,11 +180,13 @@ export default function PhysicsTopicPage({
 
           <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <p className="font-bold">Kaynak ve öncelik notu</p>
-            <p className="mt-1">Ünite kapsamı MEB Fizik Dersi Öğretim Programı ile uyumludur. YKS odağı etiketi; MEB kazanım bağlantısı, konu ön koşulları ve geçmiş AYT soru sınıflandırmalarından yararlanan bir çalışma önceliğidir. ÖSYM’nin yayımladığı resmî bir konu çıkma olasılığı veya garanti değildir.</p>
+            <p className="mt-1">Ünite kapsamı MEB Fizik Dersi Öğretim Programı ile uyumludur. YKS odağı etiketi; MEB kazanım bağlantısı, konu ön koşulları ve 2018–2025 AYT soru dağılımına ilişkin bağımsız konu sınıflandırmalarından yararlanan bir çalışma önceliğidir. Sınıflandırmalar kaynaklara göre değişebilir; ÖSYM resmî konu bazlı olasılık yayımlamaz ve bu etiket garanti değildir.</p>
             <div className="mt-3 flex flex-wrap gap-4">
               <a href={unit.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB ünite programı</a>
               <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB ders programı</a>
               {grade.exam === "AYT" && <a href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/3adim/ayt/fizik/fizik.pdf" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">OGM AYT Fizik çalışma kaynağı</a>}
+              {grade.exam === "AYT" && <a href="https://muhtesemfizik.com/ayt-fizik/soru-dagilimi/" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">2018–2025 bağımsız AYT dağılım analizi</a>}
+              {grade.exam === "AYT" && <a href="https://www.osym.gov.tr/2026yks-tyt-ayt-ve-ydt-temel-soru-kitapciklari-ve-cevap-anahtarlari" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">ÖSYM 2026 resmî soru kitapçıkları</a>}
             </div>
           </section>
         </>
