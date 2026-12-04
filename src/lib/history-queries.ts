@@ -108,7 +108,7 @@ async function topics(): Promise<HistoryTopic[]> {
   const mergedPeriods = mergePreviewPeriods(databasePeriods);
   const periodBySlug = new Map(mergedPeriods.map((period) => [period.slug, period]));
   const approvedBySlug = new Map(databaseTopics.map((topic) => [topic.slug, topic]));
-  const previewSlugs = new Set(HISTORY_PREVIEW_LESSONS.map((lesson) => lesson.slug));
+  const previewSlugs = new Set<string>(HISTORY_PREVIEW_LESSONS.map((lesson) => lesson.slug));
   const previewTopics = HISTORY_PREVIEW_LESSONS.map((lesson): HistoryTopic => {
     const period = periodBySlug.get(lesson.period_slug)!;
     const approvedTopic = approvedBySlug.get(lesson.slug);
