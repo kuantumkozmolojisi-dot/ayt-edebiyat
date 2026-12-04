@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Bell, BookOpenText, CheckCircle2, Crown, Landmark, Map, ScrollText, Swords, UserRound } from "lucide-react";
+import { ArrowRight, Bell, BookOpenText, Crown, Landmark, Map, ScrollText, Swords, UserRound } from "lucide-react";
 import { HISTORY_RULER_ENTRY_COUNT } from "@/lib/history-rulers";
 import { HISTORY_LEADERS } from "@/lib/history-leaders";
 import { getHistoryOverview } from "@/lib/history-queries";
