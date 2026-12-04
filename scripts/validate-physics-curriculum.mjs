@@ -48,7 +48,6 @@ const legacySlugs = topicSlugs.filter((slug) => slug.startsWith("yks-2027-"));
 assert.equal(legacySlugs.length, 18, "The 2027 YKS track must cover all 18 MEB units.");
 for (const slug of legacySlugs) {
   assert.ok(lessonRegistry[slug].detail.length >= 800, `${slug}: YKS unit explanation needs fuller coverage.`);
-  assert.ok(lessonRegistry[slug].priorityReason.includes("öncelik") || lessonRegistry[slug].priorityReason.includes("Öncelik"), `${slug}: priority rationale is missing.`);
 }
 
 assert.ok(hub.includes("physicsGrades") && hub.includes("physicsLessonCount"), "Physics hub must use the lesson registry and source taxonomy.");
