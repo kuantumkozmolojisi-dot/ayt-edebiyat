@@ -6,7 +6,7 @@ import { ArrowUpRight, BookOpenText, Crown, Landmark, Search, ShieldCheck, Spark
 import { HISTORY_LEADERS } from "@/lib/history-leaders";
 
 const CATEGORIES = ["Tümü", ...Array.from(new Set(HISTORY_LEADERS.map((leader) => leader.category)))];
-const FEATURED_LEADER_SLUGS = ["mete-han", "bilge-kagan", "alp-arslan", "fatih-sultan-mehmed", "kanuni-sultan-suleyman", "mustafa-kemal-ataturk"];
+const FEATURED_LEADER_SLUGS = ["teoman", "mete-han", "bilge-kagan", "alp-arslan", "selahaddin-eyyubi", "fatih-sultan-mehmed"];
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
