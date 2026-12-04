@@ -1,4 +1,4 @@
-import type { PhysicsTopic } from "@/lib/subjects/physics";
+import { physicsGrades, type PhysicsTopic } from "@/lib/subjects/physics";
 
 export type PhysicsLesson = {
   slug: string;
@@ -1147,9 +1147,97 @@ const LESSONS: Record<string, Omit<PhysicsLesson, "slug">> = {
   }
 };
 
+const physicsTopicTitles = new Map(
+  physicsGrades.flatMap((grade) =>
+    grade.units.flatMap((unit) =>
+      unit.topics.map((topic) => [topic.slug, topic.title] as const)
+    )
+  )
+);
+
+function buildTopicObjectives(slug: string, title: string): string[] {
+  const key = `${slug} ${title}`.toLocaleLowerCase("tr-TR");
+
+  if (/(fizik-bilimi|alt-dall|kariyer|bilimsel-yontem|arastirma-merkez)/.test(key)) {
+    return [
+      `${title} konusunun temel kavramlarını ve fizik bilimi içindeki yerini açıklamak.`,
+      "Gözlem, ölçüm, deney ve model arasındaki ilişkiyi örneklerle kurmak.",
+      "Verilen bir olayı uygun fizik alt dalı ve bilimsel yöntemle değerlendirmek."
+    ];
+  }
+  if (/(vektor|hareket|kuvvet|momentum|tork|denge|cembersel|serbest-dusme|atiss|limit-hiz)/.test(key)) {
+    return [
+      `${title} konusundaki konum, hız, ivme ve kuvvet ilişkilerini doğru yorumlamak.`,
+      "Gerekli durumlarda serbest cisim diyagramı, hareket grafiği veya vektör çizimi oluşturmak.",
+      "Yön, işaret, referans sistemi ve birimleri dikkate alarak fiziksel problemi çözümlemek."
+    ];
+  }
+  if (/(elektrik|akim|direnc|ohm|manyetik|induksiyon|transformator|topraklama|elektrostatik|siga)/.test(key)) {
+    return [
+      `${title} konusundaki yük, akım, gerilim, direnç veya alan kavramlarını ayırt etmek.`,
+      "Devre şeması, alan çizgisi ya da uygun matematiksel bağıntıyla fiziksel durumu modellemek.",
+      "Akım yönü, potansiyel farkı, birimler ve bağlantı koşullarını kullanarak sonucu yorumlamak."
+    ];
+  }
+  if (/(dalga|rezonans|deprem|ses|doppler|kirinim|girisim)/.test(key)) {
+    return [
+      `${title} konusundaki genlik, dalga boyu, frekans ve periyot gibi büyüklükleri tanımlamak.`,
+      "Dalga olaylarını kaynak, ortam ve sınır koşullarına göre karşılaştırmak.",
+      "Grafik, desen veya günlük yaşam örneğinden dalganın davranışına ilişkin çıkarım yapmak."
+    ];
+  }
+  if (/(optik|isik|ayna|kirilma|mercek|prizma|fiber|renk|aydinlanma)/.test(key)) {
+    return [
+      `${title} konusundaki ışık, görüntü ve ortam kavramlarını açıklamak.`,
+      "Işın çizimi veya uygun optik bağıntısıyla görüntü ve ışık yolunu yorumlamak.",
+      "Yansıma, kırılma, tam yansıma ve görüntü özelliklerini birbirinden ayırmak."
+    ];
+  }
+  if (/(isi|sicaklik|oz-isi|hal-degisimi|isil-denge|genlesme)/.test(key)) {
+    return [
+      `${title} konusundaki ısı, sıcaklık ve iç enerji kavramlarını ayırt etmek.`,
+      "Isı alışverişi, hâl değişimi ve ısı aktarım yollarını uygun modelle açıklamak.",
+      "Sıcaklık değişimi ile enerji aktarımını grafik ve birimlerle yorumlamak."
+    ];
+  }
+  if (/(enerji|is-enerji|guc|verim|yay-sabiti)/.test(key)) {
+    return [
+      `${title} konusundaki iş, enerji ve güç kavramları arasındaki ilişkiyi açıklamak.`,
+      "Enerji dönüşümü ve korunumu için uygun sistem sınırını belirlemek.",
+      "Bağıntı, grafik ve birimlerden yararlanarak enerji problemini çözümlemek."
+    ];
+  }
+  if (/(basinc|akiskan|kaldirma|bernoulli)/.test(key)) {
+    return [
+      `${title} konusundaki basınç, yoğunluk ve akışkan kavramlarını tanımlamak.`,
+      "Derinlik, yüzey alanı ve akış koşullarının fiziksel sonuca etkisini açıklamak.",
+      "Pascal, Bernoulli veya Arşimet ilkelerinden uygun olanı seçerek durumu yorumlamak."
+    ];
+  }
+  if (/(atom|nukleer|fotoelektrik|modern|kuantum|radyoaktivite|standart-model|yari-iletken|super-iletken)/.test(key)) {
+    return [
+      `${title} konusundaki atom, enerji ve modern fizik kavramlarını tanımlamak.`,
+      "Deney, grafik veya parçacık modeli üzerinden fiziksel olayın nedenini açıklamak.",
+      "Klasik ve modern fizik yaklaşımlarını, ilgili kazanım sınırlarını gözeterek karşılaştırmak."
+    ];
+  }
+  return [
+    `${title} konusunun temel kavramlarını ve ilgili fiziksel büyüklükleri tanımlamak.`,
+    `${title} için kullanılan ilke, grafik veya bağıntıyı uygun koşullarda seçmek.`,
+    `${title} ile ilgili yeni bir fiziksel durumu çizim, veri veya model yardımıyla çözümlemek.`
+  ];
+}
+
 export function getPhysicsLesson(slug: string): PhysicsLesson | null {
   const lesson = LESSONS[slug];
-  return lesson ? { slug, ...lesson } : null;
+  if (!lesson) return null;
+  const title = physicsTopicTitles.get(slug) ?? slug;
+  const usesGenericObjectives = lesson.objectives[0] === "Konuya ait temel kavramları ve fiziksel büyüklükleri tanımlamak.";
+  return {
+    slug,
+    ...lesson,
+    objectives: usesGenericObjectives ? buildTopicObjectives(slug, title) : lesson.objectives
+  };
 }
 
 export const physicsLessonCount = Object.keys(LESSONS).length;
