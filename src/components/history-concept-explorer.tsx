@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
-  BookMarked, BookOpenText, Check, ChevronDown, ChevronUp, Clock3,
+  BookMarked, BookOpenText, ChevronDown, ChevronUp, Clock3,
   Crown, Filter, Landmark, Search, Scale, ScrollText, Sparkles, X
 } from "lucide-react";
 import type { HistoryConcept } from "@/lib/history-queries";

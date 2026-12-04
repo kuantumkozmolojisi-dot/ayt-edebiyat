@@ -1265,7 +1265,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "İkta",
     "slug": "ikta",
     "category": "Türk-İslam ve Selçuklu",
-    "period_slug": "buyuk-selcuklu-devleti",
+    "period_slug": "ilk-turk-islam-devletleri",
     "definition": "Devletin belirli vergi gelirlerini hizmet karşılığında bir görevliye veya askere tahsis etmesine dayanan mali-idari uygulamadır.",
     "context_note": "İkta verilen kişi toprağın özel mülkiyetini değil, belirlenmiş gelirleri toplama hakkını elde ederdi. Selçuklularda askerî hizmetin ve taşra yönetiminin finansmanında kullanıldı; uygulama dönemlere göre değişti.",
     "alternate_terms": [
@@ -1297,7 +1297,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Atabey",
     "slug": "atabey",
     "category": "Türk-İslam ve Selçuklu",
-    "period_slug": "buyuk-selcuklu-devleti",
+    "period_slug": "ilk-turk-islam-devletleri",
     "definition": "Selçuklu hanedan üyelerine, özellikle şehzadelere eğitim ve yönetim tecrübesi kazandırmakla görevlendirilen devlet adamıdır.",
     "context_note": "Atabeyler zamanla bulundukları bölgelerde güçlü siyasi aktörlere dönüşebildi. Bu durum merkezî otorite ile taşra güçleri arasındaki ilişkinin değişmesine yol açtı.",
     "alternate_terms": [
@@ -1328,7 +1328,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Gulâm",
     "slug": "gulam",
     "category": "Türk-İslam ve Selçuklu",
-    "period_slug": "buyuk-selcuklu-devleti",
+    "period_slug": "ilk-turk-islam-devletleri",
     "definition": "Orta Çağ İslam devletlerinde askerî veya saray hizmetlerinde yetiştirilen, çoğu kez özel eğitimden geçirilen bağlı asker ve görevliler için kullanılan terimdir.",
     "context_note": "Gulâm sistemi farklı devletlerde farklı uygulamalara sahipti. Selçuklu ve Gazneli örneklerinde hükümdara bağlı askerî gücün oluşturulmasında rol oynadı.",
     "alternate_terms": [
@@ -1360,7 +1360,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Medrese",
     "slug": "medrese",
     "category": "Türk-İslam ve Selçuklu",
-    "period_slug": "buyuk-selcuklu-devleti",
+    "period_slug": "ilk-turk-islam-devletleri",
     "definition": "İslam dünyasında dinî ve çeşitli dönemlerde aklî ilimlerin öğretildiği eğitim kurumudur.",
     "context_note": "Medreselerin ders programları, finansmanı ve kurumsal yapısı döneme göre değişti. Büyük Selçuklu döneminde Nizamiye medreseleri eğitim ve devlet bürokrasisi açısından etkili oldu.",
     "alternate_terms": [
@@ -1902,7 +1902,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Millet sistemi",
     "slug": "millet-sistemi",
     "category": "Osmanlı tarihi",
-    "period_slug": "klasik-donem-osmanli-toplum-yapisi",
+    "period_slug": "dunya-gucu-osmanli",
     "definition": "Osmanlı'da farklı dinî cemaatlerin kendi dinî liderleri ve bazı iç işlerinde kurumları aracılığıyla örgütlenmesini açıklamak için kullanılan tarih yazımı terimidir.",
     "context_note": "Millet sistemi modern ulus-devlet anlamındaki millet veya tam eşit yurttaşlık düzeni değildir. Statü, vergi ve özerklik uygulamaları dönem ve topluluğa göre değişmiştir.",
     "alternate_terms": [
@@ -2029,7 +2029,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Lonca",
     "slug": "lonca",
     "category": "Osmanlı tarihi",
-    "period_slug": "klasik-donem-osmanli-toplum-yapisi",
+    "period_slug": "dunya-gucu-osmanli",
     "definition": "Şehirlerde aynı veya yakın meslek gruplarındaki zanaatkâr ve esnafın üretim, kalite, fiyat ve meslekî dayanışma ilişkilerini düzenleyen teşkilatıdır.",
     "context_note": "Loncalar çırak-kalfa-usta ilişkileri, meslek eğitimi ve şehir pazarının denetiminde rol oynadı. Her şehirde ve dönemde aynı ölçüde örgütlü değildi.",
     "alternate_terms": [
@@ -2061,7 +2061,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Narh",
     "slug": "narh",
     "category": "Osmanlı tarihi",
-    "period_slug": "klasik-donem-osmanli-toplum-yapisi",
+    "period_slug": "dunya-gucu-osmanli",
     "definition": "Devletin temel ihtiyaç maddeleri ve bazı hizmetler için belirlediği resmî fiyat veya fiyat sınırıdır.",
     "context_note": "Narh uygulaması özellikle şehir piyasasında tüketiciyi koruma ve arzı düzenleme amacı taşıyordu. Fiyat belirleme, üretim maliyetleri ve piyasa koşullarıyla sürekli etkileşim hâlindeydi.",
     "alternate_terms": [
@@ -2093,7 +2093,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Vakıf",
     "slug": "vakif",
     "category": "Osmanlı tarihi",
-    "period_slug": "klasik-donem-osmanli-toplum-yapisi",
+    "period_slug": "dunya-gucu-osmanli",
     "definition": "Bir malın veya gelirin belirli bir dinî, eğitim, sağlık, sosyal yardım ya da kamu hizmetine sürekli kaynak oluşturmak amacıyla tahsis edilmesidir.",
     "context_note": "Vakıflar cami, medrese, imaret, köprü, çeşme ve hastane gibi hizmetlerin finansmanında rol oynadı. Vakıf malının hukuki statüsü ve işletilmesi vakfiye şartlarına göre düzenlenirdi.",
     "alternate_terms": [
@@ -2126,7 +2126,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Tanzimat",
     "slug": "tanzimat",
     "category": "Modernleşme ve dünya",
-    "period_slug": "on-dokuzuncu-yuzyilda-reform-modernlesme",
+    "period_slug": "degisen-dunya-dengeleri-osmanli",
     "definition": "Osmanlı Devleti'nde 1839 Tanzimat Fermanı ile simgelenen ve 19. yüzyıl boyunca idare, hukuk, maliye ve toplum alanlarında düzenlemeler getiren reform dönemidir.",
     "context_note": "Tanzimat, merkezî devletin hukuk ve yönetim kapasitesini yenileme arayışını yansıtır. Yeni kurumlar eski kurumlarla bir süre birlikte var oldu; reformların uygulanması bölgeler arasında farklılaştı.",
     "alternate_terms": [
@@ -2157,7 +2157,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Islahat Fermanı",
     "slug": "islahat-fermani",
     "category": "Modernleşme ve dünya",
-    "period_slug": "on-dokuzuncu-yuzyilda-reform-modernlesme",
+    "period_slug": "degisen-dunya-dengeleri-osmanli",
     "definition": "1856'da ilan edilen ve özellikle gayrimüslim tebaanın hukuki ve idari statüsüne ilişkin düzenlemeler getiren Osmanlı reform belgesidir.",
     "context_note": "Islahat Fermanı, Kırım Savaşı sonrasındaki diplomatik ortam ve Osmanlı'nın dış ilişkileriyle bağlantılıdır. Belgenin hükümleri ile bunların uygulamadaki sonuçları birbirinden ayrılarak incelenmelidir.",
     "alternate_terms": [
@@ -2188,7 +2188,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Meşrutiyet",
     "slug": "mesrutiyet",
     "category": "Modernleşme ve dünya",
-    "period_slug": "anayasal-hareketler-vatandaslik",
+    "period_slug": "devrimler-caginda-devlet-toplum",
     "definition": "Hükümdarlığın anayasa ve meclis gibi kurumlarla sınırlandırıldığı yönetim biçimidir.",
     "context_note": "Osmanlı'da I. Meşrutiyet 1876'da Kanun-ı Esasi'nin ilanıyla başladı; II. Meşrutiyet 1908'de yeniden yürürlüğe girdi. Meşrutiyet, cumhuriyetle aynı yönetim biçimi değildir.",
     "alternate_terms": [
@@ -2219,7 +2219,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Kanun-ı Esasi",
     "slug": "kanun-i-esasi",
     "category": "Modernleşme ve dünya",
-    "period_slug": "anayasal-hareketler-vatandaslik",
+    "period_slug": "devrimler-caginda-devlet-toplum",
     "definition": "Osmanlı Devleti'nin 1876'da ilan edilen ilk anayasasıdır. Meclisli yönetim ve anayasal düzen denemesinin hukuki çerçevesini oluşturmuştur.",
     "context_note": "Kanun-ı Esasi, meclisli yönetim ve anayasal düzen denemesini başlattı. Meclisin yetkileri, padişahın konumu ve anayasal uygulama dönemin siyasi koşullarına göre değişti.",
     "alternate_terms": [
@@ -2250,7 +2250,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Mutlakiyet",
     "slug": "mutlakiyet",
     "category": "Modernleşme ve dünya",
-    "period_slug": "avrupada-degisim",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Yönetme yetkisinin büyük ölçüde hükümdarda toplandığı ve hükümdarın yetkilerinin anayasal kurumlarla etkili biçimde sınırlandırılmadığı yönetim biçimidir.",
     "context_note": "Mutlakiyetin uygulaması ülkeden ülkeye farklılaştı. Tarihsel mutlak monarşilerde bile gelenek, din, yerel ayrıcalıklar ve mali koşullar hükümdarın gücünü etkileyebilirdi.",
     "alternate_terms": [
@@ -2281,7 +2281,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Monarşi",
     "slug": "monarsi",
     "category": "Modernleşme ve dünya",
-    "period_slug": "avrupada-degisim",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Devlet başkanlığının genellikle hanedan veya kalıtsal veraset yoluyla belirlendiği yönetim biçimidir.",
     "context_note": "Monarşiler mutlakiyetçi veya anayasal olabilir. Bu nedenle monarşi kavramı tek başına hükümdarın sınırsız yetkiye sahip olduğunu göstermez.",
     "alternate_terms": [
@@ -2312,7 +2312,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Milliyetçilik",
     "slug": "milliyetcilik",
     "category": "Modernleşme ve dünya",
-    "period_slug": "milliyetcilik-ve-ulus-devlet",
+    "period_slug": "devrimler-caginda-devlet-toplum",
     "definition": "Millet aidiyetini ve milletin siyasi birliğini veya kendi kaderini belirleme hakkını öne çıkaran modern siyasi düşünce akımıdır.",
     "context_note": "19. yüzyılda Avrupa'da güçlenen milliyetçilik, çok uluslu imparatorluklarda farklı sonuçlar doğurdu. Dil, kültür, ortak tarih, vatandaşlık ve siyasi hedefler milliyetçilik türlerine göre farklı ağırlık kazanabilir.",
     "alternate_terms": [
@@ -2344,7 +2344,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Liberalizm",
     "slug": "liberalizm",
     "category": "Modernleşme ve dünya",
-    "period_slug": "avrupada-degisim",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Bireysel özgürlükleri, hukuk önünde eşitliği, mülkiyet hakkını ve devlet iktidarının sınırlandırılmasını vurgulayan düşünce geleneğidir.",
     "context_note": "Liberal düşüncenin siyasi ve ekonomik kolları farklı dönemlerde farklılaşmıştır. Her liberal yaklaşım aynı ekonomik modeli veya aynı ölçüde sınırlı devlet anlayışını savunmaz.",
     "alternate_terms": [
@@ -2376,7 +2376,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Kapitalizm",
     "slug": "kapitalizm",
     "category": "Modernleşme ve dünya",
-    "period_slug": "sanayi-fransiz-devrimleri",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Üretim araçlarının büyük ölçüde özel mülkiyete dayandığı, sermaye birikimi ve piyasa ilişkilerinin ekonomik hayatı yönlendirdiği iktisadi sistemdir.",
     "context_note": "Kapitalist ekonomik ilişkiler tarih boyunca farklı biçimler aldı. Sanayileşme, ücretli emek, şirketleşme, bankacılık ve küresel ticaret ağları sistemin gelişimini etkiledi.",
     "alternate_terms": [
@@ -2439,7 +2439,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "İhtilal",
     "slug": "ihtilal",
     "category": "Modernleşme ve dünya",
-    "period_slug": "fransiz-ihtilali-siyasi-sonuclari",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Mevcut siyasi düzenin kısa sürede ve köklü biçimde değiştirilmesine yol açan, çoğu kez kitlesel mücadele içeren siyasal altüst oluş sürecidir.",
     "context_note": "Fransız İhtilali 1789'da eski rejimi dönüştüren gelişmelerin başlangıcıdır. İhtilal, reformdan farklı olarak siyasal iktidar ve meşruiyet yapısında daha keskin kopuşlar yaratabilir.",
     "alternate_terms": [
@@ -2470,7 +2470,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Emperyalizm",
     "slug": "emperyalizm",
     "category": "Modernleşme ve dünya",
-    "period_slug": "degisen-dunya-avrupa-etkileri",
+    "period_slug": "degisen-dunya-dengeleri-osmanli",
     "definition": "Bir devletin veya gücün başka toplumlar üzerinde siyasi, askerî ya da ekonomik hâkimiyet kurma ve nüfuzunu genişletme politikasıdır.",
     "context_note": "19. yüzyılda sanayileşme, hammadde ve pazar arayışı, stratejik rekabet ve milliyetçilik emperyalist genişlemeyi etkiledi. Emperyalizm yalnızca doğrudan sömürge yönetimi biçiminde ortaya çıkmaz.",
     "alternate_terms": [
@@ -2503,7 +2503,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Kapitülasyon",
     "slug": "kapitulasyon",
     "category": "Modernleşme ve dünya",
-    "period_slug": "degisen-dunya-avrupa-etkileri",
+    "period_slug": "degisen-dunya-dengeleri-osmanli",
     "definition": "Osmanlı Devleti'nin yabancı devletlerin tüccarlarına ve uyruklarına tanıdığı ticari, hukuki veya mali imtiyazları ifade eden tarihsel terimdir.",
     "context_note": "Kapitülasyonların kapsamı ve etkisi antlaşmalara göre genişledi. Osmanlı ekonomisi ve egemenliği üzerindeki sonuçları dönemsel koşullarla birlikte değerlendirilmelidir.",
     "alternate_terms": [
@@ -2536,7 +2536,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Düyûn-ı Umûmiye",
     "slug": "duyun-u-umumiye",
     "category": "Modernleşme ve dünya",
-    "period_slug": "on-dokuzuncu-yuzyilda-reform-modernlesme",
+    "period_slug": "degisen-dunya-dengeleri-osmanli",
     "definition": "1881'de kurulan ve Osmanlı'nın belirli gelir kaynaklarını dış borçların ödenmesi için yöneten kurumdur.",
     "context_note": "Düyûn-ı Umûmiye, Osmanlı maliyesindeki dış borç sorununun ve mali egemenlik tartışmalarının önemli göstergesidir. Kurum bütün devlet gelirlerini değil, kendisine tahsis edilen belirli gelirleri yönetiyordu.",
     "alternate_terms": [
@@ -2544,7 +2544,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
       "Düyun-u Umumiye"
     ],
     "related_topic_slugs": [
-      "on-dokuzuncu-yuzyilda-reform-modernlesme"
+      "uluslararasi-iliskilerde-denge"
     ],
     "sources": [
       {
@@ -2568,7 +2568,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Sanayi Devrimi",
     "slug": "sanayi-devrimi",
     "category": "Modernleşme ve dünya",
-    "period_slug": "sanayi-fransiz-devrimleri",
+    "period_slug": "degisim-caginda-avrupa-ve-osmanli",
     "definition": "Üretimin el emeğine ve küçük ölçekli atölyelere dayalı biçimlerden makineleşmiş fabrika sistemine doğru dönüşmesidir.",
     "context_note": "Britanya'da 18. yüzyılda belirginleşen süreç; enerji, teknoloji, sermaye, ulaşım ve iş gücü ilişkilerini değiştirdi. Sonuçları ülkeler arasında aynı hızda yaşanmadı.",
     "alternate_terms": [
@@ -2600,7 +2600,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Ulus-devlet",
     "slug": "ulus-devlet",
     "category": "Modernleşme ve dünya",
-    "period_slug": "milliyetcilik-ve-ulus-devlet",
+    "period_slug": "devrimler-caginda-devlet-toplum",
     "definition": "Egemenliğini belirli bir siyasi topluluk ve ülke üzerinde kuran, ortak vatandaşlık ve merkezî kurumlar etrafında örgütlenen modern devlet biçimidir.",
     "context_note": "Ulus-devletlerin oluşumu ortak hukuk, eğitim, askerlik, dil politikası ve bürokrasi gibi süreçlerle bağlantılıdır. Her ulus-devletin kimlik ve vatandaşlık modeli aynı değildir.",
     "alternate_terms": [
@@ -2793,7 +2793,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "term": "Devletçilik",
     "slug": "devletcilik",
     "category": "Cumhuriyet ve inkılaplar",
-    "period_slug": "toplumsal-kulturel-ekonomik-donusum",
+    "period_slug": "ataturkculuk-ve-turk-inkilabi",
     "definition": "Ekonomik kalkınmada devletin düzenleyici, yatırımcı ve gerektiğinde üretici rol üstlenmesini savunan Atatürk ilkesidir.",
     "context_note": "Türkiye'de devletçilik, özel girişimi tamamen ortadan kaldıran tek tip bir sistem olarak uygulanmadı. Özellikle 1930'larda sanayi yatırımları ve planlama öne çıktı.",
     "alternate_terms": [
