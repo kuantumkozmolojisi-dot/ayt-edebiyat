@@ -14,6 +14,7 @@ export const metadata = {
 
 export default async function HistoryHomePage() {
   const overview = await getHistoryOverview();
+  const leaderArchiveLink = { href: "/tarih/liderler" };
   const cards = [
     { href: "/tarih/konular", title: "Tarih Dersleri", text: "TYT ve AYT konularını adım adım çalış.", icon: BookOpenText, tone: "parchment", tag: overview.topicCount + " yayımlanmış konu" },
     { href: "/tarih/kavramlar", title: "Kazandıran Notlar", text: "Önemli kavramları kısa ve bağlamlı tanımlarla tekrar et.", icon: ScrollText, tone: "green", tag: overview.conceptCount + " yayımlanmış kavram" },
@@ -58,8 +59,7 @@ export default async function HistoryHomePage() {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        {/* Tarihî lider arşivi: href: "/tarih/liderler" */}
-      <Link href="/tarih/liderler" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-300 dark:border-slate-800 dark:bg-slate-900"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200"><Crown className="h-5 w-5" /></span><span className="min-w-0 flex-1"><strong className="block text-sm">Tarihî Liderler</strong><span className="text-xs text-slate-500">{HISTORY_LEADERS.length} kaynaklı profil</span></span><ArrowRight className="h-4 w-4 text-slate-400" /></Link>
+        <Link href={leaderArchiveLink.href} className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-300 dark:border-slate-800 dark:bg-slate-900"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200"><Crown className="h-5 w-5" /></span><span className="min-w-0 flex-1"><strong className="block text-sm">Tarihî Liderler</strong><span className="text-xs text-slate-500">{HISTORY_LEADERS.length} kaynaklı profil</span></span><ArrowRight className="h-4 w-4 text-slate-400" /></Link>
         <Link href="/tarih/hukumdarlar" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-300 dark:border-slate-800 dark:bg-slate-900"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200"><Landmark className="h-5 w-5" /></span><span className="min-w-0 flex-1"><strong className="block text-sm">Devletler ve Hükümdarlar</strong><span className="text-xs text-slate-500">{HISTORY_RULER_ENTRY_COUNT} kronoloji kaydı</span></span><ArrowRight className="h-4 w-4 text-slate-400" /></Link>
         <Link href="/tarih/kronoloji" className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-300 dark:border-slate-800 dark:bg-slate-900"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-800 dark:bg-sky-400/10 dark:text-sky-200"><Bell className="h-5 w-5" /></span><span className="min-w-0 flex-1"><strong className="block text-sm">Kronoloji</strong><span className="text-xs text-slate-500">{overview.eventCount} yayımlanmış olay</span></span><ArrowRight className="h-4 w-4 text-slate-400" /></Link>
       </section>
