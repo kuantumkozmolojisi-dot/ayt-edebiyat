@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BookOpenText, ChevronDown, ChevronUp, CircleCheck, Filter, Search, Sparkles } from "lucide-react";
+import { BookOpenText, ChevronDown, ChevronUp, Filter, Search, Sparkles } from "lucide-react";
 import type { HistoryPeriod, HistoryTopic } from "@/lib/history-queries";
 import type { HistoryLevel } from "@/lib/history-level";
 
