@@ -11,6 +11,9 @@ const rulersUi = readFileSync("src/components/history-ruler-explorer.tsx", "utf8
 const rulersPage = readFileSync("src/app/tarih/hukumdarlar/page.tsx", "utf8");
 const rulersHome = readFileSync("src/app/tarih/page.tsx", "utf8");
 const rulersSource = readFileSync("src/lib/history-rulers.ts", "utf8");
+const rulersAdmin = readFileSync("src/app/admin/tarih/hukumdarlar/page.tsx", "utf8");
+const historyAdmin = readFileSync("src/app/admin/tarih/page.tsx", "utf8");
+const adminHome = readFileSync("src/app/admin/page.tsx", "utf8");
 
 function readExportedJson(file, name) {
   const source = readFileSync(file, "utf8");
@@ -93,11 +96,19 @@ assert.ok(conceptsUi.includes("current.filter((selected) => selected !== slug)")
 assert.ok(conceptsUi.includes("selectedPeriods.includes(slug)"), "Every selected period must expose its active state.");
 assert.ok(conceptsUi.includes("Birden fazla dönem seçebilirsin"), "Multi-period affordance must be visible.");
 
-assert.ok(rulerGroups.length >= 8, "Ruler explorer should cover at least eight Turkish state/period groups.");
+assert.ok(rulerGroups.length >= 10, "Ruler explorer should cover at least ten Turkish state/period groups.");
 const rulerRows = rulerGroups.flatMap((group) => group[6].map((ruler) => ({ ruler, group })));
-assert.ok(rulerRows.length >= 90, "Ruler dataset should contain at least 90 ruler/interregnum records.");
+assert.ok(rulerRows.length >= 135, "Ruler dataset should contain at least 135 ruler/interregnum records.");
 const rulerSlugs = rulerRows.map(({ ruler }) => ruler[0]);
 assert.equal(new Set(rulerSlugs).size, rulerSlugs.length, "Ruler entry slugs must be unique.");
+const gazneliGroup = rulerGroups.find((group) => group[0] === "gazneli");
+assert.ok(gazneliGroup && gazneliGroup[6].length === 22, "The complete 22-name TDV Gazneli ruler list must be represented.");
+assert.ok(gazneliGroup[6].some((ruler) => ruler[0] === "gazneli-mahmud" && ruler[3][0][0] === 998), "Gazneli Mahmud's TDV-listed accession year must be 998.");
+const karahanliGroup = rulerGroups.find((group) => group[0] === "karahanli");
+assert.ok(karahanliGroup && karahanliGroup[6].length >= 14, "Karahanli coverage must include major rulers from the early, eastern and western branches.");
+assert.ok(karahanliGroup[4].includes("Doğu/Batı"), "Karahanli branch overlap must be explained to prevent a false single succession.");
+const harzemGroup = rulerGroups.find((group) => group[0] === "harzemshah");
+assert.ok(harzemGroup && harzemGroup[6].length === 7, "Harzemshah coverage must include the main dynasty and rival branch.");
 const ottomanGroup = rulerGroups.find((group) => group[0] === "osmanli");
 assert.ok(ottomanGroup, "Ottoman ruler group is required.");
 assert.equal(ottomanGroup[6].filter((ruler) => ruler[5] !== "period").length, 36, "All 36 Ottoman sultans must be represented.");
@@ -122,10 +133,17 @@ for (const group of rulerGroups) {
   }
 }
 assert.ok(rulersSource.includes("HISTORY_RULER_GROUPS"), "Ruler dataset export is missing.");
+assert.ok(rulersSource.includes("HISTORY_RULER_SPOTLIGHTS"), "Featured ruler and peak period metadata is required.");
+assert.ok(rulersUi.includes("Öne çıkan hükümdar"), "Public ruler explorer must show the featured ruler before the chronology.");
+assert.ok(rulersUi.includes("Devletin zirve dönemi"), "Public ruler explorer must explain each state's peak period.");
+assert.ok(rulersAdmin.includes('profile?.role !== "admin"'), "Hükümdar admin route must enforce server-side admin role.");
+assert.ok(rulersAdmin.includes("HISTORY_RULER_GROUPS"), "Admin must display the same versioned ruler data as the public explorer.");
+assert.ok(historyAdmin.includes("/admin/tarih/hukumdarlar"), "History content studio must link to the ruler admin page.");
+assert.ok(adminHome.includes("/admin/tarih/hukumdarlar"), "Main admin dashboard must link directly to the ruler catalogue.");
 assert.ok(rulersUi.includes("selectedYear"), "Ruler explorer must support year lookup.");
 assert.ok(rulersUi.includes("MÖ") && rulersUi.includes("MS"), "Ruler explorer must distinguish BCE and CE.");
 assert.ok(rulersUi.includes("Fetret kayıtları"), "Ruler explorer must explain interregnum entries.");
 assert.ok(rulersPage.includes("HistoryRulerExplorer"), "Ruler route must render the explorer.");
 assert.ok(rulersHome.includes("/tarih/hukumdarlar"), "History home must link to the ruler explorer.");
 
-console.log("History checks passed: 64 complete TYT/AYT lessons + 90 concepts with multi-period filters + " + rulerRows.length + " ruler/interregnum records across " + rulerGroups.length + " state groups; source links, preview-only overlays and strict publication gates.");
+console.log("History checks passed: 64 complete TYT/AYT lessons + 90 concepts with multi-period filters + " + rulerRows.length + " ruler/interregnum records across " + rulerGroups.length + " state groups; featured rulers, peak periods, admin catalogue, source links and strict publication gates.");

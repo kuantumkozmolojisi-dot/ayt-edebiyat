@@ -47,6 +47,7 @@ export default async function AdminPage() {
     { href: "/admin/testler", title: "Test yayın yönetimi", description: "Testleri derslerine göre incele, güvenli biçimde yayımla veya yayından kaldır." },
     { href: "/admin/sohbet", title: "Sohbet denetimi", description: "Genel sohbetin son mesajlarını incele ve gerektiğinde kaldır." },
     { href: "/admin/tarih", title: "Tarih İçerik Stüdyosu", description: "Tarih dönemlerini, konularını, kavramlarını, kronolojisini ve haritalarını yönet." },
+    { href: "/admin/tarih/hukumdarlar", title: "Hükümdar Kronolojisi", description: "Devletlerin öne çıkan hükümdarlarını, zirve dönemlerini ve kaynaklı saltanat aralıklarını incele." },
     { href: "/admin/ziyaretciler", title: "Ziyaretçi İstatistikleri", description: "Günlük, haftalık ve aylık gizlilik odaklı ziyaretçi tahminlerini görüntüle." },
     { href: "/admin/uyeler", title: "Kayıtlı Üyeler", description: "Üyeleri, giriş durumlarını ve görünen adlarını yönet." }
   ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalendarDays, Crown, ExternalLink, Filter, Info, RotateCcw, Search, ShieldCheck } from "lucide-react";
+import { CalendarDays, Crown, ExternalLink, Filter, Info, RotateCcw, Search, ShieldCheck, Star, TrendingUp } from "lucide-react";
 import { HISTORY_RULER_GROUPS, type HistoryRuler } from "@/lib/history-rulers";
 
 function normalize(value: string) {
@@ -47,13 +47,19 @@ export function HistoryRulerExplorer() {
     setQuery("");
     setStateFilter("Tümü");
   }
-  function renderRuler(ruler: HistoryRuler) {
+  function renderRuler(ruler: HistoryRuler, group: (typeof HISTORY_RULER_GROUPS)[number]) {
     const isPeriod = ruler.kind === "period";
+    const isFeatured = ruler.slug === group.featured_ruler_slug;
+    const isPeak = ruler.slug === group.peak_ruler_slug;
     return (
       <article key={ruler.slug} className={"rounded-2xl border p-4 transition " + (isPeriod ? "border-amber-200 bg-amber-50/60 dark:border-amber-400/20 dark:bg-amber-400/5" : "border-slate-200 bg-white hover:border-violet-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-700")}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className={"text-[10px] font-black uppercase tracking-[.13em] " + (isPeriod ? "text-amber-800 dark:text-amber-200" : "text-violet-700 dark:text-violet-300")}>{ruler.title}</p>
+            <div className="mt-1 flex flex-wrap gap-1.5">
+              {isFeatured ? <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[9px] font-black text-amber-900 dark:bg-amber-400/15 dark:text-amber-200"><Star className="h-3 w-3" /> Öne çıkan hükümdar</span> : null}
+              {isPeak ? <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[9px] font-black text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200"><TrendingUp className="h-3 w-3" /> Zirve dönemi</span> : null}
+            </div>
             <h3 className="mt-1 text-base font-black leading-6 text-slate-950 dark:text-white">{ruler.name}</h3>
           </div>
           <span className={"flex h-9 w-9 shrink-0 items-center justify-center rounded-xl " + (isPeriod ? "bg-amber-100 text-amber-800 dark:bg-amber-400/10 dark:text-amber-200" : "bg-violet-50 text-violet-800 dark:bg-violet-400/10 dark:text-violet-200")}>
@@ -137,7 +143,22 @@ export function HistoryRulerExplorer() {
                 <div><p className="text-[10px] font-black uppercase tracking-[.14em] text-violet-700 dark:text-violet-300">{group.period_label}</p><h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 dark:text-white">{group.name}</h2><p className="mt-1 max-w-3xl text-xs leading-5 text-slate-500 dark:text-slate-400">{group.description}</p></div>
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{rulers.length} kayıt</span>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rulers.map(renderRuler)}</div>
+              {(!activeYear && !query.trim()) || rulers.some((ruler) => ruler.slug === group.featured_ruler_slug || ruler.slug === group.peak_ruler_slug) ? (
+                <div className="grid gap-3 md:grid-cols-2">
+                  <article className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-400/20 dark:bg-amber-400/5">
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[.13em] text-amber-900 dark:text-amber-200"><Star className="h-3.5 w-3.5" /> Öne çıkan hükümdar</p>
+                    <h3 className="mt-2 text-lg font-black text-slate-950 dark:text-white">{group.rulers.find((ruler) => ruler.slug === group.featured_ruler_slug)?.name ?? "Kayıt eşleşmedi"}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">{group.featured_ruler_reason}</p>
+                  </article>
+                  <article className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-400/20 dark:bg-emerald-400/5">
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[.13em] text-emerald-900 dark:text-emerald-200"><TrendingUp className="h-3.5 w-3.5" /> Devletin zirve dönemi</p>
+                    <p className="mt-2 text-sm font-black text-slate-950 dark:text-white">{group.peak_period_label}</p>
+                    <h3 className="mt-1 text-base font-extrabold text-slate-800 dark:text-slate-100">{group.rulers.find((ruler) => ruler.slug === group.peak_ruler_slug)?.name ?? "Kayıt eşleşmedi"}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">{group.peak_reason}</p>
+                  </article>
+                </div>
+              ) : null}
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rulers.map((ruler) => renderRuler(ruler, group))}</div>
               {group.editorial_note ? <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-5 text-slate-600 dark:bg-slate-900/70 dark:text-slate-400"><strong>Not:</strong> {group.editorial_note}</p> : null}
               <div className="flex flex-wrap gap-x-4 gap-y-2">{group.sources.map((item) => <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1.5 text-[11px] font-semibold text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900 dark:text-violet-300"><ExternalLink className="mt-0.5 h-3 w-3 shrink-0" />{item.title}</a>)}</div>
             </section>
@@ -148,7 +169,7 @@ export function HistoryRulerExplorer() {
           <Search className="mx-auto h-8 w-8 text-violet-500" /><h3 className="mt-3 font-black text-slate-900 dark:text-white">Bu ölçütlerde kayıt bulunamadı</h3><p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">Yılı, MÖ/MS seçimini veya devlet filtresini değiştir. Arşiv, kaynakları doğrulanabilen seçilmiş hükümdarları kapsar.</p><button type="button" onClick={resetFilters} className="mt-4 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-extrabold text-white hover:bg-violet-700">Filtreleri temizle</button>
         </section>
       )}
-      <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">Yıl bazlı arama, saltanatın başlangıç ve bitiş yıllarını kapsar. Tahta geçişin yıl içindeki günü verilmediğinden geçiş yıllarında iki hükümdar birlikte görünebilir; bu, gün düzeyinde eş zamanlı hükümdarlık iddiası değildir. Fetret kayıtları tek bir hükümdar yerine yönetim boşluğunu belirtir.</p>
+      <p className="text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">Öne çıkan hükümdar ve zirve dönemi etiketleri, tarih yazımında öne çıkan askerî-siyasî/kültürel safhayı eğitim amacıyla özetler; ölçüte göre değerlendirme değişebilir. Yıl bazlı arama, saltanatın başlangıç ve bitiş yıllarını kapsar. Tahta geçişin yıl içindeki günü verilmediğinden geçiş yıllarında iki hükümdar birlikte görünebilir; bu, gün düzeyinde eş zamanlı hükümdarlık iddiası değildir. Fetret kayıtları tek bir hükümdar yerine yönetim boşluğunu belirtir.</p>
     </div>
   );
 }
