@@ -1,4 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
+import { HISTORY_PREVIEW_LESSONS, HISTORY_PREVIEW_PERIODS } from "@/lib/history-preview-lessons";
+
+const IS_HISTORY_PREVIEW = process.env.VERCEL_ENV === "preview";
 
 function client() {
   return createClient(
@@ -18,6 +21,7 @@ export type HistoryTopic = {
   title: string; slug: string; summary: string; lesson_content: string;
   exam_notes: string; sort_order: number; sources: HistorySource[];
   period?: HistoryPeriod | null;
+  is_preview_draft?: boolean;
 };
 export type HistoryConcept = {
   id: string; term: string; slug: string; definition: string;
@@ -52,12 +56,29 @@ async function overview() {
     if (item.error) throw new Error("History count failed (" + tables[index] + "): " + item.error.message);
   });
   return {
-    periodCount: results[0].count ?? 0,
-    topicCount: results[1].count ?? 0,
+    periodCount: IS_HISTORY_PREVIEW ? Math.max(results[0].count ?? 0, HISTORY_PREVIEW_PERIODS.length) : results[0].count ?? 0,
+    topicCount: IS_HISTORY_PREVIEW ? Math.max(results[1].count ?? 0, HISTORY_PREVIEW_LESSONS.length) : results[1].count ?? 0,
     conceptCount: results[2].count ?? 0,
     eventCount: results[3].count ?? 0,
     mapCount: results[4].count ?? 0
   };
+}
+
+function mergePreviewPeriods(rows: HistoryPeriod[]): HistoryPeriod[] {
+  if (!IS_HISTORY_PREVIEW) return rows;
+  const bySlug = new Map(rows.map((period) => [period.slug, period]));
+  const previewRows = HISTORY_PREVIEW_PERIODS.map((item): HistoryPeriod => bySlug.get(item.slug) ?? ({
+    id: "preview-period:" + item.slug,
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    start_year: null,
+    end_year: null,
+    sort_order: item.sort_order
+  }));
+  const previewSlugs = new Set(HISTORY_PREVIEW_PERIODS.map((item) => item.slug));
+  return [...previewRows, ...rows.filter((period) => !previewSlugs.has(period.slug))]
+    .sort((a, b) => a.sort_order - b.sort_order);
 }
 
 async function periods(): Promise<HistoryPeriod[]> {
@@ -65,7 +86,7 @@ async function periods(): Promise<HistoryPeriod[]> {
     .select("id, slug, title, summary, start_year, end_year, sort_order"))
     .order("sort_order", { ascending: true });
   if (error) throw new Error("History periods query failed: " + error.message);
-  return (data ?? []) as HistoryPeriod[];
+  return mergePreviewPeriods((data ?? []) as HistoryPeriod[]);
 }
 
 async function topics(): Promise<HistoryTopic[]> {
@@ -76,11 +97,47 @@ async function topics(): Promise<HistoryTopic[]> {
   ]);
   if (error) throw new Error("History topics query failed: " + error.message);
   if (periodError) throw new Error("History topic periods query failed: " + periodError.message);
-  const byId = new Map<string, HistoryPeriod>(((periodRows ?? []) as HistoryPeriod[]).map((period) => [period.id, period]));
-  return ((data ?? []) as HistoryTopic[]).map((topic) => ({ ...topic, period: byId.get(topic.period_id) ?? null }));
+
+  const databasePeriods = (periodRows ?? []) as HistoryPeriod[];
+  const byId = new Map<string, HistoryPeriod>(databasePeriods.map((period) => [period.id, period]));
+  const databaseTopics = ((data ?? []) as HistoryTopic[]).map((topic) => ({
+    ...topic, period: byId.get(topic.period_id) ?? null
+  }));
+  if (!IS_HISTORY_PREVIEW) return databaseTopics;
+
+  const mergedPeriods = mergePreviewPeriods(databasePeriods);
+  const periodBySlug = new Map(mergedPeriods.map((period) => [period.slug, period]));
+  const approvedBySlug = new Map(databaseTopics.map((topic) => [topic.slug, topic]));
+  const previewSlugs = new Set(HISTORY_PREVIEW_LESSONS.map((lesson) => lesson.slug));
+  const previewTopics = HISTORY_PREVIEW_LESSONS.map((lesson): HistoryTopic => {
+    const period = periodBySlug.get(lesson.period_slug)!;
+    const approvedTopic = approvedBySlug.get(lesson.slug);
+    return {
+      id: approvedTopic?.id ?? "preview-topic:" + lesson.slug,
+      period_id: period.id,
+      parent_topic_id: approvedTopic?.parent_topic_id ?? null,
+      title: lesson.title,
+      slug: lesson.slug,
+      summary: lesson.summary,
+      lesson_content: lesson.lesson_content,
+      exam_notes: lesson.exam_notes,
+      sort_order: lesson.sort_order,
+      sources: [...lesson.sources],
+      period,
+      is_preview_draft: true
+    };
+  });
+  const additionalApprovedTopics = databaseTopics.filter((topic) => !previewSlugs.has(topic.slug));
+  return [...previewTopics, ...additionalApprovedTopics]
+    .sort((a, b) => (a.period?.sort_order ?? 0) - (b.period?.sort_order ?? 0) || a.sort_order - b.sort_order);
 }
 
 async function topic(slug: string): Promise<HistoryTopic | null> {
+  if (IS_HISTORY_PREVIEW && HISTORY_PREVIEW_LESSONS.some((lesson) => lesson.slug === slug)) {
+    const previewTopics = await topics();
+    return previewTopics.find((item) => item.slug === slug) ?? null;
+  }
+
   const db = client();
   const { data, error } = await approved(db.from("history_topics")
     .select("id, period_id, parent_topic_id, title, slug, summary, lesson_content, exam_notes, sort_order, sources"))
