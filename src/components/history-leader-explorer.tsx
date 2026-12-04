@@ -48,7 +48,7 @@ export function HistoryLeaderExplorer() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {featured.map((leader, index) => <Link key={leader.slug} href={"/tarih/liderler/" + leader.slug} className="group overflow-hidden rounded-2xl border border-amber-100 bg-white transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
               <div className={"relative flex h-24 items-center justify-center overflow-hidden bg-gradient-to-br " + (index % 3 === 0 ? "from-amber-100 via-orange-50 to-rose-100 dark:from-amber-950/50 dark:to-rose-950/30" : index % 3 === 1 ? "from-violet-100 via-indigo-50 to-sky-100 dark:from-violet-950/50 dark:to-sky-950/30" : "from-emerald-100 via-teal-50 to-cyan-100 dark:from-emerald-950/50 dark:to-cyan-950/30")}>
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-white/70 text-xl font-black text-slate-800 shadow-sm dark:border-slate-600 dark:bg-slate-900/70 dark:text-white">{leader.name.split(/\\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join("").replace(/[().]/g, "")}</span>
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-white/70 text-xl font-black text-slate-800 shadow-sm dark:border-slate-600 dark:bg-slate-900/70 dark:text-white">{leader.name.split(/\s+/).filter(Boolean).slice(0,2).map((part) => part[0]).join("").replace(/[().]/g, "")}</span>
                 <span className="absolute bottom-2 right-2 rounded-full bg-white/85 p-1.5 text-amber-800 shadow-sm dark:bg-slate-900/80 dark:text-amber-200"><Crown className="h-3.5 w-3.5" /></span>
               </div>
               <div className="p-3"><p className="line-clamp-1 text-[9px] font-black uppercase tracking-wide text-amber-800 dark:text-amber-300">{leader.state}</p><h3 className="mt-1 line-clamp-2 min-h-10 text-xs font-black leading-5 text-slate-950 dark:text-white">{leader.name}</h3><p className="mt-1 text-[10px] font-semibold text-slate-500">{leader.period}</p></div>
@@ -96,7 +96,7 @@ export function HistoryLeaderExplorer() {
               </div>
             </Link>
           ))}
-        </section>
+        </div></section>
       ) : (
         <div className="rounded-2xl border border-dashed border-amber-200 bg-amber-50/50 p-7 text-center dark:border-amber-400/20 dark:bg-amber-400/5"><Search className="mx-auto h-8 w-8 text-amber-600" /><h2 className="mt-3 font-black">Eşleşen profil bulunamadı</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Arama kelimesini veya tarih alanını değiştir.</p></div>
       )}
