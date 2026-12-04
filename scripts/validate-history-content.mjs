@@ -171,6 +171,10 @@ for (const required of ["Mete Han", "Bumin Kağan", "Bilge Kağan", "Bilge Tonyu
   assert.ok(leaderSource.includes(required), "Historical leader profile is missing: " + required);
 }
 assert.ok(leaderUi.includes("HISTORY_LEADERS") && leaderUi.includes("category") && leaderUi.includes("role"), "Leader archive must support historical area and role filters.");
+assert.ok(leaderUi.includes("FEATURED_LEADER_SLUGS") && leaderUi.includes("Öne çıkan tarihî liderler"), "Leader archive must present a curated featured profile row.");
+assert.ok(leaderUi.includes("Lider arşivi") && leaderUi.includes("Profili incele"), "Leader archive must separate featured profiles from the full profile catalogue.");
+assert.ok(courseUi.includes("Ders çalışma adımları") && courseUi.includes("Üniteyi seç") && courseUi.includes("Kendini dene"), "History course catalogue must explain the student learning flow.");
+assert.ok(courseUi.includes("<ol") && courseUi.includes("<li") && courseUi.includes("</ol>"), "History lesson list must preserve accessible ordered lesson markup.");
 assert.ok(leaderPage.includes("HistoryLeaderExplorer"), "Public leaders route must render the searchable archive.");
 assert.ok(leaderDetail.includes("generateStaticParams") && leaderDetail.includes("notFound()"), "Individual leader profiles must have explicit static routes and reject unknown slugs.");
 assert.ok(rulersUi.includes("HISTORY_LEADER_RULER_LINKS"), "Ruler records must link to matching leader profile pages where available.");
