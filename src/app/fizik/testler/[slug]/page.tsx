@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { QuizEngine } from "@/components/quiz-engine";
 import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
+import { isAssessmentQuestionBankPublished } from "@/lib/assessment-question";
 import { gradePhysicsAssessmentPreview } from "../actions";
 
 const TEST_SLUG = "ayt-fizik-20-soru";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default function PhysicsAssessmentPage({ params }: { params: { slug: string } }) {
-  if (process.env.VERCEL_ENV === "production" || params.slug !== TEST_SLUG) notFound();
+  if (!isAssessmentQuestionBankPublished(PHYSICS_EXAM_PREVIEW_20) || params.slug !== TEST_SLUG) notFound();
 
   const quiz = {
     id: "physics-preview-ayt-20",

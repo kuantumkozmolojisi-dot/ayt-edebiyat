@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { QuizEngine } from "@/components/quiz-engine";
 import { HISTORY_EXAM_PREVIEW_20 } from "@/lib/history-question-bank";
+import { isAssessmentQuestionBankPublished } from "@/lib/assessment-question";
 import { gradeHistoryAssessmentPreview } from "../actions";
 
 const TEST_SLUG = "ayt-tarih-20-soru";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default function HistoryAssessmentPage({ params }: { params: { slug: string } }) {
-  if (process.env.VERCEL_ENV === "production" || params.slug !== TEST_SLUG) notFound();
+  if (!isAssessmentQuestionBankPublished(HISTORY_EXAM_PREVIEW_20) || params.slug !== TEST_SLUG) notFound();
 
   const quiz = {
     id: "history-preview-ayt-20",
