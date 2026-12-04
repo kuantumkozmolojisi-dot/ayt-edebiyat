@@ -35,7 +35,7 @@ for (const lesson of previewLessons) {
   assert.ok(lesson.lesson_content.includes("## AYT ·"), "Missing AYT explanation: " + lesson.slug);
   assert.ok(lesson.exam_notes.trim().length >= 80, "Exam notes are too short: " + lesson.slug);
   assert.ok(Array.isArray(lesson.sources) && lesson.sources.length >= 2, "At least two sources are required: " + lesson.slug);
-  assert.ok(lesson.sources.every((source) => /^https:\\/\\//i.test(source.url)), "Invalid source URL: " + lesson.slug);
+  assert.ok(lesson.sources.every((source) => source.url.startsWith("https://")), "Invalid source URL: " + lesson.slug);
 }
 assert.ok(queriesSource.includes('process.env.VERCEL_ENV === "preview"'), "Preview catalogue must be isolated from Production.");
 assert.ok(detail.includes("is_preview_draft"), "Preview draft notice must be visible on each lesson.");
