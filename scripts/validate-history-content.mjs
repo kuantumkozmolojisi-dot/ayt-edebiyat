@@ -7,10 +7,14 @@ const detail = readFileSync("src/app/tarih/konular/[slug]/page.tsx", "utf8");
 const conceptsPage = readFileSync("src/app/tarih/kavramlar/page.tsx", "utf8");
 const conceptsUi = readFileSync("src/components/history-concept-explorer.tsx", "utf8");
 const queriesSource = readFileSync("src/lib/history-queries.ts", "utf8");
+const rulersUi = readFileSync("src/components/history-ruler-explorer.tsx", "utf8");
+const rulersPage = readFileSync("src/app/tarih/hukumdarlar/page.tsx", "utf8");
+const rulersHome = readFileSync("src/app/tarih/page.tsx", "utf8");
+const rulersSource = readFileSync("src/lib/history-rulers.ts", "utf8");
 
 function readExportedJson(file, name) {
   const source = readFileSync(file, "utf8");
-  const match = source.match(new RegExp("export const " + name + " = ([\\s\\S]*?) as const;"));
+  const match = source.match(new RegExp("export const " + name + " = ([\\s\\S]*?) as const(?: satisfies [^;]+)?;"));
   assert.ok(match, "Missing exported lesson dataset: " + name);
   return JSON.parse(match[1]);
 }
@@ -20,6 +24,7 @@ const previewLessons = [
   ...readExportedJson("src/lib/history-preview-lessons-part-2.ts", "HISTORY_PREVIEW_LESSONS_PART_2")
 ];
 const previewConcepts = readExportedJson("src/lib/history-preview-concepts.ts", "HISTORY_PREVIEW_CONCEPTS");
+const rulerGroups = readExportedJson("src/lib/history-rulers.ts", "HISTORY_RULER_DATA");
 const slugs = [...curriculum.matchAll(/slug: "([a-z0-9-]+)"/g)].map((match) => match[1]);
 assert.equal(slugs.length, 64, "History curriculum map must describe all 64 planned topic records.");
 assert.equal(new Set(slugs).size, slugs.length, "History curriculum slugs must be unique.");
@@ -80,4 +85,38 @@ assert.ok(queries.includes("if (error) throw new Error"), "Database failures mus
 assert.ok(detail.includes('dynamic = "force-dynamic"'), "History topic detail must always resolve fresh approved content.");
 assert.ok(detail.includes("notFound()"), "A genuinely unavailable or unpublished topic must still return 404.");
 
-console.log("History checks passed: 64 complete TYT/AYT lessons + 90 searchable concepts, eight concept groups, source/context links, preview-only overlays and strict database publication gates.");
+assert.ok(conceptsUi.includes("selectedCategories"), "History glossary must hold a set of selected periods.");
+assert.ok(conceptsUi.includes("new Set(current)"), "Toggling a period must preserve other selected periods.");
+assert.ok(conceptsUi.includes("selectedCategories.has(name)"), "Every selected period must expose its active state.");
+assert.ok(conceptsUi.includes("Birden fazla dönem seçebilirsin"), "Multi-period affordance must be visible.");
+
+assert.ok(rulerGroups.length >= 8, "Ruler explorer should cover at least eight Turkish state/period groups.");
+const rulerRows = rulerGroups.flatMap((group) => group[6].map((ruler) => ({ ruler, group })));
+assert.ok(rulerRows.length >= 90, "Ruler dataset should contain at least 90 ruler/interregnum records.");
+const rulerSlugs = rulerRows.map(({ ruler }) => ruler[0]);
+assert.equal(new Set(rulerSlugs).size, rulerSlugs.length, "Ruler entry slugs must be unique.");
+const ottomanGroup = rulerGroups.find((group) => group[0] === "osmanli");
+assert.ok(ottomanGroup, "Ottoman ruler group is required.");
+assert.equal(ottomanGroup[6].filter((ruler) => ruler[5] !== "period").length, 36, "All 36 Ottoman sultans must be represented.");
+for (const group of rulerGroups) {
+  assert.ok(group[1] && group[2], "Each ruler group needs a state name and date span.");
+  assert.ok(Array.isArray(group[5]) && group[5].length >= 2, "Each ruler group needs at least two sources: " + group[0]);
+  assert.ok(group[5].every((source) => source[1].startsWith("https://")), "Ruler source URL must be HTTPS: " + group[0]);
+  for (const ruler of group[6]) {
+    assert.ok(ruler[0] && ruler[1] && ruler[2], "Ruler entry needs a slug, name and title: " + ruler[0]);
+    assert.ok(Array.isArray(ruler[3]) && ruler[3].length > 0, "Ruler entry needs at least one reign interval: " + ruler[0]);
+    for (const period of ruler[3]) {
+      assert.ok(Number.isInteger(period[0]) && Number.isInteger(period[1]), "Ruler years must be integers: " + ruler[0]);
+      assert.ok(period[0] <= period[1], "Ruler interval is reversed: " + ruler[0]);
+      assert.ok(period[2], "Ruler interval needs a display label: " + ruler[0]);
+    }
+  }
+}
+assert.ok(rulersSource.includes("HISTORY_RULER_GROUPS"), "Ruler dataset export is missing.");
+assert.ok(rulersUi.includes("selectedYear"), "Ruler explorer must support year lookup.");
+assert.ok(rulersUi.includes("MÖ") && rulersUi.includes("MS"), "Ruler explorer must distinguish BCE and CE.");
+assert.ok(rulersUi.includes("Fetret kayıtları"), "Ruler explorer must explain interregnum entries.");
+assert.ok(rulersPage.includes("HistoryRulerExplorer"), "Ruler route must render the explorer.");
+assert.ok(rulersHome.includes("/tarih/hukumdarlar"), "History home must link to the ruler explorer.");
+
+console.log("History checks passed: 64 complete TYT/AYT lessons + 90 concepts with multi-period filters + " + rulerRows.length + " ruler/interregnum records across " + rulerGroups.length + " state groups; source links, preview-only overlays and strict publication gates.");
