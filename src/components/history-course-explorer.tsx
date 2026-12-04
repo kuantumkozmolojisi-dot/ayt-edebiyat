@@ -107,7 +107,7 @@ export function HistoryCourseExplorer({
       {grouped.length ? (
         <div className="grid gap-3 lg:grid-cols-2">
           {grouped.map(({ period, rows }, index) => {
-            const isOpen = query.trim().length > 0 || expanded.has(period.id);
+            const isOpen = expanded.has(period.id);
             return (
               <article key={period.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                 <button type="button" aria-expanded={isOpen} onClick={() => togglePeriod(period.id)} className="flex min-h-20 w-full items-center gap-3 p-4 text-left transition hover:bg-violet-50/60 dark:hover:bg-violet-400/5 sm:p-5">
@@ -124,7 +124,7 @@ export function HistoryCourseExplorer({
                     {period.summary ? <p className="px-4 pb-3 pt-3 text-xs leading-5 text-slate-500 sm:px-5">{period.summary}</p> : null}
                     {rows.length ? (
                       <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {rows.map((topic, topicIndex) => {
+                        {rows.map((topic) => {
                           const hasPractice = practiceSlugs.includes(topic.slug);
                           return (
                             <Link key={topic.id} href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel} className="flex min-h-14 items-center gap-3 px-4 py-3 transition hover:bg-violet-50/70 dark:hover:bg-violet-400/5 sm:px-5">
