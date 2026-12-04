@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Atom, BookOpenText, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
-import { physicsGrades, physicsTopicCount } from "@/lib/subjects/physics";
+import { physicsGrades } from "@/lib/subjects/physics";
+import { physicsLessonCount } from "@/lib/physics-lessons";
 
 export const metadata = {
   title: "Fizik Öğrenme Alanı",
-  description: "TYT ve AYT Fizik konularını sınıf düzeylerine göre keşfet."
+  description: "TYT ve AYT Fizik için konu özeti, ayrıntılı anlatım ve YKS odak notları."
 };
 
 const gradeTone: Record<string, string> = {
@@ -21,9 +22,9 @@ export default function PhysicsHomePage() {
       <PageHeading
         eyebrow="FEN BİLİMLERİ · TYT + AYT"
         title="Fizik Öğrenme Alanı"
-        description="Fizik konularını 9, 10, 11 ve 12. sınıf düzeylerine göre sırayla keşfet. Ünite ve konu başlıkları MEB öğretim programı temel alınarak düzenlenmiştir."
+        description="9, 10, 11 ve 12. sınıf düzeylerinde fizik konularını; kısa özet, ayrıntılı anlatım ve sınav odağı notlarıyla çalış."
         icon={<Atom />}
-        meta={`${physicsGrades.length} sınıf düzeyi · ${physicsTopicCount} konu başlığı`}
+        meta={`${physicsGrades.length} sınıf düzeyi · ${physicsLessonCount} konu anlatımı`}
       />
 
       <section className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#082c48] via-[#123e70] to-[#264c9a] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-7">
@@ -34,12 +35,13 @@ export default function PhysicsHomePage() {
           </span>
           <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Fiziği temelden ileri düzeye keşfet.</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-sky-50/90">
-            TYT için 9–10. sınıf, AYT için 11–12. sınıf başlıklarını takip et. Şimdilik konu haritası hazır; konu anlatımları ve testler ayrı aşamalarda eklenecek.
+            Her konu için önce özeti oku, sonra adım adım anlatıma ve YKS odak notlarına geç. TYT konuları 9–10, AYT konuları 11–12. sınıf başlıkları üzerinden düzenlenmiştir.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-sky-50">
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">TYT · 9–10. sınıf</span>
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">AYT · 11–12. sınıf</span>
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">MEB konu sırası</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tam ekran okuma</span>
           </div>
         </div>
       </section>
@@ -69,8 +71,8 @@ export default function PhysicsHomePage() {
       <section id="konular" className="space-y-5">
         <div>
           <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">FİZİK MÜFREDAT HARİTASI</p>
-          <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konular</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Bir konuya dokunarak konu başlığının sayfasını açabilirsin. Anlatım ve test içerikleri henüz eklenmedi.</p>
+          <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konu anlatımları</h2>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, öğrenme hedefleri ve YKS çalışma önceliği bulunur.</p>
         </div>
 
         {physicsGrades.map((grade) => (
@@ -102,7 +104,7 @@ export default function PhysicsHomePage() {
                       <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                         <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
                         <Link href={`/fizik/${grade.id}/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-100 dark:hover:text-sky-300">{topic.title}</Link>
-                        <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">Başlık eklendi</span>
+                        <span className="shrink-0 rounded-md bg-sky-50 px-2 py-1 text-[9px] font-bold text-sky-700 dark:bg-sky-400/10 dark:text-sky-200">Özet + anlatım</span>
                       </li>
                     ))}
                   </ul>
@@ -117,8 +119,8 @@ export default function PhysicsHomePage() {
       </section>
 
       <section className="rounded-2xl border border-sky-200/70 bg-sky-50/70 p-4 text-xs leading-6 text-sky-950 dark:border-sky-400/15 dark:bg-sky-400/5 dark:text-sky-100">
-        <p className="font-extrabold">İçerik durumu</p>
-        <p className="mt-1">Bu sürümde yalnızca sınıf, ünite ve konu başlıkları yer alır. Konu anlatımları, sınav notları ve testler kaynak kontrolü tamamlandıkça ayrı ayrı hazırlanacaktır.</p>
+        <p className="font-extrabold">YKS öncelik etiketleri nasıl okunmalı?</p>
+        <p className="mt-1">Yüksek, orta ve temel destek etiketleri çalışma planı oluşturmaya yardımcı olur. AYT’de geçmiş soru konu dağılımları ve MEB kazanımları dikkate alınır; bunlar ÖSYM’nin resmî tahmini, kesin çıkma olasılığı veya garanti değildir. Temel destek konuları da diğer başlıkları anlamak için önemlidir.</p>
       </section>
 
       <p className="text-center text-[10px] leading-5 text-muted-foreground">Konu haritası MEB Türkiye Yüzyılı Maarif Modeli Fizik Dersi öğretim programı temel alınarak hazırlanmıştır.</p>
