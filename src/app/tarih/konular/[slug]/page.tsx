@@ -91,7 +91,7 @@ export default async function HistoryTopicPage({
         </nav>
       ) : null}
 
-      {HISTORY_QUESTION_BANK[topic.slug]?.length ? <HistoryTopicPractice questions={HISTORY_QUESTION_BANK[topic.slug]} topicTitle={topic.title} /> : null}
+      {HISTORY_QUESTION_BANK[topic.slug]?.length ? <section id="history-practice" className="scroll-mt-24"><HistoryTopicPractice questions={HISTORY_QUESTION_BANK[topic.slug]} topicTitle={topic.title} /></section> : null}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
         <Link href={"/tarih/konular?duzey=" + level} className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
