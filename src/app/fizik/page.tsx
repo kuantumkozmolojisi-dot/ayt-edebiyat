@@ -74,7 +74,7 @@ export default function PhysicsHomePage() {
         <div>
           <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">FİZİK MÜFREDAT HARİTASI</p>
           <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konu anlatımları</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, öğrenme hedefleri ve YKS çalışma önceliği bulunur.</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, öğrenme hedefleri ve çalışma önceliği bulunur.</p>
         </div>
 
         {physicsGrades.map((grade) => (
