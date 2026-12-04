@@ -9,6 +9,11 @@ export const metadata = {
   description: "2027 YKS için 2018 MEB programı ve 2028+ için Türkiye Yüzyılı Maarif Modeli fizik anlatımları."
 };
 
+const displayedGrades = [
+  ...physicsGrades.filter((grade) => grade.id.startsWith("yks-2027")),
+  ...physicsGrades.filter((grade) => !grade.id.startsWith("yks-2027"))
+];
+
 const gradeTone: Record<string, string> = {
   "9": "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-400/20 dark:bg-sky-400/5 dark:text-sky-100",
   "10": "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/5 dark:text-cyan-100",
@@ -54,7 +59,7 @@ export default function PhysicsHomePage() {
           <h2 className="mt-1 text-xl font-black tracking-tight">Çalışma yolunu seç</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {physicsGrades.map((grade) => (
+          {displayedGrades.map((grade) => (
             <Link
               key={grade.id}
               href={`#sinif-${grade.id}`}
@@ -74,7 +79,7 @@ export default function PhysicsHomePage() {
         <div>
           <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">FİZİK MÜFREDAT HARİTASI</p>
           <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konu anlatımları</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, öğrenme hedefleri ve çalışma önceliği bulunur.</p>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, konuya özgü öğrenme hedefleri ve çalışma önceliği bulunur.</p>
         </div>
 
         {physicsGrades.map((grade) => (
