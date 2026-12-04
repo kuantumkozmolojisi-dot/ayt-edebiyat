@@ -47,6 +47,7 @@ function conceptPeriodTitle(concept: HistoryConcept) {
 export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[] }) {
   const [query, setQuery] = useState("");
   const [selectedPeriods, setSelectedPeriods] = useState<string[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState("Tümü");
   const [letter, setLetter] = useState("Tümü");
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
@@ -71,6 +72,12 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
     );
   }, [concepts]);
 
+  const categoryOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    concepts.forEach((concept) => counts.set(conceptCategory(concept), (counts.get(conceptCategory(concept)) ?? 0) + 1));
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr"));
+  }, [concepts]);
+
   const periodTitleBySlug = useMemo(
     () => new Map(periodOptions.map((period) => [period.slug, period.title])),
     [periodOptions]
@@ -80,6 +87,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
     const needle = normalize(query.trim());
     return concepts
       .filter((concept) => selectedPeriods.length === 0 || selectedPeriods.includes(conceptPeriodSlug(concept)))
+      .filter((concept) => selectedCategory === "Tümü" || conceptCategory(concept) === selectedCategory)
       .filter((concept) => letter === "Tümü" || firstLetter(concept.term) === letter)
       .filter((concept) => {
         if (!needle) return true;
@@ -92,12 +100,13 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
         return normalize(haystack).includes(needle);
       })
       .sort((a, b) => a.term.localeCompare(b.term, "tr"));
-  }, [concepts, query, selectedPeriods, letter]);
+  }, [concepts, query, selectedPeriods, selectedCategory, letter]);
 
   const letters = useMemo(() => {
     const available = new Set(
       concepts
         .filter((concept) => selectedPeriods.length === 0 || selectedPeriods.includes(conceptPeriodSlug(concept)))
+        .filter((concept) => selectedCategory === "Tümü" || conceptCategory(concept) === selectedCategory)
         .filter((concept) => {
           const needle = normalize(query.trim());
           if (!needle) return true;
@@ -106,7 +115,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
         .map((concept) => firstLetter(concept.term))
     );
     return [...available].sort((a, b) => a.localeCompare(b, "tr"));
-  }, [concepts, selectedPeriods, query]);
+  }, [concepts, selectedPeriods, selectedCategory, query]);
 
   const grouped = useMemo(() => {
     const groups = new Map<string, HistoryConcept[]>();
@@ -129,6 +138,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
   function resetFilters() {
     setQuery("");
     setSelectedPeriods([]);
+    setSelectedCategory("Tümü");
     setLetter("Tümü");
   }
 
@@ -184,7 +194,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
       ) : null}
 
       <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 sm:p-5" aria-label="Kavram arama ve filtreleri">
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(170px,.48fr)_auto]">
           <label className="relative min-w-0 flex-1">
             <span className="sr-only">Kavram ara</span>
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -196,6 +206,13 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
               className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-sm font-medium outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-violet-500 dark:focus:bg-slate-950"
             />
             {query ? <button type="button" onClick={() => setQuery("")} aria-label="Aramayı temizle" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-800"><X className="h-4 w-4" /></button> : null}
+          </label>
+          <label className="flex min-h-12 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 dark:border-slate-700 dark:bg-slate-950">
+            <span className="sr-only">Tarih alanı seç</span>
+            <select value={selectedCategory} onChange={(event) => { setSelectedCategory(event.target.value); setLetter("Tümü"); }} className="min-w-0 flex-1 bg-transparent text-xs font-bold text-slate-700 outline-none dark:text-slate-200">
+              <option value="Tümü">Bütün alanlar</option>
+              {categoryOptions.map(([name, count]) => <option key={name} value={name}>{name} ({count})</option>)}
+            </select>
           </label>
           <div className="flex min-h-12 items-center gap-2 rounded-xl bg-violet-50 px-3.5 text-xs font-semibold text-violet-900 dark:bg-violet-400/10 dark:text-violet-200">
             <Filter className="h-4 w-4" />
