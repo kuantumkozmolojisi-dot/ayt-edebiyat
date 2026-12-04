@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpenText, Clock3, Crown, Landmark, Map, ScrollText } from "lucide-react";
 import { HISTORY_LEVELS } from "@/lib/history-level";
 import { HISTORY_RULER_ENTRY_COUNT } from "@/lib/history-rulers";
+import { HISTORY_LEADERS } from "@/lib/history-leaders";
 import { HISTORY_CURRICULUM_TOPIC_COUNT } from "@/lib/history-curriculum";
 import { getHistoryOverview, getHistoryTopics } from "@/lib/history-queries";
 import { HistoryCurriculumMap } from "@/components/history-curriculum-map";
@@ -20,6 +21,7 @@ export default async function HistoryHomePage() {
     { href: "/tarih/kavramlar", title: "Kavramlar", text: "Tarihî terimleri tanımları ve bağlamlarıyla öğren.", count: overview.conceptCount, label: "yayımlanmış kavram", icon: ScrollText },
     { href: "/tarih/kronoloji", title: "Kronoloji", text: "Olayların zaman içindeki sırasını ve ilişkilerini gör.", count: overview.eventCount, label: "yayımlanmış olay", icon: Clock3 },
     { href: "/tarih/hukumdarlar", title: "Devletler ve hükümdarlar", text: "Bir yıl seç; hangi Türk devletinde hangi hükümdarın bulunduğunu keşfet.", count: HISTORY_RULER_ENTRY_COUNT, label: "kronoloji kaydı", icon: Crown },
+    { href: "/tarih/liderler", title: "Tarihî liderler", text: "Hükümdarları, devlet adamlarını ve kurucu liderleri kaynaklı profillerle tanı.", count: HISTORY_LEADERS.length, label: "kaynaklı profil", icon: Landmark },
     { href: "/tarih/haritalar", title: "Tarih haritaları", text: "Tarihî coğrafyayı görsel kaynaklarla incele.", count: overview.mapCount, label: "yayımlanmış harita", icon: Map }
   ];
 
