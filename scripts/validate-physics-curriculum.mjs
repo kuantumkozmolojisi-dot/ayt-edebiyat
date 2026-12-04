@@ -42,6 +42,10 @@ for (const [slug, lesson] of Object.entries(lessonRegistry)) {
   assert.ok(lesson.detail.trim().length >= 450, `${slug}: detailed explanation is too short.`);
   assert.equal(lesson.objectives.length, 3, `${slug}: exactly three learning objectives are required.`);
   assert.ok(lesson.exam_note.trim().length >= 100, `${slug}: exam notes are missing.`);
+  if (slug.startsWith("yks-2027-")) {
+    assert.ok(lesson.priorityReason.trim().length >= 80, `${slug}: study-priority rationale is too short.`);
+    assert.ok(lesson.exam_note.includes(lesson.priorityReason), `${slug}: exam notes must include the study-priority rationale.`);
+  }
   assert.ok(["yüksek", "orta", "temel"].includes(lesson.priority), `${slug}: invalid study priority.`);
 }
 const legacySlugs = topicSlugs.filter((slug) => slug.startsWith("yks-2027-"));
