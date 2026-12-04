@@ -162,12 +162,12 @@ assert.ok(topicsPage.includes("HistoryLevelSwitch"), "History topics page must p
 assert.ok(topicsPage.includes("HistoryCurriculumMap"), "Unpublished curriculum placeholders must remain separate from available lessons.");
 
 const leaderSlugs = [...leaderSource.matchAll(/^\s{4}slug: "([^"]+)",?$/gm)].map((match) => match[1]);
-assert.equal(leaderSlugs.length, 12, "Historical leader archive must contain the reviewed 12-profile starter set.");
+assert.equal(leaderSlugs.length, 13, "Historical leader archive must contain the reviewed 13-profile starter set.");
 assert.equal(new Set(leaderSlugs).size, leaderSlugs.length, "Historical leader slugs must be unique.");
 const leaderUrls = [...leaderSource.matchAll(/url: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 assert.ok(leaderUrls.length >= 18, "Each historical leader should have one or more verifiable source links.");
 assert.ok(leaderUrls.every((url) => /^https:\/\//.test(url)), "Historical leader sources must use HTTPS.");
-for (const required of ["Mete Han", "Bumin Kağan", "Bilge Kağan", "Bilge Tonyukuk", "Tuğrul Bey", "Alp Arslan", "Nizâmülmülk", "Selâhaddîn-i Eyyûbî", "Fatih Sultan Mehmed", "Kanûnî Sultan Süleyman", "Mustafa Kemal Atatürk"]) {
+for (const required of ["Teoman", "Mete Han", "Bumin Kağan", "Bilge Kağan", "Bilge Tonyukuk", "Tuğrul Bey", "Alp Arslan", "Nizâmülmülk", "Selâhaddîn-i Eyyûbî", "Fatih Sultan Mehmed", "Kanûnî Sultan Süleyman", "Mustafa Kemal Atatürk"]) {
   assert.ok(leaderSource.includes(required), "Historical leader profile is missing: " + required);
 }
 assert.ok(leaderUi.includes("HISTORY_LEADERS") && leaderUi.includes("category") && leaderUi.includes("role"), "Leader archive must support historical area and role filters.");
