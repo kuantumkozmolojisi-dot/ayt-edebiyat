@@ -80,11 +80,13 @@ export function QuizEngine({
   quiz,
   returnHref = "/testler",
   previewOnly = false,
+  showPreviewNotice = true,
   previewGrader
 }: {
   quiz: any;
   returnHref?: string;
   previewOnly?: boolean;
+  showPreviewNotice?: boolean;
   previewGrader?: (submittedAnswers: Record<string, string | null>, elapsedSeconds: number) => Promise<QuizResult>;
 }) {
   const questions: Question[] = quiz.questions ?? [];
