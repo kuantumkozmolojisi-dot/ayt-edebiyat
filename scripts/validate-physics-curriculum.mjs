@@ -50,17 +50,19 @@ for (const slug of legacySlugs) {
   assert.ok(lessonRegistry[slug].detail.length >= 800, `${slug}: YKS unit explanation needs fuller coverage.`);
 }
 
-assert.ok(hub.includes("physicsGrades") && hub.includes("physicsLessonCount"), "Physics hub must use the lesson registry and source taxonomy.");
+assert.ok(hub.includes("physicsGrades") && hub.includes("physicsLessonCount") && hub.includes("displayedGrades"), "Physics hub must use the lesson registry and show YKS paths first.");
 assert.ok(hub.includes("2027 YKS") && hub.includes("2028"), "Physics hub must explain the 2027/2028 curriculum transition.");
 assert.ok(hub.includes("MEB 2026 YKS kazanım belgesi"), "Physics hub must expose the official YKS source.");
 assert.ok(topicRoute.includes("generateStaticParams") && topicRoute.includes("dynamicParams = false"), "Physics routes must be generated from the curated taxonomy.");
 assert.ok(topicRoute.includes("ReadingMode") && topicRoute.includes("TopicLessonContent"), "Physics lessons must retain full-screen reading and structured lesson content.");
 assert.ok(topicRoute.includes("isLegacyYksPath") && topicRoute.includes("2027 YKS"), "Topic pages must distinguish the 2027 YKS curriculum from TYMM.");
+assert.ok(topicRoute.includes("const allTopics = grade.units.flatMap"), "Previous/next navigation must stay within one curriculum path.");
+assert.ok(lessonsSource.includes("buildTopicObjectives") && lessonsSource.includes("physicsTopicTitles"), "Existing generic lesson objectives must be specialized by topic.");
 assert.ok(header.includes('pathname === "/fizik"') && header.includes('label: "Fizik"'), "Site header must include Physics navigation.");
 assert.ok(bottomNav.includes("physicsItems") && bottomNav.includes("Fizik gezinmesi"), "Mobile bottom navigation must include Physics.");
 assert.ok(home.includes('href: "/fizik"') && home.includes('title: "Fizik"'), "Home subject cards must include Physics.");
 assert.ok(brand.includes("Fizik"), "Brand subject list must include Physics.");
-assert.ok(sitemap.includes('"/fizik"'), "Sitemap must include the Physics learning hub.");
+assert.ok(sitemap.includes('"/fizik"') && sitemap.includes("physicsTopicRoutes"), "Sitemap must include the Physics hub and every lesson route.");
 assert.ok(packageJson.scripts.build.includes("validate:physics"), "Production build must run Physics validation.");
 assert.ok(packageJson.scripts["validate:auth"], "Existing authentication validation must remain available.");
 assert.ok(!/\b(INSERT\s+INTO|UPDATE\s+public\.|DELETE\s+FROM|ALTER\s+TABLE)\b/i.test(source + lessonsSource), "Physics lessons must not change database content.");
