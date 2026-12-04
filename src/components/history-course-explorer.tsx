@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { BookOpenText, ChevronDown, ChevronUp, CircleCheck, Filter, Search, Sparkles } from "lucide-react";
+import { BookOpenText, ChevronDown, ChevronUp, Filter, Search, Sparkles } from "lucide-react";
 import type { HistoryPeriod, HistoryTopic } from "@/lib/history-queries";
 import type { HistoryLevel } from "@/lib/history-level";
 
@@ -132,15 +132,26 @@ export function HistoryCourseExplorer({
                         {rows.map((topic) => {
                           const hasPractice = practiceSlugs.includes(topic.slug);
                           return (
-                            <li key={topic.id}><Link href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel} className="flex min-h-14 items-center gap-3 px-4 py-3 transition hover:bg-violet-50/70 dark:hover:bg-violet-400/5 sm:px-5">
-                              <BookOpenText className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-black text-slate-900 dark:text-white">{topic.title}</span>
-                                <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-slate-500">{topic.summary}</span>
-                              </span>
-                              <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:inline-flex"><CircleCheck className="h-3 w-3" /> Açık ders</span>
-                              {hasPractice ? <span title="Bu konuda özgün alıştırma var" className="hidden shrink-0 rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200 sm:inline-flex"><Sparkles className="mr-1 h-3 w-3" /> Alıştırma</span> : null}
-                            </Link></li>
+                            <li key={topic.id} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-3 sm:px-5">
+                              <Link href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel} className="flex min-w-0 flex-1 items-start gap-3 rounded-xl transition hover:bg-violet-50/60 dark:hover:bg-violet-400/5">
+                                <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-sm font-black text-slate-900 dark:text-white">{topic.title}</span>
+                                  <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-slate-500">{topic.summary}</span>
+                                </span>
+                              </Link>
+                              <div className="flex flex-wrap items-center gap-1.5 pl-7 sm:pl-0">
+                                <Link href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel + "&tab=ozet"} className="inline-flex min-h-8 items-center rounded-lg border border-[#e4e8ed] bg-white px-2.5 text-[10px] font-extrabold text-[#4b5c72] hover:border-[#c8d3df]">Konu</Link>
+                                {hasPractice ? (
+                                  <Link href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel + "#history-practice"} className="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[#e9f3ea] px-2.5 text-[10px] font-extrabold text-[#386448] hover:bg-[#dcecdf]">
+                                    <Sparkles className="h-3 w-3" /> Test · 10 soru
+                                  </Link>
+                                ) : (
+                                  <span className="inline-flex min-h-8 items-center rounded-lg bg-slate-100 px-2.5 text-[10px] font-bold text-slate-400 dark:bg-slate-800">Test paketi yok</span>
+                                )}
+                                <span aria-disabled="true" title="Bu konu için henüz video kaynağı tanımlanmadı." className="inline-flex min-h-8 cursor-not-allowed items-center rounded-lg bg-slate-100 px-2.5 text-[10px] font-bold text-slate-400 dark:bg-slate-800">Video yakında</span>
+                              </div>
+                            </li>
                           );
                         })}
                       </ol>
