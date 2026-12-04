@@ -316,7 +316,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "slug": "numizmatik",
     "category": "Tarih bilimine giriş",
     "period_slug": "tarih-ve-zaman",
-    "definition": "Eski ve yeni dönemlere ait paraları inceleyen yardımcı bilim dalıdır.",
+    "definition": "Eski ve yeni dönemlere ait paraları inceleyen yardımcı bilim dalıdır. Sikkelerin biçimini, yazılarını, maden içeriğini ve basım yerlerini de araştırır.",
     "context_note": "Sikkelerdeki hükümdar tasviri, unvan, yazı, darp yeri ve maden içeriği; siyasi egemenlik, ekonomi, ticaret ve propaganda hakkında kanıt sağlayabilir.",
     "alternate_terms": [
       "Meskûkât"
@@ -409,7 +409,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "slug": "saban",
     "category": "İlk Çağ medeniyetleri",
     "period_slug": "insanligin-ilk-donemleri",
-    "definition": "Toprağı işleyerek ekime hazırlamak için kullanılan tarım aracıdır.",
+    "definition": "Toprağı işleyerek ekime hazırlamak için kullanılan tarım aracıdır. Hayvan gücüyle çekilen saban, toprağın daha geniş alanlarda işlenmesini kolaylaştırmıştır.",
     "context_note": "Sabanın ve koşum hayvanlarının kullanımı tarımsal üretim kapasitesini etkiledi. Tarım teknolojilerinin yayılması bölgeye, toprağa ve toplumların imkânlarına göre farklı hızlarda gerçekleşti.",
     "alternate_terms": [
       "Tarım sabanı"
@@ -691,7 +691,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "slug": "kagan",
     "category": "İlk Türk devletleri",
     "period_slug": "ilk-ve-orta-caglarda-turk-dunyasi",
-    "definition": "Eski Türk devletlerinde hükümdar için kullanılan unvandır.",
+    "definition": "Eski Türk devletlerinde hükümdar için kullanılan unvandır. Kağan, siyasi otoriteyi temsil eder; yönetiminde hanedan üyeleri ve devlet ileri gelenleri de etkili olabilirdi.",
     "context_note": "Kağanın otoritesi kut anlayışı ve siyasi geleneklerle meşrulaştırılır; ülkenin yönetiminde hanedan üyeleri, beyler ve kurultay gibi unsurların da etkisi bulunabilirdi.",
     "alternate_terms": [
       "Hakan",
@@ -2220,7 +2220,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
     "slug": "kanun-i-esasi",
     "category": "Modernleşme ve dünya",
     "period_slug": "anayasal-hareketler-vatandaslik",
-    "definition": "Osmanlı Devleti'nin 1876'da ilan edilen ilk anayasasıdır.",
+    "definition": "Osmanlı Devleti'nin 1876'da ilan edilen ilk anayasasıdır. Meclisli yönetim ve anayasal düzen denemesinin hukuki çerçevesini oluşturmuştur.",
     "context_note": "Kanun-ı Esasi, meclisli yönetim ve anayasal düzen denemesini başlattı. Meclisin yetkileri, padişahın konumu ve anayasal uygulama dönemin siyasi koşullarına göre değişti.",
     "alternate_terms": [
       "1876 Anayasası"
@@ -2544,8 +2544,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
       "Düyun-u Umumiye"
     ],
     "related_topic_slugs": [
-      "on-dokuzuncu-yuzyilda-reform-modernlesme",
-      "sermaye-emek-gundelik-yasam"
+      "on-dokuzuncu-yuzyilda-reform-modernlesme"
     ],
     "sources": [
       {
