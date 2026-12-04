@@ -162,7 +162,7 @@ assert.ok(topicsPage.includes("HistoryLevelSwitch"), "History topics page must p
 assert.ok(topicsPage.includes("HistoryCurriculumMap"), "Unpublished curriculum placeholders must remain separate from available lessons.");
 
 const leaderSlugs = [...leaderSource.matchAll(/^\s{4}slug: "([^"]+)",?$/gm)].map((match) => match[1]);
-assert.equal(leaderSlugs.length, 11, "Historical leader archive must contain the reviewed 11-profile starter set.");
+assert.equal(leaderSlugs.length, 12, "Historical leader archive must contain the reviewed 12-profile starter set.");
 assert.equal(new Set(leaderSlugs).size, leaderSlugs.length, "Historical leader slugs must be unique.");
 const leaderUrls = [...leaderSource.matchAll(/url: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 assert.ok(leaderUrls.length >= 18, "Each historical leader should have one or more verifiable source links.");
