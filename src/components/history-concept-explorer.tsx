@@ -36,25 +36,50 @@ function conceptCategory(concept: HistoryConcept) {
   return concept.category ?? concept.period?.title ?? "Diğer kavramlar";
 }
 
+function conceptPeriodSlug(concept: HistoryConcept) {
+  return concept.period?.slug ?? "donem-belirtilmemis";
+}
+
+function conceptPeriodTitle(concept: HistoryConcept) {
+  return concept.period?.title ?? "Dönemi belirtilmemiş";
+}
+
 export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[] }) {
   const [query, setQuery] = useState("");
-  const [selectedCategories, setSelectedCategories] = useState<Set<string>>(() => new Set());
+  const [selectedPeriods, setSelectedPeriods] = useState<string[]>([]);
   const [letter, setLetter] = useState("Tümü");
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
-  const categoryOptions = useMemo(() => {
-    const counts = new Map<string, number>();
+  const periodOptions = useMemo(() => {
+    const counts = new Map<string, { slug: string; title: string; sortOrder: number; count: number }>();
     concepts.forEach((concept) => {
-      const name = conceptCategory(concept);
-      counts.set(name, (counts.get(name) ?? 0) + 1);
+      const slug = conceptPeriodSlug(concept);
+      const existing = counts.get(slug);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        counts.set(slug, {
+          slug,
+          title: conceptPeriodTitle(concept),
+          sortOrder: concept.period?.sort_order ?? Number.MAX_SAFE_INTEGER,
+          count: 1
+        });
+      }
     });
-    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr"));
+    return [...counts.values()].sort((a, b) =>
+      a.sortOrder - b.sortOrder || a.title.localeCompare(b.title, "tr")
+    );
   }, [concepts]);
+
+  const periodTitleBySlug = useMemo(
+    () => new Map(periodOptions.map((period) => [period.slug, period.title])),
+    [periodOptions]
+  );
 
   const filtered = useMemo(() => {
     const needle = normalize(query.trim());
     return concepts
-      .filter((concept) => selectedCategories.size === 0 || selectedCategories.has(conceptCategory(concept)))
+      .filter((concept) => selectedPeriods.length === 0 || selectedPeriods.includes(conceptPeriodSlug(concept)))
       .filter((concept) => letter === "Tümü" || firstLetter(concept.term) === letter)
       .filter((concept) => {
         if (!needle) return true;
@@ -67,12 +92,12 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
         return normalize(haystack).includes(needle);
       })
       .sort((a, b) => a.term.localeCompare(b.term, "tr"));
-  }, [concepts, query, selectedCategories, letter]);
+  }, [concepts, query, selectedPeriods, letter]);
 
   const letters = useMemo(() => {
     const available = new Set(
       concepts
-        .filter((concept) => selectedCategories.size === 0 || selectedCategories.has(conceptCategory(concept)))
+        .filter((concept) => selectedPeriods.length === 0 || selectedPeriods.includes(conceptPeriodSlug(concept)))
         .filter((concept) => {
           const needle = normalize(query.trim());
           if (!needle) return true;
@@ -81,7 +106,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
         .map((concept) => firstLetter(concept.term))
     );
     return [...available].sort((a, b) => a.localeCompare(b, "tr"));
-  }, [concepts, selectedCategories, query]);
+  }, [concepts, selectedPeriods, query]);
 
   const grouped = useMemo(() => {
     const groups = new Map<string, HistoryConcept[]>();
@@ -103,19 +128,22 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
 
   function resetFilters() {
     setQuery("");
-    setSelectedCategories(new Set());
+    setSelectedPeriods([]);
     setLetter("Tümü");
   }
 
-  const categoryLabel = selectedCategories.size === 0 ? "Bütün dönemler" : selectedCategories.size === 1 ? [...selectedCategories][0] : selectedCategories.size + " dönem seçili";
+  const periodLabel = selectedPeriods.length === 0
+    ? "Bütün dönemler"
+    : selectedPeriods.length === 1
+      ? periodTitleBySlug.get(selectedPeriods[0]) ?? "1 dönem seçili"
+      : selectedPeriods.length + " dönem seçili";
 
-  function toggleCategory(name: string) {
-    setSelectedCategories((current) => {
-      const next = new Set(current);
-      if (next.has(name)) next.delete(name);
-      else next.add(name);
-      return next;
-    });
+  function togglePeriod(slug: string) {
+    setSelectedPeriods((current) =>
+      current.includes(slug)
+        ? current.filter((selected) => selected !== slug)
+        : [...current, slug]
+    );
     setLetter("Tümü");
   }
 
@@ -137,8 +165,8 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
               <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Kavram</p>
             </div>
             <div className="rounded-2xl border border-white/90 bg-white/80 p-3 dark:border-slate-700 dark:bg-slate-950/50">
-              <p className="text-2xl font-black tabular-nums text-slate-950 dark:text-white">{categoryOptions.length}</p>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Başlık</p>
+              <p className="text-2xl font-black tabular-nums text-slate-950 dark:text-white">{periodOptions.length}</p>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Dönem</p>
             </div>
             <div className="rounded-2xl border border-white/90 bg-white/80 p-3 dark:border-slate-700 dark:bg-slate-950/50">
               <p className="text-2xl font-black tabular-nums text-slate-950 dark:text-white">{new Set(concepts.flatMap((item) => item.related_topic_slugs ?? [])).size}</p>
@@ -171,7 +199,7 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
           </label>
           <div className="flex min-h-12 items-center gap-2 rounded-xl bg-violet-50 px-3.5 text-xs font-semibold text-violet-900 dark:bg-violet-400/10 dark:text-violet-200">
             <Filter className="h-4 w-4" />
-            <span>{categoryLabel}</span>
+            <span>{periodLabel}</span>
             <span className="rounded-full bg-white/80 px-2 py-1 tabular-nums dark:bg-slate-900">{filtered.length}</span>
           </div>
         </div>
@@ -179,20 +207,20 @@ export function HistoryConceptExplorer({ concepts }: { concepts: HistoryConcept[
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] font-black uppercase tracking-[.14em] text-slate-500">Döneme göre keşfet</p><p className="text-[10px] font-medium text-slate-500">Birden fazla dönem seçebilirsin</p></div>
           <div className="flex gap-2 overflow-x-auto pb-1">
-            <button type="button" onClick={() => { setSelectedCategories(new Set()); setLetter("Tümü"); }} aria-pressed={selectedCategories.size === 0} className={selectedCategories.size === 0 ? "shrink-0 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white" : "shrink-0 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>
+            <button type="button" onClick={() => { setSelectedPeriods([]); setLetter("Tümü"); }} aria-pressed={selectedPeriods.length === 0} className={selectedPeriods.length === 0 ? "shrink-0 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white" : "shrink-0 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>
               Tümü <span className="ml-1 opacity-75">{concepts.length}</span>
             </button>
-            {categoryOptions.map(([name, count]) => (
-              <button key={name} type="button" onClick={() => { toggleCategory(name); setLetter("Tümü"); }} aria-pressed={selectedCategories.has(name)} className={selectedCategories.has(name) ? "shrink-0 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white" : "shrink-0 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>
-                {name} <span className="ml-1 opacity-75">{count}</span>
+            {periodOptions.map(({ slug, title, count }) => (
+              <button key={slug} type="button" onClick={() => togglePeriod(slug)} aria-pressed={selectedPeriods.includes(slug)} className={selectedPeriods.includes(slug) ? "shrink-0 rounded-full bg-violet-600 px-3.5 py-2 text-xs font-extrabold text-white" : "shrink-0 rounded-full border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>
+                {title} <span className="ml-1 opacity-75">{count}</span>
               </button>
             ))}
           </div>
-          {selectedCategories.size > 0 ? (
+          {selectedPeriods.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
               <span>Seçili:</span>
-              {[...selectedCategories].map((name) => <button key={name} type="button" onClick={() => toggleCategory(name)} className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 font-bold text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">{name}<X className="h-3 w-3" /><span className="sr-only">seçimini kaldır</span></button>)}
-              <button type="button" onClick={() => setSelectedCategories(new Set())} className="ml-auto font-bold text-violet-700 underline underline-offset-2 dark:text-violet-300">Seçimleri temizle</button>
+              {selectedPeriods.map((slug) => <button key={slug} type="button" onClick={() => togglePeriod(slug)} className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-1 font-bold text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">{periodTitleBySlug.get(slug) ?? slug}<X className="h-3 w-3" /><span className="sr-only">seçimini kaldır</span></button>)}
+              <button type="button" onClick={() => setSelectedPeriods([])} className="ml-auto font-bold text-violet-700 underline underline-offset-2 dark:text-violet-300">Seçimleri temizle</button>
             </div>
           ) : null}
         </div>

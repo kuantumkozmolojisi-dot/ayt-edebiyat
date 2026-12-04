@@ -50,6 +50,7 @@ assert.ok(detail.includes("is_preview_draft"), "Preview draft notice must be vis
 assert.equal(previewConcepts.length, 90, "Preview History glossary must contain 90 concepts.");
 assert.equal(new Set(previewConcepts.map((item) => item.slug)).size, previewConcepts.length, "History concept slugs must be unique.");
 assert.equal(new Set(previewConcepts.map((item) => item.category)).size, 8, "History glossary must cover eight clear concept groups.");
+assert.equal(new Set(previewConcepts.map((item) => item.period_slug)).size, 13, "History glossary must expose all 13 linked curriculum periods.");
 for (const concept of previewConcepts) {
   assert.ok(concept.term.trim().length >= 2, "Concept term is too short: " + concept.slug);
   assert.ok(concept.definition.trim().length >= 80, "Concept definition is too short: " + concept.slug);
@@ -85,9 +86,11 @@ assert.ok(queries.includes("if (error) throw new Error"), "Database failures mus
 assert.ok(detail.includes('dynamic = "force-dynamic"'), "History topic detail must always resolve fresh approved content.");
 assert.ok(detail.includes("notFound()"), "A genuinely unavailable or unpublished topic must still return 404.");
 
-assert.ok(conceptsUi.includes("selectedCategories"), "History glossary must hold a set of selected periods.");
-assert.ok(conceptsUi.includes("new Set(current)"), "Toggling a period must preserve other selected periods.");
-assert.ok(conceptsUi.includes("selectedCategories.has(name)"), "Every selected period must expose its active state.");
+assert.ok(conceptsUi.includes("selectedPeriods"), "History glossary must hold multiple selected period slugs.");
+assert.ok(conceptsUi.includes("conceptPeriodSlug(concept)"), "Period filtering must use linked curriculum periods, not display categories.");
+assert.ok(conceptsUi.includes("current.includes(slug)"), "Toggling one period must preserve every other selected period.");
+assert.ok(conceptsUi.includes("current.filter((selected) => selected !== slug)"), "Removing a period must not clear other selections.");
+assert.ok(conceptsUi.includes("selectedPeriods.includes(slug)"), "Every selected period must expose its active state.");
 assert.ok(conceptsUi.includes("Birden fazla dönem seçebilirsin"), "Multi-period affordance must be visible.");
 
 assert.ok(rulerGroups.length >= 8, "Ruler explorer should cover at least eight Turkish state/period groups.");
@@ -98,6 +101,12 @@ assert.equal(new Set(rulerSlugs).size, rulerSlugs.length, "Ruler entry slugs mus
 const ottomanGroup = rulerGroups.find((group) => group[0] === "osmanli");
 assert.ok(ottomanGroup, "Ottoman ruler group is required.");
 assert.equal(ottomanGroup[6].filter((ruler) => ruler[5] !== "period").length, 36, "All 36 Ottoman sultans must be represented.");
+const fatih = ottomanGroup[6].find((ruler) => ruler[0] === "mehmed-ii");
+assert.ok(fatih && fatih[3].some(([from, to]) => 1453 >= from && 1453 <= to), "1453 must resolve to Mehmed II (Fatih).");
+const yavuz = ottomanGroup[6].find((ruler) => ruler[0] === "selim-i");
+assert.ok(yavuz && yavuz[3].some(([from, to]) => 1517 >= from && 1517 <= to), "1517 must resolve to Selim I (Yavuz).");
+const muradIi = ottomanGroup[6].find((ruler) => ruler[0] === "murad-ii");
+assert.ok(muradIi && muradIi[3].length === 2 && muradIi[3][0][1] === 1444 && muradIi[3][1][0] === 1446, "Murad II's two separate reigns must remain distinct.");
 for (const group of rulerGroups) {
   assert.ok(group[1] && group[2], "Each ruler group needs a state name and date span.");
   assert.ok(Array.isArray(group[5]) && group[5].length >= 2, "Each ruler group needs at least two sources: " + group[0]);
