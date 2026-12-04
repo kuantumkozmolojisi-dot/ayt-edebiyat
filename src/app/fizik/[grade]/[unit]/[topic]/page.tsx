@@ -64,14 +64,12 @@ export default function PhysicsTopicPage({
   const requestedTab = searchParams.tab ?? "ozet";
   const tab = ["ozet", "detay", "sinav"].includes(requestedTab) ? requestedTab : "ozet";
 
-  const allTopics = physicsGrades.flatMap((gradeItem) =>
-    gradeItem.units.flatMap((unitItem) =>
-      unitItem.topics.map((topicItem) => ({
-        ...topicItem,
-        grade: gradeItem,
-        unit: unitItem
-      }))
-    )
+  const allTopics = grade.units.flatMap((unitItem) =>
+    unitItem.topics.map((topicItem) => ({
+      ...topicItem,
+      grade,
+      unit: unitItem
+    }))
   );
   const currentIndex = allTopics.findIndex((item) =>
     item.grade.id === grade.id && item.unit.slug === unit.slug && item.slug === topic.slug
