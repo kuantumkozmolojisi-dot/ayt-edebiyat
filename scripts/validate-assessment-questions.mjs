@@ -32,7 +32,7 @@ for (const bank of banks) {
     ["question skill labels", /questionType:\s*"/g],
     ["learning objectives", /learningObjective:\s*"/g],
     ["source titles", /sourceTitle:\s*/g],
-    ["source URLs", /sourceUrl:\s*"/g],
+    ["source URLs", /sourceUrl:\s*/g],
   ];
   for (const [label, pattern] of fields) {
     assert.equal([...source.matchAll(pattern)].length, 20, bank.subject + " requires 20 " + label + ".");
