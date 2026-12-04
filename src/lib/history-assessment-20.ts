@@ -16,7 +16,7 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "cikarim",
     learningObjective: "Osmanlı Beyliği'nin kuruluş coğrafyası ile siyasi genişlemesi arasındaki ilişkiyi açıklar.",
-    sourceTitle: "MEB OGM Materyal — Tarih 10, Osmanlı-Bizans ilişkileri",
+    sourceTitle: "MEB OGM Materyal — Tarih 10, Osmanlı-Bizans İlişkileri", Osmanlı-Bizans ilişkileri",
     sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/10/unite2/files/basic-html/page11.html"
   },
   {
@@ -34,8 +34,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "kavram",
     learningObjective: "Tımar sisteminin vergi geliri ve askerî hizmet arasındaki bağını tanımlar.",
-    sourceTitle: "MEB OGM Materyal — Tarih 10 Çalışma Defteri, Tımar ve askerî yapı",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/calisma_defteri/f4/10/tarih/tarih.pdf#page=10"
+    sourceTitle: "MEB OGM Materyal — Tarih 10 Beceri Temelli, Tımar Sistemi", Tımar ve askerî yapı",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/10/tarih/files/basic-html/page61.html"
   },
   {
     id: "history-ayt-20-03",
@@ -52,26 +52,26 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Devşirme sisteminin askerî kadrolar ve merkezî otorite üzerindeki etkisini yorumlar.",
-    sourceTitle: "MEB OGM Materyal — Tarih 10 Çalışma Defteri, Devşirme ve Kapıkulu",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/calisma_defteri/f4/10/tarih/tarih.pdf#page=10"
+    sourceTitle: "MEB OGM Materyal — Tarih 10, Devşirme Sistemi ve Merkezî Otorite", Devşirme ve Kapıkulu",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/10/unite3/files/basic-html/page17.html"
   },
   {
     id: "history-ayt-20-04",
-    body: "II. Mehmet'in İstanbul'u fethetme hedefini yalnızca sembolik bir başkent kazanımı olarak görmemek gerekir. Aşağıdakilerden hangisi fethin askerî ve coğrafi önemini en kapsamlı biçimde açıklar?",
-    options: ["Osmanlı'nın Akdeniz'deki bütün adaları aynı anda ele geçirmesini sağlaması", "Anadolu'daki bütün beyliklerin aynı gün ortadan kalkmasını sağlaması", "Avrupa'daki tüm devletlerin Osmanlı'ya bağlı hâle gelmesini sağlaması", "Boğazlar üzerindeki denetimi güçlendirerek Avrupa ve Asya toprakları arasındaki bağlantıyı sağlamlaştırması", "Osmanlı'nın kara ordusuna ihtiyaç duymadan genişlemesini sağlaması"],
+    body: "II. Mehmed'in İstanbul'u fethetme hazırlıkları sırasında Rumeli Hisarı'nı 1452'de inşa ettirmesinin temel stratejik amacı aşağıdakilerden hangisidir?",
+    options: ["Anadolu'da yeni bir tımar düzeni kurmak", "Karadeniz kıyılarında yeni bir ticaret kolonisi oluşturmak", "Balkanlarda yeni bir eyalet teşkil etmek", "Boğaz geçişlerini denetleyerek Bizans'a deniz yoluyla yardım ulaşmasını engellemek", "Anadolu beyliklerinin tamamını aynı yıl ortadan kaldırmak"],
     correctOption: "D",
-    explanation: "İstanbul'un fethi, Boğazlar ve iki kıtadaki Osmanlı toprakları arasındaki bağlantı bakımından stratejik bir dönüm noktasıydı.",
+    explanation: "Rumeli Hisarı, İstanbul'un fethinden önce Boğaz'ı kontrol etmek ve Bizans'a deniz yoluyla yardım ulaşmasını engellemek amacıyla yaptırıldı.",
     distractorExplanations: {
-      A: "Fetih, Akdeniz'deki tüm adaların aynı anda ele geçirilmesi anlamına gelmez.",
-      B: "Anadolu beyliklerinin tasfiyesi tek bir olayla ve aynı gün gerçekleşmedi.",
-      C: "Avrupa devletleri fetih sonrasında Osmanlı'ya bağlanmadı.",
-      E: "Fetih, kara ordusunun önemini ortadan kaldırmadı."
+      A: "Rumeli Hisarı'nın inşası bir tımar düzenlemesi değildir.",
+      B: "Hisarın temel amacı ticaret kolonisi kurmak değil Boğaz geçişlerini denetlemekti.",
+      C: "Rumeli Hisarı bir eyalet teşkilatı değil, Boğaz üzerinde askerî bir tahkimattır.",
+      E: "Anadolu beyliklerinin tasfiyesi bu yapının doğrudan amacı değildir."
     },
     difficulty: "hard",
     questionType: "karsilastirma",
     learningObjective: "İstanbul'un fethini jeopolitik konum ve devlet bütünlüğü bakımından değerlendirir.",
-    sourceTitle: "MEB OGM Materyal — İstanbul'un Fethi ve Önemi",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/calisma_defteri/f6/10/tarih/tarih.pdf#page=24"
+    sourceTitle: "TDV İslâm Ansiklopedisi — Rumelihisarı",
+    sourceUrl: "https://islamansiklopedisi.org.tr/rumelihisari"
   },
   {
     id: "history-ayt-20-05",
@@ -88,8 +88,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "bilgi",
     learningObjective: "İstanbul'un fethinin Bizans'ın siyasi varlığı üzerindeki sonucunu belirler.",
-    sourceTitle: "TDV İslâm Ansiklopedisi — İstanbul",
-    sourceUrl: "https://islamansiklopedisi.org.tr/istanbul#2"
+    sourceTitle: "TDV İslâm Ansiklopedisi — İstanbul'un Fethi",
+    sourceUrl: "https://islamansiklopedisi.org.tr/istanbul"
   },
   {
     id: "history-ayt-20-06",
@@ -106,8 +106,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "bilgi",
     learningObjective: "Lâle Devri'nin kronolojik sınırlarını temel siyasi gelişmelerle eşleştirir.",
-    sourceTitle: "MEB OGM Materyal — 56. Fasikül, Lâle Devri Yenilikleri",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/fasikul/ncmkzfr0ygj.pdf#page=1"
+    sourceTitle: "MEB OGM Materyal — Tarih 11, Lâle Devri", Lâle Devri Yenilikleri",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite2/files/basic-html/page29.html"
   },
   {
     id: "history-ayt-20-07",
@@ -124,26 +124,26 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "bilgi",
     learningObjective: "Osmanlı'da matbaanın kuruluş sürecini Lâle Devri'ndeki kültürel gelişmelerle ilişkilendirir.",
-    sourceTitle: "MEB OGM Materyal — 56. Fasikül, Lâle Devri Yenilikleri",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/fasikul/ncmkzfr0ygj.pdf#page=1"
+    sourceTitle: "MEB OGM Materyal — Tarih 11, İbrahim Müteferrika ve Vankulu Lügati", Lâle Devri Yenilikleri",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite2/files/basic-html/page35.html"
   },
   {
     id: "history-ayt-20-08",
-    body: "1839 tarihli Tanzimat Fermanı'nın hükümleri birlikte değerlendirildiğinde, Osmanlı Devleti'nin öncelikle hangi alanda düzenli bir dönüşüm hedeflediği söylenebilir?",
-    options: ["Taşra hanedanlarının bağımsızlığını tanıma", "Yalnızca deniz kuvvetlerini büyütme", "Dış borçları tamamen sona erdirme", "Saltanatı kaldırarak cumhuriyete geçme", "Can, mal ve namus güvenliği ile vergi ve yargı uygulamalarını kurallara bağlama"],
+    body: "1839 Tanzimat ve 1856 Islahat Fermanları birlikte değerlendirildiğinde, iki düzenlemede ortak biçimde vurgulanan güvence aşağıdakilerden hangisidir?",
+    options: ["Taşra hanedanlarının bağımsızlığının tanınması", "Yalnızca deniz kuvvetlerinin büyütülmesi", "Dış borçların tamamen sona erdirilmesi", "Saltanatın kaldırılarak cumhuriyete geçilmesi", "Can, mal ve namus güvenliği ile kanun önünde eşitlik"],
     correctOption: "E",
-    explanation: "Tanzimat Fermanı can, mal ve namus güvenliği; verginin düzenli alınması ve yargı güvencesi gibi alanlarda devlet-toplum ilişkisini hukukî esaslara bağlamayı amaçladı.",
+    explanation: "MEB materyalinde Tanzimat ve Islahat Fermanlarının ortak temel güvenceleri arasında can, mal ve namus emniyeti ile vatandaşların eşit haklara sahip olması sayılır.",
     distractorExplanations: {
-      A: "Ferman, taşra hanedanlarına bağımsızlık tanımadı.",
-      B: "Düzenleme yalnızca askerî ve denizcilik alanıyla sınırlı değildi.",
-      C: "Tanzimat Fermanı dış borç sorununu sona erdirmedi.",
-      D: "Saltanatın kaldırılması 1922'de gerçekleşti."
+      A: "Bu iki ferman taşra hanedanlarına bağımsızlık tanımadı.",
+      B: "Düzenlemeler yalnızca donanma ve deniz kuvvetleriyle ilgili değildi.",
+      C: "Fermanlar Osmanlı dış borçlarını tamamen ortadan kaldırmadı.",
+      D: "Saltanat 1922'de kaldırıldı; bu fermanların ortak hükmü değildir."
     },
     difficulty: "medium",
     questionType: "kavram",
     learningObjective: "Tanzimat Fermanı'nın hukuk, vergi ve güvenlik alanlarındaki temel ilkelerini yorumlar.",
-    sourceTitle: "MEB OGM Materyal — Tarih 11, Ünite 4, Tanzimat Fermanı",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite4/files/basic-html/page43.html"
+    sourceTitle: "MEB OGM Materyal — Tarih 11, Tanzimat ve Islahat Fermanları",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite4/files/basic-html/page49.html"
   },
   {
     id: "history-ayt-20-09",
@@ -160,7 +160,7 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Islahat Fermanı'nı Kırım Savaşı ve Paris Antlaşması bağlamında değerlendirir.",
-    sourceTitle: "MEB OGM Materyal — Tarih 11, Ünite 4, Islahat Fermanı",
+    sourceTitle: "MEB OGM Materyal — Tarih 11, Islahat Fermanı ve Paris Kongresi", Ünite 4, Islahat Fermanı",
     sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite4/files/basic-html/page45.html"
   },
   {
@@ -178,8 +178,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "bilgi",
     learningObjective: "Kanun-ı Esasi'nin ilanını Osmanlı anayasal gelişmeleri içinde konumlandırır.",
-    sourceTitle: "MEB OGM Materyal — Tarih 11, Ünite 4, Kanun-ı Esasi",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite4/files/basic-html/page49.html"
+    sourceTitle: "MEB OGM Materyal — Tarih 11, Kanun-ı Esasi ve I. Meşrutiyet", Ünite 4, Kanun-ı Esasi",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite4/files/basic-html/page48.html"
   },
   {
     id: "history-ayt-20-11",
@@ -196,7 +196,7 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Düyûn-ı Umûmiye'nin Osmanlı mali egemenliği üzerindeki etkisini açıklar.",
-    sourceTitle: "MEB OGM Materyal — Tarih 11 Beceri Temelli Etkinlik, Düyûn-ı Umûmiye",
+    sourceTitle: "MEB OGM Materyal — Tarih 11 Beceri Temelli, Düyûn-ı Umûmiye", Düyûn-ı Umûmiye",
     sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/11/tarih/files/basic-html/page82.html"
   },
   {
@@ -214,7 +214,7 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Kapitülasyonların kaldırılmasını millî iktisat ve ekonomik egemenlik bağlamında değerlendirir.",
-    sourceTitle: "MEB OGM Materyal — Tarih 11, Ünite 5, Millî iktisat politikaları",
+    sourceTitle: "MEB OGM Materyal — Tarih 11, Millî İktisat Politikaları", Ünite 5, Millî iktisat politikaları",
     sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/11/unite5/files/basic-html/page19.html"
   },
   {
@@ -232,7 +232,7 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "metin_yorumlama",
     learningObjective: "Mondros Ateşkes Antlaşması'nın 7. maddesini işgallerin hukuki-siyasi zemini bakımından yorumlar.",
-    sourceTitle: "MEB OGM Materyal — Mondros Ateşkes Antlaşması, madde 7",
+    sourceTitle: "MEB OGM Materyal — Mondros Ateşkes Antlaşması, 7. Madde", madde 7",
     sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/files/p5vzllnnduh.pdf#page=33"
   },
   {
@@ -250,8 +250,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "metin_yorumlama",
     learningObjective: "Amasya Genelgesi'nin millî egemenlik anlayışını yorumlar.",
-    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Millî Mücadele",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/12/tarih/files/basic-html/page21.html"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Amasya Genelgesi", Millî Mücadele",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page12.html"
   },
   {
     id: "history-ayt-20-15",
@@ -268,8 +268,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "hard",
     questionType: "cikarim",
     learningObjective: "Erzurum Kongresi kararlarını tam bağımsızlık ve vatanın bütünlüğü ilkeleriyle ilişkilendirir.",
-    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Erzurum Kongresi",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/12/tarih/files/basic-html/page21.html"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Erzurum Kongresi", Erzurum Kongresi",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page13.html"
   },
   {
     id: "history-ayt-20-16",
@@ -286,26 +286,26 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "bilgi",
     learningObjective: "Sivas Kongresi'nin millî teşkilatlanma üzerindeki sonucunu açıklar.",
-    sourceTitle: "MEB OGM Materyal — Sivas Kongresi, 4-11 Eylül 1919",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/files/p5vzllnnduh.pdf#page=63"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Sivas Kongresi", 4-11 Eylül 1919",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page14.html"
   },
   {
     id: "history-ayt-20-17",
-    body: "Millî Mücadele'nin hazırlık ve teşkilatlanma sürecini kronolojik sıraya koyan bir öğrenci aşağıdaki dizilişlerden hangisini kullanmalıdır?",
-    options: ["Erzurum Kongresi → Amasya Genelgesi → TBMM'nin açılması → Sivas Kongresi", "Sivas Kongresi → Erzurum Kongresi → Amasya Genelgesi → TBMM'nin açılması", "Amasya Genelgesi → Sivas Kongresi → Erzurum Kongresi → TBMM'nin açılması", "Amasya Genelgesi → Erzurum Kongresi → Sivas Kongresi → TBMM'nin açılması", "TBMM'nin açılması → Amasya Genelgesi → Erzurum Kongresi → Sivas Kongresi"],
+    body: "Millî Mücadele'nin hazırlık dönemindeki Amasya Genelgesi, Erzurum Kongresi ve Sivas Kongresi aşağıdaki seçeneklerin hangisinde kronolojik sırayla verilmiştir?",
+    options: ["Erzurum Kongresi → Amasya Genelgesi → Sivas Kongresi", "Sivas Kongresi → Erzurum Kongresi → Amasya Genelgesi", "Amasya Genelgesi → Sivas Kongresi → Erzurum Kongresi", "Amasya Genelgesi → Erzurum Kongresi → Sivas Kongresi", "Erzurum Kongresi → Sivas Kongresi → Amasya Genelgesi"],
     correctOption: "D",
-    explanation: "Amasya Genelgesi Haziran 1919'da, Erzurum Kongresi Temmuz-Ağustos 1919'da, Sivas Kongresi Eylül 1919'da gerçekleşti; TBMM ise 23 Nisan 1920'de açıldı.",
+    explanation: "Amasya Genelgesi 22 Haziran 1919'da yayımlandı; Erzurum Kongresi 23 Temmuz-7 Ağustos 1919'da, Sivas Kongresi ise 4-11 Eylül 1919'da toplandı.",
     distractorExplanations: {
-      A: "Erzurum Kongresi Amasya Genelgesi'nden sonra, TBMM açılışı da Sivas Kongresi'nden sonra gerçekleşti.",
-      B: "Sivas Kongresi, Erzurum Kongresi ve Amasya Genelgesi'nden daha sonradır.",
-      C: "Erzurum Kongresi Sivas Kongresi'nden önce toplanmıştır.",
-      E: "TBMM'nin açılması hazırlık kongrelerinden sonra gerçekleşti."
+      A: "Amasya Genelgesi, Erzurum Kongresi'nden önce yayımlanmıştır.",
+      B: "Sivas Kongresi, hem Amasya Genelgesi'nden hem Erzurum Kongresi'nden sonra yapılmıştır.",
+      C: "Erzurum Kongresi, Sivas Kongresi'nden önce toplanmıştır.",
+      E: "Amasya Genelgesi kronolojik sıranın ilk gelişmesidir."
     },
     difficulty: "hard",
     questionType: "karsilastirma",
     learningObjective: "Millî Mücadele'nin hazırlık aşamasındaki temel gelişmeleri kronolojik olarak sıralar.",
-    sourceTitle: "MEB OGM Materyal — Millî Mücadele hazırlık dönemi",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/12/tarih/files/basic-html/page21.html"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Millî Mücadele Kongreleri",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page14.html"
   },
   {
     id: "history-ayt-20-18",
@@ -322,8 +322,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Mudanya Ateşkes Anlaşması'nı askerî mücadelenin sona ermesi ve diplomatik sürece geçiş bakımından değerlendirir.",
-    sourceTitle: "MEB OGM Materyal — Mudanya'dan Lozan'a",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/icerik/uniteozeti.pdf#page=20"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Mudanya Ateşkes Anlaşması",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page37.html"
   },
   {
     id: "history-ayt-20-19",
@@ -340,8 +340,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "bilgi",
     learningObjective: "Lozan Barış Antlaşması'nın bağımsızlık ve uluslararası tanınma bakımından önemini açıklar.",
-    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Lozan Barış Antlaşması",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page38.html"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Lozan Barış Antlaşması", Lozan Barış Antlaşması",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page40.html"
   },
   {
     id: "history-ayt-20-20",
@@ -358,8 +358,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "hard",
     questionType: "karsilastirma",
     learningObjective: "Sevr ve Lozan antlaşmalarını egemenlik ve bağımsızlık bakımından karşılaştırır.",
-    sourceTitle: "MEB OGM Materyal — Millî Mücadele ve Lozan, karşılaştırmalı kaynak",
-    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/beceri_temelli/12/tarih/files/basic-html/page40.html"
+    sourceTitle: "MEB OGM Materyal — T.C. İnkılap Tarihi 12, Sevr ve Lozan Antlaşmaları", karşılaştırmalı kaynak",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tcinkilaptarihiveataturkculuk/12/unite2/files/basic-html/page40.html"
   }
 ];
 

@@ -50,14 +50,11 @@ for (const bank of banks) {
   const sourceUrlCount = [...source.matchAll(/sourceUrl:\s*/g)].length;
   assert.equal(sourceUrlCount, 20, bank.subject + " must include 20 source links.");
   const sourceUrls = [...source.matchAll(/sourceUrl:\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
-  const baseSource = source.match(/const source = "(https:\/\/[^"]+)"/)?.[1];
-  if (sourceUrls.length === 20) {
-    for (const url of sourceUrls) assert.ok(new RegExp(bank.allowedSource).test(new URL(url).hostname), "Untrusted source host: " + url);
-  } else {
-    assert.equal(sourceUrls.length, 0, bank.subject + " source URLs must use literals or one checked base URL.");
-    assert.ok(baseSource, bank.subject + " source base URL is missing.");
-    assert.ok(new RegExp(bank.allowedSource).test(new URL(baseSource).hostname), "Untrusted source host: " + baseSource);
+  const baseSources = [...source.matchAll(/const\s+\w+\s*=\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  for (const url of [...sourceUrls, ...baseSources]) {
+    assert.ok(new RegExp(bank.allowedSource).test(new URL(url).hostname), "Untrusted source host: " + url);
   }
+  assert.ok(sourceUrls.length + baseSources.length > 0, bank.subject + " source URL declarations are missing.");
 
   const difficultyCounts = {
     easy: (source.match(/difficulty: "easy"/g) ?? []).length,

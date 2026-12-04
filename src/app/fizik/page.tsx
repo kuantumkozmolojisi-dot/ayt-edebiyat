@@ -3,13 +3,15 @@ import { ArrowRight, Atom, BookOpenText, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { physicsGrades } from "@/lib/subjects/physics";
 import { physicsLessonCount } from "@/lib/physics-lessons";
+import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
+import { isAssessmentQuestionBankPublished } from "@/lib/assessment-question";
 
 export const metadata = {
   title: "Fizik Öğrenme Alanı",
   description: "2027 YKS için 2018 MEB programı ve 2028+ için Türkiye Yüzyılı Maarif Modeli fizik anlatımları."
 };
 
-const canShowPreviewAssessments = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production";
+const canShowPhysicsExam = isAssessmentQuestionBankPublished(PHYSICS_EXAM_PREVIEW_20);
 
 const displayedGrades = [
   ...physicsGrades.filter((grade) => grade.id.startsWith("yks-2027")),
@@ -55,7 +57,7 @@ export default function PhysicsHomePage() {
         </div>
       </section>
 
-      {canShowPreviewAssessments && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
+      {canShowPhysicsExam && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-sky-800 shadow-sm dark:bg-slate-900 dark:text-sky-200"><Atom className="h-5 w-5" /></span>
           <div><h2 className="text-sm font-extrabold">Bilgini denemeyle ölç</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">AYT Fizik için 20 özgün, açıklamalı soru.</p></div>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Atom, Clock3, ClipboardList, LockKeyhole } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
+import { isAssessmentQuestionBankPublished } from "@/lib/assessment-question";
 
 export const metadata = {
   title: "Fizik Testleri",
@@ -10,7 +11,7 @@ export const metadata = {
 };
 
 export default function PhysicsTestsPage() {
-  if (process.env.VERCEL_ENV === "production") notFound();
+  if (!isAssessmentQuestionBankPublished(PHYSICS_EXAM_PREVIEW_20)) notFound();
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-8">
       <PageHeading
@@ -36,7 +37,7 @@ export default function PhysicsTestsPage() {
       </section>
       <aside className="flex gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
         <LockKeyhole className="h-4 w-4 shrink-0" />
-        Cevap anahtarı yalnızca test gönderildiğinde sunucu tarafında değerlendirilir. Bu önizleme sonucu kalıcı öğrenci deneme geçmişine kaydedilmez.
+        Cevap anahtarı yalnızca test gönderildiğinde sunucu tarafında değerlendirilir. Bu sürümde deneme sonucu oturum sonunda gösterilir; kalıcı deneme geçmişine yazılmaz.
       </aside>
     </div>
   );

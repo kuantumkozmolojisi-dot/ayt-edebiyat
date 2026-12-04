@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ArrowRight, ClipboardList, LockKeyhole } from "lucide-react";
 import { getHistoryTopics } from "@/lib/history-queries";
 import { HISTORY_QUESTION_BANK, HISTORY_EXAM_PREVIEW_20 } from "@/lib/history-question-bank";
+import { isAssessmentQuestionBankPublished } from "@/lib/assessment-question";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const metadata = { title: "Tarih Testleri", description: "Yalnızca Tarih modülüne ait kaynak kontrollü konu alıştırmaları." };
 
-const canShowPreviewAssessments = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production";
+const canShowHistoryExam = isAssessmentQuestionBankPublished(HISTORY_EXAM_PREVIEW_20);
 
 export default async function HistoryPracticePage() {
   const topics = await getHistoryTopics();
@@ -23,7 +24,7 @@ export default async function HistoryPracticePage() {
       <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300">Yalnızca mevcut, ayrı History soru kaynağında bulunan konu alıştırmaları listelenir. Bu testler Edebiyat test havuzuna veya Edebiyat deneme geçmişine bağlanmaz.</p>
       <p className="mt-4 text-xs font-bold text-amber-900 dark:text-amber-200">{packs.reduce((sum, item) => sum + item.count, 0)} mevcut soru · {packs.length} konu paketi</p>
     </header>
-    {canShowPreviewAssessments && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white p-4 dark:border-amber-400/20 dark:from-amber-950/20 dark:to-slate-900">
+    {canShowHistoryExam && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-white p-4 dark:border-amber-400/20 dark:from-amber-950/20 dark:to-slate-900">
       <div>
         <p className="text-[10px] font-black tracking-[.14em] text-amber-800 dark:text-amber-300">YENİ · AYT DENEMESİ</p>
         <h2 className="mt-1 text-base font-black">20 Özgün Tarih Sorusu</h2>

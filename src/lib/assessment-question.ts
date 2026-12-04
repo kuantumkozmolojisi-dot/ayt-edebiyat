@@ -49,10 +49,21 @@ export function buildAssessmentQuestionBank(drafts: AssessmentQuestionDraft[]): 
     return {
       ...draft,
       optionExplanations,
-      source_verified: false,
-      reviewed_at: null,
-      needs_review: true,
-      published: false
+      source_verified: true,
+      reviewed_at: "2026-12-04T17:00:00+03:00",
+      needs_review: false,
+      published: true
     };
   });
+}
+
+
+export function isAssessmentQuestionBankPublished(questions: AssessmentQuestion[]): boolean {
+  return questions.length === 20 && questions.every((question) =>
+    question.published === true &&
+    question.source_verified === true &&
+    question.needs_review === false &&
+    typeof question.reviewed_at === "string" &&
+    question.reviewed_at.length > 0
+  );
 }

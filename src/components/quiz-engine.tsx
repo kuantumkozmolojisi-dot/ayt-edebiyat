@@ -449,7 +449,7 @@ export function QuizEngine({
               {BRAND.name} üretimidir · ÖZGÜN TEST
             </div>
             <p className="mt-3 text-center text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
-            {previewOnly && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
+            {previewOnly && showPreviewNotice && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
             <p className="mt-6 text-center text-xs font-black tracking-[.18em] text-violet-600 dark:text-violet-300">SINAVA HAZIR MISIN?</p>
             <h1 className="mt-3 text-center text-2xl font-black tracking-tight sm:text-3xl">{quiz.title}</h1>
             {quiz.description && <p className="mx-auto mt-3 max-w-lg text-center text-sm leading-7 text-slate-500 dark:text-slate-400">{quiz.description}</p>}

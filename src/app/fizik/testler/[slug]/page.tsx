@@ -44,6 +44,7 @@ export default function PhysicsAssessmentPage({ params }: { params: { slug: stri
         quiz={quiz}
         returnHref="/testler?ders=fizik"
         previewOnly
+        showPreviewNotice={false}
         previewGrader={gradePhysicsAssessmentPreview}
       />
     </div>

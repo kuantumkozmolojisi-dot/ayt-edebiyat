@@ -44,6 +44,7 @@ export default function HistoryAssessmentPage({ params }: { params: { slug: stri
         quiz={quiz}
         returnHref="/testler?ders=tarih"
         previewOnly
+        showPreviewNotice={false}
         previewGrader={gradeHistoryAssessmentPreview}
       />
     </div>

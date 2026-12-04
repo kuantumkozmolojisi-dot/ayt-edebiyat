@@ -1,7 +1,7 @@
 import { buildAssessmentQuestionBank, type AssessmentQuestionDraft } from "@/lib/assessment-question";
 
-const textbook = "MEB OGM Materyal — 3 Adım AYT Fizik";
-const source = "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/3adim/ayt/fizik/fizik.pdf#page=";
+const textbook = "MEB OGM Materyal — Dört Dörtlük AYT Fizik";
+const source = "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/konu-pekistirme/ayt/fizik/files/basic-html/page";
 
 const drafts: AssessmentQuestionDraft[] = [
   {
@@ -20,7 +20,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Dik doğrultulu vektörleri bileşen yöntemiyle toplar.",
     sourceTitle: textbook + " — Vektörler",
-    sourceUrl: source + "11"
+    sourceUrl: source + "17.html"
   },
   {
     id: "physics-ayt-20-02",
@@ -38,25 +38,25 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "karsilastirma",
     learningObjective: "Aynı doğrultuda ve aynı yönde hareket eden cisimlerin bağıl hızını hesaplar.",
     sourceTitle: textbook + " — Bağıl Hareket",
-    sourceUrl: source + "17"
+    sourceUrl: source + "25.html"
   },
   {
     id: "physics-ayt-20-03",
-    body: "Kütlesi 60 kg olan bir öğrenci, yukarı yönde 2 m/s² ivmeyle hızlanan asansörde tartılıyor. g=10 m/s² olduğuna göre terazinin gösterdiği değer kaç N olur?",
-    options: ["720", "600", "480", "800", "1 200"],
+    body: "Bileşke kuvveti 24 N olan yatay düzlemdeki 6 kg kütleli bir cisim, sürtünme ihmal edildiğinde kaç m/s² ivme kazanır?",
+    options: ["4", "2", "3", "6", "12"],
     correctOption: "A",
-    explanation: "Asansör yukarı ivmelendiğinde görünen ağırlık N=m(g+a)=60(10+2)=720 N olur.",
+    explanation: "Newton'un ikinci yasasına göre a=F_net/m=24/6=4 m/s² bulunur.",
     distractorExplanations: {
-      C: "480 N, ivmenin aşağı yönlü olduğu durumda elde edilebilecek değerdir.",
-      B: "600 N öğrencinin ivmesiz durumdaki ağırlığıdır.",
-      D: "800 N verilen kütle ve ivmeyle hesaplanmaz.",
-      E: "1 200 N, öğrencinin gerçek ağırlığının iki katıdır ve verilen ivmeye karşılık gelmez."
+      B: "2 m/s², net kuvvetin 12 N alınmasıyla bulunabilecek hatalı sonuçtur.",
+      C: "3 m/s², verilen net kuvvetin kütleye yanlış bölünmesinden kaynaklanır.",
+      D: "6 m/s², kuvvet ve kütle oranını ters kurma hatasıdır.",
+      E: "12 m/s², 24 sayısının 2'ye bölünmesiyle elde edilen ancak sorudaki kütleyle uyuşmayan değerdir."
     },
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "İvmeli asansörde görünen ağırlığı Newton'un hareket yasalarıyla hesaplar.",
     sourceTitle: textbook + " — Newton'ın Hareket Yasaları",
-    sourceUrl: source + "25"
+    sourceUrl: source + "51.html"
   },
   {
     id: "physics-ayt-20-04",
@@ -74,7 +74,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Durgun hâlden sabit ivmeyle hareket eden cismin aldığı yolu hesaplar.",
     sourceTitle: textbook + " — Bir Boyutta Sabit İvmeli Hareket",
-    sourceUrl: source + "33"
+    sourceUrl: source + "65.html"
   },
   {
     id: "physics-ayt-20-05",
@@ -92,7 +92,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Yatay atışta düşey hareketten uçuş süresini, yatay hareketten menzili bulur.",
     sourceTitle: textbook + " — İki Boyutta Hareket",
-    sourceUrl: source + "41"
+    sourceUrl: source + "81.html"
   },
   {
     id: "physics-ayt-20-06",
@@ -109,8 +109,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Net işi kinetik enerji değişimiyle ilişkilendirerek hesaplar.",
-    sourceTitle: textbook + " — Enerji ve Hareket",
-    sourceUrl: source + "49"
+    sourceTitle: textbook + " — İş ve Enerji",
+    sourceUrl: source + "105.html"
   },
   {
     id: "physics-ayt-20-07",
@@ -128,7 +128,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "İtme-momentum teoremiyle kuvvetin yönünü ve itmenin büyüklüğünü belirler.",
     sourceTitle: textbook + " — İtme ve Çizgisel Momentum",
-    sourceUrl: source + "57"
+    sourceUrl: source + "121.html"
   },
   {
     id: "physics-ayt-20-08",
@@ -146,7 +146,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Birlikte hareketle sonuçlanan çarpışmada momentumun korunumu ilkesini uygular.",
     sourceTitle: textbook + " — İtme ve Çizgisel Momentum",
-    sourceUrl: source + "57"
+    sourceUrl: source + "129.html"
   },
   {
     id: "physics-ayt-20-09",
@@ -163,8 +163,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "cikarim",
     learningObjective: "Kaldıraçta tork dengesi koşulunu sayısal olarak uygular.",
-    sourceTitle: textbook + " — Denge ve Denge Şartları",
-    sourceUrl: source + "65"
+    sourceTitle: textbook + " — Tork, Denge ve Denge Şartları",
+    sourceUrl: source + "135.html"
   },
   {
     id: "physics-ayt-20-10",
@@ -182,7 +182,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "kavram",
     learningObjective: "Basit makinelerde verimi yararlı iş ve alınan enerji oranıyla hesaplar.",
     sourceTitle: textbook + " — Basit Makineler",
-    sourceUrl: source + "73"
+    sourceUrl: source + "149.html"
   },
   {
     id: "physics-ayt-20-11",
@@ -200,7 +200,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "karsilastirma",
     learningObjective: "Coulomb kuvvetinin yük ve uzaklıkla değişimini orantı kullanarak yorumlar.",
     sourceTitle: textbook + " — Elektriksel Kuvvet ve Elektrik Alan",
-    sourceUrl: source + "81"
+    sourceUrl: source + "177.html"
   },
   {
     id: "physics-ayt-20-12",
@@ -218,7 +218,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Noktasal yükün elektrik alanını Coulomb sabitini kullanarak hesaplar.",
     sourceTitle: textbook + " — Elektriksel Kuvvet ve Elektrik Alan",
-    sourceUrl: source + "81"
+    sourceUrl: source + "177.html"
   },
   {
     id: "physics-ayt-20-13",
@@ -236,7 +236,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Elektriksel potansiyel enerji ile yük ve potansiyel arasındaki bağıntıyı uygular.",
     sourceTitle: textbook + " — Elektriksel Potansiyel",
-    sourceUrl: source + "89"
+    sourceUrl: source + "185.html"
   },
   {
     id: "physics-ayt-20-14",
@@ -254,7 +254,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "kavram",
     learningObjective: "Paralel levhalı sığacın kapasitesini geometri ve dielektrik özellikleriyle ilişkilendirir.",
     sourceTitle: textbook + " — Düzgün Elektrik Alan ve Sığa",
-    sourceUrl: source + "97"
+    sourceUrl: source + "199.html"
   },
   {
     id: "physics-ayt-20-15",
@@ -271,8 +271,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "medium",
     questionType: "cikarim",
     learningObjective: "Manyetik alandaki akım taşıyan tele etki eden kuvveti hesaplar.",
-    sourceTitle: textbook + " — Manyetizma",
-    sourceUrl: source + "105"
+    sourceTitle: "MEB OGM Materyal — Fizik 11, Akım Taşıyan Düz Tele Etki Eden Manyetik Kuvvet",
+    sourceUrl: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/fizik/11/unite2/bolum2/files/basic-html/page19.html"
   },
   {
     id: "physics-ayt-20-16",
@@ -290,7 +290,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "Faraday indüksiyon yasasını ortalama akı değişim hızıyla uygular.",
     sourceTitle: textbook + " — Elektromanyetik İndüklenme",
-    sourceUrl: source + "113"
+    sourceUrl: source + "219.html"
   },
   {
     id: "physics-ayt-20-17",
@@ -308,7 +308,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "cikarim",
     learningObjective: "İdeal transformatörde gerilim ve sarım sayısı oranını kullanır.",
     sourceTitle: textbook + " — Alternatif Akım ve Transformatörler",
-    sourceUrl: source + "121"
+    sourceUrl: source + "241.html"
   },
   {
     id: "physics-ayt-20-18",
@@ -325,8 +325,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "easy",
     questionType: "cikarim",
     learningObjective: "Düzgün çembersel harekette merkezcil ivmeyi hız ve yarıçapla hesaplar.",
-    sourceTitle: textbook + " — Düzgün Çembersel Hareket",
-    sourceUrl: source + "129"
+    sourceTitle: textbook + " — Çembersel Hareket",
+    sourceUrl: source + "249.html"
   },
   {
     id: "physics-ayt-20-19",
@@ -344,7 +344,7 @@ const drafts: AssessmentQuestionDraft[] = [
     questionType: "kavram",
     learningObjective: "Basit harmonik harekette hız ve ivmenin konuma bağlı değişimini karşılaştırır.",
     sourceTitle: textbook + " — Basit Harmonik Hareket",
-    sourceUrl: source + "149"
+    sourceUrl: source + "281.html"
   },
   {
     id: "physics-ayt-20-20",
@@ -361,8 +361,8 @@ const drafts: AssessmentQuestionDraft[] = [
     difficulty: "hard",
     questionType: "karsilastirma",
     learningObjective: "Fotoelektrik olayda ışık frekansının elektronların maksimum kinetik enerjisine etkisini yorumlar.",
-    sourceTitle: textbook + " — Modern Fizik",
-    sourceUrl: source + "177"
+    sourceTitle: textbook + " — Fotoelektrik Olayı",
+    sourceUrl: source + "377.html"
   }
 ];
 
