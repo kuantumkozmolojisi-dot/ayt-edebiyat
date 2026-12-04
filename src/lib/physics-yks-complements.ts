@@ -289,7 +289,7 @@ const COMPLEMENTS: Record<string, Omit<PhysicsYksComplement,"slug">> = {
     ],
     "sourceUrl": "https://yenimahalle.meb.gov.tr/meb_iys_dosyalar/2025_11/19151058_2025ykskitapcikkonuvesorudagilimi.pdf"
   },
-  "donerek-otele-me-hareket": {
+  "donerek-otele-hareket": {
     "exam": "AYT",
     "title": "Dönerek Öteleme Hareketi",
     "priority": "temel",
