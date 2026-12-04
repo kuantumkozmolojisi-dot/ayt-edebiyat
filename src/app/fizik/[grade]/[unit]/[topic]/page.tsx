@@ -5,6 +5,7 @@ import { PageHeading } from "@/components/page-heading";
 import { ReadingMode } from "@/components/reading-mode";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
 import { getPhysicsLesson } from "@/lib/physics-lessons";
+import { physicsYksSourceLinks } from "@/lib/physics-yks-complements";
 import { physicsGrades } from "@/lib/subjects/physics";
 
 export function generateStaticParams() {
@@ -28,13 +29,13 @@ export async function generateMetadata({ params }: { params: { grade: string; un
   const lesson = topic ? getPhysicsLesson(topic.slug) : null;
   return {
     title: topic ? `${topic.title} | ${grade?.title} | Fizik` : "Konu bulunamadı",
-    description: lesson ? lesson.summary : topic ? `${topic.title} fizik konu anlatımı hazırlanıyor.` : undefined
+    description: lesson ? lesson.summary : topic ? `${topic.title} fizik konu anlatımı.` : undefined
   };
 }
 
 const priorityLabel = {
-  yüksek: "YKS odağı · Yüksek",
-  orta: "YKS odağı · Orta",
+  yüksek: "Geçmiş YKS sıklığı · Yüksek",
+  orta: "Geçmiş YKS sıklığı · Orta",
   temel: "Temel destek"
 } as const;
 
@@ -180,20 +181,20 @@ export default function PhysicsTopicPage({
 
           <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <p className="font-bold">Kaynak ve öncelik notu</p>
-            <p className="mt-1">Ünite kapsamı MEB Fizik Dersi Öğretim Programı ile uyumludur. YKS odağı etiketi; MEB kazanım bağlantısı, konu ön koşulları ve 2018–2025 AYT soru dağılımına ilişkin bağımsız konu sınıflandırmalarından yararlanan bir çalışma önceliğidir. Sınıflandırmalar kaynaklara göre değişebilir; ÖSYM resmî konu bazlı olasılık yayımlamaz ve bu etiket garanti değildir.</p>
+            <p className="mt-1">Bu konu, MEB 9–12 Fizik Dersi öğretim programı ve konuya uygun OGM materyalleri esas alınarak hazırlanmıştır. YKS öncelik etiketi geçmiş sınav tablolarına dayalı çalışma sıralamasıdır; resmî konu bazlı çıkma olasılığı değildir.</p>
             <div className="mt-3 flex flex-wrap gap-4">
               <a href={unit.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB ünite programı</a>
-              <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB ders programı</a>
-              {grade.exam === "AYT" && <a href="https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/3adim/ayt/fizik/fizik.pdf" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">OGM AYT Fizik çalışma kaynağı</a>}
-              {grade.exam === "AYT" && <a href="https://muhtesemfizik.com/ayt-fizik/soru-dagilimi/" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">2018–2025 bağımsız AYT dağılım analizi</a>}
-              {grade.exam === "AYT" && <a href="https://www.osym.gov.tr/2026yks-tyt-ayt-ve-ydt-temel-soru-kitapciklari-ve-cevap-anahtarlari" target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">ÖSYM 2026 resmî soru kitapçıkları</a>}
+              <a href={physicsYksSourceLinks.mebDistribution} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB 2021–2025 YKS konu dağılımı</a>
+              <a href={physicsYksSourceLinks.independentAytDistribution} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">2018–2026 bağımsız AYT dağılımı</a>
+              {grade.exam === "AYT" && <a href={physicsYksSourceLinks.officialOgmAytBook} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">OGM AYT Fizik çalışma kaynağı</a>}
+              <a href={physicsYksSourceLinks.officialOsym2026} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">ÖSYM 2026 resmî soru kitapçıkları</a>
             </div>
           </section>
         </>
       ) : (
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-400/15 dark:bg-amber-400/5">
           <h2 className="text-lg font-black">Bu konunun içeriği hazırlanıyor.</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Bu başlık için kaynak kontrolü tamamlandığında özet ve konu anlatımı eklenecek.</p>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Bu başlık için kaynak kontrolü tamamlandığında anlatım eklenecek.</p>
         </section>
       )}
 
