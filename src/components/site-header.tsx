@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Atom, BookOpen, ChevronDown, Compass, Menu, ShieldCheck, X } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
+import { HistoryHeaderActions } from "@/components/history-header-actions";
 import { BRAND } from "@/lib/brand";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -23,9 +24,12 @@ const primaryLinks = [
 const historyPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/tarih", label: "Genel bakış" },
-  { href: "/tarih/konular", label: "Konular" },
+  { href: "/tarih/konular", label: "Dersler" },
+  { href: "/tarih/testler", label: "Testler" },
   { href: "/tarih/kavramlar", label: "Kavramlar" },
-  { href: "/tarih/kronoloji", label: "Kronoloji" },
+  { href: "/tarih/hukumdarlar", label: "Hükümdarlar" },
+  { href: "/tarih/liderler", label: "Liderler" },
+  { href: "/tarih/duello", label: "Düello" },
   { href: "/tarih/haritalar", label: "Haritalar" }
 ];
 const biologyPrimaryLinks = [
@@ -89,9 +93,14 @@ export function SiteHeader() {
           links: [
             { href: "/tarih", label: "Genel bakış" },
             { href: "/tarih/konular", label: "Konu anlatımları" },
+            { href: "/tarih/testler", label: "Tarih testleri" },
             { href: "/tarih/kavramlar", label: "Kavramlar" },
+            { href: "/tarih/hatalarim", label: "Hatalarım" },
+            { href: "/tarih/duello", label: "Tarih düellosu" },
             { href: "/tarih/kronoloji", label: "Kronoloji" },
-            { href: "/tarih/haritalar", label: "Haritalar" }
+            { href: "/tarih/haritalar", label: "Haritalar" },
+            { href: "/tarih/hukumdarlar", label: "Hükümdarlar" },
+            { href: "/tarih/liderler", label: "Liderler" }
           ]
         }
       ]
@@ -304,8 +313,8 @@ export function SiteHeader() {
               <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{BRAND.name}</span>
-              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? "EDEBİYAT · TARİH · BİYOLOJİ · FİZİK" : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "EDEBİYAT"}</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{isHistorySection ? "Tarih Platformu" : BRAND.name}</span>
+              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? "EDEBİYAT · TARİH · BİYOLOJİ · FİZİK" : isHistorySection ? "NETROTA · TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "EDEBİYAT"}</span>
             </span>
           </Link>
 
@@ -344,6 +353,7 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-2">
             {!isHistorySection && !isSubjectPicker ? <GlobalSearch /> : null}
             {!isHistorySection && !isPhysicsSection && !isSubjectPicker ? <Link href={isBiologySection ? "/testler?ders=biyoloji" : "/testler"} className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
+            {isHistorySection ? <HistoryHeaderActions /> : null}
             {isAdmin ? <Link href="/admin" aria-label="Yönetim paneli" title="Yönetim paneli" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"><ShieldCheck aria-hidden="true" className="h-5 w-5" /></Link> : null}
             {!isSubjectPicker ? <div className="xl:hidden">
               <button
@@ -363,32 +373,19 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div className="fixed inset-0 z-[70] xl:hidden">
-          <button
-            type="button"
-            aria-label="Menüyü kapat"
-            onClick={closeMenu}
-            className="absolute inset-0 h-full w-full bg-slate-950/45 backdrop-blur-[2px]"
-          />
-          <aside
-            id="mobile-navigation"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Çalışma menüsü"
-            className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-          >
+          <button aria-label="Menüyü kapat" onClick={closeMenu} className="absolute inset-0 h-full w-full bg-slate-950/45 backdrop-blur-[2px]" />
+          <aside id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Çalışma menüsü" className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
             <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20">
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">{BRAND.name}</p>
+                  <p className="truncate text-lg font-black tracking-tight">{isHistorySection ? "Tarih Platformu" : BRAND.name}</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
-              <button type="button" onClick={closeMenu} aria-label="Menüyü kapat" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900">
-                <X className="h-5 w-5" />
-              </button>
+              <button type="button" onClick={closeMenu} aria-label="Menüyü kapat" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-5">
@@ -411,9 +408,7 @@ export function SiteHeader() {
               <section>
                 <h2 className="mb-2 px-1 text-[10px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">HESAP</h2>
                 <div className="grid grid-cols-2 gap-2">
-                  {visibleAccountLinks.map((link) => (
-                    <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>
-                  ))}
+                  {visibleAccountLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeMenu} className={linkClass(link.href)}>{link.label}</Link>)}
                 </div>
               </section>
             </div>
