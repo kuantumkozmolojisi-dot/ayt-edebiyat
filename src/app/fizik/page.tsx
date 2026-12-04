@@ -1,18 +1,26 @@
 import Link from "next/link";
 import { ArrowRight, Atom, BookOpenText, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
-import { physicsGrades, physicsTopicCount } from "@/lib/subjects/physics";
+import { physicsGrades } from "@/lib/subjects/physics";
+import { physicsLessonCount } from "@/lib/physics-lessons";
 
 export const metadata = {
   title: "Fizik Öğrenme Alanı",
-  description: "TYT ve AYT Fizik konularını sınıf düzeylerine göre keşfet."
+  description: "2027 YKS için 2018 MEB programı ve 2028+ için Türkiye Yüzyılı Maarif Modeli fizik anlatımları."
 };
+
+const displayedGrades = [
+  ...physicsGrades.filter((grade) => grade.id.startsWith("yks-2027")),
+  ...physicsGrades.filter((grade) => !grade.id.startsWith("yks-2027"))
+];
 
 const gradeTone: Record<string, string> = {
   "9": "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-400/20 dark:bg-sky-400/5 dark:text-sky-100",
   "10": "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/5 dark:text-cyan-100",
   "11": "border-indigo-200 bg-indigo-50 text-indigo-900 dark:border-indigo-400/20 dark:bg-indigo-400/5 dark:text-indigo-100",
-  "12": "border-violet-200 bg-violet-50 text-violet-900 dark:border-violet-400/20 dark:bg-violet-400/5 dark:text-violet-100"
+  "12": "border-violet-200 bg-violet-50 text-violet-900 dark:border-violet-400/20 dark:bg-violet-400/5 dark:text-violet-100",
+  "yks-2027-tyt": "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/5 dark:text-cyan-100",
+  "yks-2027-ayt": "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-400/20 dark:bg-rose-400/5 dark:text-rose-100"
 };
 
 export default function PhysicsHomePage() {
@@ -21,9 +29,9 @@ export default function PhysicsHomePage() {
       <PageHeading
         eyebrow="FEN BİLİMLERİ · TYT + AYT"
         title="Fizik Öğrenme Alanı"
-        description="Fizik konularını 9, 10, 11 ve 12. sınıf düzeylerine göre sırayla keşfet. Ünite ve konu başlıkları MEB öğretim programı temel alınarak düzenlenmiştir."
+        description="2027 YKS için son yayımlanan MEB sınav kazanımlarına dayalı TYT–AYT çalışma yollarını ve 2028+ için TYMM sınıf anlatımlarını birlikte keşfet."
         icon={<Atom />}
-        meta={`${physicsGrades.length} sınıf düzeyi · ${physicsTopicCount} konu başlığı`}
+        meta={`4 sınıf düzeyi · 2 YKS çalışma yolu · ${physicsLessonCount} konu anlatımı`}
       />
 
       <section className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#082c48] via-[#123e70] to-[#264c9a] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-7">
@@ -34,12 +42,13 @@ export default function PhysicsHomePage() {
           </span>
           <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Fiziği temelden ileri düzeye keşfet.</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-sky-50/90">
-            TYT için 9–10. sınıf, AYT için 11–12. sınıf başlıklarını takip et. Şimdilik konu haritası hazır; konu anlatımları ve testler ayrı aşamalarda eklenecek.
+            2027 TYT ve AYT yolları 2018 MEB programını; sınıf bazlı TYMM yolları ise yeni öğretim programını izler. Her başlıkta özet, ayrıntılı anlatım, öğrenme hedefleri ve sınav notları bulunur.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-sky-50">
-            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">TYT · 9–10. sınıf</span>
-            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">AYT · 11–12. sınıf</span>
-            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">MEB konu sırası</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">2027 YKS · 2018 MEB programı</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">2028+ · TYMM</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Resmî kazanım sırası</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tam ekran okuma</span>
           </div>
         </div>
       </section>
@@ -47,10 +56,10 @@ export default function PhysicsHomePage() {
       <section id="siniflar" className="space-y-3">
         <div>
           <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">DERS DÜZEYİ</p>
-          <h2 className="mt-1 text-xl font-black tracking-tight">Sınıfını seç</h2>
+          <h2 className="mt-1 text-xl font-black tracking-tight">Çalışma yolunu seç</h2>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {physicsGrades.map((grade) => (
+          {displayedGrades.map((grade) => (
             <Link
               key={grade.id}
               href={`#sinif-${grade.id}`}
@@ -58,7 +67,7 @@ export default function PhysicsHomePage() {
             >
               <span>
                 <span className="block text-xl font-black">{grade.title}</span>
-                <span className="mt-1 block text-sm opacity-80">{grade.exam} hazırlık · {grade.units.length} ünite · {grade.units.reduce((sum, unit) => sum + unit.topics.length, 0)} konu</span>
+                <span className="mt-1 block text-sm opacity-80">{grade.levelLabel ?? `${grade.id}. SINIF`} · {grade.units.length} ünite · {grade.units.reduce((sum, unit) => sum + unit.topics.length, 0)} konu</span>
               </span>
               <ArrowRight className="h-5 w-5 shrink-0" />
             </Link>
@@ -69,21 +78,21 @@ export default function PhysicsHomePage() {
       <section id="konular" className="space-y-5">
         <div>
           <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">FİZİK MÜFREDAT HARİTASI</p>
-          <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konular</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Bir konuya dokunarak konu başlığının sayfasını açabilirsin. Anlatım ve test içerikleri henüz eklenmedi.</p>
+          <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konu anlatımları</h2>
+          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, konuya özgü öğrenme hedefleri ve çalışma önceliği bulunur.</p>
         </div>
 
-        {physicsGrades.map((grade) => (
+        {displayedGrades.map((grade) => (
           <section key={grade.id} id={`sinif-${grade.id}`} className="scroll-mt-24 space-y-3">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <span className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.14em] text-sky-700 dark:text-sky-300">
-                  <GraduationCap className="h-4 w-4" /> {grade.exam} · SINIF {grade.id}
+                  <GraduationCap className="h-4 w-4" /> {grade.exam} · {grade.levelLabel ?? `${grade.id}. SINIF`}
                 </span>
                 <h3 className="mt-1 text-lg font-black">{grade.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{grade.description}</p>
               </div>
-              <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">MEB programı</a>
+              <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">{grade.id.startsWith("yks-2027") ? "MEB 2026 YKS kazanım belgesi" : "MEB TYMM programı"}</a>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
@@ -102,7 +111,7 @@ export default function PhysicsHomePage() {
                       <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
                         <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
                         <Link href={`/fizik/${grade.id}/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-100 dark:hover:text-sky-300">{topic.title}</Link>
-                        <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-[9px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">Başlık eklendi</span>
+                        <span className="shrink-0 rounded-md bg-sky-50 px-2 py-1 text-[9px] font-bold text-sky-700 dark:bg-sky-400/10 dark:text-sky-200">Özet + anlatım</span>
                       </li>
                     ))}
                   </ul>
@@ -117,11 +126,11 @@ export default function PhysicsHomePage() {
       </section>
 
       <section className="rounded-2xl border border-sky-200/70 bg-sky-50/70 p-4 text-xs leading-6 text-sky-950 dark:border-sky-400/15 dark:bg-sky-400/5 dark:text-sky-100">
-        <p className="font-extrabold">İçerik durumu</p>
-        <p className="mt-1">Bu sürümde yalnızca sınıf, ünite ve konu başlıkları yer alır. Konu anlatımları, sınav notları ve testler kaynak kontrolü tamamlandıkça ayrı ayrı hazırlanacaktır.</p>
+        <p className="font-extrabold">YKS öncelik etiketleri nasıl okunmalı?</p>
+        <p className="mt-1">Yüksek, orta ve temel destek etiketleri çalışma planı oluşturmaya yardımcı olur. AYT’de geçmiş soru konu dağılımları ve MEB kazanımları dikkate alınır; bunlar ÖSYM’nin resmî tahmini, kesin çıkma olasılığı veya garanti değildir. Temel destek konuları da diğer başlıkları anlamak için önemlidir.</p>
       </section>
 
-      <p className="text-center text-[10px] leading-5 text-muted-foreground">Konu haritası MEB Türkiye Yüzyılı Maarif Modeli Fizik Dersi öğretim programı temel alınarak hazırlanmıştır.</p>
+      <p className="text-center text-[10px] leading-5 text-muted-foreground">2027 YKS yolları, son yayımlanan MEB/TTKB 2026 sınav kazanım belgesindeki 2018 programını esas alır. MEB, yeni TYMM programına göre ilk YKS’nin 2028’de yapılacağını açıklamıştır. 2027’ye özel yeni kazanım belgesi yayımlanırsa bu yol güncellenecektir. <a href="https://www.meb.gov.tr/yks-ve-lgsde-yeni-mufredata-uyumlu-soru-modeli-2028de-hayata-gececek/haber/39265/tr" target="_blank" rel="noreferrer" className="font-bold underline">MEB açıklaması</a>.</p>
     </div>
   );
 }

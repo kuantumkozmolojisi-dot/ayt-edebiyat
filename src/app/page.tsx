@@ -34,7 +34,7 @@ const subjects = [
   { href: "/edebiyat", title: "Edebiyat", eyebrow: "AYT", description: "Dönemler, yazarlar ve eserler", art: "📚", icon: BookOpen, tone: "violet", testsHref: "/testler?ders=edebiyat", testsLabel: "Testler" },
   { href: "/tarih", title: "Tarih", eyebrow: "TYT · AYT", description: "Konular, kavramlar ve kronoloji", art: "🏛️", icon: Landmark, tone: "amber", testsHref: "/tarih/konular", testsLabel: "Konular" },
   { href: "/tyt-biyoloji", title: "Biyoloji", eyebrow: "TYT", description: "Konu anlatımları ve ünite testleri", art: "🧬", icon: Dna, tone: "green", testsHref: "/testler?ders=biyoloji", testsLabel: "Testler" },
-  { href: "/fizik", title: "Fizik", eyebrow: "TYT · AYT", description: "9–12. sınıf ünite ve konu başlıkları", art: "⚛️", icon: Atom, tone: "blue", testsHref: "/fizik#konular", testsLabel: "Konular" }
+  { href: "/fizik", title: "Fizik", eyebrow: "TYT · AYT", description: "2027 TYT–AYT çalışma yolları ve TYMM konu anlatımları", art: "⚛️", icon: Atom, tone: "blue", testsHref: "/fizik#konular", testsLabel: "Konular" }
 ] as const;
 
 const toolTiles: Tile[] = [
