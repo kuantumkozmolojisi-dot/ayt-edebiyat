@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CalendarDays, Crown, ExternalLink, Filter, Info, RotateCcw, Search, ShieldCheck, Star, TrendingUp } from "lucide-react";
 import { HISTORY_RULER_GROUPS, type HistoryRuler } from "@/lib/history-rulers";
+import { HISTORY_LEADER_RULER_LINKS } from "@/lib/history-leaders";
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
@@ -51,6 +53,7 @@ export function HistoryRulerExplorer() {
     const isPeriod = ruler.kind === "period";
     const isFeatured = ruler.slug === group.featured_ruler_slug;
     const isPeak = ruler.slug === group.peak_ruler_slug;
+    const leaderSlug = HISTORY_LEADER_RULER_LINKS[group.slug + ":" + ruler.slug];
     return (
       <article key={ruler.slug} className={"rounded-2xl border p-4 transition " + (isPeriod ? "border-amber-200 bg-amber-50/60 dark:border-amber-400/20 dark:bg-amber-400/5" : "border-slate-200 bg-white hover:border-violet-200 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-700")}>
         <div className="flex items-start justify-between gap-3">
@@ -76,6 +79,7 @@ export function HistoryRulerExplorer() {
         </div>
         {ruler.note ? <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{ruler.note}</p> : null}
         {activeYear ? <p className="mt-3 text-[11px] font-bold text-violet-700 dark:text-violet-300">Aranan yıl: {activeYear}</p> : null}
+        {leaderSlug ? <Link href={"/tarih/liderler/" + leaderSlug} className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-amber-200 px-3 py-2 text-xs font-extrabold text-amber-900 transition hover:bg-amber-50 dark:border-amber-400/20 dark:text-amber-200 dark:hover:bg-amber-400/10">Tarihî lider profilini incele <ExternalLink className="h-3.5 w-3.5" /></Link> : null}
       </article>
     );
   }
