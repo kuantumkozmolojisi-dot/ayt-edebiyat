@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { HISTORY_PREVIEW_LESSONS, HISTORY_PREVIEW_PERIODS } from "@/lib/history-preview-lessons";
+import { HISTORY_PREVIEW_CONCEPTS } from "@/lib/history-preview-concepts";
 
 const IS_HISTORY_PREVIEW = process.env.VERCEL_ENV === "preview";
 
@@ -27,6 +28,10 @@ export type HistoryConcept = {
   id: string; term: string; slug: string; definition: string;
   context_note: string; alternate_terms: string[]; sources: HistorySource[];
   period?: HistoryPeriod | null;
+  category?: string;
+  exam_levels?: string[];
+  related_topic_slugs?: string[];
+  is_preview_draft?: boolean;
 };
 export type HistoryEvent = {
   id: string; title: string; slug: string; date_label: string;
@@ -55,10 +60,13 @@ async function overview() {
   results.forEach((item, index) => {
     if (item.error) throw new Error("History count failed (" + tables[index] + "): " + item.error.message);
   });
+  const conceptCount = IS_HISTORY_PREVIEW
+    ? (await concepts()).length
+    : results[2].count ?? 0;
   return {
     periodCount: IS_HISTORY_PREVIEW ? Math.max(results[0].count ?? 0, HISTORY_PREVIEW_PERIODS.length) : results[0].count ?? 0,
     topicCount: IS_HISTORY_PREVIEW ? Math.max(results[1].count ?? 0, HISTORY_PREVIEW_LESSONS.length) : results[1].count ?? 0,
-    conceptCount: results[2].count ?? 0,
+    conceptCount,
     eventCount: results[3].count ?? 0,
     mapCount: results[4].count ?? 0
   };
@@ -161,10 +169,40 @@ async function concepts(): Promise<HistoryConcept[]> {
   ]);
   if (error) throw new Error("History concepts query failed: " + error.message);
   if (periodError) throw new Error("History concept periods query failed: " + periodError.message);
-  const byId = new Map<string, HistoryPeriod>(((periodRows ?? []) as HistoryPeriod[]).map((period) => [period.id, period]));
-  return ((data ?? []) as (HistoryConcept & { period_id?: string | null })[]).map((item) => ({
-    ...item, period: item.period_id ? byId.get(item.period_id) ?? null : null
+
+  const databasePeriods = (periodRows ?? []) as HistoryPeriod[];
+  const byId = new Map<string, HistoryPeriod>(databasePeriods.map((period) => [period.id, period]));
+  const databaseConcepts = ((data ?? []) as (HistoryConcept & { period_id?: string | null })[]).map((item) => ({
+    ...item,
+    period: item.period_id ? byId.get(item.period_id) ?? null : null,
+    alternate_terms: item.alternate_terms ?? [],
+    sources: item.sources ?? []
   }));
+  if (!IS_HISTORY_PREVIEW) return databaseConcepts;
+
+  // Keep every source-approved production record; only add preview-local concepts whose slug is new.
+  const approvedBySlug = new Map(databaseConcepts.map((item) => [item.slug, item]));
+  const mergedPeriods = mergePreviewPeriods(databasePeriods);
+  const periodBySlug = new Map(mergedPeriods.map((period) => [period.slug, period]));
+  const previewConcepts = HISTORY_PREVIEW_CONCEPTS
+    .filter((item) => !approvedBySlug.has(item.slug))
+    .map((item): HistoryConcept => ({
+      id: "preview-concept:" + item.slug,
+      term: item.term,
+      slug: item.slug,
+      definition: item.definition,
+      context_note: item.context_note,
+      alternate_terms: [...item.alternate_terms],
+      sources: item.sources.map((source) => ({ ...source })),
+      period: item.period_slug ? periodBySlug.get(item.period_slug) ?? null : null,
+      category: item.category,
+      exam_levels: [...item.exam_levels],
+      related_topic_slugs: [...item.related_topic_slugs],
+      is_preview_draft: true
+    }));
+
+  return [...databaseConcepts, ...previewConcepts]
+    .sort((a, b) => a.term.localeCompare(b.term, "tr"));
 }
 
 async function events(): Promise<HistoryEvent[]> {
