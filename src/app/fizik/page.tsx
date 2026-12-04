@@ -82,7 +82,7 @@ export default function PhysicsHomePage() {
           <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, konuya özgü öğrenme hedefleri ve çalışma önceliği bulunur.</p>
         </div>
 
-        {physicsGrades.map((grade) => (
+        {displayedGrades.map((grade) => (
           <section key={grade.id} id={`sinif-${grade.id}`} className="scroll-mt-24 space-y-3">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
