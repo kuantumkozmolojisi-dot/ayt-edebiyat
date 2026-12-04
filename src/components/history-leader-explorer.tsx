@@ -18,7 +18,7 @@ export function HistoryLeaderExplorer() {
   const [role, setRole] = useState("Tümü");
 
   const showFeatured = !query.trim() && category === "Tümü" && role === "Tümü";
-  const featured = FEATURED_LEADER_SLUGS.map((slug) => HISTORY_LEADERS.find((leader) => leader.slug === slug)).filter((leader): leader is (typeof HISTORY_LEADERS)[number] => Boolean(leader));
+  const featured = FEATURED_LEADER_SLUGS.flatMap((slug) => { const leader = HISTORY_LEADERS.find((item) => item.slug === slug); return leader ? [leader] : []; });
 
   const results = useMemo(() => {
     const needle = normalize(query.trim());
