@@ -67,7 +67,7 @@ export function HistoryCourseExplorer({
           <div>
             <p className="text-[10px] font-black uppercase tracking-[.16em] text-violet-700 dark:text-violet-300">Ders kataloğu · {activeLevel.toUpperCase()}</p>
             <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">Üniteleri keşfet, konunu seç</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Her üniteyi açarak içindeki konu anlatımlarına geç. Yalnızca mevcut ve kaynak kontrolü yapılmış dersler bağlantı olarak gösterilir.</p>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Dersleri ünite ünite takip et. Her başlıkta kısa ön bilgiye göz at, konu anlatımını aç ve TYT temel bilgilerinden AYT yorum düzeyine ilerle. Yalnızca gerçekten yayımlanmış dersler bağlantı olarak gösterilir.</p>
           </div>
           <div className="flex gap-2">
             <div className="rounded-xl border border-white bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-950/50">
@@ -104,17 +104,17 @@ export function HistoryCourseExplorer({
         </div>
       </div>
 
-      {grouped.length ? (
+      <div className="grid gap-2 sm:grid-cols-3" aria-label="Ders çalışma adımları">\n        {[{n:"01",title:"Üniteyi seç",body:"Konuları tarihsel sırayla keşfet."},{n:"02",title:"Dersi oku",body:"Özet ve ayrıntılı anlatımı birlikte kullan."},{n:"03",title:"Kendini dene",body:"Varsa konuya özel alıştırmayla pekiştir."}].map((step) => <div key={step.n} className="flex items-start gap-3 rounded-xl border border-violet-100 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-xs font-black text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">{step.n}</span><span><strong className="block text-xs font-black text-slate-900 dark:text-white">{step.title}</strong><span className="mt-1 block text-xs leading-5 text-slate-500">{step.body}</span></span></div>)}\n      </div>\n\n      {grouped.length ? (
         <div className="grid gap-3 lg:grid-cols-2">
           {grouped.map(({ period, rows }, index) => {
             const isOpen = expanded.has(period.id);
             return (
-              <article key={period.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+              <article key={period.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-violet-200 dark:border-slate-800 dark:bg-slate-900">
                 <button type="button" aria-expanded={isOpen} onClick={() => togglePeriod(period.id)} className="flex min-h-20 w-full items-center gap-3 p-4 text-left transition hover:bg-violet-50/60 dark:hover:bg-violet-400/5 sm:p-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-xs font-black text-violet-800 dark:bg-violet-400/10 dark:text-violet-200">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-sm font-black text-white shadow-md shadow-violet-600/15">{String(index + 1).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[10px] font-black uppercase tracking-[.12em] text-violet-700 dark:text-violet-300">{period.start_year && period.end_year ? period.start_year + "–" + period.end_year : "Ünite"}</span>
-                    <span className="mt-0.5 block font-black leading-5 text-slate-950 dark:text-white">{period.title}</span>
+                    <span className="mt-0.5 block font-black leading-5 text-slate-950 dark:text-white">{period.title}</span>\n                    <span className="mt-1 block text-[10px] font-semibold text-slate-400">Üniteyi aç · dersleri sırayla çalış</span>
                     <span className="mt-1 block text-xs font-semibold text-slate-500">{rows.length} ders</span>
                   </span>
                   {isOpen ? <ChevronUp className="h-5 w-5 shrink-0 text-violet-700 dark:text-violet-300" /> : <ChevronDown className="h-5 w-5 shrink-0 text-slate-400" />}
@@ -123,17 +123,17 @@ export function HistoryCourseExplorer({
                   <div className="border-t border-slate-100 dark:border-slate-800">
                     {period.summary ? <p className="px-4 pb-3 pt-3 text-xs leading-5 text-slate-500 sm:px-5">{period.summary}</p> : null}
                     {rows.length ? (
-                      <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <ol className="divide-y divide-slate-100 dark:divide-slate-800">
                         {rows.map((topic) => {
                           const hasPractice = practiceSlugs.includes(topic.slug);
                           return (
                             <Link key={topic.id} href={"/tarih/konular/" + topic.slug + "?duzey=" + activeLevel} className="flex min-h-14 items-center gap-3 px-4 py-3 transition hover:bg-violet-50/70 dark:hover:bg-violet-400/5 sm:px-5">
                               <BookOpenText className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
                               <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-bold text-slate-900 dark:text-white">{topic.title}</span>
+                                <span className="block text-sm font-black text-slate-900 dark:text-white">{topic.title}</span>
                                 <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-slate-500">{topic.summary}</span>
                               </span>
-                              <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:inline-flex"><CircleCheck className="h-3 w-3" /> Konu</span>
+                              <span className="hidden shrink-0 items-center gap-1 rounded-lg bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300 sm:inline-flex"><CircleCheck className="h-3 w-3" /> Açık ders</span>
                               {hasPractice ? <span title="Bu konuda özgün alıştırma var" className="hidden shrink-0 rounded-lg bg-emerald-50 px-2 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200 sm:inline-flex"><Sparkles className="mr-1 h-3 w-3" /> Alıştırma</span> : null}
                             </Link>
                           );
