@@ -55,6 +55,12 @@ export default async function HistoryTopicPage({
         meta={topic.period?.title ?? "Tarih çalışma alanı"}
       />
 
+      {topic.is_preview_draft ? (
+        <aside role="note" className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-100">
+          <strong className="font-black">ÖNİZLEME İÇERİĞİ:</strong> Bu ders yalnızca korumalı önizleme ortamındaki içerik incelemesi içindir. Üretim veritabanına kaydedilmemiştir; kaynak ve editör kontrolü tamamlanmadan canlıya yayımlanmaz.
+        </aside>
+      ) : null}
+
       <HistoryLevelSwitch active={level} hrefFor={(next) => hrefFor(topic.slug, tab, next)} />
 
       <nav aria-label="Konu çalışma bölümleri" className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">

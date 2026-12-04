@@ -79,14 +79,24 @@ function formatTime(totalSeconds: number) {
 export function QuizEngine({
   quiz,
   returnHref = "/testler",
-  previewOnly = false
+  previewOnly = false,
+  showPreviewNotice = true,
+  previewGrader
 }: {
   quiz: any;
   returnHref?: string;
   previewOnly?: boolean;
+  showPreviewNotice?: boolean;
+  previewGrader?: (submittedAnswers: Record<string, string | null>, elapsedSeconds: number) => Promise<QuizResult>;
 }) {
   const questions: Question[] = quiz.questions ?? [];
-  const subjectLabel = quiz.subject === "tyt_biyoloji" ? "TYT BİYOLOJİ" : "AYT EDEBİYAT";
+  const subjectLabel = quiz.subject === "tyt_biyoloji"
+    ? "TYT BİYOLOJİ"
+    : quiz.subject === "ayt_tarih"
+      ? "AYT TARİH"
+      : quiz.subject === "ayt_fizik"
+        ? "AYT FİZİK"
+        : "AYT EDEBİYAT";
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [started, setStarted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -120,10 +130,8 @@ export function QuizEngine({
         questions.map((question) => [question.id, answers[question.id] ?? null])
       );
       if (previewOnly) {
-        const previewResult = await gradeCellDivisionPreview(
-          completeAnswers,
-          elapsedSeconds
-        );
+        const gradePreview = previewGrader ?? gradeCellDivisionPreview;
+        const previewResult = await gradePreview(completeAnswers, elapsedSeconds);
         setResult(previewResult);
       } else {
         const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
@@ -139,7 +147,7 @@ export function QuizEngine({
     } finally {
       setSaving(false);
     }
-  }, [answers, previewOnly, questions, quiz.duration_minutes, quiz.id, started, submitted]);
+  }, [answers, previewGrader, previewOnly, questions, quiz.duration_minutes, quiz.id, started, submitted]);
 
   useEffect(() => {
     document.body.classList.toggle("quiz-taking", started && !submitted);
@@ -443,7 +451,7 @@ export function QuizEngine({
               {BRAND.name} üretimidir · ÖZGÜN TEST
             </div>
             <p className="mt-3 text-center text-[10px] leading-5 text-slate-500 dark:text-slate-400">{BRAND.contentNotice}</p>
-            {previewOnly && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
+            {previewOnly && showPreviewNotice && <p className="mt-3 text-center text-[10px] font-black tracking-[.12em] text-amber-700 dark:text-amber-300">YAYIN ÖNCESİ ÖNİZLEME · SONUÇLAR KAYDEDİLMEZ</p>}
             <p className="mt-6 text-center text-xs font-black tracking-[.18em] text-violet-600 dark:text-violet-300">SINAVA HAZIR MISIN?</p>
             <h1 className="mt-3 text-center text-2xl font-black tracking-tight sm:text-3xl">{quiz.title}</h1>
             {quiz.description && <p className="mx-auto mt-3 max-w-lg text-center text-sm leading-7 text-slate-500 dark:text-slate-400">{quiz.description}</p>}
