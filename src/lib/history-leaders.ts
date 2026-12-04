@@ -15,6 +15,27 @@ export type HistoryLeader = {
 
 export const HISTORY_LEADERS: HistoryLeader[] = [
   {
+    slug: "teoman",
+    name: "Teoman (T’ou-man)",
+    epithet: "Asya Hun Devleti'nin bilinen ilk hükümdarı",
+    role: "Hükümdar",
+    state: "Asya Hun Devleti",
+    period: "MÖ 3. yüzyıl sonu – MÖ 209",
+    category: "İslam öncesi Türk tarihi",
+    summary: "Teoman, Çin kaynaklarında T’ou-man adıyla anılan ve Asya Hunlarının bilinen ilk hükümdarı kabul edilen tanhudur. Hükümdarlığının başlangıç yılı kesin değildir; MÖ 209'da oğlu Mete'nin tahta çıkmasıyla yönetimi sona ermiştir.",
+    significance: "Teoman dönemi, Hun siyasi birliğinin erken teşkilatlanma safhasını anlamak için önemlidir. Kaynakların sınırlılığı nedeniyle kuruluş ve saltanat tarihleri kesin bir kronoloji gibi sunulmamalıdır.",
+    highlights: [
+      "OGM Tarih materyali, Teoman'ı Hunların bilinen ilk hükümdarı olarak tanıtır.",
+      "Kültür Portalı kronolojisi, Teoman'ın Çin kaynaklarında MÖ 209'da göründüğünü belirtir; bu tarih tahta çıkış yılı değildir.",
+      "MÖ 209'da Mete Han'ın Hunların başına geçmesiyle Teoman dönemi sona erdi."
+    ],
+    sources: [
+      { title: "OGM Materyal — Tarih 9, Asya Hun Devleti", url: "https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/tarih/9/unite4/files/basic-html/page16.html" },
+      { title: "T.C. Kültür ve Turizm Bakanlığı — Türk Tarihi Kronolojisi", url: "https://www.kulturportali.gov.tr/portal/kronoloji-1-2" },
+      { title: "MEB — Tarih 9 ders kitabı", url: "https://tymm.meb.gov.tr/upload/kitap/tarih_9.pdf" }
+    ]
+  },
+  {
     slug: "mete-han",
     name: "Mete Han (Mo-tun)",
     epithet: "Asya Hun hükümdarı",
@@ -256,6 +277,7 @@ export const HISTORY_LEADERS: HistoryLeader[] = [
 ];
 
 export const HISTORY_LEADER_RULER_LINKS: Record<string, string> = {
+  "asya-hun:teoman": "teoman",
   "asya-hun:mete-han": "mete-han",
   "gokturk:bumin-kagan": "bumin-kagan",
   "ii-gokturk:bilge-kagan": "bilge-kagan",
