@@ -67,3 +67,7 @@ export const HISTORY_QUESTION_BANK: Record<string, HistoryPracticeQuestion[]> = 
     { prompt: "İlk Çağ'da matematik ve astronomi bilgisinin gelişimini bugünkü modern bilim kurumlarıyla tamamen aynı kabul etmek neden doğru değildir?", options: ["Çünkü eski toplumlarda hiçbir gözlem ve hesaplama yapılmamıştır.","Çünkü bilgi üretimi çoğu kez dönemin tarım, yönetim, takvim ve inşaat ihtiyaçlarıyla iç içe gelişmiştir.","Çünkü bilimsel bilgi yalnızca yazının icadından sonra ortadan kalkmıştır.","Çünkü bütün bilimsel gelişmeler yalnızca savaşlarla açıklanır.","Çünkü eski toplumlar ölçme ve kayıt yöntemlerinden yararlanmamıştır."], answer: 1, explanation: "İlk Çağ'daki bilgi üretimi gözlem ve hesaplamaya dayanabilse de modern bilim kurumlarıyla aynı biçimde örgütlenmemiş; dönemin pratik, dinî ve idari ihtiyaçlarıyla birlikte gelişmiştir." }
   ]
 };
+
+
+// Ayrı Tarih denemesi: bu paket Edebiyat soru tablolarına veya deneme geçmişine yazılmaz.
+export { HISTORY_EXAM_PREVIEW_20 } from "@/lib/history-assessment-20";

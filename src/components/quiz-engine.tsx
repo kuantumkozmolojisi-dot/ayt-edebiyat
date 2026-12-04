@@ -79,14 +79,22 @@ function formatTime(totalSeconds: number) {
 export function QuizEngine({
   quiz,
   returnHref = "/testler",
-  previewOnly = false
+  previewOnly = false,
+  previewGrader
 }: {
   quiz: any;
   returnHref?: string;
   previewOnly?: boolean;
+  previewGrader?: (submittedAnswers: Record<string, string | null>, elapsedSeconds: number) => Promise<QuizResult>;
 }) {
   const questions: Question[] = quiz.questions ?? [];
-  const subjectLabel = quiz.subject === "tyt_biyoloji" ? "TYT BİYOLOJİ" : "AYT EDEBİYAT";
+  const subjectLabel = quiz.subject === "tyt_biyoloji"
+    ? "TYT BİYOLOJİ"
+    : quiz.subject === "ayt_tarih"
+      ? "AYT TARİH"
+      : quiz.subject === "ayt_fizik"
+        ? "AYT FİZİK"
+        : "AYT EDEBİYAT";
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [started, setStarted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -120,10 +128,8 @@ export function QuizEngine({
         questions.map((question) => [question.id, answers[question.id] ?? null])
       );
       if (previewOnly) {
-        const previewResult = await gradeCellDivisionPreview(
-          completeAnswers,
-          elapsedSeconds
-        );
+        const gradePreview = previewGrader ?? gradeCellDivisionPreview;
+        const previewResult = await gradePreview(completeAnswers, elapsedSeconds);
         setResult(previewResult);
       } else {
         const saved = await saveQuizAttempt(quiz.id, completeAnswers, elapsedSeconds);
@@ -139,7 +145,7 @@ export function QuizEngine({
     } finally {
       setSaving(false);
     }
-  }, [answers, previewOnly, questions, quiz.duration_minutes, quiz.id, started, submitted]);
+  }, [answers, previewGrader, previewOnly, questions, quiz.duration_minutes, quiz.id, started, submitted]);
 
   useEffect(() => {
     document.body.classList.toggle("quiz-taking", started && !submitted);

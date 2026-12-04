@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardList, Clock3, Dna, Landmark } from "lucide-react";
+import { ArrowRight, Atom, BookOpen, ClipboardList, Clock3, Dna, Landmark } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { BRAND } from "@/lib/brand";
 import { getQuizzes } from "@/lib/queries";
+import { HISTORY_EXAM_PREVIEW_20 } from "@/lib/history-question-bank";
+import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
 import {
   groupLiteratureQuizzes, questionCount, quizHref, type CatalogQuiz, type QuizGroup
 } from "@/lib/quiz-catalog";
 
 export const metadata = { title: "Testler ve Denemeler" };
 
-type Tab = "edebiyat" | "biyoloji" | "tarih";
+type Tab = "edebiyat" | "biyoloji" | "tarih" | "fizik";
 
 function QuizList({ group }: { group: QuizGroup }) {
   return (
@@ -48,12 +50,14 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
   const quizzes = (await getQuizzes()) as CatalogQuiz[];
   const literature = quizzes.filter((quiz) => !quiz.subject || quiz.subject === "ayt_edebiyat");
   const biology = quizzes.filter((quiz) => quiz.subject === "tyt_biyoloji");
-  const active: Tab = searchParams?.ders === "biyoloji" || searchParams?.ders === "tarih" ? searchParams.ders : "edebiyat";
+  const requestedTab = searchParams?.ders;
+  const active: Tab = requestedTab === "biyoloji" || requestedTab === "tarih" || requestedTab === "fizik" ? requestedTab : "edebiyat";
 
   const tabs = [
     { id: "edebiyat" as const, label: "Edebiyat", note: `${literature.length} test`, icon: BookOpen },
     { id: "biyoloji" as const, label: "Biyoloji", note: `${biology.length} test`, icon: Dna },
-    { id: "tarih" as const, label: "Tarih", note: "Konu içinde", icon: Landmark }
+    { id: "tarih" as const, label: "Tarih", note: `${HISTORY_EXAM_PREVIEW_20.length} soru`, icon: Landmark },
+    { id: "fizik" as const, label: "Fizik", note: `${PHYSICS_EXAM_PREVIEW_20.length} soru`, icon: Atom }
   ];
 
   const groups: QuizGroup[] = active === "biyoloji"
@@ -71,7 +75,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
         icon={<ClipboardList />}
       />
 
-      <nav aria-label="Ders seçimi" className="grid grid-cols-3 gap-2 rounded-2xl border bg-card p-2 shadow-sm">
+      <nav aria-label="Ders seçimi" className="grid grid-cols-2 gap-2 rounded-2xl border bg-card p-2 shadow-sm sm:grid-cols-4">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const selected = tab.id === active;
@@ -113,12 +117,48 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
       )}
 
       {active === "tarih" ? (
-        <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
-          <Landmark className="mx-auto h-8 w-8 text-amber-600" />
-          <h2 className="mt-3 text-lg font-extrabold">Tarih soruları konu sayfalarında</h2>
-          <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-muted-foreground">Bir Tarih konusu aç; alıştırması hazır olan konularda sorular anlatımın içinde yer alır.</p>
-          <Link href="/tarih/konular" className="mt-4 inline-flex h-11 items-center gap-2 rounded-xl bg-amber-700 px-5 text-sm font-extrabold text-white hover:bg-amber-800">Tarih konularına git <ArrowRight className="h-4 w-4" /></Link>
+        <div className="space-y-4">
+          <section className="relative overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-[#fff8e9] via-white to-[#f4efe5] p-5 shadow-sm dark:border-amber-400/20 dark:from-[#312819] dark:via-slate-900 dark:to-[#27251f]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-amber-900 dark:border-amber-400/20 dark:bg-slate-950/50 dark:text-amber-200">
+              <Landmark className="h-4 w-4" /> NETROTA · AYT TARİH
+            </span>
+            <h2 className="mt-4 text-xl font-black tracking-tight">AYT Tarih · 20 Özgün Soru</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Osmanlı kuruluş ve dönüşüm dönemlerinden Millî Mücadele ve Lozan'a uzanan karma deneme. Sorular MEB OGM ve TDV kaynaklarına bağlanmıştır.</p>
+            <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span className="rounded-lg border border-amber-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">{HISTORY_EXAM_PREVIEW_20.length} soru</span>
+              <span className="rounded-lg border border-amber-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">30 dakika</span>
+              <span className="rounded-lg border border-amber-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">4 kolay · 12 orta · 4 zor</span>
+            </div>
+            <Link href="/tarih/testler/ayt-tarih-20-soru" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-800 px-4 text-sm font-extrabold text-white hover:bg-amber-900 sm:w-auto">
+              Denemeyi başlat <ArrowRight className="h-4 w-4" />
+            </Link>
+          </section>
+          <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4">
+            <div>
+              <h3 className="text-sm font-extrabold">Konu içi Tarih alıştırmaları</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">Mevcut konu paketlerini anlatımlarla birlikte çöz.</p>
+            </div>
+            <Link href="/tarih/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl border px-4 text-xs font-bold hover:bg-muted">
+              Konu testleri <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </section>
         </div>
+      ) : active === "fizik" ? (
+        <section className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 shadow-sm dark:border-sky-400/20 dark:from-sky-950/30 dark:via-slate-900 dark:to-indigo-950/20">
+          <span className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-sky-900 dark:border-sky-400/20 dark:bg-slate-950/50 dark:text-sky-200">
+            <Atom className="h-4 w-4" /> NETROTA · AYT FİZİK
+          </span>
+          <h2 className="mt-4 text-xl font-black tracking-tight">AYT Fizik · 20 Özgün Soru</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Vektör, hareket, enerji, momentum, elektrik, manyetizma ve modern fizik konularını kapsayan süreli karma deneme.</p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+            <span className="rounded-lg border border-sky-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">{PHYSICS_EXAM_PREVIEW_20.length} soru</span>
+            <span className="rounded-lg border border-sky-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">35 dakika</span>
+            <span className="rounded-lg border border-sky-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">4 kolay · 12 orta · 4 zor</span>
+          </div>
+          <Link href="/fizik/testler/ayt-fizik-20-soru" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-800 px-4 text-sm font-extrabold text-white hover:bg-sky-900 sm:w-auto">
+            Denemeyi başlat <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
       ) : groups.length ? (
         groups.map((group) => <QuizList key={group.id} group={group} />)
       ) : (
