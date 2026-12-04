@@ -14,6 +14,13 @@ const rulersSource = readFileSync("src/lib/history-rulers.ts", "utf8");
 const rulersAdmin = readFileSync("src/app/admin/tarih/hukumdarlar/page.tsx", "utf8");
 const historyAdmin = readFileSync("src/app/admin/tarih/page.tsx", "utf8");
 const adminHome = readFileSync("src/app/admin/page.tsx", "utf8");
+const courseUi = readFileSync("src/components/history-course-explorer.tsx", "utf8");
+const leaderUi = readFileSync("src/components/history-leader-explorer.tsx", "utf8");
+const leaderSource = readFileSync("src/lib/history-leaders.ts", "utf8");
+const leaderPage = readFileSync("src/app/tarih/liderler/page.tsx", "utf8");
+const leaderDetail = readFileSync("src/app/tarih/liderler/[slug]/page.tsx", "utf8");
+const leaderAdmin = readFileSync("src/app/admin/tarih/liderler/page.tsx", "utf8");
+const topicsPage = readFileSync("src/app/tarih/konular/page.tsx", "utf8");
 
 function readExportedJson(file, name) {
   const source = readFileSync(file, "utf8");
@@ -145,5 +152,36 @@ assert.ok(rulersUi.includes("MÖ") && rulersUi.includes("MS"), "Ruler explorer m
 assert.ok(rulersUi.includes("Fetret kayıtları"), "Ruler explorer must explain interregnum entries.");
 assert.ok(rulersPage.includes("HistoryRulerExplorer"), "Ruler route must render the explorer.");
 assert.ok(rulersHome.includes("/tarih/hukumdarlar"), "History home must link to the ruler explorer.");
+
+assert.ok(courseUi.includes("aria-expanded"), "History lessons must expose accessible expandable units.");
+assert.ok(courseUi.includes("selectedPeriod") && courseUi.includes("setSelectedPeriod"), "History lesson catalogue must filter by unit.");
+assert.ok(courseUi.includes("practiceSlugs"), "Course catalogue may only label topics with real History practice packages.");
+assert.ok(courseUi.includes('"/tarih/konular/" + topic.slug'), "Course catalogue must route to existing lesson details.");
+assert.ok(topicsPage.includes("HistoryCourseExplorer"), "History topics page must render the unit and topic explorer.");
+assert.ok(topicsPage.includes("HistoryLevelSwitch"), "History topics page must preserve TYT/AYT navigation.");
+assert.ok(topicsPage.includes("HistoryCurriculumMap"), "Unpublished curriculum placeholders must remain separate from available lessons.");
+
+const leaderSlugs = [...leaderSource.matchAll(/^\s{4}slug: "([^"]+)",?$/gm)].map((match) => match[1]);
+assert.equal(leaderSlugs.length, 11, "Historical leader archive must contain the reviewed 11-profile starter set.");
+assert.equal(new Set(leaderSlugs).size, leaderSlugs.length, "Historical leader slugs must be unique.");
+const leaderUrls = [...leaderSource.matchAll(/url: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+assert.ok(leaderUrls.length >= 18, "Each historical leader should have one or more verifiable source links.");
+assert.ok(leaderUrls.every((url) => /^https:\/\//.test(url)), "Historical leader sources must use HTTPS.");
+for (const required of ["Mete Han", "Bumin Kağan", "Bilge Kağan", "Bilge Tonyukuk", "Tuğrul Bey", "Alp Arslan", "Nizâmülmülk", "Selâhaddîn-i Eyyûbî", "Fatih Sultan Mehmed", "Kanûnî Sultan Süleyman", "Mustafa Kemal Atatürk"]) {
+  assert.ok(leaderSource.includes(required), "Historical leader profile is missing: " + required);
+}
+assert.ok(leaderUi.includes("HISTORY_LEADERS") && leaderUi.includes("category") && leaderUi.includes("role"), "Leader archive must support historical area and role filters.");
+assert.ok(leaderPage.includes("HistoryLeaderExplorer"), "Public leaders route must render the searchable archive.");
+assert.ok(leaderDetail.includes("generateStaticParams") && leaderDetail.includes("notFound()"), "Individual leader profiles must have explicit static routes and reject unknown slugs.");
+assert.ok(rulersUi.includes("HISTORY_LEADER_RULER_LINKS"), "Ruler records must link to matching leader profile pages where available.");
+assert.ok(rulersUi.includes('"/tarih/liderler/" + leaderSlug'), "Ruler to leader profile links must target the public archive.");
+assert.ok(rulersHome.includes('href: "/tarih/liderler"'), "History learning hub must expose the leader archive.");
+assert.ok(leaderAdmin.includes('profile?.role !== "admin"'), "Leader admin route must enforce the server-side admin role.");
+assert.ok(leaderAdmin.includes("HISTORY_LEADERS"), "Leader admin view must display the same versioned profiles.");
+assert.ok(historyAdmin.includes("/admin/tarih/liderler"), "History content studio must link to the leader catalogue.");
+assert.ok(adminHome.includes("/admin/tarih/liderler"), "Main admin dashboard must link to the leader catalogue.");
+assert.ok(conceptsUi.includes("selectedCategory") && conceptsUi.includes("categoryOptions"), "History glossary must provide a historical field/category filter.");
+assert.ok(conceptsUi.includes("selectedPeriods"), "Adding a concept category filter must preserve multiple period selection.");
+
 
 console.log("History checks passed: 64 complete TYT/AYT lessons + 90 concepts with multi-period filters + " + rulerRows.length + " ruler/interregnum records across " + rulerGroups.length + " state groups; featured rulers, peak periods, admin catalogue, source links and strict publication gates.");
