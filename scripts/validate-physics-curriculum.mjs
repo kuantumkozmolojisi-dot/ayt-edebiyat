@@ -17,7 +17,7 @@ for (const id of requiredIds) {
   assert.ok(source.includes(`id: "${id}"`) || source.includes(`"id": "${id}"`), `Physics path ${id} is missing.`);
 }
 assert.ok(source.includes('exam: "TYT"') && source.includes('exam: "AYT"'), "Both TYT and AYT paths must exist.");
-assert.ok(source.includes("2018 MEB programı") && source.includes("2027 YKS"), "The 2027 YKS paths must identify the previous curriculum.");
+assert.ok(source.includes("2018 MEB fizik programının") && source.includes("2027 YKS"), "The 2027 YKS paths must identify the previous curriculum.");
 assert.ok(source.includes("2026_yks.pdf") && source.includes("#page="), "YKS unit links must point to the official TTKB exam-scope PDF.");
 assert.ok(source.includes("2028+ YKS"), "The TYMM path must be distinguished from the 2027 YKS curriculum.");
 assert.ok(source.includes("export const physicsTopicCount"), "Physics topic count must be derived from the taxonomy.");
