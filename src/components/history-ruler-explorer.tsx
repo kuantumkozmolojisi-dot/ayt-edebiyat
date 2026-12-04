@@ -158,7 +158,13 @@ export function HistoryRulerExplorer() {
                   </article>
                 </div>
               ) : null}
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rulers.map((ruler) => renderRuler(ruler, group))}</div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[...rulers].sort((a, b) => {
+                const priority = (ruler: HistoryRuler) =>
+                  ruler.slug === group.featured_ruler_slug ? 0 :
+                  ruler.slug === group.peak_ruler_slug ? 1 : 2;
+                return priority(a) - priority(b) ||
+                  (a.periods[0]?.fromYear ?? 0) - (b.periods[0]?.fromYear ?? 0);
+              }).map((ruler) => renderRuler(ruler, group))}</div>
               {group.editorial_note ? <p className="rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-5 text-slate-600 dark:bg-slate-900/70 dark:text-slate-400"><strong>Not:</strong> {group.editorial_note}</p> : null}
               <div className="flex flex-wrap gap-x-4 gap-y-2">{group.sources.map((item) => <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1.5 text-[11px] font-semibold text-violet-700 underline decoration-violet-300 underline-offset-2 hover:text-violet-900 dark:text-violet-300"><ExternalLink className="mt-0.5 h-3 w-3 shrink-0" />{item.title}</a>)}</div>
             </section>
