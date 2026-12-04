@@ -11,6 +11,8 @@ import {
 
 export const metadata = { title: "Testler ve Denemeler" };
 
+const canShowPreviewAssessments = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV !== "production";
+
 type Tab = "edebiyat" | "biyoloji" | "tarih" | "fizik";
 
 function QuizList({ group }: { group: QuizGroup }) {
@@ -51,13 +53,13 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
   const literature = quizzes.filter((quiz) => !quiz.subject || quiz.subject === "ayt_edebiyat");
   const biology = quizzes.filter((quiz) => quiz.subject === "tyt_biyoloji");
   const requestedTab = searchParams?.ders;
-  const active: Tab = requestedTab === "biyoloji" || requestedTab === "tarih" || requestedTab === "fizik" ? requestedTab : "edebiyat";
+  const active: Tab = requestedTab === "biyoloji" || requestedTab === "tarih" || (requestedTab === "fizik" && canShowPreviewAssessments) ? requestedTab : "edebiyat";
 
   const tabs = [
     { id: "edebiyat" as const, label: "Edebiyat", note: `${literature.length} test`, icon: BookOpen },
     { id: "biyoloji" as const, label: "Biyoloji", note: `${biology.length} test`, icon: Dna },
-    { id: "tarih" as const, label: "Tarih", note: `${HISTORY_EXAM_PREVIEW_20.length} soru`, icon: Landmark },
-    { id: "fizik" as const, label: "Fizik", note: `${PHYSICS_EXAM_PREVIEW_20.length} soru`, icon: Atom }
+    { id: "tarih" as const, label: "Tarih", note: canShowPreviewAssessments ? `${HISTORY_EXAM_PREVIEW_20.length} soru` : "Konu içi", icon: Landmark },
+    ...(canShowPreviewAssessments ? [{ id: "fizik" as const, label: "Fizik", note: `${PHYSICS_EXAM_PREVIEW_20.length} soru`, icon: Atom }] : [])
   ];
 
   const groups: QuizGroup[] = active === "biyoloji"
@@ -118,6 +120,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
 
       {active === "tarih" ? (
         <div className="space-y-4">
+          {canShowPreviewAssessments && (
           <section className="relative overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-[#fff8e9] via-white to-[#f4efe5] p-5 shadow-sm dark:border-amber-400/20 dark:from-[#312819] dark:via-slate-900 dark:to-[#27251f]">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-amber-900 dark:border-amber-400/20 dark:bg-slate-950/50 dark:text-amber-200">
               <Landmark className="h-4 w-4" /> NETROTA · AYT TARİH
@@ -133,6 +136,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
               Denemeyi başlat <ArrowRight className="h-4 w-4" />
             </Link>
           </section>
+          )}
           <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4">
             <div>
               <h3 className="text-sm font-extrabold">Konu içi Tarih alıştırmaları</h3>
@@ -143,7 +147,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
             </Link>
           </section>
         </div>
-      ) : active === "fizik" ? (
+      ) : active === "fizik" && canShowPreviewAssessments ? (
         <section className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 shadow-sm dark:border-sky-400/20 dark:from-sky-950/30 dark:via-slate-900 dark:to-indigo-950/20">
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-sky-900 dark:border-sky-400/20 dark:bg-slate-950/50 dark:text-sky-200">
             <Atom className="h-4 w-4" /> NETROTA · AYT FİZİK

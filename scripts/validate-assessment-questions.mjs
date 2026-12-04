@@ -83,6 +83,7 @@ for (const path of ["src/app/tarih/testler/actions.ts", "src/app/fizik/testler/a
   const action = read(path);
   assert.ok(action.startsWith('"use server"'), path + " must only expose server actions.");
   assert.ok(action.includes("gradeAssessmentPreview"), path + " must use the safe preview grader.");
+  assert.ok(action.includes('process.env.VERCEL_ENV === "production"'), path + " must refuse unpublished grading in production.");
   assert.ok(!/\.from\s*\(|saveQuizAttempt|submit_quiz_attempt|grade_guest_quiz_attempt/.test(action), path + " must not persist preview attempts.");
 }
 for (const path of ["src/app/tarih/testler/[slug]/page.tsx", "src/app/fizik/testler/[slug]/page.tsx"]) {
@@ -90,6 +91,7 @@ for (const path of ["src/app/tarih/testler/[slug]/page.tsx", "src/app/fizik/test
   assert.ok(route.includes("previewOnly") && route.includes("previewGrader"), path + " must use the existing preview quiz flow.");
   assert.ok(route.includes("option_a") && route.includes("option_e"), path + " must map all five public options.");
   assert.ok(!route.includes("correctOption") && !route.includes("optionExplanations"), path + " must not send answer keys to the browser.");
+  assert.ok(route.includes('process.env.VERCEL_ENV === "production"'), path + " must only expose unpublished assessments in preview.");
 }
 
 const historyBank = read("src/lib/history-question-bank.ts");
@@ -99,8 +101,12 @@ for (const token of ["edebiyat", "biyoloji", "tarih", "fizik", "HISTORY_EXAM_PRE
   assert.ok(testsPage.includes(token), "The Testler page is missing: " + token);
 }
 assert.ok(testsPage.includes("grid-cols-2") && testsPage.includes("sm:grid-cols-4"), "Subject tabs must remain mobile-friendly.");
+assert.ok(testsPage.includes("canShowPreviewAssessments"), "Unreviewed test cards and Physics tabs must be preview-only.");
 assert.ok(read("src/app/tarih/testler/page.tsx").includes("/tarih/testler/ayt-tarih-20-soru"), "History tests catalogue must link to the new exam.");
 assert.ok(read("src/app/fizik/page.tsx").includes("/fizik/testler"), "Physics hub must link to Physics tests.");
+assert.ok(read("src/app/tarih/testler/page.tsx").includes("canShowPreviewAssessments"), "History catalogue must gate the unpublished test.");
+assert.ok(read("src/app/fizik/page.tsx").includes("canShowPreviewAssessments"), "Physics hub must gate the unpublished tests.");
+assert.ok(read("src/app/fizik/testler/page.tsx").includes('process.env.VERCEL_ENV === "production"'), "Physics catalogue route must be preview-only.");
 assert.ok(read("src/components/quiz-engine.tsx").includes('quiz.subject === "ayt_tarih"') && read("src/components/quiz-engine.tsx").includes('quiz.subject === "ayt_fizik"'), "Shared quiz engine must label the new subjects.");
 const packageJson = JSON.parse(read("package.json"));
 assert.ok(packageJson.scripts.build.includes("validate:assessment-questions"), "Production build must run the new question checks.");

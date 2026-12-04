@@ -7,6 +7,7 @@ export async function gradePhysicsAssessmentPreview(
   submittedAnswers: Record<string, string | null>,
   _elapsedSeconds: number
 ) {
+  if (process.env.VERCEL_ENV === "production") throw new Error("Bu deneme henüz yayımlanmadı.");
   return gradeAssessmentPreview(
     PHYSICS_EXAM_PREVIEW_20,
     submittedAnswers,

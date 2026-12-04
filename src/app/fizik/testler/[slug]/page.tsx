@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default function PhysicsAssessmentPage({ params }: { params: { slug: string } }) {
-  if (params.slug !== TEST_SLUG) notFound();
+  if (process.env.VERCEL_ENV === "production" || params.slug !== TEST_SLUG) notFound();
 
   const quiz = {
     id: "physics-preview-ayt-20",

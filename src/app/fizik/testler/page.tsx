@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowRight, Atom, Clock3, ClipboardList, LockKeyhole } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
@@ -9,6 +10,7 @@ export const metadata = {
 };
 
 export default function PhysicsTestsPage() {
+  if (process.env.VERCEL_ENV === "production") notFound();
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-8">
       <PageHeading
