@@ -20,7 +20,7 @@ const CATEGORY_ICONS: Record<string, typeof BookMarked> = {
   "Cumhuriyet ve inkılaplar": Sparkles
 };
 
-const TOPIC_TITLES = new Map(
+const TOPIC_TITLES = new Map<string, string>(
   HISTORY_CURRICULUM.flatMap((period) => period.topics.map((topic) => [topic.slug, topic.title] as const))
 );
 
