@@ -77,7 +77,7 @@ export function HistoryLeaderExplorer() {
       </section>
 
       {results.length ? (
-        <section className="space-y-3" aria-label="Tarihî liderler"><div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-slate-950 dark:text-white">Lider arşivi</h2><span className="text-xs font-semibold text-slate-500">Ayrıntılı profiller ve kaynaklar</span></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="space-y-3" aria-label="Tarihî liderler"><div className="flex items-center justify-between gap-2"><h2 className="text-lg font-black text-slate-950 dark:text-white">Lider arşivi</h2><span className="text-xs font-semibold text-slate-500">Ayrıntılı profiller ve kaynaklar</span></div><div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
           {results.map((leader) => (
             <Link key={leader.slug} href={"/tarih/liderler/" + leader.slug} className="group flex min-h-60 flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-500/40">
               <div className="flex items-start justify-between gap-3">
@@ -89,7 +89,15 @@ export function HistoryLeaderExplorer() {
                 <h2 className="mt-1 text-lg font-black leading-6 text-slate-950 dark:text-white">{leader.name}</h2>
                 <p className="mt-1 text-xs font-semibold text-slate-500">{leader.epithet}</p>
               </div>
-              <p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{leader.summary}</p>
+              <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{leader.summary}</p>
+              <ul className="mt-3 flex-1 space-y-1.5">
+                {leader.highlights.slice(0, 2).map((highlight) => (
+                  <li key={highlight} className="flex gap-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
                 <span className="text-xs font-bold tabular-nums text-slate-500">{leader.period}</span>
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-800 group-hover:gap-2 dark:text-amber-300">Profili incele <ArrowUpRight className="h-3.5 w-3.5" /></span>
