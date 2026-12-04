@@ -148,14 +148,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "history-ayt-20-09",
     body: "1856 Islahat Fermanı'nın hazırlanmasında ve ilanında dış politika koşullarının etkili olması, aşağıdaki gelişmelerden hangisiyle doğrudan bağlantılıdır?",
-    options: ["Karlofça Antlaşması'nın imzalanması", "Kırım Savaşı sonrasında Avrupa devletlerinin Osmanlı'daki reform taleplerinin artması", "Balkan Savaşları'nın başlaması", "Mondros Ateşkes Antlaşması'nın imzalanması", "Lozan Barış Konferansı'nın toplanması"],
-    correctOption: "B",
+    options: ["Karlofça Antlaşması'nın imzalanması", "Lozan Barış Konferansı'nın toplanması", "Balkan Savaşları'nın başlaması", "Mondros Ateşkes Antlaşması'nın imzalanması", "Kırım Savaşı sonrasında Avrupa devletlerinin Osmanlı'daki reform taleplerinin artması"],
+    correctOption: "E",
     explanation: "Islahat Fermanı, Kırım Savaşı sonrasında toplanan Paris Kongresi bağlamında Avrupa devletlerinin reform beklentileriyle yakından ilişkilidir.",
     distractorExplanations: {
       A: "Karlofça Antlaşması 1699'da imzalandı ve Islahat Fermanı'nın doğrudan bağlamı değildir.",
       C: "Balkan Savaşları 1912-1913 yıllarında gerçekleşti.",
       D: "Mondros 1918'de imzalandı; Islahat Fermanı'ndan çok sonradır.",
-      E: "Lozan Konferansı 1922-1923 yıllarında toplandı."
+      B: "Lozan Konferansı 1922-1923 yıllarında toplandı."
     },
     difficulty: "medium",
     questionType: "cikarim",
@@ -238,14 +238,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "history-ayt-20-14",
     body: "Amasya Genelgesi'nde yer alan 'Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.' ifadesi, Millî Mücadele'nin hangi temel ilkesini ortaya koyar?",
-    options: ["Hanedan egemenliğinin güçlendirilmesini", "Millî irade ve milletin kendi kaderini belirlemesini", "İşgal yönetimlerinin kalıcı hâle gelmesini", "Mandater yönetimin zorunlu olduğunu", "Saltanatın koşulsuz biçimde sürmesini"],
-    correctOption: "B",
+    options: ["Hanedan egemenliğinin güçlendirilmesini", "Saltanatın koşulsuz biçimde sürmesini", "İşgal yönetimlerinin kalıcı hâle gelmesini", "Mandater yönetimin zorunlu olduğunu", "Millî irade ve milletin kendi kaderini belirlemesini"],
+    correctOption: "E",
     explanation: "Amasya Genelgesi, bağımsızlığın milletin iradesi ve kararlılığıyla sağlanacağını belirterek millî egemenlik anlayışını öne çıkardı.",
     distractorExplanations: {
       A: "İfade hanedan egemenliğini değil milletin iradesini vurgular.",
       C: "Genelgenin amacı işgalleri kalıcılaştırmak değildir.",
       D: "Mandater yönetim, bağımsızlığın millet iradesiyle kazanılması fikriyle çelişir.",
-      E: "Saltanatın koşulsuz devamı bu cümlenin temel mesajı değildir."
+      B: "Saltanatın koşulsuz devamı bu cümlenin temel mesajı değildir."
     },
     difficulty: "medium",
     questionType: "metin_yorumlama",
@@ -256,13 +256,13 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "history-ayt-20-15",
     body: "Erzurum Kongresi kararlarında vatanın bir bütün olduğu ve parçalanamayacağı belirtilmiş, manda ve himaye kabul edilmemiştir. Bu kararlar birlikte değerlendirildiğinde hangi sonuca ulaşılır?",
-    options: ["Mücadelenin yalnızca Doğu Anadolu ile sınırlı tutulduğuna", "İşgaller karşısında bölgesel yönetimlerin bağımsızlık ilan ettiğine", "Millî sınırlar içinde tam bağımsızlık hedefinin benimsendiğine", "Yabancı bir devletin koruyuculuğunun zorunlu görüldüğüne", "Millî iradenin siyasetin dışında bırakıldığına"],
-    correctOption: "C",
+    options: ["Mücadelenin yalnızca Doğu Anadolu ile sınırlı tutulduğuna", "İşgaller karşısında bölgesel yönetimlerin bağımsızlık ilan ettiğine", "Yabancı bir devletin koruyuculuğunun zorunlu görüldüğüne", "Millî sınırlar içinde tam bağımsızlık hedefinin benimsendiğine", "Millî iradenin siyasetin dışında bırakıldığına"],
+    correctOption: "D",
     explanation: "Erzurum Kongresi'nin kararları bölgesel bir kongrede alınmış olsa da vatanın bütünlüğü ve manda-himayenin reddi gibi ülke çapında geçerli ilkeler içerir.",
     distractorExplanations: {
       A: "Kararlar yalnızca Doğu Anadolu'ya özgü bir savunmayı değil vatanın bütünlüğünü vurgular.",
       B: "Kongre bağımsız bölgesel yönetimler kurmayı amaçlamadı.",
-      D: "Manda ve himaye açıkça reddedildi.",
+      C: "Manda ve himaye açıkça reddedildi.",
       E: "Millî irade dışlanmadı; mücadelede temel dayanaklardan biri olarak öne çıktı."
     },
     difficulty: "hard",

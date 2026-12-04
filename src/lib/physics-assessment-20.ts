@@ -7,11 +7,11 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-01",
     body: "Bir cisme aynı anda doğu yönünde 6 N ve kuzey yönünde 8 N büyüklüğünde iki kuvvet uygulanıyor. Bileşke kuvvetin büyüklüğü ve yönü aşağıdakilerden hangisidir?",
-    options: ["2 N, doğu yönünde", "10 N, doğunun yaklaşık 53° kuzeyinde", "14 N, kuzey yönünde", "48 N, kuzeydoğu yönünde", "10 N, batının yaklaşık 53° kuzeyinde"],
-    correctOption: "B",
+    options: ["10 N, doğunun yaklaşık 53° kuzeyinde", "2 N, doğu yönünde", "14 N, kuzey yönünde", "48 N, kuzeydoğu yönünde", "10 N, batının yaklaşık 53° kuzeyinde"],
+    correctOption: "A",
     explanation: "Dik kuvvetlerin bileşkesi √(6²+8²)=10 N olur. Tanθ=8/6 olduğundan açı doğu yönünden kuzeye doğru yaklaşık 53°'dir.",
     distractorExplanations: {
-      A: "Dik kuvvetlerin farkı alınmaz; bileşke Pisagor bağıntısıyla bulunur.",
+      B: "Dik kuvvetlerin farkı alınmaz; bileşke Pisagor bağıntısıyla bulunur.",
       C: "Kuvvetler aynı doğrultuda olmadığından büyüklükleri doğrudan toplanamaz.",
       D: "48 sayısı kuvvetlerin çarpımıdır; bileşke kuvvet değildir.",
       E: "Bileşkenin doğu-batı bileşeni doğuya doğrudur; batıya yönelmez."
@@ -25,14 +25,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-02",
     body: "Doğu yönünde 20 m/s sabit hızla giden bir otomobilin önünde, aynı yönde 12 m/s hızla ilerleyen bir kamyon vardır. Otomobil sürücüsüne göre kamyonun hızı hangi yönde ve kaç m/s'dir?",
-    options: ["8 m/s doğu", "8 m/s batı", "12 m/s doğu", "20 m/s batı", "32 m/s doğu"],
-    correctOption: "B",
+    options: ["8 m/s doğu", "32 m/s doğu", "12 m/s doğu", "20 m/s batı", "8 m/s batı"],
+    correctOption: "E",
     explanation: "Aynı yönde hareket eden cisimlerde bağıl hız, hızların farkıdır. Kamyon otomobile göre 8 m/s daha yavaş olduğundan otomobile göre batı yönünde 8 m/s hareket eder.",
     distractorExplanations: {
       A: "8 m/s büyüklüğü doğru olsa da yön, otomobile göre geriye yani batıya doğrudur.",
       C: "12 m/s kamyonun yere göre hızıdır; bağıl hız değildir.",
       D: "20 m/s otomobilin yere göre hızıdır; iki cismin bağıl hızı değildir.",
-      E: "Aynı yönde hareket eden cisimlerin hızları toplanmaz, çıkarılır."
+      B: "Aynı yönde hareket eden cisimlerin hızları toplanmaz, çıkarılır."
     },
     difficulty: "medium",
     questionType: "karsilastirma",
@@ -43,11 +43,11 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-03",
     body: "Kütlesi 60 kg olan bir öğrenci, yukarı yönde 2 m/s² ivmeyle hızlanan asansörde tartılıyor. g=10 m/s² olduğuna göre terazinin gösterdiği değer kaç N olur?",
-    options: ["480", "600", "720", "800", "1 200"],
-    correctOption: "C",
+    options: ["720", "600", "480", "800", "1 200"],
+    correctOption: "A",
     explanation: "Asansör yukarı ivmelendiğinde görünen ağırlık N=m(g+a)=60(10+2)=720 N olur.",
     distractorExplanations: {
-      A: "480 N, ivmenin aşağı yönlü olduğu durumda elde edilebilecek değerdir.",
+      C: "480 N, ivmenin aşağı yönlü olduğu durumda elde edilebilecek değerdir.",
       B: "600 N öğrencinin ivmesiz durumdaki ağırlığıdır.",
       D: "800 N verilen kütle ve ivmeyle hesaplanmaz.",
       E: "1 200 N, öğrencinin gerçek ağırlığının iki katıdır ve verilen ivmeye karşılık gelmez."
@@ -61,14 +61,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-04",
     body: "Durgun hâlden harekete başlayan bir cisim 3 m/s² sabit ivmeyle 4 saniye hareket ediyor. Bu sürede aldığı yol kaç metredir?",
-    options: ["12", "18", "24", "36", "48"],
-    correctOption: "C",
+    options: ["12", "18", "48", "36", "24"],
+    correctOption: "E",
     explanation: "Başlangıç hızı sıfır olduğundan x=½at²=½·3·4²=24 m bulunur.",
     distractorExplanations: {
       A: "12 m, ivme ile zamanı çarpmakla bulunur; bu hız değişimidir, yol değildir.",
       B: "18 m, verilen sabit ivme ve süre için doğru hareket bağıntısından elde edilmez.",
       D: "36 m, ½at² bağıntısında hesap hatası yapılmasıyla bulunabilir.",
-      E: "48 m, ½ çarpanı atlandığında ortaya çıkan değerdir."
+      C: "48 m, ½ çarpanı atlandığında ortaya çıkan değerdir."
     },
     difficulty: "medium",
     questionType: "cikarim",
@@ -133,11 +133,11 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-08",
     body: "2 kg kütleli bir cisim doğu yönünde 6 m/s hızla ilerlerken durgun durumdaki 4 kg kütleli cisimle çarpışıp birlikte hareket ediyor. Çarpışma sonrasındaki ortak hız kaç m/s ve hangi yöndedir?",
-    options: ["1 m/s batı", "2 m/s doğu", "3 m/s doğu", "4 m/s batı", "6 m/s doğu"],
-    correctOption: "B",
+    options: ["2 m/s doğu", "1 m/s batı", "3 m/s doğu", "4 m/s batı", "6 m/s doğu"],
+    correctOption: "A",
     explanation: "Tam esnek olmayan çarpışmada momentum korunur: (2·6+4·0)/(2+4)=2 m/s doğu.",
     distractorExplanations: {
-      A: "Momentum başlangıçta doğuya olduğundan ortak hareket batı yönünde olamaz.",
+      B: "Momentum başlangıçta doğuya olduğundan ortak hareket batı yönünde olamaz.",
       C: "3 m/s, toplam kütle hesaba katılmadan yapılan bir bölme hatasıdır.",
       D: "4 m/s hem yön hem büyüklük bakımından momentum korunumu ile uyuşmaz.",
       E: "6 m/s, çarpışma öncesi ilk cismin hızıdır; birlikte hareket hızları azalır."
@@ -151,14 +151,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-09",
     body: "Bir kaldıraçta dönme eksenine 1,5 m uzaklıkta 40 N büyüklüğünde kuvvet uygulanıyor. Denge için karşı tarafta 2 m uzaklığa uygulanması gereken dik kuvvet kaç N'dir?",
-    options: ["20", "25", "30", "40", "60"],
-    correctOption: "C",
+    options: ["20", "25", "60", "40", "30"],
+    correctOption: "E",
     explanation: "Denge için zıt yönlü torkların büyüklükleri eşit olmalıdır: 40·1,5=F·2, buradan F=30 N.",
     distractorExplanations: {
       A: "20 N, kuvvet kolu oranı yanlış kurulduğunda elde edilir.",
       B: "25 N, verilen torku dengelemeye yetmez.",
       D: "40 N uygulandığında karşı tork daha büyük olur.",
-      E: "60 N, kuvvet kolu oranının ters çevrilmesiyle elde edilir."
+      C: "60 N, kuvvet kolu oranının ters çevrilmesiyle elde edilir."
     },
     difficulty: "easy",
     questionType: "cikarim",
@@ -205,14 +205,14 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-12",
     body: "Vakumda bulunan +2 μC büyüklüğündeki noktasal yükün 0,30 m uzaklığında oluşan elektrik alanın büyüklüğü kaç N/C'dir? k=9×10⁹ N·m²/C² alınız.",
-    options: ["2×10³", "2×10⁴", "2×10⁵", "6×10⁵", "1,8×10⁶"],
-    correctOption: "C",
+    options: ["2×10³", "2×10⁴", "1,8×10⁶", "6×10⁵", "2×10⁵"],
+    correctOption: "E",
     explanation: "E=k|q|/r²=9×10⁹·2×10⁻⁶/(0,30)²=1,8×10⁴/0,09=2×10⁵ N/C.",
     distractorExplanations: {
       A: "Bu değer, uzaklık karesinin veya yük dönüşümünün hatalı alınmasıyla bulunabilir.",
       B: "2×10⁴ N/C, alan bağıntısında 0,30² yerine 0,90 kullanılması gibi bir hesap hatasına karşılık gelir.",
       D: "6×10⁵ N/C, verilen uzaklığın karesini doğru kullanmadan elde edilir.",
-      E: "1,8×10⁶ N/C, uzaklık karesi etkisinin eksik değerlendirilmesiyle ortaya çıkar."
+      C: "1,8×10⁶ N/C, uzaklık karesi etkisinin eksik değerlendirilmesiyle ortaya çıkar."
     },
     difficulty: "hard",
     questionType: "cikarim",
@@ -223,11 +223,11 @@ const drafts: AssessmentQuestionDraft[] = [
   {
     id: "physics-ayt-20-13",
     body: "Elektrik potansiyeli 150 V olan bir noktaya +2 μC yük yavaşça getiriliyor. Yükün bu noktadaki elektriksel potansiyel enerjisi kaç joule olur?",
-    options: ["3×10⁻⁶", "3×10⁻⁵", "3×10⁻⁴", "3×10⁻³", "3×10⁻²"],
-    correctOption: "C",
+    options: ["3×10⁻⁴", "3×10⁻⁵", "3×10⁻⁶", "3×10⁻³", "3×10⁻²"],
+    correctOption: "A",
     explanation: "Elektriksel potansiyel enerji U=qV bağıntısıyla bulunur: 2×10⁻⁶·150=3×10⁻⁴ J.",
     distractorExplanations: {
-      A: "Bu sonuç, mikro coulomb dönüşümünde 150 çarpanının yanlış uygulanmasından kaynaklanır.",
+      C: "Bu sonuç, mikro coulomb dönüşümünde 150 çarpanının yanlış uygulanmasından kaynaklanır.",
       B: "10⁻⁵ J, verilen yük ve potansiyelin çarpımından elde edilmez.",
       D: "3×10⁻³ J, yükün veya potansiyelin bir basamak fazla alınmasıyla bulunur.",
       E: "3×10⁻² J, mikro önekinin dönüşümünde büyük bir basamak hatası içerir."

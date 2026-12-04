@@ -65,6 +65,12 @@ for (const bank of banks) {
     hard: (source.match(/difficulty: "hard"/g) ?? []).length,
   };
   assert.deepEqual(difficultyCounts, { easy: 4, medium: 12, hard: 4 }, bank.subject + " difficulty balance is incorrect.");
+
+  const answerCounts = Object.fromEntries(["A", "B", "C", "D", "E"].map((letter) => [
+    letter,
+    (source.match(new RegExp('correctOption: "' + letter + '"', "g")) ?? []).length,
+  ]));
+  assert.deepEqual(answerCounts, { A: 4, B: 4, C: 4, D: 4, E: 4 }, bank.subject + " answer keys must be evenly distributed.");
 }
 
 const helper = read("src/lib/assessment-question.ts");
