@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, ScrollText, Clock3, Map, Dna } from "lucide-react";
+import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Swords } from "lucide-react";
 
 const literatureItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
@@ -14,12 +14,11 @@ const literatureItems = [
 ];
 
 const historyItems = [
-  { href: "/", label: "Ana sayfa", icon: Home },
-  { href: "/tarih", label: "Tarih", icon: Landmark },
-  { href: "/tarih/konular", label: "Konular", icon: BookOpen },
-  { href: "/tarih/kavramlar", label: "Kavramlar", icon: ScrollText },
-  { href: "/tarih/kronoloji", label: "Kronoloji", icon: Clock3 },
-  { href: "/tarih/haritalar", label: "Haritalar", icon: Map }
+  { href: "/tarih", label: "Ana Sayfa", icon: Home },
+  { href: "/tarih/konular", label: "Dersler", icon: BookOpen },
+  { href: "/tarih/testler", label: "Testler", icon: ClipboardList },
+  { href: "/tarih/hatalarim", label: "Hatalarım", icon: AlertCircle },
+  { href: "/tarih/duello", label: "Düello", icon: Swords }
 ];
 
 const biologyItems = [
@@ -49,9 +48,9 @@ export function MobileBottomNav() {
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
-      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
+      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isHistorySection ? "grid-cols-5" : isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href.includes("#") ? false : href === "/" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+          const active = href === "/" || href === "/tarih" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}
