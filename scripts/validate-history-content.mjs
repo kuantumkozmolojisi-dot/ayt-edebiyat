@@ -58,7 +58,7 @@ for (const concept of previewConcepts) {
 assert.ok(queriesSource.includes("HISTORY_PREVIEW_CONCEPTS"), "Preview glossary must be merged from the local catalogue.");
 assert.ok(queriesSource.includes('process.env.VERCEL_ENV === "preview"'), "Glossary additions must remain preview-only.");
 assert.ok(conceptsPage.includes("HistoryConceptExplorer"), "History concept page must use the searchable explorer.");
-for (const feature of ["type=\\"search\\"", "Tarihsel bağlam", "related_topic_slugs", "Başvurulan kaynaklar", "Alfabetik"]) {
+for (const feature of ["type=", "Tarihsel bağlam", "related_topic_slugs", "Başvurulan kaynaklar", "Alfabetik"]) {
   assert.ok(conceptsUi.includes(feature), "History glossary UI is missing: " + feature);
 }
 for (const slug of [

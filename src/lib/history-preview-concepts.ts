@@ -2544,7 +2544,7 @@ export const HISTORY_PREVIEW_CONCEPTS = [
       "Düyun-u Umumiye"
     ],
     "related_topic_slugs": [
-      "uluslararasi-iliskilerde-denge"
+      "dogu-sorunu-buyuk-gucler"
     ],
     "sources": [
       {
