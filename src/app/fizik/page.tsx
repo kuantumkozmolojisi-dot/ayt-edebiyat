@@ -27,7 +27,7 @@ export default function PhysicsHomePage() {
     description: grade.description,
     meta: grade.units.length + " ünite · " + grade.units.reduce((sum, unit) => sum + unit.topics.length, 0) + " konu",
     sourceUrl: grade.sourceUrl,
-    sourceLabel: grade.id.startsWith("yks-2027") ? "MEB YKS kazanımları" : "MEB TYMM programı",
+    sourceLabel: grade.id.startsWith("yks-2027") ? "MEB 2026 YKS kazanım belgesi" : "MEB TYMM programı",
     units: grade.units.map((unit) => ({
       id: unit.slug,
       title: unit.title,
