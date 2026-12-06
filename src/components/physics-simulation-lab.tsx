@@ -454,8 +454,7 @@ function ExperimentScene({
       const segment = Math.min(Math.floor(index / 4), count - 2);
       const local = (index % 4) / 4;
       const x = coilX[segment] + (coilX[segment + 1] - coilX[segment]) * local;
-      const phase = index % 4;
-      const y = phase === 0 || phase === 2 ? 132 : phase === 1 ? 158 : 132;
+      const y = [145, 130, 160, 130][index % 4];
       return (index === 0 ? "M " : " L ") + x + " " + y;
     }).join("");
     const centerIndex = Math.floor(count / 2);
@@ -502,7 +501,7 @@ function ExperimentScene({
     const selectedX = 48 + (6 / 12) * 704;
     const selectedY = 145 - selected.displacement * 78;
     return (
-      <svg viewBox="0 0 800 290" role="img" aria-label="Sağa ilerleyen enine dalga; yay noktaları dikey titreşir" className="h-64 w-full sm:h-72">
+      <svg viewBox="0 0 800 290" role="img" aria-label="Gerilmiş ipte ilerleyen enine dalga; ip noktaları dikey titreşir" className="h-64 w-full sm:h-72">
         <defs>
           <linearGradient id="waveLineV3" x1="0" x2="1">
             <stop offset="0" stopColor="#0ea5e9" />
@@ -524,7 +523,7 @@ function ExperimentScene({
         <text x="48" y="273" fontSize="10" fill="#64748b">0 m</text>
         <text x="752" y="273" textAnchor="end" fontSize="10" fill="#64748b">12 m</text>
         <text x={selectedX + 12} y={Math.max(20, selectedY - 14)} fontSize="10" fontWeight="700" fill="#c2410c">Seçili ip noktası</text>
-        <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">Yay noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
+        <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">İp noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
       </svg>
     );
   }
@@ -1000,13 +999,13 @@ export function PhysicsSimulationLab() {
   );
   const waveParticleValues = useMemo(
     () => sampleValues(duration, (time) => waveKind === "spring"
-      ? longitudinalWave.stateAt(time).displacements[Math.floor(longitudinalWave.coilCount / 2)]
+      ? longitudinalWave.stateAt(time).displacements[Math.floor(longitudinalWave.coilCount / 2) + 5]
       : waveState(waveConfig, time, 6).displacement),
     [waveKind, longitudinalWave, waveAmplitude, waveTension, waveLinearDensity, waveFrequency, duration]
   );
   const waveParticleVelocityValues = useMemo(
     () => sampleValues(duration, (time) => waveKind === "spring"
-      ? longitudinalWave.stateAt(time).velocities[Math.floor(longitudinalWave.coilCount / 2)]
+      ? longitudinalWave.stateAt(time).velocities[Math.floor(longitudinalWave.coilCount / 2) + 5]
       : waveState(waveConfig, time, 6).transverseVelocity),
     [waveKind, longitudinalWave, waveAmplitude, waveTension, waveLinearDensity, waveFrequency, duration]
   );
@@ -1387,8 +1386,8 @@ export function PhysicsSimulationLab() {
               <ChartCard title="Hız – zaman" subtitle="Denge noktasından geçerken sürat en yüksek değerine yaklaşır." values={springVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "wave" && <>
-              <ChartCard title="Seçili ip noktası – zaman" subtitle="Aynı ip parçasının denge konumu çevresindeki titreşimi." values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Enine hız – zaman" subtitle="Yer değiştirme ve parçacık hızı arasında faz farkı vardır." values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title={waveKind === "spring" ? "Seçili yay halkası – zaman" : "Seçili ip noktası – zaman"} subtitle={waveKind === "spring" ? "Darbe bir halkadan diğerine aktarılır; halka yatay yönde titreşir." : "İp parçacığı denge konumu çevresinde enine titreşir."} values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title={waveKind === "spring" ? "Halka hızı – zaman" : "Enine hız – zaman"} subtitle={waveKind === "spring" ? "Bağlı yaylar, komşu halkaların hızını birbirine aktarır." : "Yer değiştirme ve parçacık hızı arasında faz farkı vardır."} values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "incline" && <>
               <ChartCard title="Eğim boyunca konum – zaman" subtitle="Statik sürtünme yeterliyse konum değişmez." values={inclinePositionValues} elapsed={elapsed} duration={duration} unit="m" />
