@@ -433,7 +433,7 @@ function ExperimentScene({
     const selectedX = 48 + (6 / 12) * 704;
     const selectedY = 145 - selected.displacement * 78;
     return (
-      <svg viewBox="0 0 800 290" role="img" aria-label="Sağa ilerleyen enine yay dalgası; ip parçacıkları dikey titreşir" className="h-64 w-full sm:h-72">
+      <svg viewBox="0 0 800 290" role="img" aria-label="Sağa ilerleyen enine dalga; yay noktaları dikey titreşir" className="h-64 w-full sm:h-72">
         <defs>
           <linearGradient id="waveLineV3" x1="0" x2="1">
             <stop offset="0" stopColor="#0ea5e9" />
@@ -455,7 +455,7 @@ function ExperimentScene({
         <text x="48" y="273" fontSize="10" fill="#64748b">0 m</text>
         <text x="752" y="273" textAnchor="end" fontSize="10" fill="#64748b">12 m</text>
         <text x={selectedX + 12} y={Math.max(20, selectedY - 14)} fontSize="10" fontWeight="700" fill="#c2410c">Seçili ip noktası</text>
-        <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">İp noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
+        <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">Yay noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
       </svg>
     );
   }
@@ -754,7 +754,7 @@ export function PhysicsSimulationLab() {
     { id: "projectile" as const, title: "Atış hareketi", formula: "x(t), y(t)", icon: ArrowDown, detail: "Hava direnci seçeneği" },
     { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" },
     { id: "spring" as const, title: "Yay ve basit harmonik", formula: "F = −kx − cv", icon: Activity, detail: "Kütle–yay–sönüm sistemi" },
-    { id: "wave" as const, title: "Yay dalgaları", formula: "y = A sin(kx − ωt)", icon: Waves, detail: "Genlik, dalga boyu, frekans" }
+    { id: "wave" as const, title: "Yay üzerinde dalga", formula: "y = A sin(kx − ωt)", icon: Waves, detail: "Genlik, dalga boyu, frekans" }
   ];
 
   let sceneTitle = "Doğrusal hareket düzeneği";
@@ -762,7 +762,7 @@ export function PhysicsSimulationLab() {
   if (mode === "projectile") sceneTitle = "İki boyutlu atış yörüngesi";
   if (mode === "circular") sceneTitle = "Düzgün çembersel hareket";
   if (mode === "spring") sceneTitle = "Yatay yay–kütle düzeneği";
-  if (mode === "wave") sceneTitle = "İp üzerinde ilerleyen enine dalga";
+  if (mode === "wave") sceneTitle = "Yay üzerinde ilerleyen enine dalga";
 
   let interpretation = "Sabit ivmede hız eşit zaman aralıklarında eşit miktarda değişir.";
   if (mode === "motion") {
