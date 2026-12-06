@@ -8,6 +8,7 @@ import {
   Disc3,
   Dna,
   Flame,
+  FlaskConical,
   Gamepad2,
   Lightbulb,
   Landmark,
@@ -215,6 +216,24 @@ function LearningHub({
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-r from-[#082c48] via-[#16466d] to-[#342b75] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-6">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full border border-white/10 shadow-[0_0_0_18px_rgba(255,255,255,.025),0_0_0_38px_rgba(255,255,255,.02)]" />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10"><FlaskConical className="h-6 w-6" /></span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-[10px] font-black tracking-[.16em] text-sky-100">BİLİM VE KEŞİF MERKEZİ</p>
+                <span className="rounded-full border border-amber-100/20 bg-amber-200/10 px-2 py-1 text-[9px] font-black text-amber-100">v0.1.0 · GELİŞTİRİLİYOR</span>
+              </div>
+              <h2 className="mt-1 text-xl font-black">Bilim Laboratuvarı</h2>
+              <p className="mt-1 max-w-2xl text-xs leading-5 text-sky-50/85">Fizik simülasyonlarını tek yerden aç. Biyoloji, kimya ve matematik laboratuvarlarının geliştirme durumunu takip et.</p>
+            </div>
+          </div>
+          <Link href="/laboratuvar" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 text-xs font-black text-sky-950 shadow-sm transition hover:bg-sky-50">Laboratuvar merkezini aç <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </section>
 
