@@ -8,7 +8,8 @@ import {
   waveState,
   inclinedPlaneState,
   buildPendulumTrajectory,
-  buildCollisionSimulation
+  buildCollisionSimulation,
+  buildLongitudinalSpringWave
 } from "../src/lib/physics-simulation-engine.mjs";
 
 const close = (actual, expected, tolerance, label) => {
@@ -282,4 +283,37 @@ const separatingCarts = buildCollisionSimulation({
 });
 assert.equal(separatingCarts.collisionTime, null, "carts moving apart must not collide");
 
-console.log("Physics engine checks passed: kinematics, friction, projectile drag and wind, circular motion, damped spring, medium-based wave speed/power, incline friction thresholds, nonlinear pendulum energy/period, and elastic/inelastic collision conservation.");
+
+const longitudinalWaveConfig = {
+  massPerCoil: 0.05,
+  springConstant: 25,
+  dampingCoefficient: 0,
+  coilSpacing: 0.1,
+  initialPulseVelocity: 0.4,
+  coilCount: 41
+};
+const longitudinalWave = buildLongitudinalSpringWave(longitudinalWaveConfig, 0.001);
+close(longitudinalWave.waveSpeed, 0.1 * Math.sqrt(25 / 0.05), 1e-12, "longitudinal lattice wave speed");
+assert.equal(longitudinalWave.stateAt(0).displacements[0], 0, "fixed spring boundary starts at equilibrium");
+assert.equal(longitudinalWave.stateAt(0).velocities[0], 0, "fixed spring boundary has zero velocity");
+assert.ok(
+  longitudinalWave.stateAt(0.5).displacements.some((value, index) => index < 18 && Math.abs(value) > 1e-6),
+  "longitudinal pulse must propagate away from the spring center"
+);
+const longitudinalEnergy = longitudinalWave.points.map((point) => point.mechanicalEnergy);
+assert.ok(
+  (Math.max(...longitudinalEnergy) - Math.min(...longitudinalEnergy)) / longitudinalEnergy[0] < 0.001,
+  "undamped discrete spring wave must approximately conserve mechanical energy"
+);
+
+const dampedLongitudinalWave = buildLongitudinalSpringWave({
+  ...longitudinalWaveConfig,
+  dampingCoefficient: 0.02
+}, 0.001);
+assert.ok(
+  dampedLongitudinalWave.stateAt(dampedLongitudinalWave.duration).mechanicalEnergy <
+    dampedLongitudinalWave.stateAt(0).mechanicalEnergy,
+  "viscous coupling must dissipate longitudinal spring-wave energy"
+);
+
+console.log("Physics engine checks passed: kinematics, friction, projectile drag and wind, circular motion, damped spring, medium-based transverse and discrete longitudinal wave propagation/energy, incline friction thresholds, nonlinear pendulum energy/period, and elastic/inelastic collision conservation.");
