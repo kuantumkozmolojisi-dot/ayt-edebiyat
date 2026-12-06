@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowDown,
@@ -10,30 +10,37 @@ import {
   CircleDot,
   Gauge,
   Info,
+  Maximize2,
+  Minimize2,
   Pause,
   Play,
   RotateCcw,
   Sparkles,
   Timer,
   Weight,
+  Waves,
   Wind,
   Zap
 } from "lucide-react";
 import {
   buildProjectileTrajectory,
+  buildSpringTrajectory,
   circularState,
   clamp,
   forceState,
-  motionState
+  motionState,
+  waveState
 } from "@/lib/physics-simulation-engine.mjs";
 import type {
   CircularConfig,
   ForceConfig,
   MotionConfig,
-  ProjectileConfig
+  ProjectileConfig,
+  SpringConfig,
+  WaveConfig
 } from "@/lib/physics-simulation-engine.mjs";
 
-type SimulationMode = "motion" | "force" | "projectile" | "circular";
+type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave";
 type Setter<T> = (value: T) => void;
 
 const GRAVITY_PRESETS = [
@@ -247,7 +254,9 @@ function ExperimentScene({
   motionConfig,
   forceConfig,
   projectile,
-  circularConfig
+  circularConfig,
+  spring,
+  waveConfig
 }: {
   mode: SimulationMode;
   elapsed: number;
@@ -256,6 +265,8 @@ function ExperimentScene({
   forceConfig: ForceConfig;
   projectile: ReturnType<typeof buildProjectileTrajectory>;
   circularConfig: CircularConfig;
+  spring: ReturnType<typeof buildSpringTrajectory>;
+  waveConfig: WaveConfig;
 }) {
   if (mode === "motion") {
     const current = motionState(motionConfig, elapsed);
@@ -364,6 +375,89 @@ function ExperimentScene({
     );
   }
 
+  if (mode === "spring") {
+    const current = spring.stateAt(elapsed);
+    const wallX = 92;
+    const centerY = 148;
+    const massX = clamp(430 + current.displacement * 105, 315, 545);
+    const springStart = wallX + 38;
+    const springEnd = massX - 37;
+    const coilCount = 13;
+    const springPath = Array.from({ length: coilCount * 2 + 1 }, (_, index) => {
+      const x = springStart + ((springEnd - springStart) * index) / (coilCount * 2);
+      const y = index === 0 || index === coilCount * 2
+        ? centerY
+        : centerY + (index % 2 === 0 ? -17 : 17);
+      return (index === 0 ? "M " : " L ") + x + " " + y;
+    }).join("");
+    const forceLength = Math.min(105, Math.abs(current.springForce) * 5);
+    const forceEnd = massX + Math.sign(current.springForce) * forceLength;
+    return (
+      <svg viewBox="0 0 800 290" role="img" aria-label="Yay-kütle sistemi; kütle denge konumu çevresinde titreşir" className="h-64 w-full sm:h-72">
+        <defs>
+          <linearGradient id="springMassV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#0ea5e9" />
+            <stop offset="1" stopColor="#7c3aed" />
+          </linearGradient>
+        </defs>
+        <rect x={wallX - 12} y="60" width="14" height="178" rx="5" fill="#64748b" />
+        {Array.from({ length: 10 }, (_, index) => <line key={index} x1={wallX - 12} y1={68 + index * 17} x2={wallX - 27} y2={82 + index * 17} stroke="#94a3b8" strokeWidth="2" />)}
+        <line x1="70" x2="735" y1="205" y2="205" stroke="#64748b" strokeWidth="3" strokeLinecap="round" />
+        <line x1="430" x2="430" y1="55" y2="212" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="5 6" opacity=".65" />
+        <text x="430" y="42" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0369a1">Denge konumu</text>
+        <path d={springPath} fill="none" stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x={massX - 36} y="112" width="72" height="72" rx="15" fill="url(#springMassV3)" stroke="white" strokeWidth="3" />
+        <text x={massX} y="154" textAnchor="middle" fontSize="17" fontWeight="900" fill="white">{formatNumber(springConfig.mass, 1)} kg</text>
+        {Math.abs(current.springForce) > 0.03 && <ArrowLine x1={massX} y1="94" x2={forceEnd} y2="94" color="#f97316" width={5} />}
+        <text x="72" y="260" fontSize="11" fill="#64748b">Sabit duvar</text>
+        <text x="430" y="260" textAnchor="middle" fontSize="11" fill="#64748b">Turuncu ok: geri çağırıcı yay kuvveti</text>
+        <rect x="570" y="20" width="185" height="58" rx="12" fill="#e0f2fe" />
+        <text x="584" y="43" fontSize="11" fontWeight="800" fill="#075985">x = {signed(current.displacement, "m")}</text>
+        <text x="584" y="62" fontSize="10" fill="#075985">v = {signed(current.velocity, "m/s")}</text>
+        <text x="400" y="285" textAnchor="middle" fontSize="10" fill="#64748b">Sönüm arttıkça titreşim genliği daha hızlı küçülür.</text>
+      </svg>
+    );
+  }
+
+  if (mode === "wave") {
+    const profile = Array.from({ length: 145 }, (_, index) => {
+      const position = (12 * index) / 144;
+      const point = waveState(waveConfig, elapsed, position);
+      const x = 48 + (position / 12) * 704;
+      const y = 145 - point.displacement * 78;
+      return (index === 0 ? "M " : " L ") + x + " " + y;
+    }).join("");
+    const selected = waveState(waveConfig, elapsed, 6);
+    const selectedX = 48 + (6 / 12) * 704;
+    const selectedY = 145 - selected.displacement * 78;
+    return (
+      <svg viewBox="0 0 800 290" role="img" aria-label="Sağa ilerleyen enine yay dalgası; ip parçacıkları dikey titreşir" className="h-64 w-full sm:h-72">
+        <defs>
+          <linearGradient id="waveLineV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#0ea5e9" />
+            <stop offset="1" stopColor="#8b5cf6" />
+          </linearGradient>
+        </defs>
+        <line x1="48" x2="752" y1="145" y2="145" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 7" />
+        {[48, 224, 400, 576, 752].map((x) => <line key={x} x1={x} x2={x} y1="35" y2="254" stroke="#94a3b8" opacity=".16" strokeDasharray="4 7" />)}
+        <path d={profile} fill="none" stroke="url(#waveLineV3)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        {Array.from({ length: 13 }, (_, index) => {
+          const position = (12 * index) / 12;
+          const point = waveState(waveConfig, elapsed, position);
+          return <circle key={index} cx={48 + (position / 12) * 704} cy={145 - point.displacement * 78} r="4.5" fill="#7c3aed" stroke="white" strokeWidth="1.5" />;
+        })}
+        <line x1={selectedX} x2={selectedX} y1="145" y2={selectedY} stroke="#f97316" strokeWidth="2" strokeDasharray="4 4" />
+        <circle cx={selectedX} cy={selectedY} r="9" fill="#f97316" stroke="white" strokeWidth="3" />
+        <ArrowLine x1="650" y1="38" x2="735" y2="38" color="#16a34a" width={5} />
+        <text x="650" y="24" fontSize="11" fontWeight="700" fill="#15803d">Yayılma yönü (+x)</text>
+        <text x="48" y="273" fontSize="10" fill="#64748b">0 m</text>
+        <text x="752" y="273" textAnchor="end" fontSize="10" fill="#64748b">12 m</text>
+        <text x={selectedX + 12} y={Math.max(20, selectedY - 14)} fontSize="10" fontWeight="700" fill="#c2410c">Seçili ip noktası</text>
+        <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">İp noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
+      </svg>
+    );
+  }
+
   const current = circularState(circularConfig, elapsed);
   const centerX = 400;
   const centerY = 145;
@@ -454,6 +548,20 @@ export function PhysicsSimulationLab() {
   const [circularSpeed, setCircularSpeed] = useState(5);
   const [circularRadius, setCircularRadius] = useState(3);
 
+  const [springMass, setSpringMass] = useState(1);
+  const [springConstant, setSpringConstant] = useState(20);
+  const [springDamping, setSpringDamping] = useState(0.8);
+  const [springInitialDisplacement, setSpringInitialDisplacement] = useState(0.35);
+  const [springInitialVelocity, setSpringInitialVelocity] = useState(0);
+
+  const [waveAmplitude, setWaveAmplitude] = useState(0.6);
+  const [waveLength, setWaveLength] = useState(4);
+  const [waveFrequency, setWaveFrequency] = useState(0.5);
+
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [fullscreenNotice, setFullscreenNotice] = useState("");
+  const labElementRef = useRef<HTMLElement | null>(null);
+
   const fixedDuration = 8;
   const motionConfig: MotionConfig = {
     initialPosition: motionInitialPosition,
@@ -484,6 +592,23 @@ export function PhysicsSimulationLab() {
     speed: circularSpeed,
     radius: circularRadius
   };
+  const springConfig: SpringConfig = {
+    mass: springMass,
+    springConstant,
+    dampingCoefficient: springDamping,
+    initialDisplacement: springInitialDisplacement,
+    initialVelocity: springInitialVelocity
+  };
+  const waveConfig: WaveConfig = {
+    amplitude: waveAmplitude,
+    wavelength: waveLength,
+    frequency: waveFrequency
+  };
+
+  const spring = useMemo(
+    () => buildSpringTrajectory(springConfig, 0.005),
+    [springMass, springConstant, springDamping, springInitialDisplacement, springInitialVelocity]
+  );
 
   const projectile = useMemo(
     () => buildProjectileTrajectory(projectileConfig, 0.01),
@@ -494,12 +619,16 @@ export function PhysicsSimulationLab() {
     ? Math.max(projectile.flightTime, 0.1)
     : mode === "circular"
       ? Math.min(Math.max(circular.period * 2, 4), 20)
-      : fixedDuration;
+      : mode === "spring"
+        ? spring.duration
+        : fixedDuration;
 
   const currentMotion = motionState(motionConfig, elapsed);
   const currentForce = forceState(forceConfig, elapsed, 0.01);
   const currentProjectile = projectile.stateAt(elapsed);
   const currentCircular = circularState(circularConfig, elapsed);
+  const currentSpring = spring.stateAt(elapsed);
+  const currentWave = waveState(waveConfig, elapsed, 6);
   const currentProgress = (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 100;
 
   const motionPositionValues = useMemo(
@@ -534,27 +663,59 @@ export function PhysicsSimulationLab() {
     () => sampleValues(duration, () => circular.centripetalAcceleration),
     [circular.centripetalAcceleration, duration]
   );
+  const springPositionValues = useMemo(
+    () => sampleValues(spring.duration, (time) => spring.stateAt(time).displacement),
+    [spring]
+  );
+  const springVelocityValues = useMemo(
+    () => sampleValues(spring.duration, (time) => spring.stateAt(time).velocity),
+    [spring]
+  );
+  const waveParticleValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).displacement),
+    [waveAmplitude, waveLength, waveFrequency]
+  );
+  const waveParticleVelocityValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).transverseVelocity),
+    [waveAmplitude, waveLength, waveFrequency]
+  );
 
   useEffect(() => {
     if (!running) return;
-    let animationFrame = 0;
-    let previousTimestamp = 0;
-
-    const advance = (timestamp: number) => {
-      if (previousTimestamp === 0) previousTimestamp = timestamp;
-      const delta = Math.min((timestamp - previousTimestamp) / 1000, 0.05);
-      previousTimestamp = timestamp;
-      setElapsed((current) => Math.min(duration, current + delta * playbackRate));
-      animationFrame = window.requestAnimationFrame(advance);
-    };
-
-    animationFrame = window.requestAnimationFrame(advance);
-    return () => window.cancelAnimationFrame(animationFrame);
+    // A fixed 30 Hz clock produces visible, predictable motion on mobile browsers too.
+    const tick = 1 / 30;
+    const interval = window.setInterval(() => {
+      setElapsed((current) => Math.min(duration, current + tick * playbackRate));
+    }, 1000 / 30);
+    return () => window.clearInterval(interval);
   }, [running, duration, playbackRate]);
 
   useEffect(() => {
     if (running && elapsed >= duration) setRunning(false);
   }, [elapsed, running, duration]);
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === labElementRef.current);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    syncFullscreen();
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
+
+  function toggleFullscreen() {
+    const element = labElementRef.current;
+    setFullscreenNotice("");
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => setFullscreenNotice("Tam ekrandan çıkış tamamlanamadı."));
+      return;
+    }
+    if (element && document.fullscreenEnabled && element.requestFullscreen) {
+      void element.requestFullscreen({ navigationUI: "hide" }).catch(() => {
+        setFullscreenNotice("Tarayıcı tam ekran izni vermedi. Simülasyon normal görünümde kullanılabilir.");
+      });
+    } else {
+      setFullscreenNotice("Bu tarayıcı tam ekran özelliğini desteklemiyor. Simülasyon normal görünümde devam ediyor.");
+    }
+  }
 
   function restart() {
     setRunning(false);
@@ -589,13 +750,17 @@ export function PhysicsSimulationLab() {
     { id: "motion" as const, title: "Doğrusal hareket", formula: "x = x₀ + v₀t + ½at²", icon: Gauge, detail: "Konum, hız ve ivme" },
     { id: "force" as const, title: "Newton ve sürtünme", formula: "ΣF = ma", icon: Weight, detail: "Statik / kinetik sürtünme" },
     { id: "projectile" as const, title: "Atış hareketi", formula: "x(t), y(t)", icon: ArrowDown, detail: "Hava direnci seçeneği" },
-    { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" }
+    { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" },
+    { id: "spring" as const, title: "Yay ve basit harmonik", formula: "F = −kx − cv", icon: Activity, detail: "Kütle–yay–sönüm sistemi" },
+    { id: "wave" as const, title: "Yay dalgaları", formula: "y = A sin(kx − ωt)", icon: Waves, detail: "Genlik, dalga boyu, frekans" }
   ];
 
   let sceneTitle = "Doğrusal hareket düzeneği";
   if (mode === "force") sceneTitle = "Yatay düzlem · kuvvet diyagramı";
   if (mode === "projectile") sceneTitle = "İki boyutlu atış yörüngesi";
   if (mode === "circular") sceneTitle = "Düzgün çembersel hareket";
+  if (mode === "spring") sceneTitle = "Yatay yay–kütle düzeneği";
+  if (mode === "wave") sceneTitle = "İp üzerinde ilerleyen enine dalga";
 
   let interpretation = "Sabit ivmede hız eşit zaman aralıklarında eşit miktarda değişir.";
   if (mode === "motion") {
@@ -615,6 +780,12 @@ export function PhysicsSimulationLab() {
   }
   if (mode === "circular") {
     interpretation = "Sürat sabit olsa da hız vektörünün yönü değişir. Merkezcil ivme ve kuvvet her an merkeze doğrudur.";
+  }
+  if (mode === "spring") {
+    interpretation = "Yay kuvveti uzama veya sıkışmaya zıt yönde etki eder. Sönüm kuvveti de hızın ters yönündedir; enerji zamanla azalır.";
+  }
+  if (mode === "wave") {
+    interpretation = "Dalga sağa ilerlerken ip üzerindeki her nokta denge konumu çevresinde enine titreşir. Dalga enerji taşır; ip bütünüyle ilerlemez.";
   }
 
   let formula = "x = x₀ + v₀t + ½at²   ·   v = v₀ + at";
@@ -637,9 +808,22 @@ export function PhysicsSimulationLab() {
     explanation = "Düzgün çembersel harekette sürat ve açısal hız sabittir. Hız vektörü yörüngeye teğet, merkezcil ivme ise merkeze doğrudur. Merkezcil kuvvet ayrı bir kuvvet türü değil, net radyal kuvvettir.";
     challenge = "Yarıçapı yarıya indirirken sürati sabit tut. Merkezcil ivme ve kuvvet kaç katına çıkıyor?";
   }
+  if (mode === "spring") {
+    formula = "m·x'' + c·x' + k·x = 0   ·   Fyay = −kx   ·   Fsönüm = −cv";
+    explanation = "Yay kuvveti Hooke yasasına göre denge konumundan uzaklaşmaya zıt yöndedir. Sönüm kuvveti hızla orantılıdır ve hareketi yavaşlatır. Model, doğrusal yay ve viskoz sönüm varsayar; kütle, yay sabiti veya sönüm değiştirilince sistem yeniden hesaplanır.";
+    challenge = "Sönüm katsayısını sıfıra yaklaştırıp titreşimi izle. Ardından kütleyi artır: doğal periyot nasıl değişiyor?";
+  }
+  if (mode === "wave") {
+    formula = "y(x,t) = A sin(kx − ωt)   ·   vdalga = fλ";
+    explanation = "Bu deney, +x yönünde ilerleyen ideal sinüzoidal enine dalgayı modeller. Dalga boyu λ, frekans f, açısal frekans ω=2πf ve dalga sayısı k=2π/λ'dır. İp üzerindeki parçacıklar enine hareket eder; dalga enerjiyi taşır.";
+    challenge = "Frekansı sabit tutup dalga boyunu artır. Dalga hızının nasıl değiştiğini v=fλ bağıntısıyla kontrol et.";
+  }
 
   return (
-    <section className="space-y-5">
+    <section
+      ref={labElementRef}
+      className={"space-y-5 bg-background " + (isFullscreen ? "min-h-screen overflow-y-auto p-3 sm:p-5" : "")}
+    >
       <div className="relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-[radial-gradient(circle_at_80%_5%,rgba(56,189,248,.25),transparent_32%),linear-gradient(125deg,#071d33,#102f55_55%,#233c79)] p-5 text-white shadow-xl shadow-sky-950/10 sm:p-7">
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-64 w-64 rounded-full border border-white/10 shadow-[0_0_0_18px_rgba(255,255,255,.025),0_0_0_40px_rgba(255,255,255,.02)]" />
         <div className="relative flex flex-wrap items-end justify-between gap-5">
@@ -649,18 +833,22 @@ export function PhysicsSimulationLab() {
             </span>
             <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-4xl">Deney yap. Ölç. Sebebini anla.</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-sky-50/85">
-              Fiziksel büyüklükleri değiştir, hareketi gerçek zamanlı izle. Deneyin modeli, varsayımları ve ölçümleri aynı ekranda.
+              Fiziksel büyüklükleri değiştir, hareketi gerçek zamanlı izle. Yay titreşimi ve ilerleyen dalgalar dâhil altı deneyin modeli, varsayımları ve ölçümleri aynı ekranda.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 text-[10px] font-bold text-sky-50">
-            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">4 etkileşimli deney</span>
+          <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-sky-50">
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">6 etkileşimli deney</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Canlı grafikler</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Fiziksel model açıklamaları</span>
+            <button type="button" onClick={toggleFullscreen} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" aria-label={isFullscreen ? "Tam ekrandan çık" : "Simülasyonu tam ekranda aç"}>
+              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+              {isFullscreen ? "Tam ekrandan çık" : "Tam ekran"}
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 xl:grid-cols-4" role="tablist" aria-label="Fizik deneyini seç">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6" role="tablist" aria-label="Fizik deneyini seç">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const selected = mode === tab.id;
@@ -691,6 +879,7 @@ export function PhysicsSimulationLab() {
       <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(310px,.65fr)]">
         <div className="min-w-0 space-y-4">
           <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+            {fullscreenNotice && <p role="status" className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">{fullscreenNotice}</p>}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5 dark:border-slate-800 sm:px-5">
               <div className="min-w-0">
                 <p className="text-[10px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">DENEY DÜZENEĞİ</p>
@@ -710,6 +899,8 @@ export function PhysicsSimulationLab() {
                 forceConfig={forceConfig}
                 projectile={projectile}
                 circularConfig={circularConfig}
+                spring={spring}
+                waveConfig={waveConfig}
               />
             </div>
             <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
@@ -782,6 +973,14 @@ export function PhysicsSimulationLab() {
               <ChartCard title="Açısal konum – zaman" subtitle="Dönme açısı sabit açısal hızla artar." values={circularAngleValues} elapsed={elapsed} duration={duration} unit="°" />
               <ChartCard title="Merkezcil ivme – zaman" subtitle="Sürat ve yarıçap sabitse sabit kalır." values={circularAccelerationValues} elapsed={elapsed} duration={duration} unit="m/s²" lineColor="#7c3aed" />
             </>}
+            {mode === "spring" && <>
+              <ChartCard title="Yay uzaması – zaman" subtitle="Sönüm varsa salınım genliği zamanla küçülür." values={springPositionValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Denge noktasından geçerken sürat en yüksek değerine yaklaşır." values={springVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "wave" && <>
+              <ChartCard title="Seçili ip noktası – zaman" subtitle="Aynı ip parçacığı denge konumu çevresinde titreşir." values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Enine hız – zaman" subtitle="Parçacık hızı, yer değiştirmeye göre çeyrek periyot faz farklıdır." values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
           </div>
         </div>
 
@@ -843,6 +1042,18 @@ export function PhysicsSimulationLab() {
                 <SliderControl label="Sürat (v)" value={circularSpeed} min={0.5} max={20} step={0.5} unit="m/s" onChange={(value) => change(setCircularSpeed, value)} />
                 <SliderControl label="Yarıçap (r)" value={circularRadius} min={0.5} max={12} step={0.1} unit="m" onChange={(value) => change(setCircularRadius, value)} />
               </>}
+              {mode === "spring" && <>
+                <SliderControl label="Kütle (m)" value={springMass} min={0.2} max={5} step={0.1} unit="kg" onChange={(value) => change(setSpringMass, value)} />
+                <SliderControl label="Yay sabiti (k)" value={springConstant} min={5} max={80} step={1} unit="N/m" onChange={(value) => change(setSpringConstant, value)} />
+                <SliderControl label="Sönüm katsayısı (c)" value={springDamping} min={0} max={8} step={0.1} unit="N·s/m" onChange={(value) => change(setSpringDamping, value)} hint="Sönüm 0 olduğunda ideal modelde mekanik enerji korunur." />
+                <SliderControl label="İlk uzama (x₀)" value={springInitialDisplacement} min={-0.5} max={0.5} step={0.01} unit="m" onChange={(value) => change(setSpringInitialDisplacement, value)} />
+                <SliderControl label="İlk hız (v₀)" value={springInitialVelocity} min={-2} max={2} step={0.05} unit="m/s" onChange={(value) => change(setSpringInitialVelocity, value)} />
+              </>}
+              {mode === "wave" && <>
+                <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.1} max={1.2} step={0.05} unit="m" onChange={(value) => change(setWaveAmplitude, value)} />
+                <SliderControl label="Dalga boyu (λ)" value={waveLength} min={1} max={12} step={0.25} unit="m" onChange={(value) => change(setWaveLength, value)} />
+                <SliderControl label="Frekans (f)" value={waveFrequency} min={0.1} max={3} step={0.05} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
+              </>}
             </div>
           </div>
 
@@ -879,6 +1090,22 @@ export function PhysicsSimulationLab() {
               <MetricCard label="Açısal hız" value={formatNumber(currentCircular.angularSpeed)} unit="rad/s" tone="amber" />
               <MetricCard label="Periyot" value={formatNumber(currentCircular.period)} unit="s" tone="emerald" />
             </div>}
+            {mode === "spring" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Uzama" value={formatNumber(currentSpring.displacement)} unit="m" />
+              <MetricCard label="Hız" value={formatNumber(currentSpring.velocity)} unit="m/s" tone="violet" />
+              <MetricCard label="İvme" value={formatNumber(currentSpring.acceleration)} unit="m/s²" tone="amber" />
+              <MetricCard label="Yay kuvveti" value={formatNumber(currentSpring.springForce)} unit="N" tone="emerald" />
+              <MetricCard label="Kinetik enerji" value={formatNumber(0.5 * springMass * currentSpring.velocity * currentSpring.velocity)} unit="J" />
+              <MetricCard label="Yay potansiyel enerjisi" value={formatNumber(0.5 * springConstant * currentSpring.displacement * currentSpring.displacement)} unit="J" tone="violet" />
+            </div>}
+            {mode === "wave" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Dalga hızı (v=fλ)" value={formatNumber(currentWave.waveSpeed)} unit="m/s" />
+              <MetricCard label="Frekans" value={formatNumber(waveFrequency)} unit="Hz" tone="violet" />
+              <MetricCard label="Dalga boyu" value={formatNumber(waveLength)} unit="m" tone="amber" />
+              <MetricCard label="Seçili nokta y" value={formatNumber(currentWave.displacement)} unit="m" tone="emerald" />
+              <MetricCard label="Enine parçacık hızı" value={formatNumber(currentWave.transverseVelocity)} unit="m/s" />
+              <MetricCard label="Dalga sayısı" value={formatNumber(currentWave.waveNumber)} unit="rad/m" tone="violet" />
+            </div>}
             <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
               <p className="font-extrabold">Şu anda ne oluyor?</p>
               <p className="mt-1">{interpretation}</p>
@@ -891,7 +1118,7 @@ export function PhysicsSimulationLab() {
 
       <div className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-        <p>Bu deneyler ideal fizik modellerini kullanır. Atışta hava direnci açıldığında standart hava yoğunluğu ve küresel cisim yaklaşımı uygulanır; rüzgâr, kaldırma kuvveti ve ses hızına bağlı etkiler hesaba katılmaz. Kuvvet deneyinde yatay yüzey, sabit sürtünme katsayıları ve rijit cisim varsayılır.</p>
+        <p>Bu deneyler ideal fizik modellerini kullanır. Atışta hava direnci açıldığında standart hava yoğunluğu ve küresel cisim yaklaşımı uygulanır; rüzgâr, kaldırma kuvveti ve ses hızına bağlı etkiler hesaba katılmaz. Kuvvet deneyinde yatay yüzey ve sabit sürtünme katsayıları; yay deneyinde doğrusal Hooke yayı ve viskoz sönüm; dalga deneyinde ise tek boyutlu ideal sinüzoidal enine dalga varsayılır.</p>
       </div>
     </section>
   );
