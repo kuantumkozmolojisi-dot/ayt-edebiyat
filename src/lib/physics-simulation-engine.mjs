@@ -827,3 +827,105 @@ export function buildLongitudinalSpringWave(config, stepSize = 0.0025) {
     stateAt
   };
 }
+
+
+// Rigid-body rolling down a fixed incline.
+// beta = I/(mR^2): solid sphere 2/5, solid cylinder 1/2,
+// hollow sphere 2/3, thin hoop 1. Static friction enforces v = omega*R
+// only when the required friction is within the Coulomb static limit.
+// Otherwise the body slides with kinetic friction and rotates independently.
+export function buildRollingInclineSimulation(config) {
+  const inertiaFactors = {
+    "solid-sphere": 2 / 5,
+    "solid-cylinder": 1 / 2,
+    "hollow-sphere": 2 / 3,
+    hoop: 1
+  };
+  const beta = inertiaFactors[config.body] ?? inertiaFactors["solid-sphere"];
+  const mass = Math.max(config.mass, 1e-6);
+  const radius = Math.max(config.radius, 1e-4);
+  const gravity = Math.max(config.gravity, 1e-6);
+  const angle = clamp(config.angleDegrees, 1, 60) * Math.PI / 180;
+  const rampLength = Math.max(config.rampLength, 0.1);
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
+  const normalForce = mass * gravity * cos;
+  const gravityAlongSlope = mass * gravity * sin;
+  const requiredStaticFriction = (beta / (1 + beta)) * gravityAlongSlope;
+  const requiredStaticFrictionCoefficient = requiredStaticFriction / normalForce;
+  const staticFrictionLimit = Math.max(0, config.staticFrictionCoefficient) * normalForce;
+  const kineticFrictionCoefficient = clamp(config.kineticFrictionCoefficient, 0, Math.max(0, config.staticFrictionCoefficient));
+  const rollingWithoutSlipping = staticFrictionLimit + 1e-10 >= requiredStaticFriction;
+  const frictionMagnitude = rollingWithoutSlipping
+    ? requiredStaticFriction
+    : kineticFrictionCoefficient * normalForce;
+
+  const acceleration = rollingWithoutSlipping
+    ? gravity * sin / (1 + beta)
+    : gravity * (sin - kineticFrictionCoefficient * cos);
+  const angularAcceleration = rollingWithoutSlipping
+    ? acceleration / radius
+    : (kineticFrictionCoefficient * gravity * cos) / (beta * radius);
+  const duration = Math.sqrt((2 * rampLength) / Math.max(acceleration, 1e-9));
+  const momentOfInertia = beta * mass * radius * radius;
+
+  function stateAt(requestedTime) {
+    const time = clamp(requestedTime, 0, duration);
+    const distance = Math.min(rampLength, 0.5 * acceleration * time * time);
+    const speed = Math.sqrt(Math.max(0, 2 * acceleration * distance));
+    const angularSpeed = rollingWithoutSlipping
+      ? speed / radius
+      : angularAcceleration * time;
+    const rotationAngle = rollingWithoutSlipping
+      ? distance / radius
+      : 0.5 * angularAcceleration * time * time;
+    const slipSpeed = Math.max(0, speed - angularSpeed * radius);
+    const translationalKineticEnergy = 0.5 * mass * speed * speed;
+    const rotationalKineticEnergy = 0.5 * momentOfInertia * angularSpeed * angularSpeed;
+    const kineticEnergy = translationalKineticEnergy + rotationalKineticEnergy;
+    const gravitationalEnergyReleased = mass * gravity * distance * sin;
+    const dissipatedEnergy = Math.max(0, gravitationalEnergyReleased - kineticEnergy);
+
+    return {
+      time,
+      distance,
+      speed,
+      acceleration,
+      angularPosition: rotationAngle,
+      angularSpeed,
+      angularAcceleration,
+      normalForce,
+      gravityAlongSlope,
+      friction: -frictionMagnitude,
+      frictionMagnitude,
+      frictionMode: rollingWithoutSlipping ? "static" : "kinetic",
+      rollingWithoutSlipping,
+      slipSpeed,
+      translationalKineticEnergy,
+      rotationalKineticEnergy,
+      kineticEnergy,
+      gravitationalEnergyReleased,
+      dissipatedEnergy,
+      energyBalanceError: gravitationalEnergyReleased - kineticEnergy - dissipatedEnergy,
+      momentOfInertia
+    };
+  }
+
+  return {
+    beta,
+    mass,
+    radius,
+    gravity,
+    angleDegrees: config.angleDegrees,
+    rampLength,
+    normalForce,
+    requiredStaticFriction,
+    requiredStaticFrictionCoefficient,
+    rollingWithoutSlipping,
+    acceleration,
+    angularAcceleration,
+    duration,
+    momentOfInertia,
+    stateAt
+  };
+}
