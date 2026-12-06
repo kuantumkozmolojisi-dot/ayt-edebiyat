@@ -506,8 +506,21 @@ export function buildPendulumTrajectory(config, stepSize = 0.0025) {
   let time = 0;
   const points = [makePoint(0, state)];
   let previousDescendingCrossing = null;
+  let previousAscendingCrossing = null;
   let estimatedPeriod = null;
   const count = Math.ceil(duration / stepSize);
+
+  const recordCrossing = (crossingTime, direction) => {
+    const previous = direction === "descending"
+      ? previousDescendingCrossing
+      : previousAscendingCrossing;
+    if (previous !== null) {
+      const measured = crossingTime - previous;
+      if (measured > 0) estimatedPeriod = measured;
+    }
+    if (direction === "descending") previousDescendingCrossing = crossingTime;
+    else previousAscendingCrossing = crossingTime;
+  };
 
   for (let index = 0; index < count; index += 1) {
     const dt = Math.min(stepSize, duration - time);
@@ -516,16 +529,14 @@ export function buildPendulumTrajectory(config, stepSize = 0.0025) {
     const next = rk4Step(previous, dt);
     const nextTime = time + dt;
 
-    // Same-direction (positive-to-negative) zero crossings give a full period.
+    // Measure full periods between crossings in the same direction.
+    // Track both directions so negative initial angles work as well.
     if (previous.angle > 0 && next.angle <= 0 && next.angularVelocity < 0) {
       const fraction = previous.angle / (previous.angle - next.angle);
-      const crossingTime = time + dt * fraction;
-      if (previousDescendingCrossing !== null) {
-        estimatedPeriod = crossingTime - previousDescendingCrossing;
-        if (estimatedPeriod > 0) previousDescendingCrossing = crossingTime;
-      } else {
-        previousDescendingCrossing = crossingTime;
-      }
+      recordCrossing(time + dt * fraction, "descending");
+    } else if (previous.angle < 0 && next.angle >= 0 && next.angularVelocity > 0) {
+      const fraction = -previous.angle / (next.angle - previous.angle);
+      recordCrossing(time + dt * fraction, "ascending");
     }
 
     state = next;
@@ -574,7 +585,10 @@ export function buildCollisionSimulation(config) {
   const restitution = clamp(config.restitution, 0, 1);
   const initialVelocity1 = config.initialVelocity1;
   const initialVelocity2 = config.initialVelocity2;
+  // Separation is the initial clear gap between the cart bumpers.
+  // The center-to-center contact distance is the cart length.
   const separation = Math.max(config.separation, 0.1);
+  const cartLength = 0.8;
   const closingSpeed = initialVelocity1 - initialVelocity2;
   const collisionTime = closingSpeed > 1e-9 ? separation / closingSpeed : null;
   const collisionPosition = collisionTime === null ? null : initialVelocity1 * collisionTime;
@@ -596,7 +610,7 @@ export function buildCollisionSimulation(config) {
   const energyLost = Math.max(0, kineticEnergyBefore - kineticEnergyAfter);
   const duration = collisionTime === null
     ? 8
-    : clamp(collisionTime + 3.5, 5, 18);
+    : Math.max(5, collisionTime + 3.5);
 
   function stateAt(requestedTime) {
     const time = clamp(requestedTime, 0, duration);
@@ -605,7 +619,7 @@ export function buildCollisionSimulation(config) {
       return {
         time,
         x1: initialVelocity1 * time,
-        x2: separation + initialVelocity2 * time,
+        x2: separation + cartLength + initialVelocity2 * time,
         velocity1: initialVelocity1,
         velocity2: initialVelocity2,
         collided: false,
@@ -617,7 +631,7 @@ export function buildCollisionSimulation(config) {
     return {
       time,
       x1: collisionPosition + finalVelocity1 * afterImpact,
-      x2: collisionPosition + finalVelocity2 * afterImpact,
+      x2: collisionPosition + cartLength + finalVelocity2 * afterImpact,
       velocity1: finalVelocity1,
       velocity2: finalVelocity2,
       collided: true,
@@ -630,6 +644,7 @@ export function buildCollisionSimulation(config) {
     duration,
     collisionTime,
     collisionPosition,
+    cartLength,
     finalVelocity1,
     finalVelocity2,
     momentumBefore,
