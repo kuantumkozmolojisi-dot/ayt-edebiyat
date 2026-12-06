@@ -256,6 +256,7 @@ function ExperimentScene({
   projectile,
   circularConfig,
   spring,
+  springConfig,
   waveConfig
 }: {
   mode: SimulationMode;
@@ -266,6 +267,7 @@ function ExperimentScene({
   projectile: ReturnType<typeof buildProjectileTrajectory>;
   circularConfig: CircularConfig;
   spring: ReturnType<typeof buildSpringTrajectory>;
+  springConfig: SpringConfig;
   waveConfig: WaveConfig;
 }) {
   if (mode === "motion") {
@@ -408,7 +410,7 @@ function ExperimentScene({
         <path d={springPath} fill="none" stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
         <rect x={massX - 36} y="112" width="72" height="72" rx="15" fill="url(#springMassV3)" stroke="white" strokeWidth="3" />
         <text x={massX} y="154" textAnchor="middle" fontSize="17" fontWeight="900" fill="white">{formatNumber(springConfig.mass, 1)} kg</text>
-        {Math.abs(current.springForce) > 0.03 && <ArrowLine x1={massX} y1="94" x2={forceEnd} y2="94" color="#f97316" width={5} />}
+        {Math.abs(current.springForce) > 0.03 && <ArrowLine x1={massX} y1={94} x2={forceEnd} y2={94} color="#f97316" width={5} />}
         <text x="72" y="260" fontSize="11" fill="#64748b">Sabit duvar</text>
         <text x="430" y="260" textAnchor="middle" fontSize="11" fill="#64748b">Turuncu ok: geri çağırıcı yay kuvveti</text>
         <rect x="570" y="20" width="185" height="58" rx="12" fill="#e0f2fe" />
@@ -448,7 +450,7 @@ function ExperimentScene({
         })}
         <line x1={selectedX} x2={selectedX} y1="145" y2={selectedY} stroke="#f97316" strokeWidth="2" strokeDasharray="4 4" />
         <circle cx={selectedX} cy={selectedY} r="9" fill="#f97316" stroke="white" strokeWidth="3" />
-        <ArrowLine x1="650" y1="38" x2="735" y2="38" color="#16a34a" width={5} />
+        <ArrowLine x1={650} y1={38} x2={735} y2={38} color="#16a34a" width={5} />
         <text x="650" y="24" fontSize="11" fontWeight="700" fill="#15803d">Yayılma yönü (+x)</text>
         <text x="48" y="273" fontSize="10" fill="#64748b">0 m</text>
         <text x="752" y="273" textAnchor="end" fontSize="10" fill="#64748b">12 m</text>
@@ -900,6 +902,7 @@ export function PhysicsSimulationLab() {
                 projectile={projectile}
                 circularConfig={circularConfig}
                 spring={spring}
+                springConfig={springConfig}
                 waveConfig={waveConfig}
               />
             </div>
