@@ -726,7 +726,6 @@ function ExperimentScene({
     const speedEndY = centerY + Math.sin(angle) * Math.min(95, 22 + current.speed * 10);
     const frictionEndX = centerX - Math.cos(angle) * Math.min(78, 20 + current.frictionMagnitude * 1.7);
     const frictionEndY = centerY - Math.sin(angle) * Math.min(78, 20 + current.frictionMagnitude * 1.7);
-    const bodyFill = rollingConfig.body === "hoop" ? "#f8fafc" : "url(#rollingBodyV1)";
     return (
       <svg viewBox="0 0 800 440" role="img" aria-label="Eğik düzlemde katı küre, silindir veya halkanın dönme ve kayma hareketi" className="h-72 w-full sm:h-80">
         <defs>
@@ -744,7 +743,7 @@ function ExperimentScene({
         <line x1={startX} y1={startY + 15} x2={endX} y2={endY + 15} stroke="#64748b" strokeWidth="2" strokeDasharray="7 8" opacity=".55" />
         <path d={`M ${startX} ${startY + 44} L ${startX + 75} ${startY + 44} L ${startX + 75} ${startY}`} fill="none" stroke="#64748b" strokeWidth="2" />
         <text x={startX + 85} y={startY + 35} fontSize="12" fontWeight="800" fill="#475569">θ = {formatNumber(rollingConfig.angleDegrees)}°</text>
-        <circle cx={centerX} cy={centerY} r={bodyRadius} fill={bodyFill} stroke={rollingConfig.body === "hoop" ? "#7c3aed" : "white"} strokeWidth={rollingConfig.body === "hoop" ? "6" : "3"} />
+        <circle cx={centerX} cy={centerY} r={bodyRadius} fill={rollingConfig.body === "hoop" ? "none" : "url(#rollingBodyV1)"} stroke={rollingConfig.body === "hoop" ? "#7c3aed" : "white"} strokeWidth={rollingConfig.body === "hoop" ? "6" : "3"} />
         {rollingConfig.body === "hollow-sphere" && <circle cx={centerX} cy={centerY} r="8" fill="none" stroke="#075985" strokeWidth="2" />}
         <line x1={centerX} y1={centerY} x2={markX} y2={markY} stroke={rollingConfig.body === "hoop" ? "#7c3aed" : "#fef3c7"} strokeWidth="3" strokeLinecap="round" />
         <circle cx={centerX} cy={centerY} r="3.5" fill="#0f172a" />
