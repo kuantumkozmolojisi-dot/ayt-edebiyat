@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Atom, BookOpen, ClipboardList, Clock3, Dna, Landmark } from "lucide-react";
+import { ArrowRight, Atom, BookOpen, ClipboardList, Clock3, Dna, Landmark, Waves } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { BRAND } from "@/lib/brand";
 import { getQuizzes } from "@/lib/queries";
@@ -163,6 +163,25 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
           </div>
           <Link href="/fizik/testler/ayt-fizik-20-soru" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-800 px-4 text-sm font-extrabold text-white hover:bg-sky-900 sm:w-auto">
             Denemeyi başlat <ArrowRight className="h-4 w-4" />
+          </Link>
+        </section>
+
+        <section id="fizik-simulasyon" className="relative overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 p-5 shadow-sm dark:border-indigo-400/20 dark:from-indigo-950/30 dark:via-slate-900 dark:to-cyan-950/20">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-indigo-900 dark:border-indigo-400/20 dark:bg-slate-950/50 dark:text-indigo-200">
+              <Waves className="h-4 w-4" /> ETKİLEŞİMLİ DENEY ALANI
+            </span>
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">6 CANLI SİMÜLASYON</span>
+          </div>
+          <h2 className="mt-4 text-xl font-black tracking-tight">Fizik Simülasyon Laboratuvarı</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Test ekranından ayrılmadan deney alanını aç; hareket, kuvvet, atış, çembersel hareket, yay titreşimi ve ilerleyen dalgaları değişkenleriyle birlikte incele. Laboratuvarı tek dokunuşla tam ekrana alabilirsin.</p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
+            <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Canlı animasyon</span>
+            <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Anlık grafik ve ölçüm</span>
+            <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Tam ekran görünüm</span>
+          </div>
+          <Link href="/fizik/simulasyon?from=testler" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-800 px-4 text-sm font-extrabold text-white hover:bg-indigo-900 sm:w-auto">
+            Simülasyon laboratuvarını aç <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
       ) : groups.length ? (
