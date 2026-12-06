@@ -218,17 +218,23 @@ function ArrowLine({
   color: string;
   width?: number;
 }) {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  const headLength = 10;
+  const spread = Math.PI / 6;
+  const leftX = x2 - headLength * Math.cos(angle - spread);
+  const leftY = y2 - headLength * Math.sin(angle - spread);
+  const rightX = x2 - headLength * Math.cos(angle + spread);
+  const rightY = y2 - headLength * Math.sin(angle + spread);
   return (
     <g>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeLinecap="round" />
       <path
-        d={"M " + (x2 - 8) + " " + (y2 - 5) + " L " + x2 + " " + y2 + " L " + (x2 - 8) + " " + (y2 + 5)}
+        d={"M " + leftX + " " + leftY + " L " + x2 + " " + y2 + " L " + rightX + " " + rightY}
         fill="none"
         stroke={color}
         strokeWidth={width}
         strokeLinecap="round"
         strokeLinejoin="round"
-        transform={x2 < x1 ? "rotate(180 " + x2 + " " + y2 + ")" : undefined}
       />
     </g>
   );
@@ -352,7 +358,7 @@ function ExperimentScene({
         <circle cx={toX(projectile.range)} cy="258" r="5" fill="#16a34a" />
         <circle cx={ballX} cy={ballY} r="10" fill="#f97316" stroke="white" strokeWidth="3" />
         <ArrowLine x1={ballX} y1={ballY} x2={clamp(ballX + current.vx * velocityScale, 35, 730)} y2={clamp(ballY - current.vy * velocityScale, 25, 258)} color="#16a34a" width={3} />
-        <text x="35" y="282" fontSize="10" fill="#64748b">Atış noktası · {formatNumber(forceConfig.gravity, 2)} m/s² değil, g kullanılır</text>
+        <text x="35" y="282" fontSize="10" fill="#64748b">Atış noktası · g = {formatNumber(forceConfig.gravity, 2)} m/s²</text>
         <text x="715" y="282" fontSize="10" textAnchor="end" fill="#64748b">Menzil: {formatNumber(projectile.range)} m</text>
       </svg>
     );
