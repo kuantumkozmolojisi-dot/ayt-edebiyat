@@ -441,6 +441,55 @@ function ExperimentScene({
     );
   }
 
+  if (mode === "wave" && waveKind === "spring") {
+    const displacements = longitudinalWave.stateAt(elapsed).displacements;
+    const count = displacements.length;
+    const left = 58;
+    const right = 742;
+    const scale = 145;
+    const coilX = displacements.map((displacement, index) =>
+      left + (index / (count - 1)) * (right - left) + displacement * scale
+    );
+    const springPath = Array.from({ length: (count - 1) * 4 + 1 }, (_, index) => {
+      const segment = Math.min(Math.floor(index / 4), count - 2);
+      const local = (index % 4) / 4;
+      const x = coilX[segment] + (coilX[segment + 1] - coilX[segment]) * local;
+      const phase = index % 4;
+      const y = phase === 0 || phase === 2 ? 132 : phase === 1 ? 158 : 132;
+      return (index === 0 ? "M " : " L ") + x + " " + y;
+    }).join("");
+    const centerIndex = Math.floor(count / 2);
+    const centerX = coilX[centerIndex];
+    const centerY = 145;
+    const energy = longitudinalWave.stateAt(elapsed);
+    return (
+      <svg viewBox="0 0 800 300" role="img" aria-label="Helezon yay üzerinde boyuna darbe; yay halkaları yatay sıkışıp gevşeyerek titreşir" className="h-64 w-full sm:h-72">
+        <defs>
+          <linearGradient id="longitudinalSpringV4" x1="0" x2="1">
+            <stop offset="0" stopColor="#0ea5e9" />
+            <stop offset="1" stopColor="#7c3aed" />
+          </linearGradient>
+        </defs>
+        <line x1="48" x2="752" y1="145" y2="145" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 7" />
+        {[58, 229, 400, 571, 742].map((x) => <line key={x} x1={x} x2={x} y1="72" y2="220" stroke="#94a3b8" opacity=".15" strokeDasharray="4 7" />)}
+        <path d={springPath} fill="none" stroke="url(#longitudinalSpringV4)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        {coilX.map((x, index) => <circle key={index} cx={x} cy="145" r="3.2" fill="#7c3aed" stroke="white" strokeWidth="1.1" />)}
+        <line x1="400" x2={centerX} y1="145" y2="145" stroke="#f97316" strokeWidth="2" strokeDasharray="4 4" />
+        <circle cx={centerX} cy={centerY} r="7" fill="#f97316" stroke="white" strokeWidth="2.5" />
+        <ArrowLine x1="370" y1="48" x2="280" y2="48" color="#16a34a" width={4} />
+        <ArrowLine x1="430" y1="48" x2="520" y2="48" color="#16a34a" width={4} />
+        <text x="400" y="28" textAnchor="middle" fontSize="11" fontWeight="800" fill="#15803d">Boyuna darbe iki yöne yayılır</text>
+        <rect x="70" y="205" width="260" height="54" rx="12" fill="#e0f2fe" />
+        <text x="86" y="227" fontSize="11" fontWeight="800" fill="#075985">Yayılma hızı ≈ {formatNumber(longitudinalWave.waveSpeed)} m/s</text>
+        <text x="86" y="246" fontSize="10" fill="#075985">Kütle/yay zinciri · {count} halka</text>
+        <rect x="470" y="205" width="260" height="54" rx="12" fill="#ede9fe" />
+        <text x="486" y="227" fontSize="11" fontWeight="800" fill="#5b21b6">Mekanik enerji: {formatNumber(energy.mechanicalEnergy)} J</text>
+        <text x="486" y="246" fontSize="10" fill="#5b21b6">Sınır uçları sabit; darbe uçlardan yansır</text>
+        <text x="400" y="286" textAnchor="middle" fontSize="10" fill="#64748b">Yay halkaları yatay doğrultuda titreşir · Boyuna dalga enerjiyi taşır</text>
+      </svg>
+    );
+  }
+
   if (mode === "wave") {
     const profile = Array.from({ length: 145 }, (_, index) => {
       const position = (12 * index) / 144;
@@ -1074,7 +1123,7 @@ export function PhysicsSimulationLab() {
   if (mode === "projectile") sceneTitle = "İki boyutlu atış yörüngesi";
   if (mode === "circular") sceneTitle = "Düzgün çembersel hareket";
   if (mode === "spring") sceneTitle = "Yatay yay–kütle düzeneği";
-  if (mode === "wave") sceneTitle = "Gerilmiş ipte ilerleyen enine dalga";
+  if (mode === "wave") sceneTitle = waveKind === "spring" ? "Helezon yayda boyuna darbe" : "Gerilmiş ipte ilerleyen enine dalga";
   if (mode === "incline") sceneTitle = "Sürtünmeli eğik düzlem düzeneği";
   if (mode === "pendulum") sceneTitle = "Büyük açılı fiziksel sarkaç";
   if (mode === "collision") sceneTitle = "İki arabalı çarpışma masası";
