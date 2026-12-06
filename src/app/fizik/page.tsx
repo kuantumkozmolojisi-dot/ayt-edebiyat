@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Atom, BookOpenText, FlaskConical, GraduationCap } from "lucide-react";
+import { ArrowRight, Atom, FlaskConical } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { SubjectCourseExplorer, type SubjectCatalogSection } from "@/components/subject-course-explorer";
 import { physicsGrades } from "@/lib/subjects/physics";
 import { physicsLessonCount } from "@/lib/physics-lessons";
 import { PHYSICS_EXAM_PREVIEW_20 } from "@/lib/physics-assessment-20";
@@ -18,24 +19,35 @@ const displayedGrades = [
   ...physicsGrades.filter((grade) => !grade.id.startsWith("yks-2027"))
 ];
 
-const gradeTone: Record<string, string> = {
-  "9": "border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-400/20 dark:bg-sky-400/5 dark:text-sky-100",
-  "10": "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/5 dark:text-cyan-100",
-  "11": "border-indigo-200 bg-indigo-50 text-indigo-900 dark:border-indigo-400/20 dark:bg-indigo-400/5 dark:text-indigo-100",
-  "12": "border-violet-200 bg-violet-50 text-violet-900 dark:border-violet-400/20 dark:bg-violet-400/5 dark:text-violet-100",
-  "yks-2027-tyt": "border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-400/20 dark:bg-cyan-400/5 dark:text-cyan-100",
-  "yks-2027-ayt": "border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-400/20 dark:bg-rose-400/5 dark:text-rose-100"
-};
-
 export default function PhysicsHomePage() {
+  const sections: SubjectCatalogSection[] = displayedGrades.map((grade) => ({
+    id: grade.id,
+    title: grade.title,
+    eyebrow: grade.exam + " · " + (grade.levelLabel ?? grade.id.toUpperCase()),
+    description: grade.description,
+    meta: grade.units.length + " ünite · " + grade.units.reduce((sum, unit) => sum + unit.topics.length, 0) + " konu",
+    sourceUrl: grade.sourceUrl,
+    sourceLabel: grade.id.startsWith("yks-2027") ? "MEB YKS kazanımları" : "MEB TYMM programı",
+    units: grade.units.map((unit) => ({
+      id: unit.slug,
+      title: unit.title,
+      sourceUrl: unit.sourceUrl,
+      topics: unit.topics.map((topic) => ({
+        id: topic.slug,
+        title: topic.title,
+        href: "/fizik/" + grade.id + "/" + unit.slug + "/" + topic.slug
+      }))
+    }))
+  }));
+
   return (
-    <div className="mx-auto max-w-6xl space-y-7 pb-8">
+    <div className="mx-auto max-w-6xl space-y-6 pb-8">
       <PageHeading
         eyebrow="FEN BİLİMLERİ · TYT + AYT"
         title="Fizik Öğrenme Alanı"
         description="2027 YKS için son yayımlanan MEB sınav kazanımlarına dayalı TYT–AYT çalışma yollarını ve 2028+ için TYMM sınıf anlatımlarını birlikte keşfet."
         icon={<Atom />}
-        meta={`4 sınıf düzeyi · 2 YKS çalışma yolu · ${physicsLessonCount} konu anlatımı`}
+        meta={"6 çalışma yolu · " + physicsLessonCount + " konu anlatımı"}
       />
 
       <section className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#082c48] via-[#123e70] to-[#264c9a] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-7">
@@ -44,15 +56,14 @@ export default function PhysicsHomePage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-100/20 bg-white/10 px-3 py-1 text-[10px] font-black tracking-[.14em] text-sky-100">
             <Atom className="h-3.5 w-3.5" /> NETROTA · FİZİK
           </span>
-          <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Fiziği temelden ileri düzeye keşfet.</h2>
+          <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">Aradığın fizik konusunu kolayca bul.</h2>
           <p className="mt-2 max-w-xl text-sm leading-6 text-sky-50/90">
-            2027 TYT ve AYT yolları 2018 MEB programını; sınıf bazlı TYMM yolları ise yeni öğretim programını izler. Her başlıkta özet, ayrıntılı anlatım, öğrenme hedefleri ve sınav notları bulunur.
+            2027 TYT–AYT çalışma yolları ile 2028+ TYMM sınıf programları ayrı filtrelenir. Üniteyi aç, konu adına dokun ve özet, ayrıntılı anlatım veya sınav notlarına geç.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-sky-50">
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">2027 YKS · 2018 MEB programı</span>
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">2028+ · TYMM</span>
-            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Resmî kazanım sırası</span>
-            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tam ekran okuma</span>
+            <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Ünite ve konu filtresi</span>
           </div>
         </div>
       </section>
@@ -62,91 +73,21 @@ export default function PhysicsHomePage() {
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sky-800 shadow-sm dark:bg-slate-900 dark:text-sky-200"><FlaskConical className="h-5 w-5" /></span>
           <div><h2 className="text-sm font-extrabold">İnteraktif Fizik Laboratuvarı</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">25 fizik deneyini; döndürülebilir 3B düzenekler, etkileşimli parametreler, canlı grafikler, ölçümler ve keşif görevleriyle incele.</p></div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/laboratuvar" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 text-xs font-extrabold text-sky-900 transition hover:bg-sky-50 dark:border-sky-400/20 dark:bg-slate-900 dark:text-sky-100">Tüm laboratuvarlar <ArrowRight className="h-3.5 w-3.5" /></Link>
-          <Link href="/fizik/simulasyon" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white transition hover:bg-sky-900">Fizik simülasyonlarını aç <ArrowRight className="h-3.5 w-3.5" /></Link>
-        </div>
+        <Link href="/fizik/simulasyon" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white transition hover:bg-sky-900">Fizik simülasyonlarını aç <ArrowRight className="h-3.5 w-3.5" /></Link>
       </section>
 
       {canShowPhysicsExam && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-sky-800 shadow-sm dark:bg-slate-900 dark:text-sky-200"><Atom className="h-5 w-5" /></span>
-          <div><h2 className="text-sm font-extrabold">Bilgini denemeyle ölç</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">AYT Fizik için 20 özgün, açıklamalı soru.</p></div>
-        </div>
+        <div><h2 className="text-sm font-extrabold">Bilgini denemeyle ölç</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">AYT Fizik için 20 özgün, açıklamalı soru.</p></div>
         <Link href="/fizik/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white hover:bg-sky-900">Fizik testleri <ArrowRight className="h-3.5 w-3.5" /></Link>
       </section>}
 
-      <section id="siniflar" className="space-y-3">
-        <div>
-          <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">DERS DÜZEYİ</p>
-          <h2 className="mt-1 text-xl font-black tracking-tight">Çalışma yolunu seç</h2>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {displayedGrades.map((grade) => (
-            <Link
-              key={grade.id}
-              href={`#sinif-${grade.id}`}
-              className={`flex min-h-24 items-center justify-between gap-4 rounded-2xl border p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${gradeTone[grade.id]}`}
-            >
-              <span>
-                <span className="block text-xl font-black">{grade.title}</span>
-                <span className="mt-1 block text-sm opacity-80">{grade.levelLabel ?? `${grade.id}. SINIF`} · {grade.units.length} ünite · {grade.units.reduce((sum, unit) => sum + unit.topics.length, 0)} konu</span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0" />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section id="konular" className="space-y-5">
-        <div>
-          <p className="text-[10px] font-black tracking-[.16em] text-sky-700 dark:text-sky-300">FİZİK MÜFREDAT HARİTASI</p>
-          <h2 className="mt-1 text-xl font-black tracking-tight">Üniteler ve konu anlatımları</h2>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">Her başlıkta konu özeti, ayrıntılı anlatım, konuya özgü öğrenme hedefleri ve çalışma önceliği bulunur.</p>
-        </div>
-
-        {displayedGrades.map((grade) => (
-          <section key={grade.id} id={`sinif-${grade.id}`} className="scroll-mt-24 space-y-3">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <span className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.14em] text-sky-700 dark:text-sky-300">
-                  <GraduationCap className="h-4 w-4" /> {grade.exam} · {grade.levelLabel ?? `${grade.id}. SINIF`}
-                </span>
-                <h3 className="mt-1 text-lg font-black">{grade.title}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">{grade.description}</p>
-              </div>
-              <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="text-xs font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">{grade.id.startsWith("yks-2027") ? "MEB 2026 YKS kazanım belgesi" : "MEB TYMM programı"}</a>
-            </div>
-
-            <div className="grid gap-3 md:grid-cols-2">
-              {grade.units.map((unit, index) => (
-                <article key={unit.slug} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex items-center gap-3 border-b border-slate-100 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/80">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sm font-black text-sky-900 dark:bg-sky-400/10 dark:text-sky-200">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-sm font-extrabold leading-5">{unit.title}</h4>
-                      <p className="text-[10px] text-muted-foreground">{unit.topics.length} konu başlığı</p>
-                    </div>
-                    <Atom className="h-4 w-4 text-sky-600 dark:text-sky-300" />
-                  </div>
-                  <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {unit.topics.map((topic) => (
-                      <li key={topic.slug} className="flex items-start gap-3 px-4 py-3">
-                        <BookOpenText className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-                        <Link href={`/fizik/${grade.id}/${unit.slug}/${topic.slug}`} className="min-w-0 flex-1 text-xs font-semibold leading-5 text-slate-800 underline-offset-4 hover:text-sky-700 hover:underline dark:text-slate-100 dark:hover:text-sky-300">{topic.title}</Link>
-                        <span className="shrink-0 rounded-md bg-sky-50 px-2 py-1 text-[9px] font-bold text-sky-700 dark:bg-sky-400/10 dark:text-sky-200">Özet + anlatım</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="border-t border-slate-100 px-4 py-3 dark:border-slate-800">
-                    <a href={unit.sourceUrl} target="_blank" rel="noreferrer" className="text-[10px] font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">Bu ünitenin MEB kaynağı</a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
-      </section>
+      <SubjectCourseExplorer
+        sections={sections}
+        theme="sky"
+        searchPlaceholder="Fizik konusu, ünite veya sınıf ara..."
+        heading="Çalışma yolunu seç, konunu bul"
+        description="2027 TYT–AYT yolunu veya sınıf düzeyini seç. Konuyu arayabilir, ünite filtresiyle listeyi daraltabilir ve resmî MEB kaynaklarına ulaşabilirsin."
+      />
 
       <section className="rounded-2xl border border-sky-200/70 bg-sky-50/70 p-4 text-xs leading-6 text-sky-950 dark:border-sky-400/15 dark:bg-sky-400/5 dark:text-sky-100">
         <p className="font-extrabold">YKS öncelik etiketleri nasıl okunmalı?</p>
