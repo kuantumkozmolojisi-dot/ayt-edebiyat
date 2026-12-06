@@ -408,7 +408,7 @@ export function AdvancedPhysicsLab() {
       {selectedLegacy ? (
         <PhysicsSimulationLab key={activeSelection} initialMode={selectedLegacy.mode} embedded />
       ) : (
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.22fr)_minmax(320px,.78fr)]">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] items-start gap-2 sm:gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(260px,.8fr)]">
         <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -466,7 +466,7 @@ export function AdvancedPhysicsLab() {
           <Graph result={result} />
         </div>
 
-        <aside className="min-w-0 space-y-3">
+        <aside className="sticky top-2 min-w-0 max-h-[calc(100dvh-1rem)] space-y-3 overflow-y-auto overscroll-contain pr-1 pb-3">
           <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-sky-600" />
