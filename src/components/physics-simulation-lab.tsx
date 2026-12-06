@@ -675,13 +675,13 @@ function ExperimentScene({
           <rect x={-cartWidth / 2} y="156" width={cartWidth} height="58" rx="10" fill="url(#collisionCartOneV3)" stroke="white" strokeWidth="3" />
           <circle cx={-cartWidth * 0.27} cy="217" r="8" fill="#1e293b" /><circle cx={cartWidth * 0.27} cy="217" r="8" fill="#1e293b" />
           <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₁</text>
-          <ArrowLine x1="0" y1="137" x2={arrowLength1} y2="137" color="#16a34a" width={4} />
+          <ArrowLine x1={0} y1={137} x2={arrowLength1} y2={137} color="#16a34a" width={4} />
         </g>
         <g transform={`translate(${x2},0)`}>
           <rect x={-cartWidth / 2} y="156" width={cartWidth} height="58" rx="10" fill="url(#collisionCartTwoV3)" stroke="white" strokeWidth="3" />
           <circle cx={-cartWidth * 0.27} cy="217" r="8" fill="#1e293b" /><circle cx={cartWidth * 0.27} cy="217" r="8" fill="#1e293b" />
           <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₂</text>
-          <ArrowLine x1="0" y1="118" x2={arrowLength2} y2="118" color="#16a34a" width={4} />
+          <ArrowLine x1={0} y1={118} x2={arrowLength2} y2={118} color="#16a34a" width={4} />
         </g>
         {current.collided && <g>
           <circle cx={(x1 + x2) / 2} cy="145" r="35" fill="#f59e0b" fillOpacity=".17" />
