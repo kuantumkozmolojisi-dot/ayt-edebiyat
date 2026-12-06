@@ -62,22 +62,41 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
     const railB = points.map((point) => new THREE.Vector3(point.x, point.y, point.z - railOffset));
     tube(new THREE.CatmullRomCurve3(railA), 0.035, 0xf59e0b, 160);
     tube(new THREE.CatmullRomCurve3(railB), 0.035, 0xf59e0b, 160);
-    for (let i = 0; i < 8; i += 1) {
-      const point = track.getPointAt(i / 8);
-      box([0.09, Math.max(0.3, point.y + 1.1), 0.08], 0x64748b, [point.x, (point.y - 1.1) / 2, -0.35]);
+    for (let i = 0; i <= 12; i += 1) {
+      const point = track.getPointAt(i / 12);
+      const supportHeight = Math.max(0.16, point.y + 2.05);
+      for (const z of [-0.27, 0.27]) {
+        box([0.075, supportHeight, 0.075], 0x64748b, [point.x, (point.y - 2.05) / 2, z]);
+      }
     }
-    const car = mesh(new THREE.SphereGeometry(0.25, 28, 20), mat(0xf97316, 0.2, 0.15), [-4.1, 2.9, 0]);
-    const carBase = box([0.56, 0.18, 0.42], 0x0f766e, [-4.1, 2.55, 0]);
-    const wheels = [-0.19, 0.19].map((x) => mesh(new THREE.TorusGeometry(0.1, 0.035, 8, 18), mat(0x0f172a, 0.3, 0.2), [-4.1 + x, 2.47, 0.22]));
+
+    // A single rigid cart keeps the chassis, cabin and all four wheels aligned
+    // with the local tangent of the track, rather than floating decorative parts.
+    const car = new THREE.Group();
+    world.add(car);
+    mesh(new THREE.BoxGeometry(0.84, 0.24, 0.62), mat(0x0f766e, 0.3, 0.28), [0, 0, 0], car);
+    mesh(new THREE.BoxGeometry(0.43, 0.25, 0.5), mat(0xf97316, 0.24, 0.12), [-0.03, 0.22, 0], car);
+    mesh(new THREE.BoxGeometry(0.48, 0.035, 0.54), mat(0x7dd3fc, 0.18, 0.1, true), [-0.03, 0.36, 0], car);
+    const cartWheels: THREE.Mesh[] = [];
+    for (const x of [-0.27, 0.27]) {
+      for (const z of [-0.34, 0.34]) {
+        const wheel = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 24), mat(0x0f172a, 0.35, 0.12), [x, -0.15, z], car);
+        wheel.rotation.x = Math.PI / 2;
+        cartWheels.push(wheel);
+      }
+    }
     update = (time) => {
-      const p = track.getPointAt(THREE.MathUtils.clamp(time / 12, 0, 1));
-      car.position.copy(p);
-      carBase.position.set(p.x, p.y - 0.32, 0);
-      wheels.forEach((wheel, index) => wheel.position.set(p.x + (index === 0 ? -0.19 : 0.19), p.y - 0.43, 0.22));
+      const progress = THREE.MathUtils.clamp(time / 12, 0, 1);
+      const p = track.getPointAt(progress);
+      const tangent = track.getTangentAt(progress);
+      car.position.set(p.x, p.y + 0.2, p.z);
+      car.rotation.set(0, 0, Math.atan2(tangent.y, tangent.x));
+      cartWheels.forEach((wheel) => { wheel.rotation.x = Math.PI / 2; });
     };
   } else if (experiment === "orbit") {
-    sphere(1.25, 0xf59e0b, [0, 0, 0]);
-    sphere(1.29, 0x1d4ed8, [0, 0, 0]);
+    // One visible planet with a separate thin atmosphere; concentric opaque
+    // spheres previously hid the yellow body completely.
+    sphere(1.25, 0x2563eb, [0, 0, 0]);
     const atmosphere = mesh(new THREE.SphereGeometry(1.34, 36, 28), mat(0x38bdf8, 0.2, 0.05, true), [0, 0, 0]);
     atmosphere.scale.set(1.01, 1.01, 1.01);
     const orbit = mesh(new THREE.TorusGeometry(3.3, 0.025, 8, 120), mat(0x38bdf8, 0.3, 0.4), [0, 0, 0]);
@@ -97,69 +116,90 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
     const axle = mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 24), mat(0x475569, 0.25, 0.8), [0, 0, 0]);
     const rotor = new THREE.Group();
     world.add(rotor);
-    const disk = mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 64), mat(0x0ea5e9, 0.28, 0.36), [0, 0, 0], rotor);
-    disk.rotation.x = Math.PI / 2;
-    const rim = mesh(new THREE.TorusGeometry(1.05, 0.055, 10, 64), mat(0x7c3aed, 0.24, 0.5), [0, 0, 0], rotor);
-    const arm = box([2.5, 0.13, 0.15], 0xf97316, [1.25, 0.12, 0]);
-    arm.parent = rotor;
-    const handle = sphere(0.16, 0x22c55e, [2.5, 0.12, 0]); handle.parent = rotor;
+    // The disk is horizontal (cylinder axis Y); the rim is rotated into the
+    // same XZ plane. All moving parts are true children of the rotor group.
+    const disk = mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 64), mat(0x0ea5e9, 0.28, 0.36), [0, 0.12, 0], rotor);
+    const rim = mesh(new THREE.TorusGeometry(1.05, 0.055, 10, 64), mat(0x7c3aed, 0.24, 0.5), [0, 0.12, 0], rotor);
+    rim.rotation.x = Math.PI / 2;
+    mesh(new THREE.BoxGeometry(2.5, 0.13, 0.15), mat(0xf97316, 0.34, 0.12), [1.25, 0.24, 0], rotor);
+    mesh(new THREE.SphereGeometry(0.16, 28, 20), mat(0x22c55e, 0.22, 0.12), [2.5, 0.24, 0], rotor);
     update = (time) => {
       const angle = (Number(params.force) * Number(params.radius) * Math.sin(Number(params.angle) * Math.PI / 180) / Math.max(0.1, Number(params.mass) * Number(params.radius) ** 2 * (params.body === "hoop" ? 1 : 0.5))) * time * time * 0.25;
       rotor.rotation.y = angle;
     };
   } else if (experiment === "buoyancy") {
     box([3.6, 2.8, 2.4], 0x93c5fd, [0, 0, 0], true);
-    box([3.45, 0.035, 2.25], 0x38bdf8, [0, 0.5, 0], true);
-    const water = box([3.45, 1.25, 2.25], 0x60a5fa, [0, -0.18, 0], true);
+    const surfaceY = 0.5;
+    box([3.45, 0.035, 2.25], 0x38bdf8, [0, surfaceY, 0], true);
+    const water = box([3.45, 1.85, 2.25], 0x60a5fa, [0, -0.425, 0], true);
     water.material = mat(0x38bdf8, 0.08, 0.05, true);
-    const body = mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), mat(0xf97316, 0.28, 0.12), [0, 0.65, 0]);
-    const wire = mesh(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 2.8, 2.4)), new THREE.LineBasicMaterial({color:0x334155}), [0,0,0]);
+    const bodyHeight = 0.9;
+    const body = mesh(new THREE.BoxGeometry(bodyHeight, bodyHeight, bodyHeight), mat(0xf97316, 0.28, 0.12), [0, surfaceY, 0]);
+    mesh(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 2.8, 2.4)), new THREE.LineBasicMaterial({color:0x334155}), [0,0,0]);
     update = (_time, next) => {
-      const fraction = THREE.MathUtils.clamp(Number(next.objectDensity) / Math.max(1, Number(next.fluidDensity)), 0.05, 1);
-      body.position.y = 0.5 + (0.9 - fraction * 0.9) / 2 - 0.25;
+      const submergedFraction = THREE.MathUtils.clamp(Number(next.objectDensity) / Math.max(1, Number(next.fluidDensity)), 0.05, 1);
+      // For a floating cube, its centre is at surface + half-height - submerged depth.
+      body.position.y = surfaceY + bodyHeight / 2 - submergedFraction * bodyHeight;
     };
   } else if (experiment === "hydraulic") {
-    const fluid = box([3.6, 0.55, 1.2], 0x38bdf8, [0, -0.4, 0], true);
-    const leftBarrel = mesh(new THREE.CylinderGeometry(0.38, 0.38, 1.65, 32, 1, true), mat(0x64748b, 0.32, 0.6), [-1.25, 0.15, 0]);
-    const rightBarrel = mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.65, 32, 1, true), mat(0x64748b, 0.32, 0.6), [1.25, 0.15, 0]);
+    box([3.6, 0.55, 1.2], 0x38bdf8, [0, -0.4, 0], true);
+    mesh(new THREE.CylinderGeometry(0.38, 0.38, 2.2, 32, 1, true), mat(0x64748b, 0.32, 0.6), [-1.25, 0.15, 0]);
+    mesh(new THREE.CylinderGeometry(0.68, 0.68, 2.2, 32, 1, true), mat(0x64748b, 0.32, 0.6), [1.25, 0.15, 0]);
     const piston1 = box([0.75, 0.16, 0.75], 0xf97316, [-1.25, 0.95, 0]);
     const piston2 = box([1.35, 0.16, 1.35], 0x22c55e, [1.25, 0.95, 0]);
-    line([new THREE.Vector3(-1.25, -0.7, 0), new THREE.Vector3(-1.25, -1.1, 0), new THREE.Vector3(1.25, -1.1, 0), new THREE.Vector3(1.25, -0.7, 0)], 0x0ea5e9, 0.9);
+    line([new THREE.Vector3(-1.25, -0.85, 0), new THREE.Vector3(-1.25, -1.1, 0), new THREE.Vector3(1.25, -1.1, 0), new THREE.Vector3(1.25, -0.85, 0)], 0x0ea5e9, 0.9);
     update = (_time, next) => {
-      const travel = Number(next.inputDistance);
-      const ratio = Number(next.smallArea) / Math.max(0.0001, Number(next.largeArea));
-      piston1.position.y = 0.9 - Math.min(0.75, travel * 1.1);
-      piston2.position.y = 0.9 - Math.min(0.75, travel * ratio * 1.1);
+      const inputTravel = THREE.MathUtils.clamp(Number(next.inputDistance), 0, 0.55);
+      const areaRatio = Number(next.smallArea) / Math.max(0.0001, Number(next.largeArea));
+      // Volume conservation: the small input piston descends while the larger
+      // output piston rises by the inverse area ratio.
+      piston1.position.y = 0.95 - inputTravel;
+      piston2.position.y = 0.95 + THREE.MathUtils.clamp(inputTravel * areaRatio, 0, 0.38);
     };
   } else if (experiment === "gas") {
     box([4.2, 3.1, 2.2], 0x38bdf8, [0, 0, 0], true);
-    const bounds = new THREE.Box3(new THREE.Vector3(-1.9, -1.35, -0.95), new THREE.Vector3(1.9, 1.35, 0.95));
     const particles = Array.from({ length: 48 }, (_, index) => {
-      const particle = sphere(0.07 + (index % 3) * 0.012, index % 3 === 0 ? 0xf97316 : 0x2563eb, [
-        -1.7 + Math.random() * 3.4, -1.2 + Math.random() * 2.4, -0.8 + Math.random() * 1.6
-      ]);
-      return { particle, phase: index * 1.73 };
+      const phase = index * 1.73;
+      const origin = new THREE.Vector3(
+        Math.sin(index * 2.399) * 1.55,
+        Math.cos(index * 1.713) * 1.12,
+        Math.sin(index * 1.137) * 0.78
+      );
+      const particle = sphere(0.07 + (index % 3) * 0.012, index % 3 === 0 ? 0xf97316 : 0x2563eb, [origin.x, origin.y, origin.z]);
+      return { particle, phase, origin };
     });
     update = (time, next) => {
       const scale = Math.sqrt(Number(next.temperature) / 320);
-      particles.forEach(({particle, phase}) => {
+      particles.forEach(({particle, phase, origin}) => {
         const t = time * 2.1 * scale + phase;
-        const pos = particle.position;
-        pos.x = THREE.MathUtils.clamp(pos.x + Math.sin(t * 1.11) * 0.013 * scale, -1.8, 1.8);
-        pos.y = THREE.MathUtils.clamp(pos.y + Math.cos(t * 0.93) * 0.014 * scale, -1.25, 1.25);
-        pos.z = THREE.MathUtils.clamp(pos.z + Math.sin(t * 0.77) * 0.012 * scale, -0.9, 0.9);
+        particle.position.set(
+          origin.x + Math.sin(t * 1.11) * 0.18 * scale,
+          origin.y + Math.cos(t * 0.93) * 0.18 * scale,
+          origin.z + Math.sin(t * 0.77) * 0.14 * scale
+        );
+        particle.position.clamp(new THREE.Vector3(-1.8, -1.25, -0.9), new THREE.Vector3(1.8, 1.25, 0.9));
       });
     };
   } else if (experiment === "thermo") {
-    mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.8, 48, 1, true), mat(0x64748b, 0.22, 0.6, true), [0, -0.2, 0]);
-    const base = mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.16, 48), mat(0x475569, 0.3, 0.8), [0, -1.62, 0]);
+    mesh(new THREE.CylinderGeometry(1.05, 1.05, 3.4, 48, 1, true), mat(0x64748b, 0.22, 0.6, true), [0, 0, 0]);
+    mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.16, 48), mat(0x475569, 0.3, 0.8), [0, -1.72, 0]);
     const piston = mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.18, 48), mat(0xf97316, 0.32, 0.48), [0, 0.65, 0]);
-    const particles = Array.from({length:22},(_,i)=>sphere(0.07,0xf59e0b,[(Math.sin(i*2.4))*0.7,-0.6+(i%7)*0.25,Math.cos(i*1.7)*0.7]));
-    update = (_time, next) => {
-      const ratio = THREE.MathUtils.clamp(Number(next.endVolume) / Math.max(0.001, Number(next.startVolume)), 0.5, 4);
-      piston.position.y = 1.0 - (ratio - 1) * 0.4;
-      particles.forEach((particle, index) => {
-        particle.position.y = -0.6 + ((index * 0.19 + _time * 0.18) % Math.max(0.45, piston.position.y + 1.15));
+    const particles = Array.from({length:22},(_,i)=>({
+      mesh: sphere(0.07,0xf59e0b,[(Math.sin(i*2.4))*0.7,-1.4+(i%7)*0.18,Math.cos(i*1.7)*0.7]),
+      phase: i * 0.19,
+      x: Math.sin(i*2.4)*0.7,
+      z: Math.cos(i*1.7)*0.7
+    }));
+    update = (time, next) => {
+      const u = THREE.MathUtils.clamp(time / 12, 0, 1);
+      const startVolume = Math.max(0.001, Number(next.startVolume));
+      const volumeRatio = (startVolume + (Number(next.endVolume) - startVolume) * u) / startVolume;
+      // Expanding gas lifts the piston; compression pushes it down.
+      piston.position.y = THREE.MathUtils.clamp(0.65 + (volumeRatio - 1) * 0.24, -0.2, 1.35);
+      const gasHeight = Math.max(0.22, piston.position.y - 0.18 + 1.45);
+      particles.forEach(({mesh: particle, phase, x, z}) => {
+        const normalized = ((phase + time * 0.34) % gasHeight + gasHeight) % gasHeight;
+        particle.position.set(x, -1.45 + normalized, z);
       });
     };
   } else if (experiment === "interference") {
@@ -256,17 +296,55 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
       fieldLines.forEach((fieldLine)=>{fieldLine.visible = sign1 !== 0 || sign2 !== 0;});
     };
   } else if (experiment === "circuit") {
-    const battery = mesh(new THREE.CylinderGeometry(0.28,0.28,1.0,32),mat(0x22c55e,0.3,0.3),[-2.5,0,0]);
+    mesh(new THREE.CylinderGeometry(0.28,0.28,1.0,32),mat(0x22c55e,0.3,0.3),[-2.5,0,0]);
     const resistor1 = box([0.95,0.38,0.4],0xf97316,[-0.5,0.8,0]);
-    const resistor2 = box([0.95,0.38,0.4],0x8b5cf6,[1.6,0.8,0]);
-    const points = [new THREE.Vector3(-2.5,0.5,0),new THREE.Vector3(-2.5,1.0,0),new THREE.Vector3(-0.5,1.0,0),new THREE.Vector3(1.6,1.0,0),new THREE.Vector3(2.6,1,0),new THREE.Vector3(2.6,-1,0),new THREE.Vector3(-2.5,-1,0),new THREE.Vector3(-2.5,-0.5,0)];
-    const circuitPath = new THREE.CatmullRomCurve3(points);
-    tube(circuitPath,0.035,0x475569,120);
+    const resistor2 = box([0.95,0.38,0.4],0x8b5cf6,[0.95,0.8,0]);
+
+    const seriesGroup = new THREE.Group();
+    const parallelGroup = new THREE.Group();
+    world.add(seriesGroup, parallelGroup);
+    const makePath = (points: THREE.Vector3[], parent: THREE.Group) => {
+      const curve = new THREE.CatmullRomCurve3(points, false, "centripetal");
+      const wire = mesh(new THREE.TubeGeometry(curve, 110, 0.035, 8, false), mat(0x475569, 0.3, 0.75), [0,0,0], parent);
+      return curve;
+    };
+
+    const seriesPath = makePath([
+      new THREE.Vector3(-2.5,0.5,0), new THREE.Vector3(-2.5,1.35,0),
+      new THREE.Vector3(-0.975,1.35,0), new THREE.Vector3(-0.975,0.8,0),
+      new THREE.Vector3(-0.025,0.8,0), new THREE.Vector3(0.475,0.8,0),
+      new THREE.Vector3(1.425,0.8,0), new THREE.Vector3(2.25,0.8,0),
+      new THREE.Vector3(2.25,-1.2,0), new THREE.Vector3(-2.5,-1.2,0),
+      new THREE.Vector3(-2.5,-0.5,0)
+    ], seriesGroup);
+
+    const parallelPath = makePath([
+      new THREE.Vector3(-2.5,0.5,0), new THREE.Vector3(-2.5,1.55,0),
+      new THREE.Vector3(-0.65,1.55,0), new THREE.Vector3(-0.65,0.7,0),
+      new THREE.Vector3(0.025,0.7,0),
+      new THREE.Vector3(-0.65,0.7,0), new THREE.Vector3(-0.65,-0.5,0),
+      new THREE.Vector3(0.025,-0.5,0),
+      new THREE.Vector3(0.975,-0.5,0), new THREE.Vector3(1.65,-0.5,0),
+      new THREE.Vector3(1.65,0.7,0), new THREE.Vector3(0.975,0.7,0),
+      new THREE.Vector3(1.65,0.7,0), new THREE.Vector3(1.65,1.55,0),
+      new THREE.Vector3(2.25,1.55,0), new THREE.Vector3(2.25,-1.2,0),
+      new THREE.Vector3(-2.5,-1.2,0), new THREE.Vector3(-2.5,-0.5,0)
+    ], parallelGroup);
+
     const electrons = Array.from({length:12},(_,i)=>sphere(0.07,0x38bdf8,[0,0,0]));
     update = (time,next) => {
-      const current = Number(next.voltage)/(Math.max(1,Number(next.resistance1))+Math.max(1,Number(next.resistance2)));
-      electrons.forEach((electron,index)=>electron.position.copy(circuitPath.getPointAt((index/12 + time*(0.02+current*0.02))%1)));
-      resistor2.position.y = next.connection === "parallel" ? -0.15 : 0.8;
+      const parallel = next.connection === "parallel";
+      resistor1.position.set(parallel ? 0.5 : -0.5, parallel ? 0.7 : 0.8, 0);
+      resistor2.position.set(parallel ? 0.5 : 0.95, parallel ? -0.5 : 0.8, 0);
+      seriesGroup.visible = !parallel;
+      parallelGroup.visible = parallel;
+
+      const r1 = Math.max(0.1,Number(next.resistance1));
+      const r2 = Math.max(0.1,Number(next.resistance2));
+      const equivalent = parallel ? 1 / (1 / r1 + 1 / r2) : r1 + r2;
+      const current = Number(next.voltage) / equivalent;
+      const activePath = parallel ? parallelPath : seriesPath;
+      electrons.forEach((electron,index)=>electron.position.copy(activePath.getPointAt((index/12 + time*(0.02+Math.abs(current)*0.02))%1)));
     };
   } else if (experiment === "capacitor") {
     const plateA = box([0.18,2.2,1.4],0x2563eb,[-0.65,0,0]);
@@ -353,7 +431,9 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
       camera.position.set(7, 5.4, 9.5);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
-      renderer.setSize(Math.max(300, host.clientWidth), 330);
+      const initialWidth = Math.max(1, host.clientWidth);
+      const initialHeight = Math.max(180, host.clientHeight);
+      renderer.setSize(initialWidth, initialHeight, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
@@ -361,7 +441,7 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
       renderer.domElement.setAttribute("aria-label", "Fare veya dokunma ile döndürülebilen etkileşimli üç boyutlu fizik deneyi");
       renderer.domElement.style.display = "block";
       renderer.domElement.style.width = "100%";
-      renderer.domElement.style.height = "330px";
+      renderer.domElement.style.height = "100%";
       renderer.domElement.style.touchAction = "pan-y";
       host.appendChild(renderer.domElement);
 
@@ -387,8 +467,8 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
 
       const resize = () => {
         if (!renderer || !host || disposed) return;
-        const width = Math.max(300, host.clientWidth);
-        const height = 330;
+        const width = Math.max(1, host.clientWidth);
+        const height = Math.max(180, host.clientHeight);
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
@@ -436,7 +516,7 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
         <span className="h-2 w-2 rounded-full bg-emerald-500" /> 3B ETKİLEŞİMLİ SAHNE
       </div>
       <div className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 px-3 py-1.5 text-[10px] font-bold text-white">Sürükle · Döndür · Yakınlaştır</div>
-      <div ref={hostRef} className="min-h-[330px] w-full" />
+      <div ref={hostRef} className="h-[210px] w-full sm:h-[280px] lg:h-[330px]" />
       {supported === false && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-100/95 p-6 text-center text-xs font-semibold text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">
           {error ? "Bu cihazın tarayıcısında WebGL açılamadı. Deneyin sayısal modeli ve grafikleri çalışmaya devam eder; 3B sahne için donanım hızlandırmasını açabilirsin." : "3B sahne hazırlanıyor…"}
