@@ -196,7 +196,7 @@ function ChartCard({
         <text x="320" y="105" fontSize="9" textAnchor="end" fill="currentColor" opacity=".55">{formatNumber(duration)} s</text>
       </svg>
       <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
-        <span>Aralık: {formatNumber(min)} – {formatNumber(max)} {unit}</span>
+        <span>Aralık: {formatNumber(minimum)} – {formatNumber(maximum)} {unit}</span>
         <strong className="text-slate-800 dark:text-slate-100">Anlık: {formatNumber(currentValue)} {unit}</strong>
       </div>
     </div>
@@ -284,8 +284,8 @@ function ExperimentScene({
           <circle cx="-19" cy="172" r="10" fill="#1e293b" /><circle cx="20" cy="172" r="10" fill="#1e293b" />
           <circle cx="-19" cy="172" r="4" fill="#cbd5e1" /><circle cx="20" cy="172" r="4" fill="#cbd5e1" />
         </g>
-        {Math.abs(current.velocity) > 0.05 && <ArrowLine x1={carX} y1="94" x2={arrowEnd} y2="94" color="#16a34a" width={5} />}
-        {Math.abs(motionConfig.acceleration) > 0.05 && <ArrowLine x1={carX} y1="62" x2={clamp(carX + Math.sign(motionConfig.acceleration) * 48, 48, 752)} y2="62" color="#f97316" width={4} />}
+        {Math.abs(current.velocity) > 0.05 && <ArrowLine x1={carX} y1={94} x2={arrowEnd} y2={94} color="#16a34a" width={5} />}
+        {Math.abs(motionConfig.acceleration) > 0.05 && <ArrowLine x1={carX} y1={62} x2={clamp(carX + Math.sign(motionConfig.acceleration) * 48, 48, 752)} y2={62} color="#f97316" width={4} />}
         <text x="48" y="82" fontSize="11" fill="#15803d">Hız v</text>
         <text x="48" y="49" fontSize="11" fill="#c2410c">İvme a</text>
         <rect x="530" y="18" width="222" height="48" rx="12" fill="#e0f2fe" opacity=".92" />
@@ -320,10 +320,10 @@ function ExperimentScene({
         <g transform={"translate(" + blockX + ",0)"}>
           <rect x="-35" y="164" width="70" height="50" rx="9" fill="url(#forceBlockV2)" />
           <text x="0" y="195" textAnchor="middle" fontSize="18" fontWeight="800" fill="white">{formatNumber(forceConfig.mass, 1)} kg</text>
-          {appliedDirection !== 0 && <ArrowLine x1={0} y1="145" x2={appliedDirection * appliedLength} y2="145" color="#16a34a" width={5} />}
-          {frictionDirection !== 0 && <ArrowLine x1={0} y1="117" x2={frictionDirection * frictionLength} y2="117" color="#ea580c" width={4} />}
-          <ArrowLine x1="0" y1="163" x2="0" y2="112" color="#0ea5e9" width={4} />
-          <ArrowLine x1="0" y1="215" x2="0" y2="260" color="#64748b" width={4} />
+          {appliedDirection !== 0 && <ArrowLine x1={0} y1={145} x2={appliedDirection * appliedLength} y2={145} color="#16a34a" width={5} />}
+          {frictionDirection !== 0 && <ArrowLine x1={0} y1={117} x2={frictionDirection * frictionLength} y2={117} color="#ea580c" width={4} />}
+          <ArrowLine x1={0} y1={163} x2={0} y2={112} color="#0ea5e9" width={4} />
+          <ArrowLine x1={0} y1={215} x2={0} y2={260} color="#64748b" width={4} />
         </g>
         <text x="42" y="34" fontSize="11" fontWeight="700" fill="#15803d">Uygulanan kuvvet F</text>
         <text x="42" y="53" fontSize="11" fontWeight="700" fill="#c2410c">Sürtünme kuvveti Fs</text>
