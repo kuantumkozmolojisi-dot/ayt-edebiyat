@@ -655,3 +655,172 @@ export function buildCollisionSimulation(config) {
     stateAt
   };
 }
+
+// Longitudinal pulse on a discrete helical spring (mass–spring lattice).
+// Each internal coil mass is coupled to its neighbors by identical springs.
+// Fixed-end boundary conditions create physically meaningful reflections;
+// the long-wavelength speed is approximately a*sqrt(k/m).
+export function buildLongitudinalSpringWave(config, stepSize = 0.0025) {
+  const coilCount = Math.round(clamp(config.coilCount ?? 41, 21, 81));
+  const mass = Math.max(config.massPerCoil, 1e-6);
+  const stiffness = Math.max(config.springConstant, 1e-6);
+  const damping = Math.max(config.dampingCoefficient, 0);
+  const spacing = Math.max(config.coilSpacing, 1e-6);
+  const pulseVelocity = config.initialPulseVelocity;
+  const waveSpeed = spacing * Math.sqrt(stiffness / mass);
+  const length = (coilCount - 1) * spacing;
+  const duration = clamp((length / waveSpeed) * 2.5, 4, 24);
+  const center = Math.floor(coilCount / 2);
+  const pulseWidth = 1.8;
+
+  const initialDisplacements = Array(coilCount).fill(0);
+  const initialVelocities = Array.from({ length: coilCount }, (_, index) =>
+    index === 0 || index === coilCount - 1
+      ? 0
+      : pulseVelocity * Math.exp(-0.5 * ((index - center) / pulseWidth) ** 2)
+  );
+
+  const derivative = (state) => {
+    const displacements = Array(coilCount).fill(0);
+    const velocities = Array(coilCount).fill(0);
+    for (let index = 1; index < coilCount - 1; index += 1) {
+      displacements[index] = state.velocities[index];
+      velocities[index] = (
+        stiffness * (
+          state.displacements[index - 1] -
+          2 * state.displacements[index] +
+          state.displacements[index + 1]
+        ) +
+        damping * (
+          state.velocities[index - 1] -
+          2 * state.velocities[index] +
+          state.velocities[index + 1]
+        )
+      ) / mass;
+    }
+    return { displacements, velocities };
+  };
+
+  const addScaled = (state, delta, scale) => ({
+    displacements: state.displacements.map((value, index) =>
+      index === 0 || index === coilCount - 1
+        ? 0
+        : value + delta.displacements[index] * scale
+    ),
+    velocities: state.velocities.map((value, index) =>
+      index === 0 || index === coilCount - 1
+        ? 0
+        : value + delta.velocities[index] * scale
+    )
+  });
+
+  const rk4Step = (state, dt) => {
+    const k1 = derivative(state);
+    const k2 = derivative(addScaled(state, k1, dt / 2));
+    const k3 = derivative(addScaled(state, k2, dt / 2));
+    const k4 = derivative(addScaled(state, k3, dt));
+    return {
+      displacements: state.displacements.map((value, index) =>
+        index === 0 || index === coilCount - 1
+          ? 0
+          : value + (dt / 6) * (
+            k1.displacements[index] + 2 * k2.displacements[index] +
+            2 * k3.displacements[index] + k4.displacements[index]
+          )
+      ),
+      velocities: state.velocities.map((value, index) =>
+        index === 0 || index === coilCount - 1
+          ? 0
+          : value + (dt / 6) * (
+            k1.velocities[index] + 2 * k2.velocities[index] +
+            2 * k3.velocities[index] + k4.velocities[index]
+          )
+      )
+    };
+  };
+
+  const measure = (time, state) => {
+    let kineticEnergy = 0;
+    let springPotentialEnergy = 0;
+    let dampingPower = 0;
+    for (let index = 1; index < coilCount - 1; index += 1) {
+      kineticEnergy += 0.5 * mass * state.velocities[index] ** 2;
+      dampingPower += damping * (
+        state.velocities[index] - state.velocities[index - 1]
+      ) ** 2;
+    }
+    for (let index = 0; index < coilCount - 1; index += 1) {
+      const extension = state.displacements[index + 1] - state.displacements[index];
+      springPotentialEnergy += 0.5 * stiffness * extension ** 2;
+    }
+    return {
+      time,
+      displacements: state.displacements,
+      velocities: state.velocities,
+      kineticEnergy,
+      springPotentialEnergy,
+      mechanicalEnergy: kineticEnergy + springPotentialEnergy,
+      dampingPower
+    };
+  };
+
+  const points = [measure(0, {
+    displacements: initialDisplacements,
+    velocities: initialVelocities
+  })];
+  let state = {
+    displacements: initialDisplacements,
+    velocities: initialVelocities
+  };
+  let time = 0;
+  const count = Math.ceil(duration / stepSize);
+
+  for (let index = 0; index < count; index += 1) {
+    const dt = Math.min(stepSize, duration - time);
+    if (dt <= 0) break;
+    state = rk4Step(state, dt);
+    time += dt;
+    points.push(measure(time, state));
+  }
+
+  function stateAt(requestedTime) {
+    const t = clamp(requestedTime, 0, duration);
+    let low = 0;
+    let high = points.length - 1;
+    while (low < high - 1) {
+      const middle = Math.floor((low + high) / 2);
+      if (points[middle].time <= t) low = middle;
+      else high = middle;
+    }
+    const a = points[low];
+    const b = points[Math.min(low + 1, points.length - 1)];
+    const span = b.time - a.time;
+    const fraction = span > 0 ? (t - a.time) / span : 0;
+    return {
+      time: t,
+      displacements: a.displacements.map((value, index) =>
+        value + (b.displacements[index] - value) * fraction
+      ),
+      velocities: a.velocities.map((value, index) =>
+        value + (b.velocities[index] - value) * fraction
+      ),
+      kineticEnergy: a.kineticEnergy + (b.kineticEnergy - a.kineticEnergy) * fraction,
+      springPotentialEnergy: a.springPotentialEnergy + (b.springPotentialEnergy - a.springPotentialEnergy) * fraction,
+      mechanicalEnergy: a.mechanicalEnergy + (b.mechanicalEnergy - a.mechanicalEnergy) * fraction,
+      dampingPower: a.dampingPower + (b.dampingPower - a.dampingPower) * fraction
+    };
+  }
+
+  return {
+    points,
+    duration,
+    coilCount,
+    massPerCoil: mass,
+    springConstant: stiffness,
+    dampingCoefficient: damping,
+    coilSpacing: spacing,
+    waveSpeed,
+    initialPulseVelocity: pulseVelocity,
+    stateAt
+  };
+}
