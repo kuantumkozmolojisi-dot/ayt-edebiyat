@@ -31,7 +31,7 @@ for (const experiment of ADVANCED_EXPERIMENTS) {
 assert.equal(ADVANCED_EXPERIMENTS.length, 15);
 
 // Regression checks for the visual defects found in the 3D scene audit.
-assert.ok(legacyScene.includes("createCart(bodyColor, cabinColor)"), "legacy carts must use the aligned multi-wheel chassis");
+assert.ok(legacyScene.includes("const createCart = (bodyColor: number, cabinColor: number) =>"), "legacy carts must use the aligned multi-wheel chassis");
 assert.ok(legacyScene.includes("normalOffset = 0.09 + 0.31"), "incline block must clear ramp thickness and rest on the surface");
 assert.ok(legacyScene.includes("disc.rotation.x = Math.PI / 2"), "rolling wheel axle must run across the ramp");
 assert.ok(legacyScene.includes("wheel.rotation.z = s.angularPosition"), "rolling wheel must rotate around its axle");
