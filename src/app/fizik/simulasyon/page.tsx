@@ -16,7 +16,7 @@ export default function PhysicsSimulationPage({ searchParams }: { searchParams?:
         title="Fizik Simülasyon Laboratuvarı"
         description="Bilimsel bir laboratuvar düzeninde 25 deneyi tek katalogdan seç. Düzeneği üç boyutlu incele, fiziksel parametreleri değiştir, simülasyonu çalıştır ve sonuçları grafiklerle karşılaştır."
         icon={<Atom />}
-        meta="25 deney · 7 alan · 3B etkileşim · Canlı ölçümler · Grafikler ve formüller"
+        meta="25 deney · 6 alan · 3B etkileşim · Canlı ölçümler · Grafikler ve formüller"
       />
       {searchParams?.from === "testler" && (
         <Link href="/testler?ders=fizik" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 text-xs font-extrabold text-sky-900 transition hover:bg-sky-50 dark:border-sky-400/20 dark:bg-slate-900 dark:text-sky-100 dark:hover:bg-slate-800">
