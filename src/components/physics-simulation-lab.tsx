@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
@@ -51,8 +52,13 @@ import type {
   RollingInclineConfig
 } from "@/lib/physics-simulation-engine.mjs";
 
-type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision" | "rolling";
+export type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision" | "rolling";
 type Setter<T> = (value: T) => void;
+const LegacyPhysics3DScene = dynamic(() => import("./physics-legacy-3d-scene"), {
+  ssr: false,
+  loading: () => <div className="flex min-h-[330px] items-center justify-center rounded-2xl bg-sky-50 text-xs font-bold text-sky-800 dark:bg-slate-900 dark:text-sky-200">3B deney düzeneği hazırlanıyor…</div>
+});
+
 
 const GRAVITY_PRESETS = [
   { label: "Dünya", value: 9.81 },
@@ -824,8 +830,8 @@ function ModelNote({
   );
 }
 
-export function PhysicsSimulationLab() {
-  const [mode, setMode] = useState<SimulationMode>("motion");
+export function PhysicsSimulationLab({ initialMode = "motion", embedded = false }: { initialMode?: SimulationMode; embedded?: boolean }) {
+  const [mode, setMode] = useState<SimulationMode>(initialMode);
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -1045,6 +1051,37 @@ export function PhysicsSimulationLab() {
   const currentCollision = collision.stateAt(elapsed);
   const currentRolling = rolling.stateAt(elapsed);
   const currentProgress = (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 100;
+  const legacySceneState = {
+    position: mode === "motion" ? currentMotion.position
+      : mode === "force" ? currentForce.position
+      : mode === "incline" ? currentIncline.position
+      : mode === "rolling" ? currentRolling.distance : 0,
+    velocity: mode === "motion" ? currentMotion.velocity : mode === "force" ? currentForce.velocity : 0,
+    x: currentProjectile.x,
+    y: currentProjectile.y,
+    angle: mode === "circular" ? currentCircular.angle : mode === "pendulum" ? currentPendulum.angle : 0,
+    displacement: currentSpring.displacement,
+    angularPosition: currentRolling.angularPosition,
+    x1: currentCollision.x1,
+    x2: currentCollision.x2,
+    distance: currentRolling.distance,
+    trajectory: projectile.sample(80).map((point) => [point.x, point.y] as [number, number]),
+    wave: Array.from({ length: 61 }, (_, index) => {
+      if (waveKind === "spring") {
+        const sampleIndex = Math.round((index / 60) * (currentLongitudinalWave.displacements.length - 1));
+        return currentLongitudinalWave.displacements[sampleIndex] ?? 0;
+      }
+      return waveState(waveConfig, elapsed, (index / 60) * 6).displacement;
+    })
+  };
+  const legacySceneParams = {
+    appliedForce,
+    radius: circularRadius,
+    angleDegrees: mode === "rolling" ? rollingAngle : inclineAngle,
+    length: pendulumLength,
+    rampLength: rollingRampLength
+  };
+
 
   const motionPositionValues = useMemo(
     () => sampleValues(fixedDuration, (time) => motionState(motionConfig, time).position),
@@ -1334,7 +1371,7 @@ export function PhysicsSimulationLab() {
       ref={labElementRef}
       className={"space-y-5 bg-background " + (isFullscreen ? "min-h-screen overflow-y-auto p-3 sm:p-5" : "")}
     >
-      <div className="relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-[radial-gradient(circle_at_80%_5%,rgba(56,189,248,.25),transparent_32%),linear-gradient(125deg,#071d33,#102f55_55%,#233c79)] p-5 text-white shadow-xl shadow-sky-950/10 sm:p-7">
+      <div className={"relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-[radial-gradient(circle_at_80%_5%,rgba(56,189,248,.25),transparent_32%),linear-gradient(125deg,#071d33,#102f55_55%,#233c79)] p-5 text-white shadow-xl shadow-sky-950/10 sm:p-7 " + (embedded ? "hidden" : "")}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-64 w-64 rounded-full border border-white/10 shadow-[0_0_0_18px_rgba(255,255,255,.025),0_0_0_40px_rgba(255,255,255,.02)]" />
         <div className="relative flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
@@ -1358,7 +1395,7 @@ export function PhysicsSimulationLab() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-3" role="tablist" aria-label="Fizik deneyini seç">
+      <div className={"grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-3 " + (embedded ? "hidden" : "")} role="tablist" aria-label="Fizik deneyini seç">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const selected = mode === tab.id;
@@ -1401,26 +1438,32 @@ export function PhysicsSimulationLab() {
               </span>
             </div>
             <div className="bg-[radial-gradient(circle_at_50%_45%,rgba(14,165,233,.08),transparent_62%),linear-gradient(180deg,#f8fcff,#ffffff)] px-2 py-3 dark:bg-[radial-gradient(circle_at_50%_45%,rgba(14,165,233,.09),transparent_62%),linear-gradient(180deg,#0b1728,#080f1c)] sm:px-4">
-              <ExperimentScene
-                mode={mode}
-                elapsed={elapsed}
-                duration={duration}
-                motionConfig={motionConfig}
-                forceConfig={forceConfig}
-                projectile={projectile}
-                circularConfig={circularConfig}
-                spring={spring}
-                springConfig={springConfig}
-                waveConfig={waveConfig}
-                waveKind={waveKind}
-                longitudinalWave={longitudinalWave}
-                inclineConfig={inclineConfig}
-                pendulum={pendulum}
-                pendulumConfig={pendulumConfig}
-                collision={collision}
-                rollingConfig={rollingConfig}
-                rolling={rolling}
-              />
+              <LegacyPhysics3DScene mode={mode} params={legacySceneParams} state={legacySceneState} elapsed={elapsed} running={running} />
+              <details className="mt-3 rounded-xl border border-slate-200 bg-white/80 p-3 dark:border-slate-700 dark:bg-slate-900/70">
+                <summary className="cursor-pointer text-[11px] font-bold text-slate-600 dark:text-slate-300">2B şematik görünümü aç</summary>
+                <div className="mt-3">
+                  <ExperimentScene
+                    mode={mode}
+                    elapsed={elapsed}
+                    duration={duration}
+                    motionConfig={motionConfig}
+                    forceConfig={forceConfig}
+                    projectile={projectile}
+                    circularConfig={circularConfig}
+                    spring={spring}
+                    springConfig={springConfig}
+                    waveConfig={waveConfig}
+                    waveKind={waveKind}
+                    longitudinalWave={longitudinalWave}
+                    inclineConfig={inclineConfig}
+                    pendulum={pendulum}
+                    pendulumConfig={pendulumConfig}
+                    collision={collision}
+                    rollingConfig={rollingConfig}
+                    rolling={rolling}
+                  />
+                </div>
+              </details>
             </div>
             <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
