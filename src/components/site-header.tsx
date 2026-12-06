@@ -123,7 +123,7 @@ export function SiteHeader() {
             title: "DERSLER",
             links: [
               { href: "/", label: "Ana sayfa" },
-              { href: "/edebiyat", label: "AYT Edebiyat" },
+              { href: "/edebiyat", label: "Edebiyat" },
               { href: "/tarih", label: "Tarih" },
               { href: "/fizik", label: "Fizik" },
               { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
@@ -143,7 +143,7 @@ export function SiteHeader() {
               title: "DERSLER",
               links: [
                 { href: "/", label: "Ana sayfa" },
-                { href: "/edebiyat", label: "AYT Edebiyat" },
+                { href: "/edebiyat", label: "Edebiyat" },
                 { href: "/tarih", label: "Tarih" },
                 { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
                 { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
@@ -329,7 +329,7 @@ export function SiteHeader() {
             </span>
             <span className="leading-tight">
               <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{BRAND.name}</span>
-              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? "EDEBİYAT · TARİH · BİYOLOJİ · FİZİK" : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "EDEBİYAT"}</span>
+              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? BRAND.subjects.toLocaleUpperCase("tr-TR") : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "YKS PLATFORMU"}</span>
             </span>
           </Link>
 
