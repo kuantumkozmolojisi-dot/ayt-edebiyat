@@ -98,15 +98,19 @@ export function forceState(config, time, stepSize = 0.005) {
 }
 
 function derivative(state, config) {
-  const speed = Math.hypot(state.vx, state.vy);
+  const windVx = config.windVelocityX ?? 0;
+  const windVy = config.windVelocityY ?? 0;
+  const relativeVx = state.vx - windVx;
+  const relativeVy = state.vy - windVy;
+  const relativeSpeed = Math.hypot(relativeVx, relativeVy);
   const dragFactor = config.airResistance
     ? (0.5 * config.airDensity * config.dragCoefficient * config.area) / config.mass
     : 0;
   return {
     x: state.vx,
     y: state.vy,
-    vx: -dragFactor * speed * state.vx,
-    vy: -config.gravity - dragFactor * speed * state.vy
+    vx: -dragFactor * relativeSpeed * relativeVx,
+    vy: -config.gravity - dragFactor * relativeSpeed * relativeVy
   };
 }
 
@@ -325,21 +329,314 @@ export function buildSpringTrajectory(config, stepSize = 0.005) {
   return { points, duration, naturalPeriod, stateAt, sample };
 }
 
-// A one-dimensional transverse travelling wave: y(x,t)=A sin(kx-ωt).
+// Transverse wave on a taut string. Wave speed comes from the medium:
+// c = sqrt(T / μ), and wavelength is then fixed by λ = c / f.
 export function waveState(config, time, position) {
-  const wavelength = Math.max(config.wavelength, 1e-9);
-  const frequency = Math.max(config.frequency, 0);
+  const tension = Math.max(config.tension, 1e-6);
+  const linearDensity = Math.max(config.linearDensity, 1e-6);
+  const frequency = Math.max(config.frequency, 1e-6);
+  const waveSpeed = Math.sqrt(tension / linearDensity);
+  const wavelength = waveSpeed / frequency;
   const waveNumber = (2 * Math.PI) / wavelength;
   const angularFrequency = 2 * Math.PI * frequency;
-  const phase = waveNumber * position - angularFrequency * Math.max(0, time);
+  const t = Math.max(0, time);
+  const phase = waveNumber * position - angularFrequency * t;
+  const displacement = config.amplitude * Math.sin(phase);
+  const transverseVelocity = -config.amplitude * angularFrequency * Math.cos(phase);
+  const averagePower = 0.5 * linearDensity * angularFrequency ** 2 * config.amplitude ** 2 * waveSpeed;
   return {
-    time: Math.max(0, time),
+    time: t,
     position,
-    displacement: config.amplitude * Math.sin(phase),
-    transverseVelocity: -config.amplitude * angularFrequency * Math.cos(phase),
+    displacement,
+    transverseVelocity,
     phase,
     waveNumber,
     angularFrequency,
-    waveSpeed: frequency * wavelength
+    waveSpeed,
+    wavelength,
+    averagePower
+  };
+}
+
+
+// A block on a fixed incline. Positive position is down the slope.
+// Normal force is mg cos(theta); static friction is bounded by μsN;
+// kinetic friction has magnitude μkN and opposes sliding velocity.
+export function inclinedPlaneState(config, time, stepSize = 0.0025) {
+  const mass = Math.max(config.mass, 1e-6);
+  const gravity = Math.max(config.gravity, 0);
+  const angle = clamp(config.angleDegrees, 0, 89.9) * Math.PI / 180;
+  const normalForce = mass * gravity * Math.cos(angle);
+  const gravityAlongSlope = mass * gravity * Math.sin(angle);
+  const driveForce = gravityAlongSlope + config.appliedForce;
+  const maxStaticFriction = config.staticFrictionCoefficient * normalForce;
+  const kineticFrictionMagnitude = config.kineticFrictionCoefficient * normalForce;
+  let remaining = Math.max(0, time);
+  let position = 0;
+  let velocity = config.initialVelocity ?? 0;
+  let acceleration = 0;
+  let friction = 0;
+  let frictionMode = "static";
+  let netForce = 0;
+
+  while (remaining > 1e-10) {
+    const atRest = Math.abs(velocity) < 1e-9;
+    if (atRest && Math.abs(driveForce) <= maxStaticFriction + 1e-9) {
+      velocity = 0;
+      acceleration = 0;
+      friction = -driveForce;
+      netForce = 0;
+      frictionMode = "static";
+      remaining = 0;
+      break;
+    }
+
+    const direction = atRest ? Math.sign(driveForce) : Math.sign(velocity);
+    friction = direction === 0 ? 0 : -direction * kineticFrictionMagnitude;
+    netForce = driveForce + friction;
+    acceleration = netForce / mass;
+    frictionMode = "kinetic";
+
+    const dt = Math.min(stepSize, remaining);
+    if (!atRest && velocity * acceleration < 0) {
+      const stoppingTime = -velocity / acceleration;
+      if (stoppingTime > 1e-10 && stoppingTime < dt) {
+        position += velocity * stoppingTime + 0.5 * acceleration * stoppingTime ** 2;
+        velocity = 0;
+        remaining -= stoppingTime;
+        continue;
+      }
+    }
+
+    position += velocity * dt + 0.5 * acceleration * dt ** 2;
+    velocity += acceleration * dt;
+    remaining -= dt;
+  }
+
+  const atRest = Math.abs(velocity) < 1e-9;
+  if (atRest && Math.abs(driveForce) <= maxStaticFriction + 1e-9) {
+    velocity = 0;
+    acceleration = 0;
+    friction = -driveForce;
+    netForce = 0;
+    frictionMode = "static";
+  } else {
+    const direction = atRest ? Math.sign(driveForce) : Math.sign(velocity);
+    friction = direction === 0 ? 0 : -direction * kineticFrictionMagnitude;
+    netForce = driveForce + friction;
+    acceleration = netForce / mass;
+    frictionMode = "kinetic";
+  }
+
+  return {
+    time: Math.max(0, time),
+    position,
+    velocity,
+    acceleration,
+    angleDegrees: config.angleDegrees,
+    normalForce,
+    gravityAlongSlope,
+    appliedForce: config.appliedForce,
+    driveForce,
+    friction,
+    netForce,
+    frictionMode,
+    maxStaticFriction,
+    kineticFrictionMagnitude,
+    kineticEnergy: 0.5 * mass * velocity ** 2,
+    potentialEnergyChange: -mass * gravity * position * Math.sin(angle)
+  };
+}
+
+// Nonlinear simple pendulum. The full sin(theta) restoring torque is retained;
+// viscous pivot damping is an explicit optional model parameter.
+export function buildPendulumTrajectory(config, stepSize = 0.0025) {
+  const mass = Math.max(config.mass, 1e-6);
+  const length = Math.max(config.length, 1e-6);
+  const gravity = Math.max(config.gravity, 1e-6);
+  const damping = Math.max(config.dampingCoefficient, 0);
+  const smallAnglePeriod = 2 * Math.PI * Math.sqrt(length / gravity);
+  const duration = Math.min(24, Math.max(7, smallAnglePeriod * 3.25));
+  const angularAcceleration = (angle, angularVelocity) =>
+    -(gravity / length) * Math.sin(angle) -
+    (damping / (mass * length * length)) * angularVelocity;
+  const derivative = (state) => ({
+    angle: state.angularVelocity,
+    angularVelocity: angularAcceleration(state.angle, state.angularVelocity)
+  });
+  const addScaled = (state, delta, scale) => ({
+    angle: state.angle + delta.angle * scale,
+    angularVelocity: state.angularVelocity + delta.angularVelocity * scale
+  });
+  const rk4Step = (state, dt) => {
+    const k1 = derivative(state);
+    const k2 = derivative(addScaled(state, k1, dt / 2));
+    const k3 = derivative(addScaled(state, k2, dt / 2));
+    const k4 = derivative(addScaled(state, k3, dt));
+    return {
+      angle: state.angle + (dt / 6) * (k1.angle + 2 * k2.angle + 2 * k3.angle + k4.angle),
+      angularVelocity: state.angularVelocity + (dt / 6) * (
+        k1.angularVelocity + 2 * k2.angularVelocity + 2 * k3.angularVelocity + k4.angularVelocity
+      )
+    };
+  };
+  const makePoint = (time, state) => {
+    const angularAccelerationValue = angularAcceleration(state.angle, state.angularVelocity);
+    const speed = length * state.angularVelocity;
+    const kineticEnergy = 0.5 * mass * speed * speed;
+    const potentialEnergy = mass * gravity * length * (1 - Math.cos(state.angle));
+    return {
+      time,
+      angle: state.angle,
+      angularVelocity: state.angularVelocity,
+      angularAcceleration: angularAccelerationValue,
+      tangentialSpeed: speed,
+      tangentialAcceleration: length * angularAccelerationValue,
+      kineticEnergy,
+      potentialEnergy,
+      mechanicalEnergy: kineticEnergy + potentialEnergy,
+      dampingPower: damping * state.angularVelocity ** 2
+    };
+  };
+
+  let state = {
+    angle: config.initialAngleDegrees * Math.PI / 180,
+    angularVelocity: config.initialAngularVelocity
+  };
+  let time = 0;
+  const points = [makePoint(0, state)];
+  let previousDescendingCrossing = null;
+  let estimatedPeriod = null;
+  const count = Math.ceil(duration / stepSize);
+
+  for (let index = 0; index < count; index += 1) {
+    const dt = Math.min(stepSize, duration - time);
+    if (dt <= 0) break;
+    const previous = state;
+    const next = rk4Step(previous, dt);
+    const nextTime = time + dt;
+
+    // Same-direction (positive-to-negative) zero crossings give a full period.
+    if (previous.angle > 0 && next.angle <= 0 && next.angularVelocity < 0) {
+      const fraction = previous.angle / (previous.angle - next.angle);
+      const crossingTime = time + dt * fraction;
+      if (previousDescendingCrossing !== null) {
+        estimatedPeriod = crossingTime - previousDescendingCrossing;
+        if (estimatedPeriod > 0) previousDescendingCrossing = crossingTime;
+      } else {
+        previousDescendingCrossing = crossingTime;
+      }
+    }
+
+    state = next;
+    time = nextTime;
+    points.push(makePoint(time, state));
+  }
+
+  function stateAt(requestedTime) {
+    const t = clamp(requestedTime, 0, duration);
+    let low = 0;
+    let high = points.length - 1;
+    while (low < high - 1) {
+      const middle = Math.floor((low + high) / 2);
+      if (points[middle].time <= t) low = middle;
+      else high = middle;
+    }
+    const a = points[low];
+    const b = points[Math.min(low + 1, points.length - 1)];
+    const span = b.time - a.time;
+    const fraction = span > 0 ? (t - a.time) / span : 0;
+    const interpolated = {};
+    for (const key of [
+      "angle", "angularVelocity", "angularAcceleration", "tangentialSpeed",
+      "tangentialAcceleration", "kineticEnergy", "potentialEnergy",
+      "mechanicalEnergy", "dampingPower"
+    ]) {
+      interpolated[key] = a[key] + (b[key] - a[key]) * fraction;
+    }
+    return { time: t, ...interpolated };
+  }
+
+  return {
+    points,
+    duration,
+    smallAnglePeriod,
+    estimatedPeriod: estimatedPeriod ?? smallAnglePeriod,
+    stateAt
+  };
+}
+
+// One-dimensional cart collision with Newton's coefficient of restitution.
+// External horizontal impulse is neglected; momentum is conserved during impact.
+export function buildCollisionSimulation(config) {
+  const mass1 = Math.max(config.mass1, 1e-6);
+  const mass2 = Math.max(config.mass2, 1e-6);
+  const restitution = clamp(config.restitution, 0, 1);
+  const initialVelocity1 = config.initialVelocity1;
+  const initialVelocity2 = config.initialVelocity2;
+  const separation = Math.max(config.separation, 0.1);
+  const closingSpeed = initialVelocity1 - initialVelocity2;
+  const collisionTime = closingSpeed > 1e-9 ? separation / closingSpeed : null;
+  const collisionPosition = collisionTime === null ? null : initialVelocity1 * collisionTime;
+  const totalMass = mass1 + mass2;
+  const finalVelocity1 = (
+    (mass1 - restitution * mass2) * initialVelocity1 +
+    (1 + restitution) * mass2 * initialVelocity2
+  ) / totalMass;
+  const finalVelocity2 = (
+    (mass2 - restitution * mass1) * initialVelocity2 +
+    (1 + restitution) * mass1 * initialVelocity1
+  ) / totalMass;
+  const momentumBefore = mass1 * initialVelocity1 + mass2 * initialVelocity2;
+  const momentumAfter = mass1 * finalVelocity1 + mass2 * finalVelocity2;
+  const kineticEnergyBefore =
+    0.5 * mass1 * initialVelocity1 ** 2 + 0.5 * mass2 * initialVelocity2 ** 2;
+  const kineticEnergyAfter =
+    0.5 * mass1 * finalVelocity1 ** 2 + 0.5 * mass2 * finalVelocity2 ** 2;
+  const energyLost = Math.max(0, kineticEnergyBefore - kineticEnergyAfter);
+  const duration = collisionTime === null
+    ? 8
+    : clamp(collisionTime + 3.5, 5, 18);
+
+  function stateAt(requestedTime) {
+    const time = clamp(requestedTime, 0, duration);
+    const collided = collisionTime !== null && time >= collisionTime;
+    if (!collided) {
+      return {
+        time,
+        x1: initialVelocity1 * time,
+        x2: separation + initialVelocity2 * time,
+        velocity1: initialVelocity1,
+        velocity2: initialVelocity2,
+        collided: false,
+        momentum: momentumBefore,
+        kineticEnergy: kineticEnergyBefore
+      };
+    }
+    const afterImpact = time - collisionTime;
+    return {
+      time,
+      x1: collisionPosition + finalVelocity1 * afterImpact,
+      x2: collisionPosition + finalVelocity2 * afterImpact,
+      velocity1: finalVelocity1,
+      velocity2: finalVelocity2,
+      collided: true,
+      momentum: momentumAfter,
+      kineticEnergy: kineticEnergyAfter
+    };
+  }
+
+  return {
+    duration,
+    collisionTime,
+    collisionPosition,
+    finalVelocity1,
+    finalVelocity2,
+    momentumBefore,
+    momentumAfter,
+    kineticEnergyBefore,
+    kineticEnergyAfter,
+    energyLost,
+    stateAt
   };
 }
