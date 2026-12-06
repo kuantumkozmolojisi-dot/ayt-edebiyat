@@ -237,3 +237,38 @@ export interface CollisionSimulation {
 export function inclinedPlaneState(config: InclinedPlaneConfig, time: number, stepSize?: number): InclinedPlaneState;
 export function buildPendulumTrajectory(config: PendulumConfig, stepSize?: number): PendulumTrajectory;
 export function buildCollisionSimulation(config: CollisionConfig): CollisionSimulation;
+
+
+export interface LongitudinalSpringWaveConfig {
+  massPerCoil: number;
+  springConstant: number;
+  dampingCoefficient: number;
+  coilSpacing: number;
+  initialPulseVelocity: number;
+  coilCount?: number;
+}
+
+export interface LongitudinalSpringWaveState {
+  time: number;
+  displacements: number[];
+  velocities: number[];
+  kineticEnergy: number;
+  springPotentialEnergy: number;
+  mechanicalEnergy: number;
+  dampingPower: number;
+}
+
+export interface LongitudinalSpringWave {
+  points: LongitudinalSpringWaveState[];
+  duration: number;
+  coilCount: number;
+  massPerCoil: number;
+  springConstant: number;
+  dampingCoefficient: number;
+  coilSpacing: number;
+  waveSpeed: number;
+  initialPulseVelocity: number;
+  stateAt(time: number): LongitudinalSpringWaveState;
+}
+
+export function buildLongitudinalSpringWave(config: LongitudinalSpringWaveConfig, stepSize?: number): LongitudinalSpringWave;
