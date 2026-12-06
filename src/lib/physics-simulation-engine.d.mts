@@ -43,6 +43,8 @@ export interface ProjectileConfig {
   dragCoefficient: number;
   area: number;
   airDensity: number;
+  windVelocityX?: number;
+  windVelocityY?: number;
 }
 
 export interface ProjectilePoint {
@@ -116,7 +118,8 @@ export interface SpringTrajectory {
 
 export interface WaveConfig {
   amplitude: number;
-  wavelength: number;
+  tension: number;
+  linearDensity: number;
   frequency: number;
 }
 
@@ -129,7 +132,107 @@ export interface WaveState {
   waveNumber: number;
   angularFrequency: number;
   waveSpeed: number;
+  wavelength: number;
+  averagePower: number;
 }
 
 export function buildSpringTrajectory(config: SpringConfig, stepSize?: number): SpringTrajectory;
 export function waveState(config: WaveConfig, time: number, position: number): WaveState;
+
+
+export interface InclinedPlaneConfig {
+  mass: number;
+  angleDegrees: number;
+  gravity: number;
+  appliedForce: number;
+  staticFrictionCoefficient: number;
+  kineticFrictionCoefficient: number;
+  initialVelocity?: number;
+}
+
+export interface InclinedPlaneState {
+  time: number;
+  position: number;
+  velocity: number;
+  acceleration: number;
+  angleDegrees: number;
+  normalForce: number;
+  gravityAlongSlope: number;
+  appliedForce: number;
+  driveForce: number;
+  friction: number;
+  netForce: number;
+  frictionMode: "static" | "kinetic";
+  maxStaticFriction: number;
+  kineticFrictionMagnitude: number;
+  kineticEnergy: number;
+  potentialEnergyChange: number;
+}
+
+export interface PendulumConfig {
+  mass: number;
+  length: number;
+  gravity: number;
+  initialAngleDegrees: number;
+  initialAngularVelocity: number;
+  dampingCoefficient: number;
+}
+
+export interface PendulumState {
+  time: number;
+  angle: number;
+  angularVelocity: number;
+  angularAcceleration: number;
+  tangentialSpeed: number;
+  tangentialAcceleration: number;
+  kineticEnergy: number;
+  potentialEnergy: number;
+  mechanicalEnergy: number;
+  dampingPower: number;
+}
+
+export interface PendulumTrajectory {
+  points: PendulumState[];
+  duration: number;
+  smallAnglePeriod: number;
+  estimatedPeriod: number;
+  stateAt(time: number): PendulumState;
+}
+
+export interface CollisionConfig {
+  mass1: number;
+  mass2: number;
+  initialVelocity1: number;
+  initialVelocity2: number;
+  separation: number;
+  restitution: number;
+}
+
+export interface CollisionState {
+  time: number;
+  x1: number;
+  x2: number;
+  velocity1: number;
+  velocity2: number;
+  collided: boolean;
+  momentum: number;
+  kineticEnergy: number;
+}
+
+export interface CollisionSimulation {
+  duration: number;
+  collisionTime: number | null;
+  collisionPosition: number | null;
+  finalVelocity1: number;
+  finalVelocity2: number;
+  momentumBefore: number;
+  momentumAfter: number;
+  kineticEnergyBefore: number;
+  kineticEnergyAfter: number;
+  energyLost: number;
+  stateAt(time: number): CollisionState;
+}
+
+export function inclinedPlaneState(config: InclinedPlaneConfig, time: number, stepSize?: number): InclinedPlaneState;
+export function buildPendulumTrajectory(config: PendulumConfig, stepSize?: number): PendulumTrajectory;
+export function buildCollisionSimulation(config: CollisionConfig): CollisionSimulation;
