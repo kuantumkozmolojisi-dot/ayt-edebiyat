@@ -125,10 +125,11 @@ assert.ok(
   "damping must reduce oscillator amplitude and energy envelope"
 );
 
-const wave = waveState({ amplitude: 0.5, tension: 100, linearDensity: 0.25, frequency: 5 }, 0, 1);
+const wave = waveState({ amplitude: 0.1, tension: 100, linearDensity: 0.25, frequency: 5 }, 0, 1);
 close(wave.waveSpeed, 20, 1e-12, "string wave speed from tension and linear density");
 close(wave.wavelength, 4, 1e-12, "string wavelength derived from speed and frequency");
-close(wave.displacement, 0.5, 1e-12, "travelling wave displacement at quarter wavelength");
+close(wave.displacement, 0.1, 1e-12, "travelling wave displacement at quarter wavelength");
+close(wave.amplitude, 0.1, 1e-12, "small-slope string wave retains valid amplitude");
 close(wave.transverseVelocity, 0, 1e-10, "wave particle velocity at maximum displacement");
 assert.ok(wave.averagePower > 0, "a nonzero travelling wave must carry positive average power");
 
@@ -206,6 +207,7 @@ const pendulum = buildPendulumTrajectory({
 }, 0.0025);
 close(pendulum.estimatedPeriod, pendulum.smallAnglePeriod, 0.015, "small-angle pendulum period");
 assert.ok(pendulum.stateAt(0.5).angularVelocity < 0, "released pendulum must initially accelerate toward equilibrium");
+close(pendulum.stateAt(0).tension, 9.81 * Math.cos(5 * Math.PI / 180), 1e-10, "pendulum string tension at release");
 const pendulumEnergy = pendulum.points.map((point) => point.mechanicalEnergy);
 assert.ok(
   Math.max(...pendulumEnergy) - Math.min(...pendulumEnergy) < 0.0001,
