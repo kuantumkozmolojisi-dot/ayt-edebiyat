@@ -33,7 +33,8 @@ import {
   inclinedPlaneState,
   buildPendulumTrajectory,
   buildCollisionSimulation,
-  buildLongitudinalSpringWave
+  buildLongitudinalSpringWave,
+  buildRollingInclineSimulation
 } from "@/lib/physics-simulation-engine.mjs";
 import type {
   CircularConfig,
@@ -45,10 +46,12 @@ import type {
   InclinedPlaneConfig,
   PendulumConfig,
   CollisionConfig,
-  LongitudinalSpringWaveConfig
+  LongitudinalSpringWaveConfig,
+  RollingBodyKind,
+  RollingInclineConfig
 } from "@/lib/physics-simulation-engine.mjs";
 
-type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision";
+type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision" | "rolling";
 type Setter<T> = (value: T) => void;
 
 const GRAVITY_PRESETS = [
@@ -271,7 +274,9 @@ function ExperimentScene({
   inclineConfig,
   pendulum,
   pendulumConfig,
-  collision
+  collision,
+  rollingConfig,
+  rolling
 }: {
   mode: SimulationMode;
   elapsed: number;
@@ -289,6 +294,8 @@ function ExperimentScene({
   pendulum: ReturnType<typeof buildPendulumTrajectory>;
   pendulumConfig: PendulumConfig;
   collision: ReturnType<typeof buildCollisionSimulation>;
+  rollingConfig: RollingInclineConfig;
+  rolling: ReturnType<typeof buildRollingInclineSimulation>;
 }) {
   if (mode === "motion") {
     const current = motionState(motionConfig, elapsed);
@@ -699,6 +706,64 @@ function ExperimentScene({
     );
   }
 
+  if (mode === "rolling") {
+    const current = rolling.stateAt(elapsed);
+    const angle = rollingConfig.angleDegrees * Math.PI / 180;
+    const rampPixels = 570;
+    const startX = 100;
+    const startY = 42;
+    const endX = startX + rampPixels * Math.cos(angle);
+    const endY = startY + rampPixels * Math.sin(angle);
+    const progress = current.distance / rollingConfig.rampLength;
+    const contactX = startX + (endX - startX) * progress;
+    const contactY = startY + (endY - startY) * progress;
+    const bodyRadius = 20;
+    const centerX = contactX - bodyRadius * Math.sin(angle);
+    const centerY = contactY - bodyRadius * Math.cos(angle);
+    const markX = centerX + 16 * Math.cos(current.angularPosition);
+    const markY = centerY + 16 * Math.sin(current.angularPosition);
+    const speedEndX = centerX + Math.cos(angle) * Math.min(95, 22 + current.speed * 10);
+    const speedEndY = centerY + Math.sin(angle) * Math.min(95, 22 + current.speed * 10);
+    const frictionEndX = centerX - Math.cos(angle) * Math.min(78, 20 + current.frictionMagnitude * 1.7);
+    const frictionEndY = centerY - Math.sin(angle) * Math.min(78, 20 + current.frictionMagnitude * 1.7);
+    const bodyFill = rollingConfig.body === "hoop" ? "#f8fafc" : "url(#rollingBodyV1)";
+    return (
+      <svg viewBox="0 0 800 440" role="img" aria-label="Eğik düzlemde katı küre, silindir veya halkanın dönme ve kayma hareketi" className="h-72 w-full sm:h-80">
+        <defs>
+          <linearGradient id="rollingBodyV1" x1="0" x2="1">
+            <stop offset="0" stopColor="#0ea5e9" />
+            <stop offset="1" stopColor="#6366f1" />
+          </linearGradient>
+          <linearGradient id="rollingRampV1" x1="0" x2="1">
+            <stop offset="0" stopColor="#cbd5e1" />
+            <stop offset="1" stopColor="#94a3b8" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${startX - 16} ${startY + 8} L ${endX + 20} ${endY + 8} L ${endX + 20} ${endY + 30} L ${startX - 16} ${startY + 30} Z`} fill="#e2e8f0" opacity=".7" />
+        <line x1={startX} y1={startY} x2={endX} y2={endY} stroke="url(#rollingRampV1)" strokeWidth="9" strokeLinecap="round" />
+        <line x1={startX} y1={startY + 15} x2={endX} y2={endY + 15} stroke="#64748b" strokeWidth="2" strokeDasharray="7 8" opacity=".55" />
+        <path d={`M ${startX} ${startY + 44} L ${startX + 75} ${startY + 44} L ${startX + 75} ${startY}`} fill="none" stroke="#64748b" strokeWidth="2" />
+        <text x={startX + 85} y={startY + 35} fontSize="12" fontWeight="800" fill="#475569">θ = {formatNumber(rollingConfig.angleDegrees)}°</text>
+        <circle cx={centerX} cy={centerY} r={bodyRadius} fill={bodyFill} stroke={rollingConfig.body === "hoop" ? "#7c3aed" : "white"} strokeWidth={rollingConfig.body === "hoop" ? "6" : "3"} />
+        {rollingConfig.body === "hollow-sphere" && <circle cx={centerX} cy={centerY} r="8" fill="none" stroke="#075985" strokeWidth="2" />}
+        <line x1={centerX} y1={centerY} x2={markX} y2={markY} stroke={rollingConfig.body === "hoop" ? "#7c3aed" : "#fef3c7"} strokeWidth="3" strokeLinecap="round" />
+        <circle cx={centerX} cy={centerY} r="3.5" fill="#0f172a" />
+        <ArrowLine x1={centerX} y1={centerY - 30} x2={speedEndX} y2={speedEndY} color="#16a34a" width={4} />
+        <ArrowLine x1={centerX} y1={centerY + 30} x2={frictionEndX} y2={frictionEndY} color="#ea580c" width={4} />
+        <text x="45" y="350" fontSize="12" fontWeight="800" fill="#15803d">v: eğim boyunca hız</text>
+        <text x="45" y="371" fontSize="12" fontWeight="800" fill="#c2410c">Fs: yukarı yönlü sürtünme</text>
+        <rect x="500" y="22" width="250" height="82" rx="14" fill={current.rollingWithoutSlipping ? "#dcfce7" : "#ffedd5"} />
+        <text x="518" y="47" fontSize="12" fontWeight="900" fill={current.rollingWithoutSlipping ? "#166534" : "#9a3412"}>{current.rollingWithoutSlipping ? "KAYMADAN YUVARLANMA" : "KAYARAK YUVARLANMA"}</text>
+        <text x="518" y="69" fontSize="11" fill="#334155">v = {formatNumber(current.speed)} m/s</text>
+        <text x="518" y="88" fontSize="11" fill="#334155">ω = {formatNumber(current.angularSpeed)} rad/s</text>
+        <rect x="500" y="120" width="250" height="70" rx="14" fill="#ede9fe" />
+        <text x="518" y="145" fontSize="11" fontWeight="800" fill="#5b21b6">Dönme eylemsizliği</text>
+        <text x="518" y="167" fontSize="13" fontWeight="900" fill="#5b21b6">I = {formatNumber(rolling.beta, 3)} mR²</text>
+        <text x="400" y="420" textAnchor="middle" fontSize="11" fill="#64748b">Şematik gösterim · Temas koşulu ve enerji değerleri fizik motorundan hesaplanır.</text>
+      </svg>
+    );
+  }
+
   const current = circularState(circularConfig, elapsed);
   const centerX = 400;
   const centerY = 145;
@@ -827,6 +892,14 @@ export function PhysicsSimulationLab() {
   const [collisionRestitution, setCollisionRestitution] = useState(0.8);
   const [collisionSeparation, setCollisionSeparation] = useState(4.5);
 
+  const [rollingBody, setRollingBody] = useState<RollingBodyKind>("solid-sphere");
+  const [rollingMass, setRollingMass] = useState(1.2);
+  const [rollingRadius, setRollingRadius] = useState(0.15);
+  const [rollingAngle, setRollingAngle] = useState(20);
+  const [rollingRampLength, setRollingRampLength] = useState(6);
+  const [rollingStaticFriction, setRollingStaticFriction] = useState(0.5);
+  const [rollingKineticFriction, setRollingKineticFriction] = useState(0.3);
+
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenNotice, setFullscreenNotice] = useState("");
   const labElementRef = useRef<HTMLElement | null>(null);
@@ -908,6 +981,16 @@ export function PhysicsSimulationLab() {
     separation: collisionSeparation,
     restitution: collisionRestitution
   };
+  const rollingConfig: RollingInclineConfig = {
+    body: rollingBody,
+    mass: rollingMass,
+    radius: rollingRadius,
+    angleDegrees: rollingAngle,
+    rampLength: rollingRampLength,
+    gravity,
+    staticFrictionCoefficient: rollingStaticFriction,
+    kineticFrictionCoefficient: rollingKineticFriction
+  };
 
   const spring = useMemo(
     () => buildSpringTrajectory(springConfig, 0.005),
@@ -930,6 +1013,10 @@ export function PhysicsSimulationLab() {
     () => buildCollisionSimulation(collisionConfig),
     [collisionMass1, collisionMass2, collisionVelocity1, collisionVelocity2, collisionRestitution, collisionSeparation]
   );
+  const rolling = useMemo(
+    () => buildRollingInclineSimulation(rollingConfig),
+    [rollingBody, rollingMass, rollingRadius, rollingAngle, rollingRampLength, gravity, rollingStaticFriction, rollingKineticFriction]
+  );
   const circular = circularState(circularConfig, 0);
   const duration = mode === "projectile"
     ? Math.max(projectile.flightTime, 0.1)
@@ -941,7 +1028,9 @@ export function PhysicsSimulationLab() {
           ? pendulum.duration
           : mode === "collision"
           ? collision.duration
-          : mode === "wave" && waveKind === "spring"
+          : mode === "rolling"
+            ? rolling.duration
+            : mode === "wave" && waveKind === "spring"
             ? longitudinalWave.duration
             : fixedDuration;
 
@@ -955,6 +1044,7 @@ export function PhysicsSimulationLab() {
   const currentIncline = inclinedPlaneState(inclineConfig, elapsed, 0.005);
   const currentPendulum = pendulum.stateAt(elapsed);
   const currentCollision = collision.stateAt(elapsed);
+  const currentRolling = rolling.stateAt(elapsed);
   const currentProgress = (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 100;
 
   const motionPositionValues = useMemo(
@@ -1032,6 +1122,14 @@ export function PhysicsSimulationLab() {
   const collisionVelocity2Values = useMemo(
     () => sampleValues(collision.duration, (time) => collision.stateAt(time).velocity2),
     [collision]
+  );
+  const rollingSpeedValues = useMemo(
+    () => sampleValues(rolling.duration, (time) => rolling.stateAt(time).speed),
+    [rolling]
+  );
+  const rollingEnergyValues = useMemo(
+    () => sampleValues(rolling.duration, (time) => rolling.stateAt(time).kineticEnergy),
+    [rolling]
   );
 
   useEffect(() => {
@@ -1114,7 +1212,8 @@ export function PhysicsSimulationLab() {
     { id: "wave" as const, title: "Yay ve ip dalgaları", formula: "Boyuna / enine dalga", icon: Waves, detail: "İki farklı dalga düzeneği" },
     { id: "incline" as const, title: "Eğik düzlem", formula: "ΣF∥ = ma", icon: Weight, detail: "Ağırlık bileşeni ve sürtünme" },
     { id: "pendulum" as const, title: "Gerçek sarkaç", formula: "θ'' = −(g/L) sinθ", icon: Timer, detail: "Büyük açı ve enerji kaybı" },
-    { id: "collision" as const, title: "Çarpışma masası", formula: "pönce = psonra", icon: ArrowLeftRight, detail: "Momentum ve esneklik katsayısı" }
+    { id: "collision" as const, title: "Çarpışma masası", formula: "pönce = psonra", icon: ArrowLeftRight, detail: "Momentum ve esneklik katsayısı" },
+    { id: "rolling" as const, title: "Yuvarlanma deneyi", formula: "I = βmR²", icon: CircleDot, detail: "Dönme, sürtünme ve enerji" }
   ];
 
   let sceneTitle = "Doğrusal hareket düzeneği";
@@ -1126,6 +1225,7 @@ export function PhysicsSimulationLab() {
   if (mode === "incline") sceneTitle = "Sürtünmeli eğik düzlem düzeneği";
   if (mode === "pendulum") sceneTitle = "Büyük açılı fiziksel sarkaç";
   if (mode === "collision") sceneTitle = "İki arabalı çarpışma masası";
+  if (mode === "rolling") sceneTitle = "Eğik düzlem · yuvarlanma ve kayma";
 
   let interpretation = "Sabit ivmede hız eşit zaman aralıklarında eşit miktarda değişir.";
   if (mode === "motion") {
@@ -1166,6 +1266,11 @@ export function PhysicsSimulationLab() {
       : currentCollision.collided
         ? "Çarpışma gerçekleşti. Toplam momentum korunuyor; kinetik enerjideki azalma esneklik katsayısına bağlı."
         : "Arabalar sabit hızlarla birbirine yaklaşıyor. Temas anında momentum korunumu ve esneklik katsayısı uygulanacak.";
+  }
+  if (mode === "rolling") {
+    interpretation = currentRolling.rollingWithoutSlipping
+      ? "Statik sürtünme yeterli. Cisim kaymadan yuvarlanıyor; v = ωR koşulu korunuyor ve potansiyel enerji öteleme ile dönme kinetik enerjisine dönüşüyor."
+      : "Statik sürtünme sınırı yetmediği için cisim kayıyor. Kinetik sürtünme cismi döndürürken temas noktasında bağıl kayma ve mekanik enerji kaybı oluşuyor.";
   }
 
   let formula = "x = x₀ + v₀t + ½at²   ·   v = v₀ + at";
@@ -1219,6 +1324,11 @@ export function PhysicsSimulationLab() {
     explanation = "Çarpışma süresince yatay dış impuls ihmal edilir; toplam momentum korunur. Esneklik katsayısı e=1 ise kinetik enerji de korunur; e=0 ise cisimler çarpışma sonrası ortak hıza geçer. 0<e<1 durumunda kinetik enerjinin bir bölümü deformasyon, ısı ve ses gibi iç enerji biçimlerine dönüşür.";
     challenge = "Aynı kütleli iki arabada e=1 seç: hız aktarımını izle. Sonra e=0 seçip birlikte hareket ettiklerini ve kinetik enerji kaybını karşılaştır.";
   }
+  if (mode === "rolling") {
+    formula = "I = βmR²   ·   a = g sinθ / (1 + β)";
+    explanation = "Katı küre, dolu silindir, ince küresel kabuk ve halka için dönme eylemsizliği farklıdır. Kaymadan yuvarlanma için gereken statik sürtünme katsayısı μgerekli = [β/(1+β)] tanθ değeridir. Mevcut μs bu eşiğin altındaysa cisim kayar; öteleme ve dönme ayrı hesaplanır, kinetik sürtünmenin yaptığı negatif iş mekanik enerjiyi azaltır.";
+    challenge = "Aynı kütle ve yarıçapta katı küre ile halkayı yarıştır. Ardından statik sürtünmeyi düşürerek kayma başladığında hız ve enerji grafiklerinin nasıl değiştiğini gözle.";
+  }
 
   return (
     <section
@@ -1238,7 +1348,7 @@ export function PhysicsSimulationLab() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-sky-50">
-            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">9 fiziksel deney</span>
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">10 fiziksel deney</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Canlı grafikler</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Fiziksel model açıklamaları</span>
             <button type="button" onClick={toggleFullscreen} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" aria-label={isFullscreen ? "Tam ekrandan çık" : "Simülasyonu tam ekranda aç"}>
@@ -1309,6 +1419,8 @@ export function PhysicsSimulationLab() {
                 pendulum={pendulum}
                 pendulumConfig={pendulumConfig}
                 collision={collision}
+                rollingConfig={rollingConfig}
+                rolling={rolling}
               />
             </div>
             <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
@@ -1400,6 +1512,10 @@ export function PhysicsSimulationLab() {
             {mode === "collision" && <>
               <ChartCard title="Araba 1 hızı – zaman" subtitle="Temas anında çarpışma yasasına göre anlık hız değişimi." values={collisionVelocity1Values} elapsed={elapsed} duration={duration} unit="m/s" />
               <ChartCard title="Araba 2 hızı – zaman" subtitle="Momentum aktarımı ve esneklik katsayısı." values={collisionVelocity2Values} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "rolling" && <>
+              <ChartCard title="Öteleme hızı – zaman" subtitle="Eğim boyunca hız; kayma ve yuvarlanma rejimine göre değişir." values={rollingSpeedValues} elapsed={elapsed} duration={duration} unit="m/s" />
+              <ChartCard title="Toplam kinetik enerji – zaman" subtitle="Öteleme ve dönme kinetik enerjisinin toplamı." values={rollingEnergyValues} elapsed={elapsed} duration={duration} unit="J" lineColor="#7c3aed" />
             </>}
           </div>
         </div>
@@ -1503,6 +1619,34 @@ export function PhysicsSimulationLab() {
                 <SliderControl label="İlk açısal hız" value={pendulumInitialAngularVelocity} min={-3} max={3} step={0.05} unit="rad/s" onChange={(value) => change(setPendulumInitialAngularVelocity, value)} />
                 <SliderControl label="Pivot sönümü (c)" value={pendulumDamping} min={0} max={0.4} step={0.005} unit="N·m·s" onChange={(value) => change(setPendulumDamping, value)} hint="Sönüm torku −cω; sıfırda ideal enerji korunumu." />
               </>}
+              {mode === "rolling" && <>
+                <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+                  {([
+                    { label: "Katı küre", value: "solid-sphere" as const },
+                    { label: "Dolu silindir", value: "solid-cylinder" as const },
+                    { label: "İçi boş küre", value: "hollow-sphere" as const },
+                    { label: "Halka", value: "hoop" as const }
+                  ]).map((preset) => (
+                    <button key={preset.value} type="button" onClick={() => change(setRollingBody, preset.value)} aria-pressed={rollingBody === preset.value} className={"rounded-lg px-2 py-2 text-[10px] font-extrabold transition " + (rollingBody === preset.value ? "bg-white text-indigo-800 shadow-sm dark:bg-slate-950 dark:text-indigo-200" : "text-slate-600 dark:text-slate-300")}>{preset.label}</button>
+                  ))}
+                </div>
+                <SliderControl label="Cisim kütlesi" value={rollingMass} min={0.3} max={5} step={0.1} unit="kg" onChange={(value) => change(setRollingMass, value)} />
+                <SliderControl label="Cisim yarıçapı" value={rollingRadius} min={0.05} max={0.4} step={0.01} unit="m" onChange={(value) => change(setRollingRadius, value)} />
+                <SliderControl label="Eğim açısı (θ)" value={rollingAngle} min={5} max={40} step={1} unit="°" onChange={(value) => change(setRollingAngle, value)} />
+                <SliderControl label="Rampa uzunluğu" value={rollingRampLength} min={2} max={10} step={0.5} unit="m" onChange={(value) => change(setRollingRampLength, value)} />
+                <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Yerçekimi ivmesi (g)</p>
+                  <div className="mt-2 grid grid-cols-3 gap-1.5">
+                    {GRAVITY_PRESETS.map((preset) => (
+                      <button key={preset.label} type="button" onClick={() => change(setGravity, preset.value)} aria-pressed={Math.abs(gravity - preset.value) < 0.001} className={"rounded-xl px-2 py-2 text-[10px] font-extrabold " + (Math.abs(gravity - preset.value) < 0.001 ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>
+                        {preset.label}<span className="mt-0.5 block text-[9px] opacity-75">{formatNumber(preset.value)} m/s²</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <SliderControl label="Statik sürtünme katsayısı (μs)" value={rollingStaticFriction} min={0} max={1} step={0.01} unit="" onChange={(value) => { restart(); setRollingStaticFriction(value); if (rollingKineticFriction > value) setRollingKineticFriction(value); }} hint="Bu değer yetersizse cisim kayar; yeterliyse kaymadan yuvarlanır." />
+                <SliderControl label="Kinetik sürtünme katsayısı (μk)" value={rollingKineticFriction} min={0} max={rollingStaticFriction} step={0.01} unit="" onChange={(value) => change(setRollingKineticFriction, value)} hint="Yalnızca kayma varsa etkindir; μk, μs değerini aşamaz." />
+              </>}
               {mode === "collision" && <>
                 <SliderControl label="Araba 1 kütlesi" value={collisionMass1} min={0.3} max={5} step={0.1} unit="kg" onChange={(value) => change(setCollisionMass1, value)} />
                 <SliderControl label="Araba 2 kütlesi" value={collisionMass2} min={0.3} max={5} step={0.1} unit="kg" onChange={(value) => change(setCollisionMass2, value)} />
@@ -1593,6 +1737,20 @@ export function PhysicsSimulationLab() {
               <MetricCard label="Potansiyel enerji" value={formatNumber(currentPendulum.potentialEnergy)} unit="J" tone="emerald" />
               <MetricCard label="Mekanik enerji" value={formatNumber(currentPendulum.mechanicalEnergy)} unit="J" />
               <MetricCard label="Gerçek periyot tahmini" value={formatNumber(pendulum.estimatedPeriod)} unit="s" tone="violet" />
+            </div>}
+            {mode === "rolling" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="İvme" value={formatNumber(currentRolling.acceleration)} unit="m/s²" />
+              <MetricCard label="Anlık hız" value={formatNumber(currentRolling.speed)} unit="m/s" tone="violet" />
+              <MetricCard label="Açısal hız" value={formatNumber(currentRolling.angularSpeed)} unit="rad/s" tone="amber" />
+              <MetricCard label="Gerekli statik μ" value={formatNumber(rolling.requiredStaticFrictionCoefficient, 3)} unit="" tone="emerald" />
+              <MetricCard label="Sürtünme kuvveti" value={formatNumber(currentRolling.friction)} unit="N" />
+              <MetricCard label="Öteleme enerjisi" value={formatNumber(currentRolling.translationalKineticEnergy)} unit="J" tone="violet" />
+              <MetricCard label="Dönme enerjisi" value={formatNumber(currentRolling.rotationalKineticEnergy)} unit="J" tone="amber" />
+              <MetricCard label="Mekanik enerji kaybı" value={formatNumber(currentRolling.dissipatedEnergy)} unit="J" tone="emerald" />
+              <div className="col-span-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs dark:border-slate-700 dark:bg-slate-900">
+                <p className="font-extrabold">{currentRolling.rollingWithoutSlipping ? "Kaymadan yuvarlanıyor" : "Kayarak yuvarlanıyor"}</p>
+                <p className="mt-1 text-slate-600 dark:text-slate-300">{currentRolling.rollingWithoutSlipping ? "Temas noktası zemine göre anlık olarak durgun." : "Temas noktasında bağıl kayma var; sürtünme mekanik enerjinin bir kısmını ısıya dönüştürüyor."}</p>
+              </div>
             </div>}
             {mode === "collision" && <div className="mt-3 grid grid-cols-2 gap-2">
               <MetricCard label="Momentum" value={formatNumber(currentCollision.momentum)} unit="kg·m/s" />
