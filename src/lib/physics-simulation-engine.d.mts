@@ -87,3 +87,49 @@ export function motionState(config: MotionConfig, time: number): MotionState;
 export function forceState(config: ForceConfig, time: number, stepSize?: number): ForceState;
 export function buildProjectileTrajectory(config: ProjectileConfig, stepSize?: number): ProjectileTrajectory;
 export function circularState(config: CircularConfig, time: number): CircularState;
+
+export interface SpringConfig {
+  mass: number;
+  springConstant: number;
+  dampingCoefficient: number;
+  initialDisplacement: number;
+  initialVelocity: number;
+}
+
+export interface SpringState {
+  time: number;
+  displacement: number;
+  velocity: number;
+  acceleration: number;
+  springForce: number;
+  dampingForce: number;
+  totalForce: number;
+}
+
+export interface SpringTrajectory {
+  points: SpringState[];
+  duration: number;
+  naturalPeriod: number;
+  stateAt(time: number): SpringState;
+  sample(count?: number): SpringState[];
+}
+
+export interface WaveConfig {
+  amplitude: number;
+  wavelength: number;
+  frequency: number;
+}
+
+export interface WaveState {
+  time: number;
+  position: number;
+  displacement: number;
+  transverseVelocity: number;
+  phase: number;
+  waveNumber: number;
+  angularFrequency: number;
+  waveSpeed: number;
+}
+
+export function buildSpringTrajectory(config: SpringConfig, stepSize?: number): SpringTrajectory;
+export function waveState(config: WaveConfig, time: number, position: number): WaveState;
