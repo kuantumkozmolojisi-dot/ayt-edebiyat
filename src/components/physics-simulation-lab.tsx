@@ -263,7 +263,11 @@ function ExperimentScene({
   circularConfig,
   spring,
   springConfig,
-  waveConfig
+  waveConfig,
+  inclineConfig,
+  pendulum,
+  pendulumConfig,
+  collision
 }: {
   mode: SimulationMode;
   elapsed: number;
@@ -275,6 +279,10 @@ function ExperimentScene({
   spring: ReturnType<typeof buildSpringTrajectory>;
   springConfig: SpringConfig;
   waveConfig: WaveConfig;
+  inclineConfig: InclinedPlaneConfig;
+  pendulum: ReturnType<typeof buildPendulumTrajectory>;
+  pendulumConfig: PendulumConfig;
+  collision: ReturnType<typeof buildCollisionSimulation>;
 }) {
   if (mode === "motion") {
     const current = motionState(motionConfig, elapsed);
@@ -462,6 +470,175 @@ function ExperimentScene({
         <text x="752" y="273" textAnchor="end" fontSize="10" fill="#64748b">12 m</text>
         <text x={selectedX + 12} y={Math.max(20, selectedY - 14)} fontSize="10" fontWeight="700" fill="#c2410c">Seçili ip noktası</text>
         <text x="400" y="288" textAnchor="middle" fontSize="10" fill="#64748b">Yay noktaları yukarı–aşağı titreşir; dalga profili sağa ilerler.</text>
+      </svg>
+    );
+  }
+
+  if (mode === "incline") {
+    const current = inclinedPlaneState(inclineConfig, elapsed, 0.005);
+    const positions = sampleValues(duration, (time) => inclinedPlaneState(inclineConfig, time, 0.01).position, 48);
+    const minPosition = Math.min(...positions);
+    const maxPosition = Math.max(...positions);
+    const progress = mapRange(current.position, minPosition, maxPosition, 0.14, 0.86);
+    const angle = inclineConfig.angleDegrees * Math.PI / 180;
+    const startX = 125;
+    const startY = 45;
+    const trackLength = 300;
+    const endX = startX + trackLength * Math.cos(angle);
+    const endY = startY + trackLength * Math.sin(angle);
+    const blockX = startX + trackLength * progress * Math.cos(angle);
+    const blockY = startY + trackLength * progress * Math.sin(angle);
+    const frictionSign = Math.sign(current.friction);
+    const appliedSign = Math.sign(inclineConfig.appliedForce);
+    const vectorScale = 2.2;
+    return (
+      <svg viewBox="0 0 800 360" role="img" aria-label="Eğik düzlemde statik ve kinetik sürtünme, normal kuvvet ve ağırlık bileşenleri" className="h-72 w-full sm:h-80">
+        <defs>
+          <linearGradient id="inclineBlockV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#0ea5e9" />
+            <stop offset="1" stopColor="#7c3aed" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${startX - 55} ${endY + 15} L ${endX + 75} ${endY + 15} L ${endX + 75} ${startY - 20} Z`} fill="#cbd5e1" fillOpacity=".22" />
+        <line x1={startX - 20} y1={startY - 20} x2={startX - 20} y2={endY + 16} stroke="#64748b" strokeWidth="3" />
+        <line x1={startX - 24} y1={endY + 16} x2={endX + 75} y2={endY + 16} stroke="#64748b" strokeWidth="3" />
+        <line x1={startX} y1={startY} x2={endX} y2={endY} stroke="#0ea5e9" strokeWidth="9" strokeLinecap="round" />
+        <line x1={startX} y1={startY} x2={endX} y2={startY} stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="5 6" />
+        <path d={`M ${startX + 48} ${startY} A 48 48 0 0 1 ${startX + 48 * Math.cos(angle)} ${startY + 48 * Math.sin(angle)}`} fill="none" stroke="#0ea5e9" strokeWidth="2.5" />
+        <text x={startX + 58} y={startY + 22} fontSize="12" fontWeight="800" fill="#0369a1">θ = {formatNumber(inclineConfig.angleDegrees, 0)}°</text>
+        <g transform={`translate(${blockX},${blockY}) rotate(${inclineConfig.angleDegrees})`}>
+          <rect x="-32" y="-43" width="64" height="42" rx="9" fill="url(#inclineBlockV3)" stroke="white" strokeWidth="3" />
+          <text x="0" y="-18" textAnchor="middle" fontSize="13" fontWeight="900" fill="white">{formatNumber(inclineConfig.mass, 1)} kg</text>
+        </g>
+        <ArrowLine x1={blockX} y1={blockY - 22} x2={blockX} y2={blockY + 62} color="#64748b" width={4} />
+        <text x={blockX + 11} y={blockY + 57} fontSize="11" fontWeight="800" fill="#475569">mg</text>
+        <ArrowLine
+          x1={blockX} y1={blockY - 16}
+          x2={blockX - Math.sin(angle) * 62} y2={blockY - 16 - Math.cos(angle) * 62}
+          color="#0284c7" width={4}
+        />
+        <text x={blockX - Math.sin(angle) * 72 - 16} y={blockY - 16 - Math.cos(angle) * 72} fontSize="11" fontWeight="800" fill="#0369a1">N</text>
+        {frictionSign !== 0 && <ArrowLine
+          x1={blockX} y1={blockY - 50}
+          x2={blockX + frictionSign * Math.cos(angle) * Math.min(90, Math.abs(current.friction) * vectorScale)}
+          y2={blockY - 50 + frictionSign * Math.sin(angle) * Math.min(90, Math.abs(current.friction) * vectorScale)}
+          color="#ea580c" width={4}
+        />}
+        {appliedSign !== 0 && <ArrowLine
+          x1={blockX} y1={blockY - 70}
+          x2={blockX + appliedSign * Math.cos(angle) * Math.min(95, Math.abs(inclineConfig.appliedForce) * vectorScale)}
+          y2={blockY - 70 + appliedSign * Math.sin(angle) * Math.min(95, Math.abs(inclineConfig.appliedForce) * vectorScale)}
+          color="#16a34a" width={4}
+        />}
+        <rect x="475" y="28" width="280" height="86" rx="14" fill={current.frictionMode === "static" ? "#dcfce7" : "#ffedd5"} />
+        <text x="494" y="52" fontSize="12" fontWeight="900" fill={current.frictionMode === "static" ? "#166534" : "#9a3412"}>
+          {current.frictionMode === "static" ? "Statik sürtünme · Blok dengede" : "Kinetik sürtünme · Blok kayıyor"}
+        </text>
+        <text x="494" y="73" fontSize="11" fill="#334155">N = {formatNumber(current.normalForce)} N</text>
+        <text x="494" y="92" fontSize="11" fill="#334155">Fs = {formatNumber(current.friction)} N · a = {formatNumber(current.acceleration)} m/s²</text>
+        <text x="400" y="342" textAnchor="middle" fontSize="11" fill="#64748b">Pozitif eksen eğim boyunca aşağıdır · Turuncu: sürtünme · Yeşil: dış kuvvet</text>
+        <text x="115" y={endY + 39} fontSize="10" fill="#64748b">Yüzey kesiti</text>
+      </svg>
+    );
+  }
+
+  if (mode === "pendulum") {
+    const current = pendulum.stateAt(elapsed);
+    const pivotX = 400;
+    const pivotY = 42;
+    const lengthPx = mapRange(pendulumConfig.length, 0.4, 3.5, 85, 175);
+    const bobX = pivotX + lengthPx * Math.sin(current.angle);
+    const bobY = pivotY + lengthPx * Math.cos(current.angle);
+    const tangentVelocityX = lengthPx * current.angularVelocity * Math.cos(current.angle);
+    const tangentVelocityY = -lengthPx * current.angularVelocity * Math.sin(current.angle);
+    const velocityScale = 2.5;
+    const arc = Array.from({ length: 45 }, (_, index) => {
+      const theta = (-1.15 + (2.3 * index) / 44);
+      const x = pivotX + lengthPx * Math.sin(theta);
+      const y = pivotY + lengthPx * Math.cos(theta);
+      return (index === 0 ? "M " : " L ") + x + " " + y;
+    }).join("");
+    return (
+      <svg viewBox="0 0 800 310" role="img" aria-label="Doğrusal olmayan sarkaç hareketi ve teğetsel hız vektörü" className="h-72 w-full sm:h-80">
+        <defs>
+          <linearGradient id="pendulumBobV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#f59e0b" />
+            <stop offset="1" stopColor="#ea580c" />
+          </linearGradient>
+        </defs>
+        <path d={arc} fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 7" opacity=".8" />
+        <line x1={pivotX} y1="22" x2={pivotX} y2="260" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 7" />
+        <path d="M330 24 H470" stroke="#64748b" strokeWidth="8" strokeLinecap="round" />
+        <circle cx={pivotX} cy={pivotY} r="9" fill="#334155" stroke="white" strokeWidth="3" />
+        <line x1={pivotX} y1={pivotY} x2={bobX} y2={bobY} stroke="#475569" strokeWidth="4" strokeLinecap="round" />
+        <circle cx={bobX} cy={bobY} r="25" fill="url(#pendulumBobV3)" stroke="white" strokeWidth="4" />
+        <text x={bobX} y={bobY + 5} textAnchor="middle" fontSize="12" fontWeight="900" fill="white">{formatNumber(pendulumConfig.mass, 1)} kg</text>
+        <ArrowLine x1={bobX} y1={bobY} x2={bobX + tangentVelocityX * velocityScale} y2={bobY + tangentVelocityY * velocityScale} color="#16a34a" width={5} />
+        <text x="52" y="46" fontSize="12" fontWeight="800" fill="#0369a1">θ = {formatNumber(current.angle * 180 / Math.PI)}°</text>
+        <text x="52" y="68" fontSize="11" fill="#475569">ω = {formatNumber(current.angularVelocity)} rad/s</text>
+        <rect x="550" y="35" width="205" height="74" rx="13" fill="#fef3c7" />
+        <text x="568" y="59" fontSize="11" fontWeight="900" fill="#92400e">T küçük açı = {formatNumber(pendulum.smallAnglePeriod)} s</text>
+        <text x="568" y="80" fontSize="11" fill="#92400e">T ölçülen = {formatNumber(pendulum.estimatedPeriod)} s</text>
+        <text x="568" y="97" fontSize="10" fill="#92400e">Tam sin(θ) modeli</text>
+        <text x="400" y="296" textAnchor="middle" fontSize="11" fill="#64748b">Yeşil ok: teğetsel hız · Kırmızı çizgi: denge doğrultusu · Sönüm enerjiyi azaltır</text>
+      </svg>
+    );
+  }
+
+  if (mode === "collision") {
+    const current = collision.stateAt(elapsed);
+    const positions = sampleValues(duration, (time) => {
+      const point = collision.stateAt(time);
+      return Math.min(point.x1, point.x2);
+    }, 48).concat(sampleValues(duration, (time) => {
+      const point = collision.stateAt(time);
+      return Math.max(point.x1, point.x2);
+    }, 48));
+    const minPosition = Math.min(...positions);
+    const maxPosition = Math.max(...positions);
+    const x1 = mapRange(current.x1, minPosition, maxPosition, 90, 710);
+    const x2 = mapRange(current.x2, minPosition, maxPosition, 90, 710);
+    const arrowLength1 = Math.sign(current.velocity1) * Math.min(100, Math.abs(current.velocity1) * 12);
+    const arrowLength2 = Math.sign(current.velocity2) * Math.min(100, Math.abs(current.velocity2) * 12);
+    return (
+      <svg viewBox="0 0 800 300" role="img" aria-label="Momentum korunumu ve esneklik katsayısına göre hareket eden iki araba" className="h-64 w-full sm:h-72">
+        <defs>
+          <linearGradient id="collisionCartOneV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#0284c7" />
+            <stop offset="1" stopColor="#2563eb" />
+          </linearGradient>
+          <linearGradient id="collisionCartTwoV3" x1="0" x2="1">
+            <stop offset="0" stopColor="#7c3aed" />
+            <stop offset="1" stopColor="#c026d3" />
+          </linearGradient>
+        </defs>
+        <line x1="48" x2="752" y1="224" y2="224" stroke="#64748b" strokeWidth="6" strokeLinecap="round" />
+        {Array.from({ length: 18 }, (_, index) => <line key={index} x1={58 + index * 40} y1="231" x2={70 + index * 40} y2="242" stroke="#94a3b8" strokeWidth="2" />)}
+        <line x1={x1} x2={x2} y1="258" y2="258" stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 5" />
+        <g transform={`translate(${x1},0)`}>
+          <rect x="-42" y="156" width="84" height="58" rx="12" fill="url(#collisionCartOneV3)" stroke="white" strokeWidth="3" />
+          <circle cx="-24" cy="217" r="9" fill="#1e293b" /><circle cx="24" cy="217" r="9" fill="#1e293b" />
+          <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₁</text>
+          <ArrowLine x1="0" y1="137" x2={arrowLength1} y2="137" color="#16a34a" width={4} />
+        </g>
+        <g transform={`translate(${x2},0)`}>
+          <rect x="-42" y="156" width="84" height="58" rx="12" fill="url(#collisionCartTwoV3)" stroke="white" strokeWidth="3" />
+          <circle cx="-24" cy="217" r="9" fill="#1e293b" /><circle cx="24" cy="217" r="9" fill="#1e293b" />
+          <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₂</text>
+          <ArrowLine x1="0" y1="118" x2={arrowLength2} y2="118" color="#16a34a" width={4} />
+        </g>
+        {current.collided && <g>
+          <circle cx={(x1 + x2) / 2} cy="145" r="35" fill="#f59e0b" fillOpacity=".17" />
+          <path d={`M ${(x1 + x2) / 2 - 15} 125 l12 12 -8 6 20 20`} fill="none" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <text x={(x1 + x2) / 2} y="88" textAnchor="middle" fontSize="12" fontWeight="900" fill="#b45309">ÇARPIŞMA</text>
+        </g>}
+        <rect x="50" y="22" width="260" height="62" rx="13" fill="#e0f2fe" />
+        <text x="68" y="46" fontSize="12" fontWeight="900" fill="#075985">Toplam momentum</text>
+        <text x="68" y="67" fontSize="14" fontWeight="900" fill="#075985">{formatNumber(current.momentum)} kg·m/s</text>
+        <rect x="490" y="22" width="260" height="62" rx="13" fill="#ede9fe" />
+        <text x="508" y="46" fontSize="12" fontWeight="900" fill="#5b21b6">Kinetik enerji</text>
+        <text x="508" y="67" fontSize="14" fontWeight="900" fill="#5b21b6">{formatNumber(current.kineticEnergy)} J</text>
+        <text x="400" y="288" textAnchor="middle" fontSize="11" fill="#64748b">Temas öncesi ve sonrası hızlar · Dış yatay impuls yok varsayılır</text>
       </svg>
     );
   }
