@@ -126,9 +126,13 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
     update = (_t, p, s) => {
       ramp.rotation.z = -clamp(Number(p.angleDegrees ?? 30), 0, 60) * Math.PI / 180;
       const distance = clamp(s.position ?? 0, -0.4, 5.4);
-      const theta = ramp.rotation.z;
-      block.position.set(-2.4 + distance * Math.cos(theta), 0.58 + distance * -Math.sin(theta), 0);
-      block.rotation.z = theta; markers.visible = true;
+      const theta = clamp(Number(p.angleDegrees ?? 30), 0, 60) * Math.PI / 180;
+      block.position.set(
+        -2.4 + distance * Math.cos(theta),
+        0.45 + 2.4 * Math.sin(theta) + 0.31 * Math.cos(theta) - distance * Math.sin(theta),
+        0
+      );
+      block.rotation.z = -theta; markers.visible = true;
     };
   } else if (mode === "pendulum") {
     const pivot = addSphere(0.13, 0x475569, [0, 2.1, 0]);
@@ -145,9 +149,13 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
     const cartA = addBox([0.82, 0.58, 0.72], 0x2563eb, [-2.1, 0.34, 0]);
     const cartB = addBox([0.82, 0.58, 0.72], 0xf97316, [2.1, 0.34, 0]);
     update = (_t, _p, s) => {
-      const x1 = clamp((s.x1 ?? -2) * 0.3, -2.9, 2.1);
-      const x2 = clamp((s.x2 ?? 2) * 0.3 - 1.2, -2.1, 2.9);
-      cartA.position.x = x1; cartB.position.x = Math.max(x1 + 0.9, x2);
+      const positionA = s.x1 ?? 0;
+      const positionB = s.x2 ?? 3;
+      const center = (positionA + positionB) / 2;
+      const x1 = clamp((positionA - center) * 0.38, -2.9, 2.9);
+      const x2 = clamp((positionB - center) * 0.38, -2.9, 2.9);
+      cartA.position.x = x1; cartB.position.x = x2;
+      cartA.visible = true; cartB.visible = true;
     };
   } else if (mode === "rolling") {
     const angle = clamp(Number(params.angleDegrees ?? 20), 5, 40) * Math.PI / 180;
@@ -160,7 +168,11 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
       const theta = clamp(Number(p.angleDegrees ?? 20), 5, 40) * Math.PI / 180;
       ramp.rotation.z = -theta;
       const distance = clamp(s.distance ?? 0, 0, Number(p.rampLength ?? 6));
-      wheel.position.set(-2.45 + distance * Math.cos(theta), 0.77 - distance * Math.sin(theta), 0);
+      wheel.position.set(
+        -2.45 + distance * Math.cos(theta),
+        0.55 + 2.45 * Math.sin(theta) + 0.48 * Math.cos(theta) - distance * Math.sin(theta),
+        0
+      );
       wheel.rotation.x = s.angularPosition ?? 0;
       hub.position.set(0, 0, 0);
     };
