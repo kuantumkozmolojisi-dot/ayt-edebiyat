@@ -30,6 +30,7 @@ const historyPrimaryLinks = [
 ];
 const biologyPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/tyt-biyoloji", label: "Genel bakış" },
   { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
 ];
