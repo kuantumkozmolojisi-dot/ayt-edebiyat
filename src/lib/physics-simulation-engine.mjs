@@ -494,6 +494,7 @@ export function buildPendulumTrajectory(config, stepSize = 0.0025) {
       angularVelocity: state.angularVelocity,
       angularAcceleration: angularAccelerationValue,
       tangentialSpeed: speed,
+      tension: mass * (gravity * Math.cos(state.angle) + length * state.angularVelocity ** 2),
       tangentialAcceleration: length * angularAccelerationValue,
       kineticEnergy,
       potentialEnergy,
