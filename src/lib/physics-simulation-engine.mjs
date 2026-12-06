@@ -340,10 +340,12 @@ export function waveState(config, time, position) {
   const waveNumber = (2 * Math.PI) / wavelength;
   const angularFrequency = 2 * Math.PI * frequency;
   const t = Math.max(0, time);
+  // Keep the small-slope string-wave approximation within a documented range.
+  const amplitude = Math.min(Math.max(config.amplitude, 0), wavelength * 0.05);
   const phase = waveNumber * position - angularFrequency * t;
-  const displacement = config.amplitude * Math.sin(phase);
-  const transverseVelocity = -config.amplitude * angularFrequency * Math.cos(phase);
-  const averagePower = 0.5 * linearDensity * angularFrequency ** 2 * config.amplitude ** 2 * waveSpeed;
+  const displacement = amplitude * Math.sin(phase);
+  const transverseVelocity = -amplitude * angularFrequency * Math.cos(phase);
+  const averagePower = 0.5 * linearDensity * angularFrequency ** 2 * amplitude ** 2 * waveSpeed;
   return {
     time: t,
     position,
@@ -354,6 +356,7 @@ export function waveState(config, time, position) {
     angularFrequency,
     waveSpeed,
     wavelength,
+    amplitude,
     averagePower
   };
 }
@@ -745,11 +748,10 @@ export function buildLongitudinalSpringWave(config, stepSize = 0.0025) {
     let dampingPower = 0;
     for (let index = 1; index < coilCount - 1; index += 1) {
       kineticEnergy += 0.5 * mass * state.velocities[index] ** 2;
-      dampingPower += damping * (
-        state.velocities[index] - state.velocities[index - 1]
-      ) ** 2;
     }
     for (let index = 0; index < coilCount - 1; index += 1) {
+      const relativeVelocity = state.velocities[index + 1] - state.velocities[index];
+      dampingPower += damping * relativeVelocity ** 2;
       const extension = state.displacements[index + 1] - state.displacements[index];
       springPotentialEnergy += 0.5 * stiffness * extension ** 2;
     }
