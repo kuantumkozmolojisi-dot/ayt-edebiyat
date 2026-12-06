@@ -62,7 +62,10 @@ export default function PhysicsHomePage() {
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sky-800 shadow-sm dark:bg-slate-900 dark:text-sky-200"><FlaskConical className="h-5 w-5" /></span>
           <div><h2 className="text-sm font-extrabold">İnteraktif Fizik Laboratuvarı</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">25 fizik deneyini; döndürülebilir 3B düzenekler, etkileşimli parametreler, canlı grafikler, ölçümler ve keşif görevleriyle incele.</p></div>
         </div>
-        <Link href="/fizik/simulasyon" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white transition hover:bg-sky-900">Simülasyonu aç <ArrowRight className="h-3.5 w-3.5" /></Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/laboratuvar" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 text-xs font-extrabold text-sky-900 transition hover:bg-sky-50 dark:border-sky-400/20 dark:bg-slate-900 dark:text-sky-100">Tüm laboratuvarlar <ArrowRight className="h-3.5 w-3.5" /></Link>
+          <Link href="/fizik/simulasyon" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white transition hover:bg-sky-900">Fizik simülasyonlarını aç <ArrowRight className="h-3.5 w-3.5" /></Link>
+        </div>
       </section>
 
       {canShowPhysicsExam && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
