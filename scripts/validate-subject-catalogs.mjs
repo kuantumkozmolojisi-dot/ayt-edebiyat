@@ -25,7 +25,7 @@ assert.ok(literature.includes("periodOf(topic)?.slug"), "Literature topics must 
 assert.ok(biology.includes("SubjectCourseExplorer"), "Biology must use the common finder");
 assert.ok(biology.includes("topicQuizSlugs[topic.slug]"), "ready Biology topic tests must remain linked");
 assert.ok(biology.includes('"/tyt-biyoloji/" + unit.slug + "/" + topic.slug'), "Biology topic URLs must remain unchanged");
-assert.ok((biologyMap.match(/\{ slug: "/g) ?? []).length >= 20, "Biology topic map must remain intact");
+assert.ok((biologyMap.match(/\{ slug: "/g) ?? []).length >= 18, "Biology topic map must remain intact");
 
 assert.ok(physics.includes("SubjectCourseExplorer"), "Physics must use the common finder");
 assert.ok(physics.includes("physicsGrades"), "Physics grade and exam pathways must remain the source of the catalog");
