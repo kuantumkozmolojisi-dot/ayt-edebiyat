@@ -564,7 +564,7 @@ export function buildPendulumTrajectory(config, stepSize = 0.0025) {
     const interpolated = {};
     for (const key of [
       "angle", "angularVelocity", "angularAcceleration", "tangentialSpeed",
-      "tangentialAcceleration", "kineticEnergy", "potentialEnergy",
+      "tension", "tangentialAcceleration", "kineticEnergy", "potentialEnergy",
       "mechanicalEnergy", "dampingPower"
     ]) {
       interpolated[key] = a[key] + (b[key] - a[key]) * fraction;
