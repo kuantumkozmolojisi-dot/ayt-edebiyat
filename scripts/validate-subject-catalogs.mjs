@@ -29,7 +29,7 @@ assert.ok((biologyMap.match(/\{ slug: "/g) ?? []).length >= 20, "Biology topic m
 
 assert.ok(physics.includes("SubjectCourseExplorer"), "Physics must use the common finder");
 assert.ok(physics.includes("physicsGrades"), "Physics grade and exam pathways must remain the source of the catalog");
-assert.ok(physics.includes('/fizik/\$\{grade.id\}/\$\{unit.slug\}/\$\{topic.slug\}'), "Physics topic URLs must remain unchanged");
+assert.ok(physics.includes('href: "/fizik/" + grade.id + "/" + unit.slug + "/" + topic.slug'), "Physics topic URLs must remain unchanged");
 assert.ok((physicsMap.match(/id: "(?:9|10|11|12|yks-2027-tyt|yks-2027-ayt)"/g) ?? []).length === 6, "All six Physics learning paths must be represented");
 
 console.log("Subject catalog checks passed: shared topic search, level/unit filters, Literature period grouping, Biology test links, and all six Physics paths.");
