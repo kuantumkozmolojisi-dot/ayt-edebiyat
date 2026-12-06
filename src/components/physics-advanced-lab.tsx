@@ -246,7 +246,7 @@ export function AdvancedPhysicsLab() {
       <div className="overflow-hidden rounded-[28px] border border-indigo-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950 p-4 text-white shadow-xl sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.14em] text-sky-100">
-            <Sparkles className="h-3.5 w-3.5" /> FİZİK · 3B DENEY SERİSİ
+            <Sparkles className="h-3.5 w-3.5" /> FİZİK · ETKİLEŞİMLİ BİLİM LABORATUVARI
           </div>
           <span className="rounded-full bg-emerald-400/15 px-3 py-1.5 text-[10px] font-black tracking-wide text-emerald-200">25 DENEY · TEK LABORATUVAR</span>
         </div>
@@ -256,7 +256,7 @@ export function AdvancedPhysicsLab() {
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            ["25", "Fizik deneyi"], ["7", "Bilim alanı"], ["3B", "Etkileşimli düzenek"], ["Canlı", "Ölçüm ve grafik"]
+            ["25", "Fizik deneyi"], ["6", "Bilim alanı"], ["3B", "Etkileşimli düzenek"], ["Canlı", "Ölçüm ve grafik"]
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-white/10 p-3">
               <p className="text-xl font-black">{value}</p>
