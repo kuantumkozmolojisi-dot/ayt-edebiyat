@@ -4,7 +4,7 @@ Bu belge, YKS platformunun Tarih alanında dönem, konu, kavram, kronoloji ve ha
 
 ## 1. Kapsam
 
-İlk Tarih sürümü şu içerik türlerini destekler:
+Tarih modülü şu içerik türlerini destekler:
 
 - Dönemler ve üniteler (`history_periods`)
 - Konu anlatımları ve alt konular (`history_topics`)
@@ -12,7 +12,7 @@ Bu belge, YKS platformunun Tarih alanında dönem, konu, kavram, kronoloji ve ha
 - Tarihî olaylar ve kronoloji (`history_events`)
 - Tarih haritaları (`history_maps`)
 
-İlk aşamada Tarih için soru, test, deneme veya cevap anahtarı eklenmez. Mevcut Edebiyat soru bankası ve test motoru ayrı kalır.
+Tarih için konuya özel özgün alıştırma paketleri ayrı bir soru kaynağında tutulabilir. Bu paketler Edebiyat'ın soru tablolarını veya test motorunu kullanmaz.
 
 ## 2. Konu içeriği yapısı
 
@@ -22,6 +22,7 @@ Her konu kaydında mümkün olduğunca şu alanlar kullanılır:
 - Dönem/ünite ve gerekiyorsa üst konu bağlantısı
 - Kısa özet
 - Ayrıntılı anlatım ( `##` bölüm başlıkları ve `-` maddeleri kullanılabilir)
+- TYT temel düzey ve AYT derinleştirme bölümleri; her konu için sınav düzeyi ayrı ayrı belirtilir
 - Sınavda dikkat edilmesi gereken notlar
 - Kaynaklar dizisi: her kaynakta `title`, `url` ve uygun olduğunda `kind`
 - Kaynak doğrulama, inceleme ve yayın durumu
@@ -70,5 +71,24 @@ Tarih modülünün temel konu, kavram, kronoloji ve harita içeriği ücretsiz e
 
 - Tarih kayıtları `history_*` tablolarında tutulur; mevcut Edebiyat `topics`, `periods`, `questions`, `quizzes`, `quiz_questions`, `attempts` ve `answers` tabloları değiştirilmez.
 - Mevcut `/testler` ve `/testler/[slug]` rotaları ile `QuizEngine` tam ekran, süre, gezinme, cevaplama ve sonuç davranışı korunur.
-- Tarih için bu aşamada soru veya test üretilmez.
+- Tarih soru paketleri ayrı bir kaynak dosyasında tutulur; Edebiyat'ın test bankasıyla birleştirilmez. İlk sürümdeki alıştırmalar öğrenci deneme geçmişine kaydedilmez.
 - Edebiyat'ın `QUESTION_BANK_STANDARD.md` standardı ve mevcut öğrenci verileri aynen korunur.
+
+
+## 8. Tarih konu alıştırmaları
+
+- Alıştırma paketi hazırlanan her yayımlanmış konu için hedef 10 özgün, beş seçenekli sorudur. Henüz soru paketi hazırlanmamış yayımlanmış konularda alıştırma alanı gösterilmez; soru sayısını doldurmak için zayıf veya tekrar eden soru eklenmez.
+- Her soruda tek bir açık doğru cevap ve doğru cevabı gerekçelendiren açıklama bulunur.
+- Soruların dayandığı bilgi, ilgili konu kaydındaki kaynaklar tarafından doğrudan desteklenmelidir.
+- Soru kökü ve seçenekler sıfırdan yazılır; MEB/OGM veya ÖSYM materyallerinden soru metni kopyalanmaz.
+- Paketler `src/lib/history-question-bank.ts` içinde konu slug'ıyla eşleştirilir. Tarih soruları Edebiyat soru tablolarına veya deneme geçmişine yazılmaz.
+- Bu sürümde cevaplar ve puan yalnızca oturum sırasında tarayıcıda tutulur. Kalıcı kayıt ancak ayrı bir History soru şeması ve RLS politikalarıyla eklenebilir.
+- Kaynak ve editoryal kontrol tamamlanmadan soru paketi yayımlanmaz.
+
+## 9. TYT–AYT sunum ilkesi
+
+- TYT bölümü temel kavram, kronoloji, doğrudan bilgi ve ana neden-sonuç ilişkilerini açıklar.
+- AYT bölümü aynı konuyu daha derin tarihsel bağlam, kurum karşılaştırması, çok nedenli açıklama, değişim-süreklilik ve kanıt yorumlama üzerinden genişletir.
+- TYT/AYT etiketleri anlatımın pedagojik derinliğini gösterir; tek başına ÖSYM'nin ilgili yıl için yayımladığı kesin konu listesi anlamına gelmez.
+- 2027-YKS gibi gelecek sınav yıllarının resmî kapsamı yayımlanmadan, bir başlık kesin olarak “sınavda çıkar/çıkmaz” diye işaretlenmez. MEB öğretim programı, OGM materyalleri ve ilgili yılın resmî ÖSYM/MEB duyuruları ayrı ayrı kontrol edilir.
+- Aynı temel bilgi iki kez kopyalanmaz; TYT anlatımı temel kurulur, AYT anlatımı yeni bağlam ve analiz ekleyerek derinleştirir.

@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, BookOpen, ClipboardList, Gamepad2, Home, Swords, Landmark, ScrollText, Clock3, Map } from "lucide-react";
+import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Microscope, Swords } from "lucide-react";
 
 const literatureItems = [
-  { href: "/", label: "Ders seçimi", icon: Home },
+  { href: "/", label: "Ana sayfa", icon: Home },
   { href: "/edebiyat", label: "Edebiyat", icon: BookOpen },
   { href: "/konular", label: "Konular", icon: BookOpen },
   { href: "/yanlislarim", label: "Hatalar", icon: AlertCircle },
@@ -14,30 +14,50 @@ const literatureItems = [
 ];
 
 const historyItems = [
-  { href: "/", label: "Ders seçimi", icon: Home },
-  { href: "/tarih", label: "Tarih", icon: Landmark },
-  { href: "/tarih/konular", label: "Konular", icon: BookOpen },
-  { href: "/tarih/kavramlar", label: "Kavramlar", icon: ScrollText },
-  { href: "/tarih/kronoloji", label: "Kronoloji", icon: Clock3 },
-  { href: "/tarih/haritalar", label: "Haritalar", icon: Map }
+  { href: "/tarih", label: "Ana Sayfa", icon: Home },
+  { href: "/tarih/konular", label: "Dersler", icon: BookOpen },
+  { href: "/tarih/testler", label: "Testler", icon: ClipboardList },
+  { href: "/tarih/hatalarim", label: "Hatalarım", icon: AlertCircle },
+  { href: "/tarih/duello", label: "Düello", icon: Swords }
+];
+
+const biologyItems = [
+  { href: "/", label: "Ana sayfa", icon: Home },
+  { href: "/tyt-biyoloji", label: "Biyoloji", icon: Dna },
+  { href: "/tyt-biyoloji/testler", label: "Testler", icon: ClipboardList }
+];
+
+const physicsItems = [
+  { href: "/", label: "Ana sayfa", icon: Home },
+  { href: "/laboratuvar", label: "Laboratuvar", icon: Microscope },
+  { href: "/fizik/simulasyon", label: "Simülasyon", icon: Atom }
+];
+
+const laboratoryItems = [
+  { href: "/", label: "Ana sayfa", icon: Home },
+  { href: "/laboratuvar", label: "Laboratuvar", icon: Microscope },
+  { href: "/fizik/simulasyon", label: "Fizik", icon: Atom }
 ];
 
 export function MobileBottomNav() {
   const pathname = usePathname();
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
-  const items = isHistorySection ? historyItems : literatureItems;
+  const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
+  const isPhysicsSection = pathname === "/fizik" || pathname.startsWith("/fizik/");
+  const isLaboratorySection = pathname === "/laboratuvar" || pathname.startsWith("/laboratuvar/");
+  const items = isLaboratorySection ? laboratoryItems : isHistorySection ? historyItems : isBiologySection ? biologyItems : isPhysicsSection ? physicsItems : literatureItems;
 
   if (pathname === "/") return null;
 
   return (
     <nav
-      aria-label={isHistorySection ? "Tarih gezinmesi" : "Edebiyat gezinmesi"}
+      aria-label={isLaboratorySection ? "Bilim laboratuvarı gezinmesi" : isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : isPhysicsSection ? "Fizik gezinmesi" : "Edebiyat gezinmesi"}
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto grid max-w-xl grid-cols-6 gap-0.5">
+      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isHistorySection ? "grid-cols-5" : isLaboratorySection || isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+          const active = href === "/" ? pathname === "/" : href === "/tarih" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}

@@ -1,23 +1,14 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole, Mail
+  ArrowRight, Eye, EyeOff, LockKeyhole, Mail
 } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getSafeNextPath } from "@/lib/safe-next-path.mjs";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-
-const inputClass = "w-full rounded-xl border border-slate-200 bg-white/80 px-3.5 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white dark:placeholder:text-slate-500";
-
-function getSafeNextPath() {
-  const next = new URLSearchParams(window.location.search).get("next");
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")
-    ? next
-    : "/panel";
-}
+import { AuthShell, authInputClass } from "@/components/auth-shell";
 
 function friendlyLoginError(message: string) {
   const value = message.toLowerCase();
@@ -31,12 +22,21 @@ function friendlyLoginError(message: string) {
 }
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("password") === "updated") {
+      setNotice("Şifren başarıyla güncellendi. Yeni şifrenle giriş yapabilirsin.");
+      url.searchParams.delete("password");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+  }, []);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,13 +56,30 @@ export default function LoginPage() {
         return;
       }
 
-      if (!data.session) {
+      if (
+        !data.session?.access_token ||
+        !data.session?.refresh_token ||
+        !data.user?.id ||
+        data.session.user.id !== data.user.id
+      ) {
         setError("Giriş oturumu oluşturulamadı. Biraz sonra tekrar dene.");
         return;
       }
 
-      router.replace(getSafeNextPath());
-      router.refresh();
+      // Confirm the browser client can read back the cookie-backed session
+      // before navigating to a server-rendered, account-specific page.
+      const { data: persisted, error: sessionCheckError } = await supabase.auth.getSession();
+      if (
+        sessionCheckError ||
+        !persisted.session ||
+        persisted.session.user.id !== data.user.id
+      ) {
+        setError("Giriş bilgilerin alındı ancak oturum bu cihazda saklanamadı. Çerezleri etkinleştirip tekrar dene.");
+        return;
+      }
+
+      const next = new URLSearchParams(window.location.search).get("next");
+      window.location.replace(getSafeNextPath(next, window.location.origin));
     } catch {
       setError("Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.");
     } finally {
@@ -71,30 +88,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/45 p-3 backdrop-blur-[2px] sm:p-6">
-      <Card className="my-auto w-full max-w-xl overflow-hidden rounded-[2rem] border-white/80 bg-white shadow-2xl shadow-slate-950/25 dark:border-slate-700 dark:bg-slate-950">
-        <div className="flex items-center justify-between gap-3 border-b border-violet-100 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-4 dark:border-slate-800 dark:from-violet-950/60 dark:via-indigo-950/50 dark:to-slate-900 sm:px-7">
-          <Link href="/" className="flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20"><BookOpen className="h-5 w-5" /></span>
-            <span className="min-w-0">
-              <span className="block truncate text-lg font-black tracking-tight text-slate-900 dark:text-white">AYT Edebiyat</span>
-              <span className="block text-[10px] font-bold tracking-[.18em] text-violet-600 dark:text-violet-300">ÖĞRENCİ HESABI</span>
-            </span>
-          </Link>
-          <Link href="/" aria-label="Kapat ve ana sayfaya dön" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:hover:bg-slate-800 dark:hover:text-white"><span aria-hidden="true" className="text-2xl leading-none">×</span></Link>
-        </div>
-
-        <CardHeader className="space-y-2 px-5 pb-2 pt-6 sm:px-8 sm:pt-7">
-          <CardTitle className="text-2xl font-black tracking-tight sm:text-[28px]">Tekrar hoş geldin</CardTitle>
-          <CardDescription className="leading-6">Çalışma geçmişine ve kişisel paneline erişmek için hesabına giriş yap.</CardDescription>
-        </CardHeader>
-        <CardContent className="px-5 pb-6 pt-4 sm:px-8 sm:pb-8">
+    <AuthShell
+      mode="login"
+      title="Tekrar hoş geldin"
+      description="Kaldığın yerden devam etmek için hesabına giriş yap."
+    >
           <form onSubmit={signIn} className="space-y-3.5">
             <div className="space-y-1.5">
               <label htmlFor="login-email" className="text-sm font-semibold">E-posta adresi</label>
               <div className="relative">
                 <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input id="login-email" className={inputClass + " pl-10"} type="email" inputMode="email" autoComplete="email" placeholder="ornek@eposta.com" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required />
+                <input id="login-email" className={authInputClass + " pl-10"} type="email" inputMode="email" autoComplete="email" placeholder="ornek@eposta.com" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required />
               </div>
             </div>
 
@@ -105,12 +109,14 @@ export default function LoginPage() {
               </div>
               <div className="relative">
                 <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input id="login-password" className={inputClass + " pl-10 pr-12"} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Şifren" value={password} onChange={(event) => setPassword(event.target.value)} maxLength={72} required />
+                <input id="login-password" className={authInputClass + " pl-10 pr-12"} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Şifren" value={password} onChange={(event) => setPassword(event.target.value)} maxLength={72} required />
                 <button type="button" aria-label={showPassword ? "Şifreyi gizle" : "Şifreyi göster"} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-violet-50 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:hover:bg-violet-400/10 dark:hover:text-violet-200">
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
+
+            {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm leading-6 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">{notice}</p>}
 
             {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">{error}</p>}
 
@@ -118,15 +124,6 @@ export default function LoginPage() {
               {loading ? "Giriş yapılıyor..." : <>Giriş Yap <ArrowRight className="h-4 w-4" /></>}
             </Button>
           </form>
-
-          <div className="my-5 flex items-center gap-3 text-xs font-semibold text-slate-400">
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /><span>HESABIN YOK MU?</span><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
-          </div>
-          <p className="text-center text-sm text-muted-foreground">
-            <Link className="font-extrabold text-violet-700 hover:underline dark:text-violet-300" href="/kayit" onClick={(event) => { const next = getSafeNextPath(); if (next !== "/panel") { event.preventDefault(); router.push("/kayit?next=" + encodeURIComponent(next)); } }}>Ücretsiz hesap oluştur</Link>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    </AuthShell>
   );
 }

@@ -1,13 +1,13 @@
 const SHELL_CACHE = "ayt-edebiyat-shell-v1";
 const STATIC_CACHE = "ayt-edebiyat-static-v1";
-const PAGE_CACHE = "ayt-edebiyat-public-pages-v1";
+const PAGE_CACHE = "ayt-edebiyat-public-pages-v2";
 const CURRENT_CACHES = [SHELL_CACHE, STATIC_CACHE, PAGE_CACHE];
 const SHELL_ASSETS = ["/offline.html", "/icon-192", "/icon-512", "/apple-icon"];
 
 function isPublicPage(pathname) {
   if ([
-    "/", "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar",
-    "/sozluk", "/flash-kartlar", "/cevrimdisi", "/notlarim"
+    "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar",
+    "/sozluk", "/flash-kartlar", "/cevrimdisi"
   ].includes(pathname)) return true;
 
   return ["/konular/", "/donemler/", "/yazarlar/", "/eserler/"]
@@ -109,8 +109,11 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       } catch {
-        const cachedPage = await caches.match(url.pathname);
-        if (cachedPage) return cachedPage;
+        // Only truly public pages may be returned from an offline page cache.
+        if (isPublicPage(url.pathname)) {
+          const cachedPage = await caches.match(url.pathname);
+          if (cachedPage) return cachedPage;
+        }
         const offlinePage = await caches.match("/offline.html");
         return offlinePage || new Response("İnternet bağlantısı yok.", {
           status: 503,

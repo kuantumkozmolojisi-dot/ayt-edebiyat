@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, CheckCircle2, Clock3, Crown, Lightbulb,
-  Loader2, RefreshCw, ShieldCheck, Sparkles, Ticket, Trophy, Zap
+  Loader2, RefreshCw, ShieldCheck, Sparkles, Ticket, Trophy, Volume2, VolumeX, Zap
 } from "lucide-react";
+import { WheelDisc, WHEEL_COLORS } from "@/components/wheel-disc";
 import {
   getWheelQuestionAction,
   submitWheelAnswerAction,
@@ -39,18 +40,14 @@ type Feedback = {
   sourceUrl: string | null;
 };
 
-type GameStatus = "intro" | "spinning" | "loading" | "question" | "review" | "retry" | "finished";
+type GameStatus = "intro" | "spinning" | "reveal" | "loading" | "question" | "review" | "retry" | "finished";
 
 const TOTAL_ROUNDS = 10;
 const QUESTION_SECONDS = 25;
-const SPIN_DURATION_MS = 4200;
+const SPIN_DURATION_MS = 5200;
+const REVEAL_MS = 1500;
 const STORAGE_KEY = "ayt-edebiyat-carkifelek-best-v2";
 const OPTION_KEYS = ["A", "B", "C", "D", "E"];
-const WHEEL_COLORS = [
-  "#6857E8", "#0E9F91", "#E59A2A", "#8A54D8", "#168BC2",
-  "#D94F83", "#15876D", "#BD6A35", "#5268D7", "#1393A5", "#9161C9"
-];
-
 function difficultyLabel(value: WheelQuestion["difficulty"]) {
   return value === "easy" ? "Kolay" : value === "hard" ? "Zor" : "Orta";
 }
@@ -61,7 +58,8 @@ function basePoints(value: WheelQuestion["difficulty"]) {
 
 export function WheelOfLiterature({ categories }: { categories: WheelCategory[] }) {
   const [status, setStatus] = useState<GameStatus>("intro");
-  const [rotation, setRotation] = useState(0);
+  const [pointerLabel, setPointerLabel] = useState("");
+  const [soundOn, setSoundOn] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<WheelCategory | null>(null);
   const [categoryLabel, setCategoryLabel] = useState("");
   const [fallbackNotice, setFallbackNotice] = useState(false);
@@ -85,18 +83,15 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
   const questionStartedAt = useRef(0);
   const answerSubmitted = useRef(false);
   const spinTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const spinFrame = useRef<number | null>(null);
+  const rotationRef = useRef(0);
+  const discRef = useRef<SVGSVGElement>(null);
+  const pointerRef = useRef<HTMLDivElement>(null);
+  const wheelRef = useRef<HTMLDivElement>(null);
+  const questionRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<AudioContext | null>(null);
+  const soundRef = useRef(true);
   const submitAnswerRef = useRef<(option: string | null) => Promise<void>>(async () => {});
-
-  const wheelGradient = useMemo(() => {
-    if (!categories.length) return "conic-gradient(#64748b 0deg 360deg)";
-    const slice = 360 / categories.length;
-    const stops = categories.map((_, index) => {
-      const start = (index * slice).toFixed(3);
-      const end = ((index + 1) * slice).toFixed(3);
-      return `${WHEEL_COLORS[index % WHEEL_COLORS.length]} ${start}deg ${end}deg`;
-    });
-    return `conic-gradient(from 0deg, ${stops.join(",")})`;
-  }, [categories]);
 
   useEffect(() => {
     try {
@@ -107,8 +102,15 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
     }
     return () => {
       if (spinTimeout.current) clearTimeout(spinTimeout.current);
+      if (spinFrame.current !== null) cancelAnimationFrame(spinFrame.current);
+      void audioRef.current?.close().catch(() => {});
+      audioRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (status === "question") questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [status]);
 
   useEffect(() => {
     if (status !== "question" || busy) return;
@@ -175,51 +177,128 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
 
   submitAnswerRef.current = submitAnswer;
 
-  async function spinWheel() {
-    if (status === "spinning" || status === "loading" || !categories.length) return;
+  // Kısa "tık" ve kazanma sesi; ses dosyası gerektirmez.
+  function playTone(frequency: number, duration: number, delay = 0) {
+    const context = audioRef.current;
+    if (!soundRef.current || !context) return;
+    const startAt = context.currentTime + delay;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = "triangle";
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.08, startAt);
+    gain.gain.exponentialRampToValueAtTime(0.001, startAt + duration);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start(startAt);
+    oscillator.stop(startAt + duration);
+  }
+
+  function prepareAudio() {
+    try {
+      if (!audioRef.current) audioRef.current = new window.AudioContext();
+      void audioRef.current.resume().catch(() => {});
+    } catch {
+      // Ses desteklenmiyorsa oyun sessiz devam eder.
+    }
+  }
+
+  function toggleSound() {
+    soundRef.current = !soundRef.current;
+    setSoundOn(soundRef.current);
+  }
+
+  async function loadQuestion(category: WheelCategory) {
+    setStatus("loading");
+    try {
+      const result = await getWheelQuestionAction(category, usedQuestionIds.current);
+      if (!result.ok) {
+        setError(result.error ?? "Bu kategoriden soru seçilemedi. Yeniden deneyebilirsin.");
+        setStatus("retry");
+        return;
+      }
+
+      const loaded = result.data.question;
+      usedQuestionIds.current = [...usedQuestionIds.current, loaded.id];
+      setQuestion(loaded);
+      setCategoryLabel(result.data.categoryLabel);
+      setFallbackNotice(result.data.fallback);
+      questionStartedAt.current = Date.now();
+      setSecondsLeft(QUESTION_SECONDS);
+      setStatus("question");
+    } catch {
+      setError("Soru yüklenirken bağlantı hatası oluştu. Yeniden çevirebilirsin.");
+      setStatus("retry");
+    }
+  }
+
+  function spinWheel() {
+    if (status === "spinning" || status === "reveal" || status === "loading" || !categories.length) return;
     if (spinTimeout.current) clearTimeout(spinTimeout.current);
+    if (spinFrame.current !== null) cancelAnimationFrame(spinFrame.current);
+    prepareAudio();
 
     setError("");
     setFeedback(null);
     setQuestion(null);
     setEliminatedOptions([]);
     setFallbackNotice(false);
+    setSelectedCategory(null);
+    setCategoryLabel("");
     answerSubmitted.current = false;
 
     const index = Math.floor(Math.random() * categories.length);
-    const category = categories[index];
-    setSelectedCategory(category);
-    setStatus("spinning");
-
     const slice = 360 / categories.length;
-    const currentMod = ((rotation % 360) + 360) % 360;
-    const targetMod = ((360 - ((index + 0.5) * slice)) % 360 + 360) % 360;
-    const delta = (targetMod - currentMod + 360) % 360;
-    setRotation(rotation + 360 * 5 + delta);
+    // İbre her seferinde dilimin farklı bir noktasında durur; sonuç yine aynı dilimdir.
+    const offset = (Math.random() - 0.5) * 0.76;
+    const startRotation = rotationRef.current;
+    const currentMod = ((startRotation % 360) + 360) % 360;
+    const targetMod = ((360 - (index + 0.5 + offset) * slice) % 360 + 360) % 360;
+    const total = 360 * 6 + ((targetMod - currentMod + 360) % 360);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reducedMotion ? 400 : SPIN_DURATION_MS;
 
-    spinTimeout.current = setTimeout(async () => {
-      setStatus("loading");
-      try {
-        const result = await getWheelQuestionAction(category, usedQuestionIds.current);
-        if (!result.ok) {
-          setError(result.error ?? "Bu kategoriden soru seçilemedi. Yeniden deneyebilirsin.");
-          setStatus("retry");
-          return;
+    setStatus("spinning");
+    wheelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    let startedAt: number | null = null;
+    let lastIndex = -1;
+
+    const step = (now: number) => {
+      if (startedAt === null) startedAt = now;
+      const progressRatio = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progressRatio, 4);
+      const value = startRotation + total * eased;
+      rotationRef.current = value;
+      if (discRef.current) discRef.current.style.transform = `rotate(${value}deg)`;
+
+      const underPointer = Math.floor(((360 - (value % 360)) % 360) / slice) % categories.length;
+      if (underPointer !== lastIndex) {
+        lastIndex = underPointer;
+        setPointerLabel(categories[underPointer].label);
+        playTone(720, 0.05);
+        if (!reducedMotion) {
+          pointerRef.current?.animate(
+            [{ transform: "rotate(-22deg)" }, { transform: "rotate(0deg)" }],
+            { duration: 140, easing: "ease-out" }
+          );
         }
-
-        const loaded = result.data.question;
-        usedQuestionIds.current = [...usedQuestionIds.current, loaded.id];
-        setQuestion(loaded);
-        setCategoryLabel(result.data.categoryLabel);
-        setFallbackNotice(result.data.fallback);
-        questionStartedAt.current = Date.now();
-        setSecondsLeft(QUESTION_SECONDS);
-        setStatus("question");
-      } catch {
-        setError("Soru yüklenirken bağlantı hatası oluştu. Yeniden çevirebilirsin.");
-        setStatus("retry");
       }
-    }, SPIN_DURATION_MS + 120);
+
+      if (progressRatio < 1) {
+        spinFrame.current = requestAnimationFrame(step);
+        return;
+      }
+
+      spinFrame.current = null;
+      const category = categories[index];
+      setSelectedCategory(category);
+      setPointerLabel(category.label);
+      setStatus("reveal");
+      [523, 659, 784].forEach((frequency, order) => playTone(frequency, 0.22, order * 0.12));
+      spinTimeout.current = setTimeout(() => void loadQuestion(category), REVEAL_MS);
+    };
+
+    spinFrame.current = requestAnimationFrame(step);
   }
 
   async function useFiftyFifty() {
@@ -261,14 +340,17 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
       setStatus("finished");
       return;
     }
-    void spinWheel();
+    spinWheel();
   }
 
   function restartGame() {
     if (spinTimeout.current) clearTimeout(spinTimeout.current);
     usedQuestionIds.current = [];
     answerSubmitted.current = false;
-    setRotation(0);
+    if (spinFrame.current !== null) cancelAnimationFrame(spinFrame.current);
+    rotationRef.current = 0;
+    if (discRef.current) discRef.current.style.transform = "rotate(0deg)";
+    setPointerLabel("");
     setSelectedCategory(null);
     setCategoryLabel("");
     setFallbackNotice(false);
@@ -293,7 +375,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
   const answerText = question && feedback
     ? question.options[OPTION_KEYS.indexOf(feedback.correctOption)]
     : "";
-  const isSpinning = status === "spinning" || status === "loading";
+  const isSpinning = status === "spinning" || status === "reveal" || status === "loading";
   const roundShown = status === "question" ? completedRounds + 1 : completedRounds;
 
   return (
@@ -343,61 +425,48 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
           </div>
 
           <div className="p-4 sm:p-6">
-            <div className="mx-auto w-full max-w-[440px]">
-              <div className="relative mx-auto aspect-square w-full max-w-[390px]">
+            <div ref={wheelRef} className="mx-auto w-full max-w-[480px] scroll-mt-20">
+              <div className="mb-3 flex items-center gap-2">
+                <p aria-hidden="true" className={"flex min-h-11 flex-1 items-center justify-center rounded-2xl border px-3 text-center text-base font-black transition " + (status === "reveal" ? "scale-105 border-amber-400 bg-amber-100 text-amber-950 shadow-lg dark:bg-amber-400/20 dark:text-amber-100" : "bg-muted/60")}>
+                  {status === "reveal" ? `🎉 ${pointerLabel}!` : pointerLabel || "Bakalım hangi dönem gelecek?"}
+                </p>
+                <button type="button" onClick={toggleSound} aria-pressed={soundOn} aria-label={soundOn ? "Çark sesini kapat" : "Çark sesini aç"} className="flex size-11 shrink-0 items-center justify-center rounded-2xl border text-muted-foreground transition hover:text-foreground">
+                  {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                </button>
+              </div>
+              <div className="relative mx-auto aspect-square w-full max-w-[460px]">
                 <div className="absolute inset-0 rounded-full border border-violet-300/30 bg-gradient-to-br from-violet-100 via-white to-cyan-100 shadow-[0_20px_50px_-25px_rgba(79,70,229,.45)] dark:from-slate-800 dark:via-slate-900 dark:to-cyan-950" />
-                <div className="absolute inset-[7px] rounded-full border-[5px] border-amber-300/90 shadow-[inset_0_0_0_2px_rgba(255,255,255,.35),0_5px_16px_rgba(15,23,42,.15)]" />
-                <div className="absolute left-1/2 top-[2px] z-30 -translate-x-1/2 drop-shadow-md">
-                  <div className="h-0 w-0 border-l-[14px] border-r-[14px] border-t-[27px] border-l-transparent border-r-transparent border-t-amber-400" />
+                <div className="absolute inset-[4px] rounded-full border-[4px] border-amber-300/90 shadow-[inset_0_0_0_2px_rgba(255,255,255,.35),0_5px_16px_rgba(15,23,42,.15)]" />
+                <div className="absolute left-1/2 top-[-4px] z-30 -translate-x-1/2 drop-shadow-md">
+                  <div ref={pointerRef} className="h-0 w-0 origin-top border-l-[14px] border-r-[14px] border-t-[30px] border-l-transparent border-r-transparent border-t-amber-400" />
                 </div>
                 <div
                   role="img"
-                  aria-label={"Edebiyat konu çarkı. " + categories.map((category, index) => `${index + 1}. ${category.label}`).join(", ")}
-                  className="wheel-disc absolute inset-[18px] overflow-hidden rounded-full border-[3px] border-white/80 dark:border-slate-700"
-                  style={{
-                    background: wheelGradient,
-                    transform: `rotate(${rotation}deg)`,
-                    transition: status === "spinning" ? `transform ${SPIN_DURATION_MS}ms cubic-bezier(.12,.72,.08,1)` : "none"
-                  }}
+                  aria-label={"Edebiyat konu çarkı. Dilimler: " + categories.map((category) => category.label).join(", ")}
+                  className="absolute inset-[10px] overflow-hidden rounded-full"
                 >
-                  {categories.map((category, index) => {
-                    const angle = ((index + 0.5) * 360) / categories.length;
-                    const radius = categories.length > 10 ? 119 : 128;
-                    const x = Math.sin((angle * Math.PI) / 180) * radius;
-                    const y = -Math.cos((angle * Math.PI) / 180) * radius;
-                    const active = selectedCategory?.key === category.key;
-                    return (
-                      <span
-                        key={category.key}
-                        className={"absolute left-1/2 top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border text-[10px] font-black shadow-md " + (active ? "border-white bg-white text-slate-950 ring-2 ring-amber-300" : "border-white/30 bg-slate-950/20 text-white backdrop-blur-sm")}
-                        style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(-${rotation}deg)` }}
-                        aria-hidden="true"
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    );
-                  })}
+                  <WheelDisc ref={discRef} slices={categories} winnerKey={status !== "spinning" ? selectedCategory?.key ?? null : null} />
                 </div>
-                <div className="absolute left-1/2 top-1/2 z-20 flex size-[104px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[5px] border-white bg-[#15182f] text-white shadow-[0_10px_28px_rgba(15,23,42,.35)] dark:border-slate-700 sm:size-[116px]">
+                <div className="absolute left-1/2 top-1/2 z-20 flex size-[80px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[4px] border-white bg-[#15182f] text-white shadow-[0_10px_28px_rgba(15,23,42,.35)] dark:border-slate-700 sm:size-[116px]">
                   {isSpinning ? (
-                    <div className="text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-cyan-300" /><span className="mt-1 block text-[9px] font-black tracking-[.16em]">{status === "loading" ? "SORU" : "DÖNÜYOR"}</span></div>
+                    <div className="text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin text-cyan-300" /><span className="mt-1 block text-[9px] font-black tracking-[.16em]">{status === "loading" ? "SORU" : status === "reveal" ? "GELDİ!" : "DÖNÜYOR"}</span></div>
                   ) : status === "intro" || status === "retry" ? (
-                    <button type="button" onClick={() => void spinWheel()} disabled={categories.length < 2} className="flex size-full flex-col items-center justify-center rounded-full outline-none transition hover:bg-white/5 focus-visible:ring-4 focus-visible:ring-cyan-300/60 disabled:opacity-50">
-                      <Sparkles className="h-6 w-6 text-amber-300" />
+                    <button type="button" onClick={spinWheel} disabled={categories.length < 2} className="flex size-full flex-col items-center justify-center rounded-full outline-none transition hover:bg-white/5 focus-visible:ring-4 focus-visible:ring-cyan-300/60 disabled:opacity-50">
+                      <Sparkles className="h-5 w-5 text-amber-300" />
                       <span className="mt-1 text-[11px] font-black tracking-[.17em]">ÇEVİR</span>
-                      <span className="mt-0.5 text-[8px] font-bold text-slate-400">BAŞLAT</span>
                     </button>
                   ) : (
-                    <div className="text-center"><span className="block text-[9px] font-black tracking-[.16em] text-slate-400">AYT</span><span className="mt-1 block text-xl font-black tabular-nums">{roundShown}<span className="text-xs text-slate-400">/10</span></span><span className="mt-0.5 block text-[8px] font-bold text-cyan-200">TUR</span></div>
+                    <div className="text-center"><span className="block text-[9px] font-black tracking-[.16em] text-slate-400">TUR</span><span className="mt-1 block text-xl font-black tabular-nums">{roundShown}<span className="text-xs text-slate-400">/10</span></span></div>
                   )}
                 </div>
               </div>
 
               <div className="mt-5 text-center" aria-live="polite">
-                {selectedCategory && <p className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-800 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-100"><Sparkles className="h-3.5 w-3.5" /> {categoryLabel || selectedCategory.label}</p>}
+                {selectedCategory && status !== "reveal" && <p className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-800 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-100"><Sparkles className="h-3.5 w-3.5" /> {categoryLabel || selectedCategory.label}</p>}
                 {fallbackNotice && <p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">Bu kategoride yeni soru kalmadığı için başka bir doğrulanmış kategoriden soru seçildi.</p>}
                 {status === "intro" && <p className="mt-2 text-xs text-muted-foreground">Çarkı başlatmak için ortadaki düğmeye dokun.</p>}
-                {status === "spinning" && <p className="mt-2 text-sm font-semibold text-muted-foreground">Kategorin belirleniyor…</p>}
+                {status === "spinning" && <p className="mt-2 text-sm font-semibold text-muted-foreground">Çark dönüyor…</p>}
+                {status === "reveal" && <p className="text-sm font-extrabold">Çarktan {selectedCategory?.label} çıktı. Soru geliyor!</p>}
                 {status === "loading" && <p className="mt-2 text-sm font-semibold text-muted-foreground">Doğrulanmış soru hazırlanıyor…</p>}
                 {status === "retry" && <p className="mt-2 text-xs text-rose-700 dark:text-rose-300">Bir sorun oluştu. Yeniden çevirebilirsin.</p>}
                 {status === "question" && <p className="mt-2 text-xs font-semibold text-muted-foreground">Tur {completedRounds + 1} · Cevabını süren dolmadan seç.</p>}
@@ -406,7 +475,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
             </div>
 
             {status === "question" && question && (
-              <div className="mt-7 space-y-4 border-t pt-5">
+              <div ref={questionRef} className="mt-7 space-y-4 border-t pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-extrabold text-violet-800 dark:bg-violet-400/15 dark:text-violet-200">{difficultyLabel(question.difficulty)} · {basePoints(question.difficulty)} temel puan</span>
                   <span className="text-xs text-muted-foreground">Soru {completedRounds + 1} / {TOTAL_ROUNDS}</span>
@@ -475,7 +544,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
                 const active = selectedCategory?.key === category.key;
                 return (
                   <div key={category.key} className={"flex min-w-0 items-center gap-2 rounded-xl border p-2.5 transition " + (active ? "border-violet-300 bg-violet-50 dark:border-violet-400/30 dark:bg-violet-400/10" : "bg-background")}>
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg text-[9px] font-black text-white" style={{ backgroundColor: WHEEL_COLORS[index % WHEEL_COLORS.length] }}>{String(index + 1).padStart(2, "0")}</span>
+                    <span className="size-4 shrink-0 rounded-full" style={{ backgroundColor: WHEEL_COLORS[index % WHEEL_COLORS.length] }} aria-hidden="true" />
                     <span className="min-w-0 flex-1"><span className="block truncate text-[11px] font-bold">{category.shortLabel.replace(/\n/g, " ")}</span><span className="block text-[9px] text-muted-foreground">{category.questionCount} soru</span></span>
                   </div>
                 );

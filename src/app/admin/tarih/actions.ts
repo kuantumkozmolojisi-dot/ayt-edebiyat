@@ -121,6 +121,7 @@ function buildValues(resource: HistoryResource, formData: FormData) {
 function revalidateHistory() {
   revalidateTag("history-content");
   ["/tarih", "/tarih/konular", "/tarih/kavramlar", "/tarih/kronoloji", "/tarih/haritalar", "/admin/tarih"].forEach((path) => revalidatePath(path));
+  revalidatePath("/tarih/konular/[slug]", "page");
 }
 
 export async function createHistoryRecord(resource: HistoryResource, formData: FormData) {

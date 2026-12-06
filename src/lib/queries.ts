@@ -26,7 +26,7 @@ async function query_getHomeData() {
       supabase.from("topics").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("authors").select("*", { count: "exact", head: true }).eq("published", true),
       supabase.from("works").select("*", { count: "exact", head: true }).eq("published", true),
-      supabase.from("questions").select("*", { count: "exact", head: true }).eq("published", true)
+      supabase.from("questions").select("id", { count: "exact", head: true }).eq("published", true).eq("source_verified", true).eq("needs_review", false)
     ]);
 
   const { data: latestTopics } = await supabase
@@ -129,29 +129,38 @@ async function query_getTopics() {
 
 async function query_getPeriodQuestions(slug: string) {
   const supabase = createPublicSupabaseClient();
-  const { data: period } = await supabase.from("periods").select("id").eq("slug", slug).eq("published", true).maybeSingle();
+  const { data: period } = await supabase
+    .from("periods")
+    .select("id")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
   if (!period) return [];
+
+  // Only question text and options are public. Correct answers and explanations
+  // are obtained after a learner chooses an option via a server-side RPC.
   const { data, error } = await supabase
     .from("questions")
-    .select("id, body, option_a, option_b, option_c, option_d, option_e, correct_option, explanation, difficulty, source_title")
+    .select("id, body, option_a, option_b, option_c, option_d, option_e, difficulty, source_title")
     .eq("period_id", period.id)
     .eq("published", true)
     .eq("source_verified", true)
+    .eq("needs_review", false)
     .order("created_at", { ascending: true })
     .limit(20);
+
   if (error) {
     console.error("Dönem soruları alınamadı:", error.message);
     return [];
   }
-  return (data ?? []).map((q) => ({
-    id: q.id,
-    body: q.body,
-    options: [q.option_a, q.option_b, q.option_c, q.option_d, q.option_e],
-    answer: ["A", "B", "C", "D", "E"].indexOf(q.correct_option.trim()),
-    explanation: q.explanation,
-    difficulty: q.difficulty,
-    source: q.source_title
-  })).filter((q) => q.answer >= 0);
+
+  return (data ?? []).map((question) => ({
+    id: question.id,
+    body: question.body,
+    options: [question.option_a, question.option_b, question.option_c, question.option_d, question.option_e],
+    difficulty: question.difficulty,
+    source: question.source_title
+  }));
 }
 
 async function query_getTopic(slug: string) {
@@ -279,26 +288,30 @@ async function query_getGlossary() {
   return data ?? [];
 }
 
-async function query_getQuizzes() {
+async function query_getQuizzes(subject?: string) {
   const supabase = createPublicSupabaseClient();
-  const { data } = await supabase
+  let query = supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind, topics(title, slug), quiz_questions(count)")
-    .eq("published", true)
+    .select("id, title, slug, description, duration_minutes, kind, subject, topics(title, slug), quiz_questions(count)")
+    .eq("published", true);
+  if (subject) query = query.eq("subject", subject);
+  const { data } = await query
     .order("display_order", { ascending: false })
     .order("created_at", { ascending: true })
     .order("slug", { ascending: true });
 
-  return data ?? [];
+  // RLS and the public publication gates must not expose tests that would open empty.
+  return (data ?? []).filter((quiz: any) => (quiz.quiz_questions?.[0]?.count ?? 0) > 0);
 }
 
-async function query_getQuiz(slug: string) {
+async function query_getQuiz(slug: string, subject = "ayt_edebiyat") {
   const supabase = createPublicSupabaseClient();
   const { data: quiz } = await supabase
     .from("quizzes")
-    .select("id, title, slug, description, duration_minutes, kind")
+    .select("id, title, slug, description, duration_minutes, kind, subject")
     .eq("slug", slug)
     .eq("published", true)
+    .eq("subject", subject)
     .maybeSingle();
 
   if (!quiz) return null;
@@ -309,6 +322,12 @@ async function query_getQuiz(slug: string) {
     .select("position, questions!inner(id, body, option_a, option_b, option_c, option_d, option_e)")
     .eq("quiz_id", quiz.id)
     .eq("questions.published", true)
+    .eq("questions.source_verified", true)
+    .eq("questions.needs_review", false)
+    .not("questions.reviewed_at", "is", null)
+    .not("questions.source_title", "is", null)
+    .neq("questions.source_title", "")
+    .ilike("questions.source_url", "https://%")
     .order("position");
 
   return {
@@ -321,11 +340,11 @@ async function query_getQuiz(slug: string) {
 
 
 // Public catalogue and quiz data: 5-minute server-side cache.
-export const getHomeData = cachePublicQuery("getHomeData-v1", query_getHomeData);
+export const getHomeData = cachePublicQuery("getHomeData-v2", query_getHomeData);
 export const getPeriods = cachePublicQuery("getPeriods-v1", query_getPeriods);
 export const getPeriod = cachePublicQuery("getPeriod-v1", query_getPeriod);
 export const getTopics = cachePublicQuery("getTopics-v1", query_getTopics);
-export const getPeriodQuestions = cachePublicQuery("getPeriodQuestions-v1", query_getPeriodQuestions);
+export const getPeriodQuestions = cachePublicQuery("getPeriodQuestions-v2", query_getPeriodQuestions);
 export const getTopic = cachePublicQuery("getTopic-v1", query_getTopic);
 export const getAuthors = cachePublicQuery("getAuthors-v1", query_getAuthors);
 export const getAuthor = cachePublicQuery("getAuthor-v1", query_getAuthor);
@@ -333,5 +352,7 @@ export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
 export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
-export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);
+export const getQuizzes = cachePublicQuery("getQuizzes-v8", query_getQuizzes);
+export const getQuiz = cachePublicQuery("getQuiz-v8", query_getQuiz);
+export const getBiologyQuizzes = cachePublicQuery("getBiologyQuizzes-v1", () => query_getQuizzes("tyt_biyoloji"));
+export const getBiologyQuiz = cachePublicQuery("getBiologyQuiz-v1", (slug: string) => query_getQuiz(slug, "tyt_biyoloji"));

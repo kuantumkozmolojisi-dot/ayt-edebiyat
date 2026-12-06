@@ -1,22 +1,41 @@
-import Link from "next/link";
-import { ArrowRight, BookOpenText } from "lucide-react";
+import { BookOpenText } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
 import { getHistoryPeriods, getHistoryTopics } from "@/lib/history-queries";
-import { HISTORY_CURRICULUM } from "@/lib/history-curriculum";
+import { HistoryCurriculumMap } from "@/components/history-curriculum-map";
+import { HistoryCourseExplorer } from "@/components/history-course-explorer";
+import { HistoryLevelSwitch } from "@/components/history-level-switch";
+import { parseHistoryLevel } from "@/lib/history-level";
+import { HISTORY_CURRICULUM_TOPIC_COUNT } from "@/lib/history-curriculum";
+import { HISTORY_QUESTION_BANK } from "@/lib/history-question-bank";
 
-export const metadata = { title: "Tarih Konu Anlatımları", description: "YKS Tarih konu anlatımları ve dönem arşivi." };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const metadata = { title: "Tarih Konu Anlatımları", description: "Ünite, konu ve kaynak doğrulama durumuna göre düzenlenmiş YKS Tarih ders kataloğu." };
 
-export default async function HistoryTopicsPage() {
+export default async function HistoryTopicsPage({ searchParams }: { searchParams?: { duzey?: string } }) {
+  const level = parseHistoryLevel(searchParams?.duzey);
+  const levelLabel = level.toUpperCase();
   const [periods, topics] = await Promise.all([getHistoryPeriods(), getHistoryTopics()]);
-  return <div className="mx-auto max-w-5xl space-y-6 pb-8">
-    <header className="rounded-3xl border border-amber-100 bg-gradient-to-br from-[#fffaf0] via-white to-[#f2eee5] p-6 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 sm:p-8">
-      <p className="text-[10px] font-black uppercase tracking-[.16em] text-amber-800 dark:text-amber-300">Tarih arşivi</p>
-      <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">Konu anlatımları</h1>
-      <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600 dark:text-slate-300">Dönemleri ve konuları sırasıyla incele. Her başlık tarihsel bağlamı ve güvenilir kaynaklarıyla hazırlanır.</p>
-      <div className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-slate-500"><BookOpenText className="h-4 w-4" /> {topics.length.toLocaleString("tr-TR")} yayımlanmış konu</div>
-    </header>
-    {periods.length ? <div className="space-y-4">{periods.map((period,index) => { const rows = topics.filter((topic) => topic.period_id === period.id); return <section key={period.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-start gap-3 border-b border-slate-100 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/40 sm:p-5"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-xs font-black text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{String(index+1).padStart(2,"0")}</span><div className="min-w-0 flex-1"><h2 className="font-black">{period.title}</h2>{period.summary ? <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{period.summary}</p> : null}</div><span className="shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold text-slate-500">{rows.length} konu</span></div>
-      {rows.length ? <div className="divide-y divide-slate-100 dark:divide-slate-800">{rows.map((topic,index) => <Link key={topic.id} href={"/tarih/konular/"+topic.slug} className="flex min-h-14 items-center gap-3 px-4 py-3 transition hover:bg-amber-50/60 dark:hover:bg-amber-400/5 sm:px-5"><span className="text-xs font-bold tabular-nums text-slate-400">{String(index+1).padStart(2,"0")}</span><span className="min-w-0 flex-1"><span className="block text-sm font-bold">{topic.title}</span>{topic.summary ? <span className="mt-0.5 block line-clamp-2 text-xs leading-5 text-slate-500">{topic.summary}</span> : null}</span><ArrowRight className="h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" /></Link>)}</div> : <p className="p-5 text-sm text-slate-500">Bu dönem için henüz yayımlanmış konu yok.</p>}
-    </section>; })}</div> : <section className="space-y-4"><div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 p-5 dark:border-amber-900 dark:bg-amber-950/20"><h2 className="font-black text-amber-950 dark:text-amber-100">Konu anlatımları hazırlanıyor</h2><p className="mt-2 text-sm leading-7 text-amber-950/80 dark:text-amber-100/80">Aşağıdaki düzen, TYT–AYT tarih çalışma haritasıdır. Kaynak ve editoryal incelemesi bitmemiş başlıklar ders metni gibi sunulmaz.</p></div><div className="space-y-3">{HISTORY_CURRICULUM.map((section,index) => <section key={section.title} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><div className="flex items-start gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xs font-black text-amber-900 dark:bg-amber-400/10 dark:text-amber-200">{String(index+1).padStart(2,"0")}</span><div className="min-w-0 flex-1"><p className="text-[10px] font-black uppercase tracking-[.12em] text-amber-800 dark:text-amber-300">{section.group}</p><h2 className="mt-1 font-black">{section.title}</h2><ul className="mt-2 grid gap-1 sm:grid-cols-2">{section.topics.map((topic) => <li key={topic} className="text-xs leading-5 text-slate-600 dark:text-slate-400">• {topic}</li>)}</ul></div></div></section>)}</div></section>}
-  </div>;
+  const practiceSlugs = Object.keys(HISTORY_QUESTION_BANK).filter((slug) => (HISTORY_QUESTION_BANK[slug]?.length ?? 0) > 0);
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-7 pb-8">
+      <PageHeading
+        eyebrow="TARİH ÇALIŞMA MERKEZİ"
+        title={levelLabel + " Tarih Konu Anlatımları"}
+        description="Üniteleri aç, konu başlıklarını incele ve mevcut ders içeriklerine doğrudan geç. TYT temel anlatımı ile AYT derinleştirmesi aynı kaynaklı ders içinde birbirini tamamlar."
+        icon={<BookOpenText />}
+        meta={topics.length + " mevcut ders · " + periods.length + " ünite"}
+      />
+
+      <HistoryLevelSwitch active={level} hrefFor={(next) => "/tarih/konular?duzey=" + next} />
+
+      <HistoryCourseExplorer periods={periods} topics={topics} activeLevel={level} practiceSlugs={practiceSlugs} />
+
+      {topics.length < HISTORY_CURRICULUM_TOPIC_COUNT ? <HistoryCurriculumMap publishedTopics={topics} /> : null}
+      <div className="rounded-2xl border border-violet-100 bg-violet-50/60 p-4 text-sm leading-6 text-slate-700 dark:border-violet-400/20 dark:bg-violet-400/5 dark:text-slate-300">
+        TYT bölümleri temel bilgi ve neden-sonuç ilişkilerini, AYT bölümleri daha derin tarihsel bağlamı hedefler. Bu etiketler ilgili yılın kesin ÖSYM konu listesi anlamına gelmez. Ünite sayaçları yalnızca gerçekten açılabilen dersleri sayar; hazırlık haritasındaki başlıklar yayımlanmış konu yerine geçmez.
+      </div>
+    </div>
+  );
 }

@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import { Atom, BookOpen, ChevronDown, Compass, Menu, ShieldCheck, X } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
+import { BRAND } from "@/lib/brand";
 import { buttonVariants } from "@/components/ui/button";
 
 const primaryLinks = [
@@ -20,16 +21,37 @@ const primaryLinks = [
 ];
 
 const historyPrimaryLinks = [
-  { href: "/", label: "Ders seçimi" },
+  { href: "/", label: "Ana sayfa" },
   { href: "/tarih", label: "Genel bakış" },
   { href: "/tarih/konular", label: "Konular" },
   { href: "/tarih/kavramlar", label: "Kavramlar" },
   { href: "/tarih/kronoloji", label: "Kronoloji" },
   { href: "/tarih/haritalar", label: "Haritalar" }
 ];
+const biologyPrimaryLinks = [
+  { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+  { href: "/tyt-biyoloji", label: "Genel bakış" },
+  { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
+];
+const physicsPrimaryLinks = [
+  { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+  { href: "/fizik", label: "Genel bakış" },
+  { href: "/fizik#konular", label: "Konu haritası" }
+];
+const scienceLabPrimaryLinks = [
+  { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Laboratuvar merkezi" },
+  { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
+  { href: "/fizik", label: "Fizik öğrenme alanı" }
+];
 
 const studyLinks = [
-  { href: "/", label: "Ders seçimi" },
+  { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
+  { href: "/fizik", label: "Fizik Öğrenme Alanı" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+  { href: "/", label: "Ana sayfa" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -56,18 +78,33 @@ export function SiteHeader() {
   const pathname = usePathname();
   const recordedDate = useRef<string | null>(null);
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
+  const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
+  const isPhysicsSection = pathname === "/fizik" || pathname.startsWith("/fizik/");
+  const isScienceLabSection = pathname === "/laboratuvar" || pathname.startsWith("/laboratuvar/");
   const isSubjectPicker = pathname === "/";
-  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
-  const visibleStudyLinks = isHistorySection || isSubjectPicker ? [] : studyLinks;
+  const visiblePrimaryLinks = isScienceLabSection ? scienceLabPrimaryLinks : isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isPhysicsSection ? physicsPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
+  const visibleStudyLinks = isHistorySection || isBiologySection || isPhysicsSection || isScienceLabSection || isSubjectPicker ? [] : studyLinks;
   const visibleAccountLinks = isAdmin
-    ? [...accountLinks, { href: "/admin/uyeler", label: "Üye Yönetimi" }]
+    ? [...accountLinks, { href: "/admin", label: "Yönetim Paneli" }]
     : accountLinks;
 
-  const mobileSections = isHistorySection
+  const mobileSections = isScienceLabSection
+    ? [
+        {
+          title: "LABORATUVAR",
+          links: [
+            { href: "/", label: "Ana sayfa" },
+            { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+            { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
+            { href: "/fizik", label: "Fizik öğrenme alanı" }
+          ]
+        }
+      ]
+    : isHistorySection
     ? [
         {
           title: "DERSLER",
-          links: [{ href: "/", label: "Ders seçimi" }]
+          links: [{ href: "/", label: "Ana sayfa" }]
         },
         {
           title: "TARİH",
@@ -80,20 +117,65 @@ export function SiteHeader() {
           ]
         }
       ]
-    : isSubjectPicker
+    : isBiologySection
+      ? [
+          {
+            title: "DERSLER",
+            links: [
+              { href: "/", label: "Ana sayfa" },
+              { href: "/edebiyat", label: "Edebiyat" },
+              { href: "/tarih", label: "Tarih" },
+              { href: "/fizik", label: "Fizik" },
+              { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
+            ]
+          },
+          {
+            title: "BİYOLOJİ",
+            links: [
+              { href: "/tyt-biyoloji", label: "Genel bakış" },
+              { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
+            ]
+          }
+        ]
+      : isPhysicsSection
+        ? [
+            {
+              title: "DERSLER",
+              links: [
+                { href: "/", label: "Ana sayfa" },
+                { href: "/edebiyat", label: "Edebiyat" },
+                { href: "/tarih", label: "Tarih" },
+                { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+                { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
+              ]
+            },
+            {
+              title: "FİZİK",
+              links: [
+                { href: "/fizik", label: "Genel bakış" },
+                { href: "/fizik#siniflar", label: "Sınıf seçimi" },
+                { href: "/fizik#konular", label: "Konu haritası" }
+              ]
+            }
+          ]
+      : isSubjectPicker
       ? [{
           title: "DERSLER",
           links: [
             { href: "/edebiyat", label: "Edebiyat" },
-            { href: "/tarih", label: "Tarih" }
+            { href: "/tarih", label: "Tarih" },
+            { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+            { href: "/fizik", label: "Fizik" }
           ]
         }]
       : [
           {
             title: "DERS SEÇİMİ",
             links: [
-              { href: "/", label: "Ders seçimi" },
-              { href: "/edebiyat", label: "Edebiyat ana sayfası" }
+              { href: "/", label: "Ana sayfa" },
+              { href: "/edebiyat", label: "Edebiyat ana sayfası" },
+              { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+              { href: "/fizik", label: "Fizik" }
             ]
           },
           {
@@ -243,11 +325,11 @@ export function SiteHeader() {
         <div className="container flex h-16 items-center justify-between gap-3">
           <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white shadow-lg shadow-violet-600/20 ring-4 ring-violet-500/[0.06] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
-              <BookOpen className="h-5 w-5" aria-hidden="true" />
+              <Compass className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{isSubjectPicker ? "YKS Çalışma Alanı" : isHistorySection ? "Tarih" : "Edebiyat"}</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">{isSubjectPicker ? "İKİ ALAN · TEK PLATFORM" : isHistorySection ? "KEŞFET · ÖĞREN · PEKİŞTİR" : "ÖĞREN · TEKRAR ET · BAŞAR"}</span>
+              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">{BRAND.name}</span>
+              <span className="block text-[10px] font-semibold tracking-[0.13em] text-muted-foreground">{isSubjectPicker ? BRAND.subjects.toLocaleUpperCase("tr-TR") : isHistorySection ? "TARİH" : isBiologySection ? "BİYOLOJİ" : isPhysicsSection ? "FİZİK" : "YKS PLATFORMU"}</span>
             </span>
           </Link>
 
@@ -285,7 +367,8 @@ export function SiteHeader() {
 
           <div className="flex shrink-0 items-center gap-2">
             {!isHistorySection && !isSubjectPicker ? <GlobalSearch /> : null}
-            {!isHistorySection && !isSubjectPicker ? <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
+            {!isHistorySection && !isPhysicsSection && !isSubjectPicker ? <Link href={isBiologySection ? "/testler?ders=biyoloji" : "/testler"} className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>Test çöz</Link> : null}
+            {isAdmin ? <Link href="/admin" aria-label="Yönetim paneli" title="Yönetim paneli" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200"><ShieldCheck aria-hidden="true" className="h-5 w-5" /></Link> : null}
             {!isSubjectPicker ? <div className="xl:hidden">
               <button
                 type="button"
@@ -323,7 +406,7 @@ export function SiteHeader() {
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">Edebiyat & Tarih</p>
+                  <p className="truncate text-lg font-black tracking-tight">{BRAND.name}</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
