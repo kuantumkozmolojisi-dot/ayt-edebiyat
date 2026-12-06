@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Atom, BookOpenText, GraduationCap } from "lucide-react";
+import { ArrowRight, Atom, BookOpenText, FlaskConical, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { physicsGrades } from "@/lib/subjects/physics";
 import { physicsLessonCount } from "@/lib/physics-lessons";
@@ -55,6 +55,14 @@ export default function PhysicsHomePage() {
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tam ekran okuma</span>
           </div>
         </div>
+      </section>
+
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-gradient-to-r from-sky-50 to-indigo-50 p-4 dark:border-sky-400/20 dark:from-sky-400/5 dark:to-indigo-400/5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-sky-800 shadow-sm dark:bg-slate-900 dark:text-sky-200"><FlaskConical className="h-5 w-5" /></span>
+          <div><h2 className="text-sm font-extrabold">İnteraktif Fizik Laboratuvarı</h2><p className="mt-1 text-xs text-slate-600 dark:text-slate-300">Hareket, kuvvet ve atış deneylerini değerleri değiştirerek çalıştır.</p></div>
+        </div>
+        <Link href="/fizik/simulasyon" className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-800 px-4 text-xs font-extrabold text-white transition hover:bg-sky-900">Simülasyonu aç <ArrowRight className="h-3.5 w-3.5" /></Link>
       </section>
 
       {canShowPhysicsExam && <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 dark:border-sky-400/15 dark:bg-sky-400/5">
