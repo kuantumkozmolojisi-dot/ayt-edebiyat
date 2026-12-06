@@ -5,7 +5,10 @@ import {
   buildProjectileTrajectory,
   circularState,
   buildSpringTrajectory,
-  waveState
+  waveState,
+  inclinedPlaneState,
+  buildPendulumTrajectory,
+  buildCollisionSimulation
 } from "../src/lib/physics-simulation-engine.mjs";
 
 const close = (actual, expected, tolerance, label) => {
@@ -121,9 +124,146 @@ assert.ok(
   "damping must reduce oscillator amplitude and energy envelope"
 );
 
-const wave = waveState({ amplitude: 0.5, wavelength: 4, frequency: 2 }, 0, 1);
-close(wave.waveSpeed, 8, 1e-12, "travelling wave speed");
+const wave = waveState({ amplitude: 0.5, tension: 100, linearDensity: 0.25, frequency: 5 }, 0, 1);
+close(wave.waveSpeed, 20, 1e-12, "string wave speed from tension and linear density");
+close(wave.wavelength, 4, 1e-12, "string wavelength derived from speed and frequency");
 close(wave.displacement, 0.5, 1e-12, "travelling wave displacement at quarter wavelength");
 close(wave.transverseVelocity, 0, 1e-10, "wave particle velocity at maximum displacement");
+assert.ok(wave.averagePower > 0, "a nonzero travelling wave must carry positive average power");
 
-console.log("Physics simulation engine checks passed: kinematics, static/kinetic friction, force balance, stopping, projectile range/time/height, launch height, quadratic drag, circular motion, damped spring and travelling waves.");
+const tailwind = buildProjectileTrajectory({
+  launchSpeed: 20,
+  angleDegrees: 35,
+  launchHeight: 0,
+  gravity: 9.81,
+  airResistance: true,
+  mass: 0.2,
+  dragCoefficient: 0.47,
+  area: 0.02,
+  airDensity: 1.225,
+  windVelocityX: 5
+}, 0.0025);
+const headwind = buildProjectileTrajectory({
+  launchSpeed: 20,
+  angleDegrees: 35,
+  launchHeight: 0,
+  gravity: 9.81,
+  airResistance: true,
+  mass: 0.2,
+  dragCoefficient: 0.47,
+  area: 0.02,
+  airDensity: 1.225,
+  windVelocityX: -5
+}, 0.0025);
+assert.ok(tailwind.range > headwind.range, "tailwind must increase range relative to headwind in this reference setup");
+
+const inclineHeld = inclinedPlaneState({
+  mass: 2,
+  angleDegrees: 20,
+  gravity: 10,
+  appliedForce: 0,
+  staticFrictionCoefficient: 0.5,
+  kineticFrictionCoefficient: 0.3,
+  initialVelocity: 0
+}, 2);
+assert.equal(inclineHeld.frictionMode, "static");
+close(inclineHeld.position, 0, 1e-10, "static friction holds a block below the incline threshold");
+close(inclineHeld.normalForce, 2 * 10 * Math.cos(Math.PI / 9), 1e-10, "incline normal force mg cos(theta)");
+
+const inclineSliding = inclinedPlaneState({
+  mass: 2,
+  angleDegrees: 30,
+  gravity: 10,
+  appliedForce: 0,
+  staticFrictionCoefficient: 0.2,
+  kineticFrictionCoefficient: 0.1,
+  initialVelocity: 0
+}, 1);
+const inclineExpectedAcceleration = 10 * Math.sin(Math.PI / 6) - 0.1 * 10 * Math.cos(Math.PI / 6);
+close(inclineSliding.acceleration, inclineExpectedAcceleration, 1e-9, "incline acceleration with kinetic friction");
+close(inclineSliding.velocity, inclineExpectedAcceleration, 0.01, "incline speed after one second");
+
+const inclineStop = inclinedPlaneState({
+  mass: 2,
+  angleDegrees: 0,
+  gravity: 10,
+  appliedForce: 0,
+  staticFrictionCoefficient: 0.6,
+  kineticFrictionCoefficient: 0.5,
+  initialVelocity: 2
+}, 1);
+close(inclineStop.velocity, 0, 1e-9, "incline block stops under kinetic friction and remains held by static friction");
+close(inclineStop.position, 0.4, 1e-6, "incline block stopping distance");
+
+const pendulum = buildPendulumTrajectory({
+  mass: 1,
+  length: 1,
+  gravity: 9.81,
+  initialAngleDegrees: 5,
+  initialAngularVelocity: 0,
+  dampingCoefficient: 0
+}, 0.0025);
+close(pendulum.estimatedPeriod, pendulum.smallAnglePeriod, 0.015, "small-angle pendulum period");
+assert.ok(pendulum.stateAt(0.5).angularVelocity < 0, "released pendulum must initially accelerate toward equilibrium");
+const pendulumEnergy = pendulum.points.map((point) => point.mechanicalEnergy);
+assert.ok(
+  Math.max(...pendulumEnergy) - Math.min(...pendulumEnergy) < 0.0001,
+  "undamped pendulum mechanical energy must remain approximately conserved"
+);
+
+const dampedPendulum = buildPendulumTrajectory({
+  mass: 1,
+  length: 1,
+  gravity: 9.81,
+  initialAngleDegrees: 50,
+  initialAngularVelocity: 0,
+  dampingCoefficient: 0.08
+}, 0.0025);
+assert.ok(
+  dampedPendulum.stateAt(dampedPendulum.duration).mechanicalEnergy <
+    dampedPendulum.stateAt(0).mechanicalEnergy,
+  "pivot damping must dissipate pendulum mechanical energy"
+);
+assert.ok(
+  dampedPendulum.estimatedPeriod > dampedPendulum.smallAnglePeriod,
+  "large-angle pendulum period must exceed the small-angle approximation"
+);
+
+const elasticCollision = buildCollisionSimulation({
+  mass1: 1,
+  mass2: 1,
+  initialVelocity1: 2,
+  initialVelocity2: 0,
+  separation: 4,
+  restitution: 1
+});
+close(elasticCollision.collisionTime, 2, 1e-12, "elastic collision time");
+close(elasticCollision.finalVelocity1, 0, 1e-12, "equal-mass elastic collision first cart speed");
+close(elasticCollision.finalVelocity2, 2, 1e-12, "equal-mass elastic collision second cart speed");
+close(elasticCollision.momentumAfter, elasticCollision.momentumBefore, 1e-12, "elastic collision momentum conservation");
+close(elasticCollision.kineticEnergyAfter, elasticCollision.kineticEnergyBefore, 1e-12, "elastic collision kinetic energy conservation");
+
+const inelasticCollision = buildCollisionSimulation({
+  mass1: 1,
+  mass2: 1,
+  initialVelocity1: 2,
+  initialVelocity2: 0,
+  separation: 4,
+  restitution: 0
+});
+close(inelasticCollision.finalVelocity1, 1, 1e-12, "perfectly inelastic common velocity cart one");
+close(inelasticCollision.finalVelocity2, 1, 1e-12, "perfectly inelastic common velocity cart two");
+close(inelasticCollision.momentumAfter, inelasticCollision.momentumBefore, 1e-12, "inelastic collision momentum conservation");
+close(inelasticCollision.energyLost, 1, 1e-12, "inelastic collision kinetic energy loss");
+
+const separatingCarts = buildCollisionSimulation({
+  mass1: 1,
+  mass2: 1,
+  initialVelocity1: -1,
+  initialVelocity2: 1,
+  separation: 3,
+  restitution: 1
+});
+assert.equal(separatingCarts.collisionTime, null, "carts moving apart must not collide");
+
+console.log("Physics engine checks passed: kinematics, friction, projectile drag and wind, circular motion, damped spring, medium-based wave speed/power, incline friction thresholds, nonlinear pendulum energy/period, and elastic/inelastic collision conservation.");
