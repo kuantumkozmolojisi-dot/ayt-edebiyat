@@ -61,4 +61,33 @@ assert.equal(
   "mission checker must accept a floating-body setup"
 );
 
-console.log("Advanced physics checks passed: 15 models, energy, gravity, torque, fluids, gas, thermodynamics, waves, Doppler, optics, electricity, magnetism and induction.");
+
+// Test every experiment at both ends of every exposed control range. This catches
+// non-finite calculations that are easy to miss when validating defaults only.
+for (const experiment of ADVANCED_EXPERIMENTS) {
+  for (const boundary of ["min", "max"]) {
+    const params = { ...experiment.defaults };
+    for (const parameter of experiment.parameters) {
+      if (parameter.type === "select") {
+        const choices = parameter.options ?? [];
+        if (choices.length > 0) {
+          params[parameter.key] = choices[boundary === "min" ? 0 : choices.length - 1].value;
+        }
+      } else if (Number.isFinite(parameter[boundary])) {
+        params[parameter.key] = parameter[boundary];
+      }
+    }
+
+    const result = calculateAdvancedExperiment(experiment.id, params, experiment.duration);
+    assert.ok(
+      result.metrics.every((metric) => Number.isFinite(metric.value)),
+      experiment.id + " " + boundary + " controls must keep all measurements finite"
+    );
+    assert.ok(
+      result.graph.length >= 20 && result.graph.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y)),
+      experiment.id + " " + boundary + " controls must keep its graph finite"
+    );
+  }
+}
+
+console.log("Advanced physics checks passed: 15 models, energy, gravity, torque, fluids, gas, thermodynamics, waves, Doppler, optics, electricity, magnetism and induction, including every parameter boundary.");
