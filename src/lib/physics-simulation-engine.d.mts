@@ -133,6 +133,7 @@ export interface WaveState {
   angularFrequency: number;
   waveSpeed: number;
   wavelength: number;
+  amplitude: number;
   averagePower: number;
 }
 
@@ -189,6 +190,7 @@ export interface PendulumState {
   potentialEnergy: number;
   mechanicalEnergy: number;
   dampingPower: number;
+  tension: number;
 }
 
 export interface PendulumTrajectory {
