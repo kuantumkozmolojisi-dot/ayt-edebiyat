@@ -30,18 +30,27 @@ const historyPrimaryLinks = [
 ];
 const biologyPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/tyt-biyoloji", label: "Genel bakış" },
   { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
 ];
 const physicsPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/fizik", label: "Genel bakış" },
   { href: "/fizik#konular", label: "Konu haritası" }
+];
+const scienceLabPrimaryLinks = [
+  { href: "/", label: "Ana sayfa" },
+  { href: "/laboratuvar", label: "Laboratuvar merkezi" },
+  { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
+  { href: "/fizik", label: "Fizik öğrenme alanı" }
 ];
 
 const studyLinks = [
   { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
   { href: "/fizik", label: "Fizik Öğrenme Alanı" },
+  { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/", label: "Ana sayfa" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
@@ -71,14 +80,27 @@ export function SiteHeader() {
   const isHistorySection = pathname === "/tarih" || pathname.startsWith("/tarih/");
   const isBiologySection = pathname === "/tyt-biyoloji" || pathname.startsWith("/tyt-biyoloji/");
   const isPhysicsSection = pathname === "/fizik" || pathname.startsWith("/fizik/");
+  const isScienceLabSection = pathname === "/laboratuvar" || pathname.startsWith("/laboratuvar/");
   const isSubjectPicker = pathname === "/";
-  const visiblePrimaryLinks = isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isPhysicsSection ? physicsPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
-  const visibleStudyLinks = isHistorySection || isBiologySection || isPhysicsSection || isSubjectPicker ? [] : studyLinks;
+  const visiblePrimaryLinks = isScienceLabSection ? scienceLabPrimaryLinks : isHistorySection ? historyPrimaryLinks : isBiologySection ? biologyPrimaryLinks : isPhysicsSection ? physicsPrimaryLinks : isSubjectPicker ? [] : primaryLinks;
+  const visibleStudyLinks = isHistorySection || isBiologySection || isPhysicsSection || isScienceLabSection || isSubjectPicker ? [] : studyLinks;
   const visibleAccountLinks = isAdmin
     ? [...accountLinks, { href: "/admin", label: "Yönetim Paneli" }]
     : accountLinks;
 
-  const mobileSections = isHistorySection
+  const mobileSections = isScienceLabSection
+    ? [
+        {
+          title: "LABORATUVAR",
+          links: [
+            { href: "/", label: "Ana sayfa" },
+            { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+            { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
+            { href: "/fizik", label: "Fizik öğrenme alanı" }
+          ]
+        }
+      ]
+    : isHistorySection
     ? [
         {
           title: "DERSLER",
@@ -103,7 +125,8 @@ export function SiteHeader() {
               { href: "/", label: "Ana sayfa" },
               { href: "/edebiyat", label: "AYT Edebiyat" },
               { href: "/tarih", label: "Tarih" },
-              { href: "/fizik", label: "Fizik" }
+              { href: "/fizik", label: "Fizik" },
+              { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
             ]
           },
           {
@@ -122,7 +145,8 @@ export function SiteHeader() {
                 { href: "/", label: "Ana sayfa" },
                 { href: "/edebiyat", label: "AYT Edebiyat" },
                 { href: "/tarih", label: "Tarih" },
-                { href: "/tyt-biyoloji", label: "TYT Biyoloji" }
+                { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
+                { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
               ]
             },
             {
