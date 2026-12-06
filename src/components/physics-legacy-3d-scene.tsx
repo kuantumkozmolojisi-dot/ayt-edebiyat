@@ -44,25 +44,65 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
     object.geometry = new THREE.BufferGeometry().setFromPoints(points);
   };
 
+  // A consistent four-wheel cart: wheels touch the track and sit outside the chassis.
+  const createCart = (bodyColor: number, cabinColor: number) => {
+    const cart = new THREE.Group();
+    root.add(cart);
+    addBox([0.84, 0.30, 0.72], bodyColor, [0, 0.34, 0], cart);
+    addBox([0.46, 0.22, 0.54], cabinColor, [-0.06, 0.60, 0], cart);
+
+    const wheels: THREE.Group[] = [];
+    for (const x of [-0.25, 0.25]) {
+      for (const z of [-0.42, 0.42]) {
+        const wheel = new THREE.Group();
+        wheel.position.set(x, 0.13, z);
+        cart.add(wheel);
+
+        const tyre = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.14, 0.14, 0.12, 28),
+          makeMaterial(0x0f172a, 0.36)
+        );
+        tyre.rotation.x = Math.PI / 2;
+        wheel.add(tyre);
+
+        const hub = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.06, 0.125, 20),
+          makeMaterial(0xcbd5e1, 0.28)
+        );
+        hub.rotation.x = Math.PI / 2;
+        wheel.add(hub);
+        wheels.push(wheel);
+      }
+    }
+
+    return {
+      cart,
+      place(x: number, travelledDistance: number) {
+        cart.position.x = x;
+        wheels.forEach((wheel) => { wheel.rotation.z = -travelledDistance / 0.14; });
+      }
+    };
+  };
+
   let update: (time: number, p: SceneParams, s: SceneState) => void = () => {};
 
   if (mode === "motion" || mode === "force") {
     addBox([6.8, 0.12, 1.25], 0x94a3b8, [0, -0.08, 0]);
     addBox([6.8, 0.04, 1.28], 0xdbeafe, [0, -0.15, 0]);
     for (let i = 0; i < 17; i += 1) addBox([0.035, 0.02, 1.26], 0x64748b, [-3.2 + i * 0.4, -0.005, 0]);
-    const body = addBox([0.9, 0.58, 0.72], mode === "motion" ? 0x2563eb : 0x7c3aed, [0, 0.38, 0]);
-    const wheels = [-0.28, 0.28].map(x => addSphere(0.16, 0x0f172a, [x, 0.12, 0.4]));
-    const velocityArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1.1, 0), 0.8, 0x16a34a, 0.22, 0.13);
-    const forceArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1.52, 0), 0.65, 0xf97316, 0.2, 0.12);
+    const cart = createCart(mode === "motion" ? 0x2563eb : 0x7c3aed, 0x7dd3fc);
+    const velocityArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1.12, 0), 0.8, 0x16a34a, 0.22, 0.13);
+    const forceArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1.56, 0), 0.65, 0xf97316, 0.2, 0.12);
     root.add(velocityArrow, forceArrow);
-    update = (_t, _p, s) => {
-      const x = clamp((s.position ?? 0) * 0.12, -2.65, 2.65);
-      body.position.x = x; wheels.forEach((wheel, i) => { wheel.position.x = x + (i === 0 ? -0.28 : 0.28); });
-      const v = s.velocity ?? 0; velocityArrow.position.x = x;
+    update = (_t, _p, state) => {
+      const x = clamp((state.position ?? 0) * 0.12, -2.65, 2.65);
+      cart.place(x, x);
+      const v = state.velocity ?? 0;
+      velocityArrow.position.set(x, 1.12, 0);
       velocityArrow.setDirection(new THREE.Vector3(v < 0 ? -1 : 1, 0, 0));
       velocityArrow.setLength(clamp(Math.abs(v) * 0.12, 0.12, 1.15), 0.22, 0.13);
       velocityArrow.visible = Math.abs(v) > 0.02;
-      forceArrow.position.x = x;
+      forceArrow.position.set(x, 1.56, 0);
       forceArrow.setDirection(new THREE.Vector3(Number(_p.appliedForce ?? 1) < 0 ? -1 : 1, 0, 0));
       forceArrow.setLength(clamp(Math.abs(Number(_p.appliedForce ?? 0)) * 0.022, 0.12, 1.1), 0.2, 0.12);
       forceArrow.visible = mode === "force" && Math.abs(Number(_p.appliedForce ?? 0)) > 0.1;
@@ -122,17 +162,19 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
     const ramp = addBox([5.8, 0.18, 1.65], 0x94a3b8, [0, 0, 0]);
     ramp.rotation.z = -angle; ramp.position.y = 0.45;
     const block = addBox([0.78, 0.62, 0.72], 0x7c3aed, [-2.2, 1.2, 0]);
-    const markers = addLine([new THREE.Vector3(-2.9, 0, -0.9), new THREE.Vector3(2.9, 0, -0.9)], 0x64748b, 0.6);
+    // Offset the block by both half-thicknesses so its lower face sits on the ramp,
+    // rather than intersecting the ramp mesh.
+    const normalOffset = 0.09 + 0.31;
     update = (_t, p, s) => {
-      ramp.rotation.z = -clamp(Number(p.angleDegrees ?? 30), 0, 60) * Math.PI / 180;
-      const distance = clamp(s.position ?? 0, -0.4, 5.4);
       const theta = clamp(Number(p.angleDegrees ?? 30), 0, 60) * Math.PI / 180;
+      ramp.rotation.z = -theta;
+      const distance = clamp(s.position ?? 0, -0.4, 5.4);
       block.position.set(
-        -2.4 + distance * Math.cos(theta),
-        0.45 + 2.4 * Math.sin(theta) + 0.31 * Math.cos(theta) - distance * Math.sin(theta),
+        -2.4 + normalOffset * Math.sin(theta) + distance * Math.cos(theta),
+        0.45 + 2.4 * Math.sin(theta) + normalOffset * Math.cos(theta) - distance * Math.sin(theta),
         0
       );
-      block.rotation.z = -theta; markers.visible = true;
+      block.rotation.z = -theta;
     };
   } else if (mode === "pendulum") {
     const pivot = addSphere(0.13, 0x475569, [0, 2.1, 0]);
@@ -142,38 +184,45 @@ function createScene(scene: THREE.Scene, mode: SceneMode, params: SceneParams) {
       const length = clamp(Number(p.length ?? 1.5), 0.5, 2.2);
       const angle = s.angle ?? 0;
       const x = length * Math.sin(angle); const y = 2.1 - length * Math.cos(angle);
-      bob.position.set(x, y, 0); replaceLine(rod, [pivot.position.clone(), bob.position.clone()]);
+      bob.position.set(x, y, 0);
+      const bobDirection = bob.position.clone().sub(pivot.position).normalize();
+      const rodEnd = bob.position.clone().addScaledVector(bobDirection, -0.34);
+      replaceLine(rod, [pivot.position.clone(), rodEnd]);
     };
   } else if (mode === "collision") {
     addBox([7, 0.12, 1.25], 0x94a3b8, [0, -0.1, 0]);
-    const cartA = addBox([0.82, 0.58, 0.72], 0x2563eb, [-2.1, 0.34, 0]);
-    const cartB = addBox([0.82, 0.58, 0.72], 0xf97316, [2.1, 0.34, 0]);
+    const cartA = createCart(0x2563eb, 0x7dd3fc);
+    const cartB = createCart(0xf97316, 0xfde68a);
     update = (_t, _p, s) => {
       const positionA = s.x1 ?? 0;
       const positionB = s.x2 ?? 3;
       const center = (positionA + positionB) / 2;
       const x1 = clamp((positionA - center) * 0.38, -2.9, 2.9);
       const x2 = clamp((positionB - center) * 0.38, -2.9, 2.9);
-      cartA.position.x = x1; cartB.position.x = x2;
-      cartA.visible = true; cartB.visible = true;
+      cartA.place(x1, positionA);
+      cartB.place(x2, positionB);
     };
   } else if (mode === "rolling") {
     const angle = clamp(Number(params.angleDegrees ?? 20), 5, 40) * Math.PI / 180;
     const ramp = addBox([6, 0.18, 1.7], 0x94a3b8, [0, 0, 0]); ramp.rotation.z = -angle; ramp.position.y = 0.55;
     const wheel = new THREE.Group(); root.add(wheel);
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.24, 40), makeMaterial(0x0ea5e9, 0.25));
-    disc.rotation.z = Math.PI / 2; wheel.add(disc);
+    const rollingRadius = 0.48;
+    const rampHalfThickness = 0.09;
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(rollingRadius, rollingRadius, 0.24, 40), makeMaterial(0x0ea5e9, 0.25));
+    disc.rotation.x = Math.PI / 2; // axle points across the ramp; wheel spins around its normal
+    wheel.add(disc);
     const hub = addSphere(0.12, 0xf97316, [0, 0, 0], wheel);
     update = (_t, p, s) => {
       const theta = clamp(Number(p.angleDegrees ?? 20), 5, 40) * Math.PI / 180;
       ramp.rotation.z = -theta;
       const distance = clamp(s.distance ?? 0, 0, Number(p.rampLength ?? 6));
+      const normalOffset = rampHalfThickness + rollingRadius;
       wheel.position.set(
-        -2.45 + distance * Math.cos(theta),
-        0.55 + 2.45 * Math.sin(theta) + 0.48 * Math.cos(theta) - distance * Math.sin(theta),
+        -2.45 + normalOffset * Math.sin(theta) + distance * Math.cos(theta),
+        0.55 + 2.45 * Math.sin(theta) + normalOffset * Math.cos(theta) - distance * Math.sin(theta),
         0
       );
-      wheel.rotation.x = s.angularPosition ?? 0;
+      wheel.rotation.z = s.angularPosition ?? 0;
       hub.position.set(0, 0, 0);
     };
   }
@@ -207,12 +256,14 @@ export default function LegacyPhysics3DScene({ mode, params, state, elapsed, run
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 70); camera.position.set(7, 5.5, 9);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-      renderer.setSize(Math.max(300, host.clientWidth), 330);
+      const initialWidth = Math.max(1, host.clientWidth);
+      const initialHeight = Math.max(180, host.clientHeight);
+      renderer.setSize(initialWidth, initialHeight, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
       renderer.domElement.style.display = "block"; renderer.domElement.style.width = "100%";
-      renderer.domElement.style.height = "330px"; renderer.domElement.style.touchAction = "pan-y";
+      renderer.domElement.style.height = "100%"; renderer.domElement.style.touchAction = "pan-y";
       renderer.domElement.setAttribute("aria-label", "Döndürülebilir üç boyutlu fizik simülasyonu");
       host.appendChild(renderer.domElement);
       scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 2));
@@ -223,7 +274,14 @@ export default function LegacyPhysics3DScene({ mode, params, state, elapsed, run
       controls.enablePan = false; controls.minDistance = 5; controls.maxDistance = 16;
       runtimeRef.current = createScene(scene, mode, liveRef.current.params);
       setSupported(true);
-      const resize = () => { if (!renderer || disposed) return; const width = Math.max(300, host.clientWidth); renderer.setSize(width, 330, false); camera.aspect = width / 330; camera.updateProjectionMatrix(); };
+      const resize = () => {
+        if (!renderer || disposed) return;
+        const width = Math.max(1, host.clientWidth);
+        const height = Math.max(180, host.clientHeight);
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
       observer = new ResizeObserver(resize); observer.observe(host); resize();
       const animate = () => {
         if (disposed || !renderer || !controls) return;
@@ -251,7 +309,7 @@ export default function LegacyPhysics3DScene({ mode, params, state, elapsed, run
     <div className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-100 dark:border-sky-400/20 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950">
       <div className="absolute left-3 top-3 z-10 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-wide text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200">3B ETKİLEŞİMLİ SAHNE</div>
       <div className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 px-3 py-1.5 text-[10px] font-bold text-white">Dokun · Sürükle · Döndür · Yakınlaştır</div>
-      <div ref={hostRef} className="min-h-[330px] w-full" />
+      <div ref={hostRef} className="h-[210px] w-full sm:h-[280px] lg:h-[330px]" />
       {supported === false && <div className="absolute inset-0 flex items-center justify-center bg-slate-100/95 p-6 text-center text-xs font-semibold text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">Bu cihazda WebGL açılamadı. Hesaplamalar ve grafikler çalışmaya devam eder; 3B görünüm için tarayıcı donanım hızlandırmasını kontrol edebilirsin.</div>}
       <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-white/80 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-900/80 dark:text-slate-300">{elapsed.toFixed(1)} s · {running ? "Çalışıyor" : "Duraklatıldı"}</div>
     </div>
