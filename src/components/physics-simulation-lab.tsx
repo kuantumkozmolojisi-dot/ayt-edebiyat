@@ -1470,7 +1470,7 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
         })}
       </div>
 
-      <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(310px,.65fr)]">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] items-start gap-2 sm:gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(260px,.8fr)]">
         <div className="min-w-0 space-y-4">
           <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
             {fullscreenNotice && <p role="status" className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">{fullscreenNotice}</p>}
@@ -1568,7 +1568,7 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3">
             {mode === "motion" && <>
               <ChartCard title="Konum – zaman" subtitle="Eğrinin eğimi anlık hızı verir." values={motionPositionValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
               <ChartCard title="Hız – zaman" subtitle="Doğrunun eğimi ivmedir." values={motionVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
@@ -1612,7 +1612,7 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
           </div>
         </div>
 
-        <aside className="min-w-0 space-y-4">
+        <aside className="sticky top-2 min-w-0 max-h-[calc(100dvh-1rem)] space-y-3 overflow-y-auto overscroll-contain pr-1 pb-3">
           <div className="rounded-[26px] border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
             <div className="flex items-center justify-between gap-2">
               <div>
