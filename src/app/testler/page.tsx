@@ -150,6 +150,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
           </section>
         </div>
       ) : active === "fizik" && canShowPhysicsExam ? (
+        <div className="space-y-4">
         <section className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 shadow-sm dark:border-sky-400/20 dark:from-sky-950/30 dark:via-slate-900 dark:to-indigo-950/20">
           <span className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-sky-900 dark:border-sky-400/20 dark:bg-slate-950/50 dark:text-sky-200">
             <Atom className="h-4 w-4" /> NETROTA · AYT FİZİK
@@ -184,6 +185,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
             Simülasyon laboratuvarını aç <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
+        </div>
       ) : groups.length ? (
         groups.map((group) => <QuizList key={group.id} group={group} />)
       ) : (
