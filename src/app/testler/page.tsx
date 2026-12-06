@@ -175,7 +175,7 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
             <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">6 CANLI SİMÜLASYON</span>
           </div>
           <h2 className="mt-4 text-xl font-black tracking-tight">Fizik Simülasyon Laboratuvarı</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Test ekranından ayrılmadan deney alanını aç; hareket, kuvvet, atış, çembersel hareket, yay titreşimi ve ilerleyen dalgaları değişkenleriyle birlikte incele. Laboratuvarı tek dokunuşla tam ekrana alabilirsin.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Testler bölümünden doğrudan laboratuvara geç; hareket, kuvvet, atış, çembersel hareket, yay titreşimi ve ilerleyen dalgaları değişkenleriyle birlikte incele. Laboratuvarı tek dokunuşla tam ekrana alabilirsin.</p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
             <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Canlı animasyon</span>
             <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Anlık grafik ve ölçüm</span>
