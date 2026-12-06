@@ -223,6 +223,7 @@ export interface CollisionSimulation {
   duration: number;
   collisionTime: number | null;
   collisionPosition: number | null;
+  cartLength: number;
   finalVelocity1: number;
   finalVelocity2: number;
   momentumBefore: number;
