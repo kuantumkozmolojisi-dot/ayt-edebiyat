@@ -37,6 +37,8 @@ import {
   buildLongitudinalSpringWave,
   buildRollingInclineSimulation
 } from "@/lib/physics-simulation-engine.mjs";
+import { valuesToSvgPoints, serializeSvgPoints } from "@/lib/physics-chart-svg.mjs";
+import type { KeyboardEvent, PointerEvent } from "react";
 import type {
   CircularConfig,
   ForceConfig,
@@ -87,15 +89,7 @@ function mapRange(value: number, min: number, max: number, outMin: number, outMa
 }
 
 function pointsForValues(values: number[]) {
-  if (values.length < 2) return "";
-  const minimum = Math.min(...values);
-  const maximum = Math.max(...values);
-  const spread = maximum - minimum || 1;
-  return values.map((value, index) => {
-    const x = 20 + (index / (values.length - 1)) * 300;
-    const y = 88 - ((value - minimum) / spread) * 68;
-    return formatNumber(x, 1) + "," + formatNumber(y, 1);
-  }).join(" ");
+  return valuesToSvgPoints(values);
 }
 
 function SliderControl({
@@ -179,7 +173,8 @@ function ChartCard({
   elapsed,
   duration,
   unit,
-  lineColor = "#0284c7"
+  lineColor = "#0284c7",
+  onSeek
 }: {
   title: string;
   subtitle: string;
@@ -188,6 +183,7 @@ function ChartCard({
   duration: number;
   unit: string;
   lineColor?: string;
+  onSeek: (time: number) => void;
 }) {
   const minimum = Math.min(...values);
   const maximum = Math.max(...values);
@@ -196,9 +192,26 @@ function ChartCard({
   const rightIndex = Math.min(leftIndex + 1, values.length - 1);
   const fraction = currentIndex - leftIndex;
   const currentValue = values[leftIndex] + (values[rightIndex] - values[leftIndex]) * fraction;
-  const spread = maximum - minimum || 1;
-  const cursorX = 20 + (elapsed / Math.max(duration, 1e-9)) * 300;
-  const cursorY = 88 - ((currentValue - minimum) / spread) * 68;
+  const spread = maximum - minimum;
+  const cursorX = 20 + (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 300;
+  const cursorY = Math.abs(spread) < 1e-12 ? 54 : 88 - ((currentValue - minimum) / spread) * 68;
+
+  function seekFromPointer(event: PointerEvent<SVGSVGElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (bounds.width <= 0) return;
+    const viewX = ((event.clientX - bounds.left) / bounds.width) * 340;
+    onSeek(((viewX - 20) / 300) * duration);
+  }
+
+  function handleGraphKeyDown(event: KeyboardEvent<SVGSVGElement>) {
+    const increment = Math.max(duration / 100, 0.1);
+    if (event.key === "ArrowLeft") onSeek(elapsed - increment);
+    else if (event.key === "ArrowRight") onSeek(elapsed + increment);
+    else if (event.key === "Home") onSeek(0);
+    else if (event.key === "End") onSeek(duration);
+    else return;
+    event.preventDefault();
+  }
 
   return (
     <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-950">
@@ -207,9 +220,33 @@ function ChartCard({
           <h3 className="text-xs font-extrabold">{title}</h3>
           <p className="mt-1 text-[10px] leading-4 text-slate-500 dark:text-slate-400">{subtitle}</p>
         </div>
-        <Activity className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
+        <span className="shrink-0 rounded-full bg-sky-50 px-2 py-1 text-[9px] font-bold text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">Grafiğe dokun · zamanı seç</span>
       </div>
-      <svg viewBox="0 0 340 116" role="img" aria-label={title + " grafiği"} className="mt-2 h-28 w-full">
+      <svg
+        viewBox="0 0 340 116"
+        role="slider"
+        tabIndex={0}
+        aria-label={title + " grafiği; zamanı seçmek için dokun veya ok tuşlarını kullan"}
+        aria-valuemin={0}
+        aria-valuemax={duration}
+        aria-valuenow={clamp(elapsed, 0, duration)}
+        aria-valuetext={formatNumber(elapsed, 2) + " saniye"}
+        onKeyDown={handleGraphKeyDown}
+        onPointerDown={(event) => {
+          event.currentTarget.setPointerCapture(event.pointerId);
+          seekFromPointer(event);
+        }}
+        onPointerMove={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) seekFromPointer(event);
+        }}
+        onPointerUp={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+        }}
+        onPointerCancel={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+        }}
+        className="mt-2 h-28 w-full cursor-crosshair touch-pan-y rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+      >
         {[20, 54, 88].map((y) => <line key={y} x1="20" x2="320" y1={y} y2={y} stroke="currentColor" opacity=".12" strokeDasharray="4 5" />)}
         <line x1="20" x2="20" y1="15" y2="88" stroke="currentColor" opacity=".35" />
         <line x1="20" x2="320" y1="88" y2="88" stroke="currentColor" opacity=".35" />
@@ -390,7 +427,7 @@ function ExperimentScene({
     const toX = (x: number) => 35 + (x / maxX) * 680;
     const toY = (y: number) => 258 - (y / maxY) * 210;
     const current = projectile.stateAt(elapsed);
-    const path = points.map((point) => formatNumber(toX(point.x), 1) + "," + formatNumber(toY(point.y), 1)).join(" ");
+    const path = serializeSvgPoints(points.map((point) => ({ x: toX(point.x), y: toY(point.y) })));
     const ballX = toX(current.x);
     const ballY = toY(current.y);
     const velocityScale = 2.2;
@@ -1239,6 +1276,16 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
     setElapsed((current) => Math.min(duration, current + 0.1));
   }
 
+  function stepBackward() {
+    setRunning(false);
+    setElapsed((current) => Math.max(0, current - 0.1));
+  }
+
+  function seekTo(time: number) {
+    setRunning(false);
+    setElapsed(clamp(time, 0, duration));
+  }
+
   const tabs = [
     { id: "motion" as const, title: "Doğrusal hareket", formula: "x = x₀ + v₀t + ½at²", icon: Gauge, detail: "Konum, hız ve ivme" },
     { id: "force" as const, title: "Newton ve sürtünme", formula: "ΣF = ma", icon: Weight, detail: "Statik / kinetik sürtünme" },
@@ -1482,6 +1529,9 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
                     {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                     {running ? "Duraklat" : elapsed >= duration ? "Yeniden oynat" : "Başlat"}
                   </button>
+                  <button type="button" onClick={stepBackward} title="0,1 saniye geri git" aria-label="0,1 saniye geri git" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                    −0,1 s
+                  </button>
                   <button type="button" onClick={stepForward} title="0,1 saniye ilerle" aria-label="0,1 saniye ilerle" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                     +0,1 s
                   </button>
@@ -1520,44 +1570,44 @@ export function PhysicsSimulationLab({ initialMode = "motion", embedded = false 
 
           <div className="grid gap-3 sm:grid-cols-2">
             {mode === "motion" && <>
-              <ChartCard title="Konum – zaman" subtitle="Eğrinin eğimi anlık hızı verir." values={motionPositionValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Hız – zaman" subtitle="Doğrunun eğimi ivmedir." values={motionVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Konum – zaman" subtitle="Eğrinin eğimi anlık hızı verir." values={motionPositionValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Doğrunun eğimi ivmedir." values={motionVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "force" && <>
-              <ChartCard title="Konum – zaman" subtitle="Cisim duruyorsa konum çizgisi yatay kalır." values={forcePositionValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Hız – zaman" subtitle="Sürtünme yönü ve net kuvvet eğimi belirler." values={forceVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Konum – zaman" subtitle="Cisim duruyorsa konum çizgisi yatay kalır." values={forcePositionValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Sürtünme yönü ve net kuvvet eğimi belirler." values={forceVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "projectile" && <>
-              <ChartCard title="Yükseklik – zaman" subtitle="Tepe noktasında düşey hız sıfırdır." values={projectileHeightValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Düşey hız – zaman" subtitle={airResistance ? "Hava direnci düşey hareketi de etkiler." : "Eğim −g değerindedir."} values={projectileVerticalVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Yükseklik – zaman" subtitle="Tepe noktasında düşey hız sıfırdır." values={projectileHeightValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title="Düşey hız – zaman" subtitle={airResistance ? "Hava direnci düşey hareketi de etkiler." : "Eğim −g değerindedir."} values={projectileVerticalVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "circular" && <>
-              <ChartCard title="Açısal konum – zaman" subtitle="Dönme açısı sabit açısal hızla artar." values={circularAngleValues} elapsed={elapsed} duration={duration} unit="°" />
-              <ChartCard title="Merkezcil ivme – zaman" subtitle="Sürat ve yarıçap sabitse sabit kalır." values={circularAccelerationValues} elapsed={elapsed} duration={duration} unit="m/s²" lineColor="#7c3aed" />
+              <ChartCard title="Açısal konum – zaman" subtitle="Dönme açısı sabit açısal hızla artar." values={circularAngleValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="°" />
+              <ChartCard title="Merkezcil ivme – zaman" subtitle="Sürat ve yarıçap sabitse sabit kalır." values={circularAccelerationValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s²" lineColor="#7c3aed" />
             </>}
             {mode === "spring" && <>
-              <ChartCard title="Yay uzaması – zaman" subtitle="Sönüm varsa salınım genliği zamanla küçülür." values={springPositionValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Hız – zaman" subtitle="Denge noktasından geçerken sürat en yüksek değerine yaklaşır." values={springVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Yay uzaması – zaman" subtitle="Sönüm varsa salınım genliği zamanla küçülür." values={springPositionValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Denge noktasından geçerken sürat en yüksek değerine yaklaşır." values={springVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "wave" && <>
-              <ChartCard title={waveKind === "spring" ? "Seçili yay halkası – zaman" : "Seçili ip noktası – zaman"} subtitle={waveKind === "spring" ? "Darbe bir halkadan diğerine aktarılır; halka yatay yönde titreşir." : "İp parçacığı denge konumu çevresinde enine titreşir."} values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title={waveKind === "spring" ? "Halka hızı – zaman" : "Enine hız – zaman"} subtitle={waveKind === "spring" ? "Bağlı yaylar, komşu halkaların hızını birbirine aktarır." : "Yer değiştirme ve parçacık hızı arasında faz farkı vardır."} values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title={waveKind === "spring" ? "Seçili yay halkası – zaman" : "Seçili ip noktası – zaman"} subtitle={waveKind === "spring" ? "Darbe bir halkadan diğerine aktarılır; halka yatay yönde titreşir." : "İp parçacığı denge konumu çevresinde enine titreşir."} values={waveParticleValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title={waveKind === "spring" ? "Halka hızı – zaman" : "Enine hız – zaman"} subtitle={waveKind === "spring" ? "Bağlı yaylar, komşu halkaların hızını birbirine aktarır." : "Yer değiştirme ve parçacık hızı arasında faz farkı vardır."} values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "incline" && <>
-              <ChartCard title="Eğim boyunca konum – zaman" subtitle="Statik sürtünme yeterliyse konum değişmez." values={inclinePositionValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Eğim boyunca hız – zaman" subtitle="Sürtünme ve ağırlığın paralel bileşeni birlikte etki eder." values={inclineVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Eğim boyunca konum – zaman" subtitle="Statik sürtünme yeterliyse konum değişmez." values={inclinePositionValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m" />
+              <ChartCard title="Eğim boyunca hız – zaman" subtitle="Sürtünme ve ağırlığın paralel bileşeni birlikte etki eder." values={inclineVelocityValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "pendulum" && <>
-              <ChartCard title="Açısal konum – zaman" subtitle="Büyük açıda sin(θ) kullanılır; küçük açı doğrusal yaklaşımı değildir." values={pendulumAngleValues} elapsed={elapsed} duration={duration} unit="°" />
-              <ChartCard title="Mekanik enerji – zaman" subtitle="Sönüm yoksa korunur; pivot sönümünde azalır." values={pendulumEnergyValues} elapsed={elapsed} duration={duration} unit="J" lineColor="#7c3aed" />
+              <ChartCard title="Açısal konum – zaman" subtitle="Büyük açıda sin(θ) kullanılır; küçük açı doğrusal yaklaşımı değildir." values={pendulumAngleValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="°" />
+              <ChartCard title="Mekanik enerji – zaman" subtitle="Sönüm yoksa korunur; pivot sönümünde azalır." values={pendulumEnergyValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="J" lineColor="#7c3aed" />
             </>}
             {mode === "collision" && <>
-              <ChartCard title="Araba 1 hızı – zaman" subtitle="Temas anında çarpışma yasasına göre anlık hız değişimi." values={collisionVelocity1Values} elapsed={elapsed} duration={duration} unit="m/s" />
-              <ChartCard title="Araba 2 hızı – zaman" subtitle="Momentum aktarımı ve esneklik katsayısı." values={collisionVelocity2Values} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Araba 1 hızı – zaman" subtitle="Temas anında çarpışma yasasına göre anlık hız değişimi." values={collisionVelocity1Values} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" />
+              <ChartCard title="Araba 2 hızı – zaman" subtitle="Momentum aktarımı ve esneklik katsayısı." values={collisionVelocity2Values} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "rolling" && <>
-              <ChartCard title="Öteleme hızı – zaman" subtitle="Eğim boyunca hız; kayma ve yuvarlanma rejimine göre değişir." values={rollingSpeedValues} elapsed={elapsed} duration={duration} unit="m/s" />
-              <ChartCard title="Toplam kinetik enerji – zaman" subtitle="Öteleme ve dönme kinetik enerjisinin toplamı." values={rollingEnergyValues} elapsed={elapsed} duration={duration} unit="J" lineColor="#7c3aed" />
+              <ChartCard title="Öteleme hızı – zaman" subtitle="Eğim boyunca hız; kayma ve yuvarlanma rejimine göre değişir." values={rollingSpeedValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="m/s" />
+              <ChartCard title="Toplam kinetik enerji – zaman" subtitle="Öteleme ve dönme kinetik enerjisinin toplamı." values={rollingEnergyValues} elapsed={elapsed} duration={duration} onSeek={seekTo} unit="J" lineColor="#7c3aed" />
             </>}
           </div>
         </div>
