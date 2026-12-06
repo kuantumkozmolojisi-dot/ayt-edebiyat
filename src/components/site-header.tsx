@@ -97,14 +97,6 @@ export function SiteHeader() {
             { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
             { href: "/fizik", label: "Fizik öğrenme alanı" }
           ]
-        },
-        {
-          title: "YENİ ALANLAR",
-          links: [
-            { href: "/tyt-biyoloji", label: "Biyoloji öğrenme alanı" },
-            { href: "/laboratuvar", label: "Kimya · geliştirme aşamasında" },
-            { href: "/laboratuvar", label: "Matematik · geliştirme aşamasında" }
-          ]
         }
       ]
     : isHistorySection
