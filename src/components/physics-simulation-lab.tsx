@@ -29,7 +29,10 @@ import {
   clamp,
   forceState,
   motionState,
-  waveState
+  waveState,
+  inclinedPlaneState,
+  buildPendulumTrajectory,
+  buildCollisionSimulation
 } from "@/lib/physics-simulation-engine.mjs";
 import type {
   CircularConfig,
@@ -37,10 +40,13 @@ import type {
   MotionConfig,
   ProjectileConfig,
   SpringConfig,
-  WaveConfig
+  WaveConfig,
+  InclinedPlaneConfig,
+  PendulumConfig,
+  CollisionConfig
 } from "@/lib/physics-simulation-engine.mjs";
 
-type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave";
+type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision";
 type Setter<T> = (value: T) => void;
 
 const GRAVITY_PRESETS = [
@@ -545,6 +551,7 @@ export function PhysicsSimulationLab() {
   const [projectileMass, setProjectileMass] = useState(0.2);
   const [dragCoefficient, setDragCoefficient] = useState(0.47);
   const [area, setArea] = useState(0.02);
+  const [windVelocityX, setWindVelocityX] = useState(0);
 
   const [circularMass, setCircularMass] = useState(2);
   const [circularSpeed, setCircularSpeed] = useState(5);
@@ -557,8 +564,29 @@ export function PhysicsSimulationLab() {
   const [springInitialVelocity, setSpringInitialVelocity] = useState(0);
 
   const [waveAmplitude, setWaveAmplitude] = useState(0.6);
-  const [waveLength, setWaveLength] = useState(4);
-  const [waveFrequency, setWaveFrequency] = useState(0.5);
+  const [waveTension, setWaveTension] = useState(100);
+  const [waveLinearDensity, setWaveLinearDensity] = useState(0.25);
+  const [waveFrequency, setWaveFrequency] = useState(5);
+
+  const [inclineMass, setInclineMass] = useState(2);
+  const [inclineAngle, setInclineAngle] = useState(30);
+  const [inclineAppliedForce, setInclineAppliedForce] = useState(0);
+  const [inclineStaticFriction, setInclineStaticFriction] = useState(0.45);
+  const [inclineKineticFriction, setInclineKineticFriction] = useState(0.3);
+  const [inclineInitialVelocity, setInclineInitialVelocity] = useState(0);
+
+  const [pendulumMass, setPendulumMass] = useState(1);
+  const [pendulumLength, setPendulumLength] = useState(1.5);
+  const [pendulumInitialAngle, setPendulumInitialAngle] = useState(50);
+  const [pendulumInitialAngularVelocity, setPendulumInitialAngularVelocity] = useState(0);
+  const [pendulumDamping, setPendulumDamping] = useState(0.04);
+
+  const [collisionMass1, setCollisionMass1] = useState(1.5);
+  const [collisionMass2, setCollisionMass2] = useState(1);
+  const [collisionVelocity1, setCollisionVelocity1] = useState(5);
+  const [collisionVelocity2, setCollisionVelocity2] = useState(0);
+  const [collisionRestitution, setCollisionRestitution] = useState(0.8);
+  const [collisionSeparation, setCollisionSeparation] = useState(4.5);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenNotice, setFullscreenNotice] = useState("");
@@ -587,7 +615,8 @@ export function PhysicsSimulationLab() {
     mass: projectileMass,
     dragCoefficient,
     area,
-    airDensity: 1.225
+    airDensity: 1.225,
+    windVelocityX
   };
   const circularConfig: CircularConfig = {
     mass: circularMass,
@@ -603,8 +632,34 @@ export function PhysicsSimulationLab() {
   };
   const waveConfig: WaveConfig = {
     amplitude: waveAmplitude,
-    wavelength: waveLength,
+    tension: waveTension,
+    linearDensity: waveLinearDensity,
     frequency: waveFrequency
+  };
+  const inclineConfig: InclinedPlaneConfig = {
+    mass: inclineMass,
+    angleDegrees: inclineAngle,
+    gravity,
+    appliedForce: inclineAppliedForce,
+    staticFrictionCoefficient: inclineStaticFriction,
+    kineticFrictionCoefficient: inclineKineticFriction,
+    initialVelocity: inclineInitialVelocity
+  };
+  const pendulumConfig: PendulumConfig = {
+    mass: pendulumMass,
+    length: pendulumLength,
+    gravity,
+    initialAngleDegrees: pendulumInitialAngle,
+    initialAngularVelocity: pendulumInitialAngularVelocity,
+    dampingCoefficient: pendulumDamping
+  };
+  const collisionConfig: CollisionConfig = {
+    mass1: collisionMass1,
+    mass2: collisionMass2,
+    initialVelocity1: collisionVelocity1,
+    initialVelocity2: collisionVelocity2,
+    separation: collisionSeparation,
+    restitution: collisionRestitution
   };
 
   const spring = useMemo(
@@ -613,8 +668,16 @@ export function PhysicsSimulationLab() {
   );
 
   const projectile = useMemo(
-    () => buildProjectileTrajectory(projectileConfig, 0.01),
-    [launchSpeed, launchAngle, launchHeight, gravity, airResistance, projectileMass, dragCoefficient, area]
+    () => buildProjectileTrajectory(projectileConfig, 0.005),
+    [launchSpeed, launchAngle, launchHeight, gravity, airResistance, projectileMass, dragCoefficient, area, windVelocityX]
+  );
+  const pendulum = useMemo(
+    () => buildPendulumTrajectory(pendulumConfig, 0.0025),
+    [pendulumMass, pendulumLength, gravity, pendulumInitialAngle, pendulumInitialAngularVelocity, pendulumDamping]
+  );
+  const collision = useMemo(
+    () => buildCollisionSimulation(collisionConfig),
+    [collisionMass1, collisionMass2, collisionVelocity1, collisionVelocity2, collisionRestitution, collisionSeparation]
   );
   const circular = circularState(circularConfig, 0);
   const duration = mode === "projectile"
@@ -623,7 +686,11 @@ export function PhysicsSimulationLab() {
       ? Math.min(Math.max(circular.period * 2, 4), 20)
       : mode === "spring"
         ? spring.duration
-        : fixedDuration;
+        : mode === "pendulum"
+          ? pendulum.duration
+          : mode === "collision"
+            ? collision.duration
+            : fixedDuration;
 
   const currentMotion = motionState(motionConfig, elapsed);
   const currentForce = forceState(forceConfig, elapsed, 0.01);
@@ -631,6 +698,9 @@ export function PhysicsSimulationLab() {
   const currentCircular = circularState(circularConfig, elapsed);
   const currentSpring = spring.stateAt(elapsed);
   const currentWave = waveState(waveConfig, elapsed, 6);
+  const currentIncline = inclinedPlaneState(inclineConfig, elapsed, 0.005);
+  const currentPendulum = pendulum.stateAt(elapsed);
+  const currentCollision = collision.stateAt(elapsed);
   const currentProgress = (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 100;
 
   const motionPositionValues = useMemo(
@@ -679,17 +749,46 @@ export function PhysicsSimulationLab() {
   );
   const waveParticleVelocityValues = useMemo(
     () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).transverseVelocity),
-    [waveAmplitude, waveLength, waveFrequency]
+    [waveAmplitude, waveTension, waveLinearDensity, waveFrequency]
+  );
+  const inclinePositionValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => inclinedPlaneState(inclineConfig, time, 0.01).position),
+    [inclineMass, inclineAngle, gravity, inclineAppliedForce, inclineStaticFriction, inclineKineticFriction, inclineInitialVelocity]
+  );
+  const inclineVelocityValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => inclinedPlaneState(inclineConfig, time, 0.01).velocity),
+    [inclineMass, inclineAngle, gravity, inclineAppliedForce, inclineStaticFriction, inclineKineticFriction, inclineInitialVelocity]
+  );
+  const pendulumAngleValues = useMemo(
+    () => sampleValues(pendulum.duration, (time) => pendulum.stateAt(time).angle * 180 / Math.PI),
+    [pendulum]
+  );
+  const pendulumEnergyValues = useMemo(
+    () => sampleValues(pendulum.duration, (time) => pendulum.stateAt(time).mechanicalEnergy),
+    [pendulum]
+  );
+  const collisionVelocity1Values = useMemo(
+    () => sampleValues(collision.duration, (time) => collision.stateAt(time).velocity1),
+    [collision]
+  );
+  const collisionVelocity2Values = useMemo(
+    () => sampleValues(collision.duration, (time) => collision.stateAt(time).velocity2),
+    [collision]
   );
 
   useEffect(() => {
     if (!running) return;
-    // A fixed 30 Hz clock produces visible, predictable motion on mobile browsers too.
-    const tick = 1 / 30;
-    const interval = window.setInterval(() => {
-      setElapsed((current) => Math.min(duration, current + tick * playbackRate));
-    }, 1000 / 30);
-    return () => window.clearInterval(interval);
+    let frameId = 0;
+    let previousTimestamp = 0;
+    const advance = (timestamp: number) => {
+      if (previousTimestamp === 0) previousTimestamp = timestamp;
+      const delta = Math.min((timestamp - previousTimestamp) / 1000, 0.05);
+      previousTimestamp = timestamp;
+      setElapsed((current) => Math.min(duration, current + delta * playbackRate));
+      frameId = window.requestAnimationFrame(advance);
+    };
+    frameId = window.requestAnimationFrame(advance);
+    return () => window.cancelAnimationFrame(frameId);
   }, [running, duration, playbackRate]);
 
   useEffect(() => {
