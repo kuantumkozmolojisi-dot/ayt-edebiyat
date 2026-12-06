@@ -172,10 +172,10 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
             <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white/80 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-indigo-900 dark:border-indigo-400/20 dark:bg-slate-950/50 dark:text-indigo-200">
               <Waves className="h-4 w-4" /> ETKİLEŞİMLİ DENEY ALANI
             </span>
-            <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">9 DENEY BAŞLIĞI · 2 DALGA MODELİ</span>
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-black tracking-[.1em] text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">10 DENEY BAŞLIĞI · 2 DALGA MODELİ</span>
           </div>
           <h2 className="mt-4 text-xl font-black tracking-tight">Fizik Simülasyon Laboratuvarı</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Testler bölümünden doğrudan laboratuvara geç; eğik düzlem, çarpışma, büyük açılı sarkaç, sürtünmeli hareket, atış ve çembersel hareketin yanında helezon yayda boyuna ve gerilmiş ipte enine dalgayı ayrı fizik modelleriyle incele. Deney alanını tek dokunuşla tam ekrana alabilirsin.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">Testler bölümünden doğrudan laboratuvara geç; eğik düzlemde yuvarlanma ve kayma, çarpışma, büyük açılı sarkaç, sürtünmeli hareket, atış ve çembersel hareketin yanında helezon yayda boyuna ve gerilmiş ipte enine dalgayı ayrı fizik modelleriyle incele. Deney alanını tek dokunuşla tam ekrana alabilirsin.</p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-slate-700 dark:text-slate-200">
             <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Canlı animasyon</span>
             <span className="rounded-lg border border-indigo-200/80 bg-white/80 px-3 py-2 dark:border-slate-700 dark:bg-slate-900/70">Anlık grafik ve ölçüm</span>
