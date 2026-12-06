@@ -227,3 +227,119 @@ export function circularState(config, time) {
     centripetalForce: (config.mass * radialSpeed * radialSpeed) / config.radius
   };
 }
+
+// Damped mass–spring oscillator: m x'' + c x' + k x = 0.
+// RK4 keeps underdamped, critically damped and overdamped settings in one model.
+export function buildSpringTrajectory(config, stepSize = 0.005) {
+  const mass = Math.max(config.mass, 1e-6);
+  const stiffness = Math.max(config.springConstant, 1e-6);
+  const damping = Math.max(config.dampingCoefficient, 0);
+  const naturalAngularFrequency = Math.sqrt(stiffness / mass);
+  const naturalPeriod = (2 * Math.PI) / naturalAngularFrequency;
+  const duration = Math.min(18, Math.max(6, naturalPeriod * 5));
+  const acceleration = (displacement, velocity) =>
+    (-stiffness * displacement - damping * velocity) / mass;
+  const derivative = (state) => ({
+    displacement: state.velocity,
+    velocity: acceleration(state.displacement, state.velocity)
+  });
+  const addScaled = (state, delta, scale) => ({
+    displacement: state.displacement + delta.displacement * scale,
+    velocity: state.velocity + delta.velocity * scale
+  });
+  const rk4Step = (state, dt) => {
+    const k1 = derivative(state);
+    const k2 = derivative(addScaled(state, k1, dt / 2));
+    const k3 = derivative(addScaled(state, k2, dt / 2));
+    const k4 = derivative(addScaled(state, k3, dt));
+    return {
+      displacement: state.displacement + (dt / 6) * (
+        k1.displacement + 2 * k2.displacement + 2 * k3.displacement + k4.displacement
+      ),
+      velocity: state.velocity + (dt / 6) * (
+        k1.velocity + 2 * k2.velocity + 2 * k3.velocity + k4.velocity
+      )
+    };
+  };
+  const makePoint = (time, state) => {
+    const springForce = -stiffness * state.displacement;
+    const dampingForce = -damping * state.velocity;
+    const totalForce = springForce + dampingForce;
+    return {
+      time,
+      displacement: state.displacement,
+      velocity: state.velocity,
+      acceleration: totalForce / mass,
+      springForce,
+      dampingForce,
+      totalForce
+    };
+  };
+
+  const points = [makePoint(0, {
+    displacement: config.initialDisplacement,
+    velocity: config.initialVelocity
+  })];
+  let state = { displacement: config.initialDisplacement, velocity: config.initialVelocity };
+  let time = 0;
+  const count = Math.ceil(duration / stepSize);
+  for (let index = 0; index < count; index += 1) {
+    const dt = Math.min(stepSize, duration - time);
+    if (dt <= 0) break;
+    state = rk4Step(state, dt);
+    time += dt;
+    points.push(makePoint(time, state));
+  }
+
+  function stateAt(requestedTime) {
+    const t = clamp(requestedTime, 0, duration);
+    let low = 0;
+    let high = points.length - 1;
+    while (low < high - 1) {
+      const middle = Math.floor((low + high) / 2);
+      if (points[middle].time <= t) low = middle;
+      else high = middle;
+    }
+    const a = points[low];
+    const b = points[Math.min(low + 1, points.length - 1)];
+    const span = b.time - a.time;
+    const fraction = span > 0 ? (t - a.time) / span : 0;
+    return {
+      time: t,
+      displacement: a.displacement + (b.displacement - a.displacement) * fraction,
+      velocity: a.velocity + (b.velocity - a.velocity) * fraction,
+      acceleration: a.acceleration + (b.acceleration - a.acceleration) * fraction,
+      springForce: a.springForce + (b.springForce - a.springForce) * fraction,
+      dampingForce: a.dampingForce + (b.dampingForce - a.dampingForce) * fraction,
+      totalForce: a.totalForce + (b.totalForce - a.totalForce) * fraction
+    };
+  }
+
+  function sample(count = 120) {
+    if (points.length <= count) return points;
+    return Array.from({ length: count }, (_, index) =>
+      stateAt((index / (count - 1)) * duration)
+    );
+  }
+
+  return { points, duration, naturalPeriod, stateAt, sample };
+}
+
+// A one-dimensional transverse travelling wave: y(x,t)=A sin(kx-ωt).
+export function waveState(config, time, position) {
+  const wavelength = Math.max(config.wavelength, 1e-9);
+  const frequency = Math.max(config.frequency, 0);
+  const waveNumber = (2 * Math.PI) / wavelength;
+  const angularFrequency = 2 * Math.PI * frequency;
+  const phase = waveNumber * position - angularFrequency * Math.max(0, time);
+  return {
+    time: Math.max(0, time),
+    position,
+    displacement: config.amplitude * Math.sin(phase),
+    transverseVelocity: -config.amplitude * angularFrequency * Math.cos(phase),
+    phase,
+    waveNumber,
+    angularFrequency,
+    waveSpeed: frequency * wavelength
+  };
+}
