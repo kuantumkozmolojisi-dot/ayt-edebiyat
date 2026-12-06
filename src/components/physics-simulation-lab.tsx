@@ -485,7 +485,7 @@ function ExperimentScene({
         <rect x="470" y="205" width="260" height="54" rx="12" fill="#ede9fe" />
         <text x="486" y="227" fontSize="11" fontWeight="800" fill="#5b21b6">Mekanik enerji: {formatNumber(energy.mechanicalEnergy)} J</text>
         <text x="486" y="246" fontSize="10" fill="#5b21b6">Sınır uçları sabit; darbe uçlardan yansır</text>
-        <text x="400" y="286" textAnchor="middle" fontSize="10" fill="#64748b">Yay halkaları yatay doğrultuda titreşir · Boyuna dalga enerjiyi taşır</text>
+        <text x="400" y="286" textAnchor="middle" fontSize="10" fill="#64748b">Halkalar yatay sıkışıp gevşer · Darbe sabit uçlardan yansır</text>
       </svg>
     );
   }
@@ -1112,7 +1112,7 @@ export function PhysicsSimulationLab() {
     { id: "projectile" as const, title: "Atış hareketi", formula: "x(t), y(t)", icon: ArrowDown, detail: "Hava direnci seçeneği" },
     { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" },
     { id: "spring" as const, title: "Yay ve basit harmonik", formula: "F = −kx − cv", icon: Activity, detail: "Kütle–yay–sönüm sistemi" },
-    { id: "wave" as const, title: "Yay üzerinde dalga", formula: "c = √(T / μ)", icon: Waves, detail: "Gerilim ve yoğunluğa bağlı dalga" },
+    { id: "wave" as const, title: "Yay ve ip dalgaları", formula: "Boyuna / enine dalga", icon: Waves, detail: "İki farklı dalga düzeneği" },
     { id: "incline" as const, title: "Eğik düzlem", formula: "ΣF∥ = ma", icon: Weight, detail: "Ağırlık bileşeni ve sürtünme" },
     { id: "pendulum" as const, title: "Gerçek sarkaç", formula: "θ'' = −(g/L) sinθ", icon: Timer, detail: "Büyük açı ve enerji kaybı" },
     { id: "collision" as const, title: "Çarpışma masası", formula: "pönce = psonra", icon: ArrowLeftRight, detail: "Momentum ve esneklik katsayısı" }
@@ -1195,9 +1195,15 @@ export function PhysicsSimulationLab() {
     challenge = "Sönüm katsayısını sıfıra yaklaştırıp titreşimi izle. Ardından kütleyi artır: doğal periyot nasıl değişiyor?";
   }
   if (mode === "wave") {
-    formula = "c = √(T / μ)   ·   λ = c / f   ·   y = A sin(kx − ωt)";
-    explanation = "Gerilmiş ideal ipte dalga hızı c=√(T/μ) bağıntısından gelir. T ip gerilimi (N), μ birim uzunluk başına kütledir (kg/m). Frekans f seçildiğinde dalga boyu λ=c/f olarak türetilir. Küçük eğim, sabit gerilim, esnek ip ve ihmal edilebilir sönüm varsayılır.";
-    challenge = "Gerilimi dört katına çıkar. Doğrusal yoğunluğu sabit tutarsan dalga hızı ve dalga boyu iki katına çıkar; grafikte kontrol et.";
+    if (waveKind === "spring") {
+      formula = "m·uᵢ'' = k(uᵢ₋₁ − 2uᵢ + uᵢ₊₁) − c(2vᵢ − vᵢ₋₁ − vᵢ₊₁)";
+      explanation = "Helezon yay, komşu halkalar arasında yaylarla bağlanmış ayrık kütleler olarak modellenir. Her halka yatay doğrultuda hareket eder. Uzun dalga boyu sınırında yayılma hızı yaklaşık a√(k/m) olur; a halka aralığı, k komşu halkalar arasındaki yay sabiti ve m halka kütlesidir. Sonlu yay uçları sabit tutulur; darbeler uçlardan yansır ve ayrık zincirde dispersiyon görülebilir.";
+      challenge = "Halka kütlesini dörtte bire indir. Yay sabiti aynı kalırsa yaklaşık yayılma hızı iki katına çıkar; darbenin ilerlemesini ve uçtan yansımayı izle.";
+    } else {
+      formula = "c = √(T / μ)   ·   λ = c / f   ·   y = A sin(kx − ωt)";
+      explanation = "Gerilmiş ideal ipte dalga hızı c=√(T/μ) bağıntısından gelir. T ip gerilimi (N), μ birim uzunluk başına kütledir (kg/m). Frekans f seçildiğinde dalga boyu λ=c/f olarak türetilir. Küçük eğim, sabit gerilim, esnek ip ve ihmal edilebilir sönüm varsayılır.";
+      challenge = "Gerilimi dört katına çıkar. Doğrusal yoğunluğu sabit tutarsan dalga hızı ve dalga boyu iki katına çıkar; grafikte kontrol et.";
+    }
   }
   if (mode === "incline") {
     formula = "N = mg cosθ   ·   F∥ = mg sinθ + Fuyg − Fs";
@@ -1466,10 +1472,22 @@ export function PhysicsSimulationLab() {
                 <SliderControl label="İlk hız (v₀)" value={springInitialVelocity} min={-2} max={2} step={0.05} unit="m/s" onChange={(value) => change(setSpringInitialVelocity, value)} />
               </>}
               {mode === "wave" && <>
-                <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.02} max={0.25} step={0.005} unit="m" onChange={(value) => change(setWaveAmplitude, value)} hint="Küçük genlik yaklaşımında ip eğimi küçük kalır." />
-                <SliderControl label="İp gerilimi (T)" value={waveTension} min={10} max={500} step={5} unit="N" onChange={(value) => change(setWaveTension, value)} />
-                <SliderControl label="Doğrusal yoğunluk (μ)" value={waveLinearDensity} min={0.02} max={1} step={0.01} unit="kg/m" onChange={(value) => change(setWaveLinearDensity, value)} />
-                <SliderControl label="Frekans (f)" value={waveFrequency} min={0.5} max={20} step={0.5} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
+                <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+                  <button type="button" onClick={() => { restart(); setWaveKind("spring"); }} aria-pressed={waveKind === "spring"} className={"rounded-lg px-2 py-2 text-[10px] font-extrabold transition " + (waveKind === "spring" ? "bg-white text-indigo-800 shadow-sm dark:bg-slate-950 dark:text-indigo-200" : "text-slate-600 dark:text-slate-300")}>Helezon yay · boyuna</button>
+                  <button type="button" onClick={() => { restart(); setWaveKind("string"); }} aria-pressed={waveKind === "string"} className={"rounded-lg px-2 py-2 text-[10px] font-extrabold transition " + (waveKind === "string" ? "bg-white text-indigo-800 shadow-sm dark:bg-slate-950 dark:text-indigo-200" : "text-slate-600 dark:text-slate-300")}>Gerilmiş ip · enine</button>
+                </div>
+                {waveKind === "spring" ? <>
+                  <SliderControl label="Halka kütlesi (m)" value={coilMass} min={0.02} max={0.2} step={0.005} unit="kg" onChange={(value) => change(setCoilMass, value)} />
+                  <SliderControl label="Komşu yay sabiti (k)" value={coilSpringConstant} min={5} max={100} step={1} unit="N/m" onChange={(value) => change(setCoilSpringConstant, value)} />
+                  <SliderControl label="Halka aralığı (a)" value={coilSpacing} min={0.05} max={0.2} step={0.005} unit="m" onChange={(value) => change(setCoilSpacing, value)} />
+                  <SliderControl label="İlk darbe hızı" value={coilPulseVelocity} min={0.1} max={1.5} step={0.05} unit="m/s" onChange={(value) => change(setCoilPulseVelocity, value)} />
+                  <SliderControl label="Bağlantı sönümü (c)" value={coilDamping} min={0} max={0.15} step={0.005} unit="N·s/m" onChange={(value) => change(setCoilDamping, value)} hint="Sönüm sıfırsa ideal zincirin mekanik enerjisi korunur." />
+                </> : <>
+                  <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.02} max={0.25} step={0.005} unit="m" onChange={(value) => change(setWaveAmplitude, value)} hint="Küçük genlik yaklaşımında ip eğimi küçük kalır." />
+                  <SliderControl label="İp gerilimi (T)" value={waveTension} min={10} max={500} step={5} unit="N" onChange={(value) => change(setWaveTension, value)} />
+                  <SliderControl label="Doğrusal yoğunluk (μ)" value={waveLinearDensity} min={0.02} max={1} step={0.01} unit="kg/m" onChange={(value) => change(setWaveLinearDensity, value)} />
+                  <SliderControl label="Frekans (f)" value={waveFrequency} min={0.5} max={20} step={0.5} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
+                </>}
               </>}
               {mode === "incline" && <>
                 <SliderControl label="Kütle (m)" value={inclineMass} min={0.5} max={20} step={0.5} unit="kg" onChange={(value) => change(setInclineMass, value)} />
@@ -1543,13 +1561,21 @@ export function PhysicsSimulationLab() {
               <MetricCard label="Kinetik enerji" value={formatNumber(0.5 * springMass * currentSpring.velocity * currentSpring.velocity)} unit="J" />
               <MetricCard label="Yay potansiyel enerjisi" value={formatNumber(0.5 * springConstant * currentSpring.displacement * currentSpring.displacement)} unit="J" tone="violet" />
             </div>}
-            {mode === "wave" && <div className="mt-3 grid grid-cols-2 gap-2">
+            {mode === "wave" && waveKind === "string" && <div className="mt-3 grid grid-cols-2 gap-2">
               <MetricCard label="Dalga hızı √(T/μ)" value={formatNumber(currentWave.waveSpeed)} unit="m/s" />
               <MetricCard label="Frekans" value={formatNumber(waveFrequency)} unit="Hz" tone="violet" />
               <MetricCard label="Türetilen dalga boyu" value={formatNumber(currentWave.wavelength)} unit="m" tone="amber" />
               <MetricCard label="Seçili nokta y" value={formatNumber(currentWave.displacement)} unit="m" tone="emerald" />
               <MetricCard label="Enine parçacık hızı" value={formatNumber(currentWave.transverseVelocity)} unit="m/s" />
               <MetricCard label="Ortalama dalga gücü" value={formatNumber(currentWave.averagePower)} unit="W" tone="violet" />
+            </div>}
+            {mode === "wave" && waveKind === "spring" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Yaklaşık yayılma hızı" value={formatNumber(longitudinalWave.waveSpeed)} unit="m/s" />
+              <MetricCard label="Halka sayısı" value={String(longitudinalWave.coilCount)} unit="adet" tone="violet" />
+              <MetricCard label="Kinetik enerji" value={formatNumber(currentLongitudinalWave.kineticEnergy)} unit="J" tone="amber" />
+              <MetricCard label="Yay potansiyel enerjisi" value={formatNumber(currentLongitudinalWave.springPotentialEnergy)} unit="J" tone="emerald" />
+              <MetricCard label="Mekanik enerji" value={formatNumber(currentLongitudinalWave.mechanicalEnergy)} unit="J" />
+              <MetricCard label="Sönüm gücü" value={formatNumber(currentLongitudinalWave.dampingPower)} unit="W" tone="violet" />
             </div>}
             {mode === "incline" && <div className="mt-3 grid grid-cols-2 gap-2">
               <MetricCard label="Normal kuvvet" value={formatNumber(currentIncline.normalForce)} unit="N" />
