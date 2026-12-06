@@ -274,3 +274,61 @@ export interface LongitudinalSpringWave {
 }
 
 export function buildLongitudinalSpringWave(config: LongitudinalSpringWaveConfig, stepSize?: number): LongitudinalSpringWave;
+
+
+export type RollingBodyKind = "solid-sphere" | "solid-cylinder" | "hollow-sphere" | "hoop";
+
+export interface RollingInclineConfig {
+  body: RollingBodyKind;
+  mass: number;
+  radius: number;
+  angleDegrees: number;
+  rampLength: number;
+  gravity: number;
+  staticFrictionCoefficient: number;
+  kineticFrictionCoefficient: number;
+}
+
+export interface RollingInclineState {
+  time: number;
+  distance: number;
+  speed: number;
+  acceleration: number;
+  angularPosition: number;
+  angularSpeed: number;
+  angularAcceleration: number;
+  normalForce: number;
+  gravityAlongSlope: number;
+  friction: number;
+  frictionMagnitude: number;
+  frictionMode: "static" | "kinetic";
+  rollingWithoutSlipping: boolean;
+  slipSpeed: number;
+  translationalKineticEnergy: number;
+  rotationalKineticEnergy: number;
+  kineticEnergy: number;
+  gravitationalEnergyReleased: number;
+  dissipatedEnergy: number;
+  energyBalanceError: number;
+  momentOfInertia: number;
+}
+
+export interface RollingInclineSimulation {
+  beta: number;
+  mass: number;
+  radius: number;
+  gravity: number;
+  angleDegrees: number;
+  rampLength: number;
+  normalForce: number;
+  requiredStaticFriction: number;
+  requiredStaticFrictionCoefficient: number;
+  rollingWithoutSlipping: boolean;
+  acceleration: number;
+  angularAcceleration: number;
+  duration: number;
+  momentOfInertia: number;
+  stateAt(time: number): RollingInclineState;
+}
+
+export function buildRollingInclineSimulation(config: RollingInclineConfig): RollingInclineSimulation;
