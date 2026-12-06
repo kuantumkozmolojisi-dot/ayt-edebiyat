@@ -32,7 +32,8 @@ import {
   waveState,
   inclinedPlaneState,
   buildPendulumTrajectory,
-  buildCollisionSimulation
+  buildCollisionSimulation,
+  buildLongitudinalSpringWave
 } from "@/lib/physics-simulation-engine.mjs";
 import type {
   CircularConfig,
@@ -43,7 +44,8 @@ import type {
   WaveConfig,
   InclinedPlaneConfig,
   PendulumConfig,
-  CollisionConfig
+  CollisionConfig,
+  LongitudinalSpringWaveConfig
 } from "@/lib/physics-simulation-engine.mjs";
 
 type SimulationMode = "motion" | "force" | "projectile" | "circular" | "spring" | "wave" | "incline" | "pendulum" | "collision";
@@ -264,6 +266,8 @@ function ExperimentScene({
   spring,
   springConfig,
   waveConfig,
+  waveKind,
+  longitudinalWave,
   inclineConfig,
   pendulum,
   pendulumConfig,
@@ -279,6 +283,8 @@ function ExperimentScene({
   spring: ReturnType<typeof buildSpringTrajectory>;
   springConfig: SpringConfig;
   waveConfig: WaveConfig;
+  waveKind: "spring" | "string";
+  longitudinalWave: ReturnType<typeof buildLongitudinalSpringWave>;
   inclineConfig: InclinedPlaneConfig;
   pendulum: ReturnType<typeof buildPendulumTrajectory>;
   pendulumConfig: PendulumConfig;
@@ -746,6 +752,12 @@ export function PhysicsSimulationLab() {
   const [waveTension, setWaveTension] = useState(100);
   const [waveLinearDensity, setWaveLinearDensity] = useState(0.25);
   const [waveFrequency, setWaveFrequency] = useState(5);
+  const [waveKind, setWaveKind] = useState<"spring" | "string">("spring");
+  const [coilMass, setCoilMass] = useState(0.05);
+  const [coilSpringConstant, setCoilSpringConstant] = useState(25);
+  const [coilDamping, setCoilDamping] = useState(0.02);
+  const [coilSpacing, setCoilSpacing] = useState(0.1);
+  const [coilPulseVelocity, setCoilPulseVelocity] = useState(0.4);
 
   const [inclineMass, setInclineMass] = useState(2);
   const [inclineAngle, setInclineAngle] = useState(30);
@@ -815,6 +827,14 @@ export function PhysicsSimulationLab() {
     linearDensity: waveLinearDensity,
     frequency: waveFrequency
   };
+  const longitudinalWaveConfig: LongitudinalSpringWaveConfig = {
+    massPerCoil: coilMass,
+    springConstant: coilSpringConstant,
+    dampingCoefficient: coilDamping,
+    coilSpacing,
+    initialPulseVelocity: coilPulseVelocity,
+    coilCount: 41
+  };
   const inclineConfig: InclinedPlaneConfig = {
     mass: inclineMass,
     angleDegrees: inclineAngle,
@@ -845,6 +865,10 @@ export function PhysicsSimulationLab() {
     () => buildSpringTrajectory(springConfig, 0.005),
     [springMass, springConstant, springDamping, springInitialDisplacement, springInitialVelocity]
   );
+  const longitudinalWave = useMemo(
+    () => buildLongitudinalSpringWave(longitudinalWaveConfig, 0.0025),
+    [coilMass, coilSpringConstant, coilDamping, coilSpacing, coilPulseVelocity]
+  );
 
   const projectile = useMemo(
     () => buildProjectileTrajectory(projectileConfig, 0.005),
@@ -868,7 +892,9 @@ export function PhysicsSimulationLab() {
         : mode === "pendulum"
           ? pendulum.duration
           : mode === "collision"
-            ? collision.duration
+          ? collision.duration
+          : mode === "wave" && waveKind === "spring"
+            ? longitudinalWave.duration
             : fixedDuration;
 
   const currentMotion = motionState(motionConfig, elapsed);
@@ -877,6 +903,7 @@ export function PhysicsSimulationLab() {
   const currentCircular = circularState(circularConfig, elapsed);
   const currentSpring = spring.stateAt(elapsed);
   const currentWave = waveState(waveConfig, elapsed, 6);
+  const currentLongitudinalWave = longitudinalWave.stateAt(elapsed);
   const currentIncline = inclinedPlaneState(inclineConfig, elapsed, 0.005);
   const currentPendulum = pendulum.stateAt(elapsed);
   const currentCollision = collision.stateAt(elapsed);
@@ -923,12 +950,16 @@ export function PhysicsSimulationLab() {
     [spring]
   );
   const waveParticleValues = useMemo(
-    () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).displacement),
-    [waveAmplitude, waveTension, waveLinearDensity, waveFrequency]
+    () => sampleValues(duration, (time) => waveKind === "spring"
+      ? longitudinalWave.stateAt(time).displacements[Math.floor(longitudinalWave.coilCount / 2)]
+      : waveState(waveConfig, time, 6).displacement),
+    [waveKind, longitudinalWave, waveAmplitude, waveTension, waveLinearDensity, waveFrequency, duration]
   );
   const waveParticleVelocityValues = useMemo(
-    () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).transverseVelocity),
-    [waveAmplitude, waveTension, waveLinearDensity, waveFrequency]
+    () => sampleValues(duration, (time) => waveKind === "spring"
+      ? longitudinalWave.stateAt(time).velocities[Math.floor(longitudinalWave.coilCount / 2)]
+      : waveState(waveConfig, time, 6).transverseVelocity),
+    [waveKind, longitudinalWave, waveAmplitude, waveTension, waveLinearDensity, waveFrequency, duration]
   );
   const inclinePositionValues = useMemo(
     () => sampleValues(fixedDuration, (time) => inclinedPlaneState(inclineConfig, time, 0.01).position),
@@ -1218,6 +1249,8 @@ export function PhysicsSimulationLab() {
                 spring={spring}
                 springConfig={springConfig}
                 waveConfig={waveConfig}
+                waveKind={waveKind}
+                longitudinalWave={longitudinalWave}
                 inclineConfig={inclineConfig}
                 pendulum={pendulum}
                 pendulumConfig={pendulumConfig}
