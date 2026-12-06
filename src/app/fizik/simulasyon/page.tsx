@@ -3,8 +3,8 @@ import { PageHeading } from "@/components/page-heading";
 import { PhysicsSimulationLab } from "@/components/physics-simulation-lab";
 
 export const metadata = {
-  title: "Fizik Simülasyonu",
-  description: "Hareket, Newton'un hareket yasaları ve atış hareketini etkileşimli fizik deneyleriyle keşfet."
+  title: "Fizik Simülasyon Laboratuvarı",
+  description: "Doğrusal hareket, Newton yasaları ve sürtünme, hava dirençli atış ve düzgün çembersel hareketi etkileşimli deneylerle keşfet."
 };
 
 export default function PhysicsSimulationPage() {
@@ -12,14 +12,14 @@ export default function PhysicsSimulationPage() {
     <div className="mx-auto max-w-7xl space-y-6 pb-10">
       <PageHeading
         eyebrow="FİZİK · İNTERAKTİF LABORATUVAR"
-        title="Fizik Simülasyonu"
-        description="Fizik kurallarını parametreleri değiştirerek deneyimle. Hareketi çalıştır, anlık değerleri izle ve grafiklerle sonuçları yorumla."
+        title="Fizik Simülasyon Laboratuvarı"
+        description="Bir parametreyi değiştir, deneyi çalıştır ve fiziksel sonuçları ölç. Hareket çizimleri, vektörler, canlı grafikler ve model açıklamaları birlikte çalışır."
         icon={<Atom />}
-        meta="3 deney · Anlık hesaplama · Mobil uyumlu"
+        meta="4 deney · Fiziksel modelleme · Anlık ölçümler"
       />
       <PhysicsSimulationLab />
       <p className="text-center text-[10px] leading-5 text-muted-foreground">
-        Bu simülasyonlar öğrenme amacıyla ideal fizik modelleri kullanır. Gerçek deneylerde hava direnci, yüzey yapısı ve ölçüm belirsizlikleri gibi ek etkenler sonucu değiştirebilir.
+        Simülasyonlar açıklanan ideal fizik varsayımlarına dayanır. Sayısal deneyler eğitim içindir; gerçek sistemlerde ölçüm belirsizliği, rüzgâr, yüzey farklılıkları ve modele alınmayan kuvvetler sonucu değiştirebilir.
       </p>
     </div>
   );
