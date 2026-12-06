@@ -229,6 +229,20 @@ assert.ok(
   "large-angle pendulum period must exceed the small-angle approximation"
 );
 
+
+const negativeAnglePendulum = buildPendulumTrajectory({
+  mass: 1,
+  length: 1,
+  gravity: 9.81,
+  initialAngleDegrees: -50,
+  initialAngularVelocity: 0,
+  dampingCoefficient: 0
+}, 0.0025);
+assert.ok(
+  negativeAnglePendulum.estimatedPeriod > negativeAnglePendulum.smallAnglePeriod,
+  "negative large-angle pendulum must also measure its full period"
+);
+
 const elasticCollision = buildCollisionSimulation({
   mass1: 1,
   mass2: 1,
@@ -238,6 +252,8 @@ const elasticCollision = buildCollisionSimulation({
   restitution: 1
 });
 close(elasticCollision.collisionTime, 2, 1e-12, "elastic collision time");
+close(elasticCollision.cartLength, 0.8, 1e-12, "collision cart contact length");
+close(elasticCollision.stateAt(elasticCollision.collisionTime).x2 - elasticCollision.stateAt(elasticCollision.collisionTime).x1, elasticCollision.cartLength, 1e-12, "cart centers remain one cart length apart at impact");
 close(elasticCollision.finalVelocity1, 0, 1e-12, "equal-mass elastic collision first cart speed");
 close(elasticCollision.finalVelocity2, 2, 1e-12, "equal-mass elastic collision second cart speed");
 close(elasticCollision.momentumAfter, elasticCollision.momentumBefore, 1e-12, "elastic collision momentum conservation");
