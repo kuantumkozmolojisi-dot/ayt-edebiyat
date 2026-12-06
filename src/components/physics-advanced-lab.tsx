@@ -283,6 +283,26 @@ export function AdvancedPhysicsLab() {
     setMissionResult(null);
   }
 
+  function togglePlayback() {
+    if (running) {
+      setRunning(false);
+      return;
+    }
+
+    if (elapsed >= experiment.duration) {
+      setElapsed(0);
+      elapsedRef.current = 0;
+    }
+    setRunning(true);
+  }
+
+  function stepTime(amount: number) {
+    const next = Math.min(experiment.duration, Math.max(0, elapsed + amount));
+    elapsedRef.current = next;
+    setElapsed(next);
+    setRunning(false);
+  }
+
   function checkMission() {
     setMissionResult(isAdvancedMissionComplete(activeId, params, result));
   }
@@ -404,11 +424,18 @@ export function AdvancedPhysicsLab() {
           </div>
           <Physics3DScene experiment={activeId} params={params} elapsed={elapsed} running={running} />
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={() => setRunning((current) => !current && elapsed < experiment.duration)} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-700 px-4 text-xs font-black text-white hover:bg-sky-800">
-                {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />} {running ? "Duraklat" : "Başlat"}
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" onClick={togglePlayback} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-700 px-4 text-xs font-black text-white transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2">
+                {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                {running ? "Duraklat" : elapsed >= experiment.duration ? "Yeniden oynat" : "Başlat"}
               </button>
-              <button type="button" onClick={reset} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+              <button type="button" onClick={() => stepTime(-0.1)} disabled={elapsed <= 0 || running} title="0,1 saniye geri git" aria-label="0,1 saniye geri git" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                −0,1 s
+              </button>
+              <button type="button" onClick={() => stepTime(0.1)} disabled={elapsed >= experiment.duration || running} title="0,1 saniye ileri git" aria-label="0,1 saniye ileri git" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                +0,1 s
+              </button>
+              <button type="button" onClick={reset} title="Deneyi ve parametreleri varsayılan değerlere döndür" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 text-xs font-bold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
                 <RotateCcw className="h-4 w-4" /> Sıfırla
               </button>
             </div>
@@ -426,7 +453,12 @@ export function AdvancedPhysicsLab() {
               max={experiment.duration}
               step="0.05"
               value={elapsed}
-              onChange={(event) => { setElapsed(Number(event.target.value)); setRunning(false); }}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                elapsedRef.current = next;
+                setElapsed(next);
+                setRunning(false);
+              }}
               className="h-2 w-full cursor-pointer accent-sky-600"
             />
           </div>
