@@ -475,8 +475,8 @@ function ExperimentScene({
         {coilX.map((x, index) => <circle key={index} cx={x} cy="145" r="3.2" fill="#7c3aed" stroke="white" strokeWidth="1.1" />)}
         <line x1="400" x2={centerX} y1="145" y2="145" stroke="#f97316" strokeWidth="2" strokeDasharray="4 4" />
         <circle cx={centerX} cy={centerY} r="7" fill="#f97316" stroke="white" strokeWidth="2.5" />
-        <ArrowLine x1="370" y1="48" x2="280" y2="48" color="#16a34a" width={4} />
-        <ArrowLine x1="430" y1="48" x2="520" y2="48" color="#16a34a" width={4} />
+        <ArrowLine x1={370} y1={48} x2={280} y2={48} color="#16a34a" width={4} />
+        <ArrowLine x1={430} y1={48} x2={520} y2={48} color="#16a34a" width={4} />
         <text x="400" y="28" textAnchor="middle" fontSize="11" fontWeight="800" fill="#15803d">Boyuna darbe iki yöne yayılır</text>
         <rect x="70" y="205" width="260" height="54" rx="12" fill="#e0f2fe" />
         <text x="86" y="227" fontSize="11" fontWeight="800" fill="#075985">Yayılma hızı ≈ {formatNumber(longitudinalWave.waveSpeed)} m/s</text>
