@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity, Atom, BookOpen, CheckCircle2, Eye, Gauge, Magnet, Pause,
-  Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Timer, Waves, Zap
+  Maximize2, Minimize2, Play, RotateCcw, Search, SlidersHorizontal, Sparkles, Timer, Waves, Zap
 } from "lucide-react";
 import {
   ADVANCED_EXPERIMENTS,
@@ -176,10 +176,33 @@ export function AdvancedPhysicsLab() {
   const [running, setRunning] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [missionResult, setMissionResult] = useState<boolean | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const labElementRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef(0);
   const lastFrameRef = useRef(0);
   const elapsedRef = useRef(0);
   elapsedRef.current = elapsed;
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === labElementRef.current);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.fullscreenElement) setIsFullscreen(false);
+    };
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    window.addEventListener("keydown", handleKeyDown);
+    syncFullscreen();
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isFullscreen || document.fullscreenElement) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [isFullscreen]);
 
   const experiment = useMemo(() => getAdvancedExperiment(activeId), [activeId]);
   const result = useMemo(() => calculateAdvancedExperiment(activeId, params, elapsed), [activeId, params, elapsed]);
@@ -210,6 +233,31 @@ export function AdvancedPhysicsLab() {
     frameRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameRef.current);
   }, [running, speed, experiment.duration]);
+
+  function toggleFullscreen() {
+    const element = labElementRef.current;
+    if (!element) return;
+
+    if (document.fullscreenElement === element) {
+      void document.exitFullscreen().catch(() => setIsFullscreen(false));
+      return;
+    }
+    if (isFullscreen && !document.fullscreenElement) {
+      setIsFullscreen(false);
+      return;
+    }
+    if (!document.fullscreenEnabled || !element.requestFullscreen) {
+      setIsFullscreen(true);
+      return;
+    }
+    const enter = () => element.requestFullscreen({ navigationUI: "hide" })
+      .catch(() => setIsFullscreen(true));
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().then(enter).catch(() => setIsFullscreen(true));
+    } else {
+      void enter();
+    }
+  }
 
   function chooseExperiment(id: string) {
     setActiveSelection(id);
@@ -242,7 +290,27 @@ export function AdvancedPhysicsLab() {
   const GroupIcon = ICON_BY_GROUP[experiment.group] ?? Atom;
 
   return (
-    <section id="ileri-fizik-laboratuvari" className="space-y-5 scroll-mt-24">
+    <section
+      id="ileri-fizik-laboratuvari"
+      ref={labElementRef}
+      className={"space-y-5 scroll-mt-24 bg-background " + (isFullscreen ? "fixed inset-0 z-[100] h-[100dvh] w-screen overflow-y-auto overscroll-contain p-3 sm:p-5" : "")}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-lg bg-sky-100 px-2.5 py-1.5 text-[10px] font-black tracking-wide text-sky-900 dark:bg-sky-400/10 dark:text-sky-100">FİZİK SİMÜLASYONLARI · v0.5.0</span>
+          <span className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[10px] font-black text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-100">GELİŞTİRME AŞAMASINDA</span>
+        </div>
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Tam ekrandan çık" : "Simülasyon laboratuvarını tam ekrana al"}
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-slate-900 px-3.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+        >
+          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+          {isFullscreen ? "Tam ekrandan çık" : "Tam ekran"}
+        </button>
+      </div>
+
       <div className="overflow-hidden rounded-[28px] border border-indigo-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-sky-950 p-4 text-white shadow-xl sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.14em] text-sky-100">
