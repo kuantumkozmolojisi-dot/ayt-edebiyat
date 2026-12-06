@@ -6,41 +6,75 @@ import {
   ArrowDown,
   ArrowLeftRight,
   Atom,
+  BookOpen,
+  CircleDot,
   Gauge,
+  Info,
   Pause,
   Play,
   RotateCcw,
-  Ruler,
   Sparkles,
   Timer,
-  Weight
+  Weight,
+  Wind,
+  Zap
 } from "lucide-react";
+import {
+  buildProjectileTrajectory,
+  circularState,
+  clamp,
+  forceState,
+  motionState
+} from "@/lib/physics-simulation-engine.mjs";
+import type {
+  CircularConfig,
+  ForceConfig,
+  MotionConfig,
+  ProjectileConfig
+} from "@/lib/physics-simulation-engine.mjs";
 
-type SimulationMode = "motion" | "force" | "projectile";
+type SimulationMode = "motion" | "force" | "projectile" | "circular";
+type Setter<T> = (value: T) => void;
+
+const GRAVITY_PRESETS = [
+  { label: "Dünya", value: 9.81 },
+  { label: "Ay", value: 1.62 },
+  { label: "Mars", value: 3.71 }
+];
 
 function formatNumber(value: number, digits = 2) {
+  if (!Number.isFinite(value)) return "—";
   return value.toLocaleString("tr-TR", { maximumFractionDigits: digits });
 }
 
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
+function signed(value: number, unit: string) {
+  const prefix = value > 0 ? "+" : "";
+  return prefix + formatNumber(value) + " " + unit;
 }
 
-function chartPoints(values: number[]) {
+function sampleValues(duration: number, calculate: (time: number) => number, count = 64) {
+  return Array.from({ length: count }, (_, index) => calculate((index / (count - 1)) * duration));
+}
+
+function mapRange(value: number, min: number, max: number, outMin: number, outMax: number) {
+  const span = max - min;
+  if (Math.abs(span) < 1e-9) return (outMin + outMax) / 2;
+  return outMin + ((value - min) / span) * (outMax - outMin);
+}
+
+function pointsForValues(values: number[]) {
   if (values.length < 2) return "";
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const spread = max - min || 1;
-  return values
-    .map((value, index) => {
-      const x = 28 + (index / (values.length - 1)) * 304;
-      const y = 112 - ((value - min) / spread) * 88;
-      return formatNumber(x, 1) + "," + formatNumber(y, 1);
-    })
-    .join(" ");
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const spread = maximum - minimum || 1;
+  return values.map((value, index) => {
+    const x = 20 + (index / (values.length - 1)) * 300;
+    const y = 88 - ((value - minimum) / spread) * 68;
+    return formatNumber(x, 1) + "," + formatNumber(y, 1);
+  }).join(" ");
 }
 
-function RangeControl({
+function SliderControl({
   label,
   value,
   min,
@@ -48,7 +82,8 @@ function RangeControl({
   step,
   unit,
   onChange,
-  hint
+  hint,
+  disabled = false
 }: {
   label: string;
   value: number;
@@ -58,22 +93,24 @@ function RangeControl({
   unit: string;
   onChange: (value: number) => void;
   hint?: string;
+  disabled?: boolean;
 }) {
   return (
-    <label className="block rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900">
-      <span className="flex items-center justify-between gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
-        <span>{label}</span>
-        <span className="rounded-lg bg-sky-50 px-2.5 py-1 font-black tabular-nums text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">
+    <label className={"block rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 " + (disabled ? "opacity-50" : "")}>
+      <span className="flex items-start justify-between gap-3 text-xs font-bold text-slate-700 dark:text-slate-200">
+        <span className="min-w-0">{label}</span>
+        <output className="shrink-0 rounded-lg bg-sky-50 px-2.5 py-1 font-black tabular-nums text-sky-800 dark:bg-sky-400/10 dark:text-sky-200">
           {formatNumber(value)} {unit}
-        </span>
+        </output>
       </span>
       <input
-        className="mt-3 h-2 w-full cursor-pointer accent-sky-600"
+        className="mt-3 h-2 w-full cursor-pointer accent-sky-600 disabled:cursor-not-allowed"
         type="range"
         min={min}
         max={max}
         step={step}
         value={value}
+        disabled={disabled}
         onChange={(event) => onChange(Number(event.target.value))}
       />
       <span className="mt-1 flex justify-between text-[10px] text-slate-400">
@@ -85,60 +122,299 @@ function RangeControl({
   );
 }
 
-function Metric({
+function MetricCard({
   label,
   value,
   unit,
-  accent = "sky"
+  tone = "sky"
 }: {
   label: string;
   value: string;
   unit: string;
-  accent?: "sky" | "violet" | "amber" | "emerald";
+  tone?: "sky" | "violet" | "amber" | "emerald";
 }) {
-  const accents = {
-    sky: "bg-sky-50 text-sky-900 dark:bg-sky-400/10 dark:text-sky-100",
-    violet: "bg-violet-50 text-violet-900 dark:bg-violet-400/10 dark:text-violet-100",
-    amber: "bg-amber-50 text-amber-900 dark:bg-amber-400/10 dark:text-amber-100",
-    emerald: "bg-emerald-50 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-100"
+  const tones = {
+    sky: "border-sky-100 bg-sky-50 text-sky-950 dark:border-sky-400/10 dark:bg-sky-400/10 dark:text-sky-100",
+    violet: "border-violet-100 bg-violet-50 text-violet-950 dark:border-violet-400/10 dark:bg-violet-400/10 dark:text-violet-100",
+    amber: "border-amber-100 bg-amber-50 text-amber-950 dark:border-amber-400/10 dark:bg-amber-400/10 dark:text-amber-100",
+    emerald: "border-emerald-100 bg-emerald-50 text-emerald-950 dark:border-emerald-400/10 dark:bg-emerald-400/10 dark:text-emerald-100"
   };
   return (
-    <div className={"rounded-2xl p-3.5 " + accents[accent]}>
+    <div className={"min-w-0 rounded-2xl border p-3 " + tones[tone]}>
       <p className="text-[10px] font-bold opacity-70">{label}</p>
-      <p className="mt-1 text-xl font-black tabular-nums">{value}</p>
-      <p className="text-[10px] font-semibold opacity-70">{unit}</p>
+      <p className="mt-1 break-words text-xl font-black tabular-nums">{value}</p>
+      <p className="text-[10px] font-semibold opacity-65">{unit}</p>
     </div>
   );
 }
 
-function GraphCard({
+function ChartCard({
   title,
   subtitle,
   values,
-  color = "#0284c7"
+  elapsed,
+  duration,
+  unit,
+  lineColor = "#0284c7"
 }: {
   title: string;
   subtitle: string;
   values: number[];
-  color?: string;
+  elapsed: number;
+  duration: number;
+  unit: string;
+  lineColor?: string;
+}) {
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const currentIndex = clamp((elapsed / Math.max(duration, 1e-9)) * (values.length - 1), 0, values.length - 1);
+  const leftIndex = Math.floor(currentIndex);
+  const rightIndex = Math.min(leftIndex + 1, values.length - 1);
+  const fraction = currentIndex - leftIndex;
+  const currentValue = values[leftIndex] + (values[rightIndex] - values[leftIndex]) * fraction;
+  const spread = maximum - minimum || 1;
+  const cursorX = 20 + (elapsed / Math.max(duration, 1e-9)) * 300;
+  const cursorY = 88 - ((currentValue - minimum) / spread) * 68;
+
+  return (
+    <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-950">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h3 className="text-xs font-extrabold">{title}</h3>
+          <p className="mt-1 text-[10px] leading-4 text-slate-500 dark:text-slate-400">{subtitle}</p>
+        </div>
+        <Activity className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
+      </div>
+      <svg viewBox="0 0 340 116" role="img" aria-label={title + " grafiği"} className="mt-2 h-28 w-full">
+        {[20, 54, 88].map((y) => <line key={y} x1="20" x2="320" y1={y} y2={y} stroke="currentColor" opacity=".12" strokeDasharray="4 5" />)}
+        <line x1="20" x2="20" y1="15" y2="88" stroke="currentColor" opacity=".35" />
+        <line x1="20" x2="320" y1="88" y2="88" stroke="currentColor" opacity=".35" />
+        <polyline points={pointsForValues(values)} fill="none" stroke={lineColor} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1={cursorX} x2={cursorX} y1="13" y2="88" stroke="#f97316" strokeWidth="1.5" strokeDasharray="4 4" />
+        <circle cx={cursorX} cy={cursorY} r="4.5" fill="#f97316" stroke="white" strokeWidth="2" />
+        <text x="20" y="105" fontSize="9" fill="currentColor" opacity=".55">0 s</text>
+        <text x="320" y="105" fontSize="9" textAnchor="end" fill="currentColor" opacity=".55">{formatNumber(duration)} s</text>
+      </svg>
+      <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+        <span>Aralık: {formatNumber(min)} – {formatNumber(max)} {unit}</span>
+        <strong className="text-slate-800 dark:text-slate-100">Anlık: {formatNumber(currentValue)} {unit}</strong>
+      </div>
+    </div>
+  );
+}
+
+function ArrowLine({
+  x1,
+  y1,
+  x2,
+  y2,
+  color,
+  width = 4
+}: {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  color: string;
+  width?: number;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="text-xs font-extrabold">{title}</h3>
-          <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{subtitle}</p>
-        </div>
-        <Activity className="h-4 w-4 text-sky-600 dark:text-sky-300" />
-      </div>
-      <svg viewBox="0 0 360 140" role="img" aria-label={title + " grafiği"} className="mt-2 h-32 w-full overflow-visible">
-        {[24, 68, 112].map((y) => <line key={y} x1="28" x2="332" y1={y} y2={y} stroke="currentColor" opacity=".11" strokeDasharray="4 5" />)}
-        <line x1="28" x2="28" y1="18" y2="112" stroke="currentColor" opacity=".35" />
-        <line x1="28" x2="332" y1="112" y2="112" stroke="currentColor" opacity=".35" />
-        <polyline points={chartPoints(values)} fill="none" stroke={color} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="28" y="130" fontSize="9" fill="currentColor" opacity=".55">0 s</text>
-        <text x="332" y="130" fontSize="9" textAnchor="end" fill="currentColor" opacity=".55">Zaman</text>
+    <g>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeLinecap="round" />
+      <path
+        d={"M " + (x2 - 8) + " " + (y2 - 5) + " L " + x2 + " " + y2 + " L " + (x2 - 8) + " " + (y2 + 5)}
+        fill="none"
+        stroke={color}
+        strokeWidth={width}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        transform={x2 < x1 ? "rotate(180 " + x2 + " " + y2 + ")" : undefined}
+      />
+    </g>
+  );
+}
+
+function ExperimentScene({
+  mode,
+  elapsed,
+  duration,
+  motionConfig,
+  forceConfig,
+  projectile,
+  circularConfig
+}: {
+  mode: SimulationMode;
+  elapsed: number;
+  duration: number;
+  motionConfig: MotionConfig;
+  forceConfig: ForceConfig;
+  projectile: ReturnType<typeof buildProjectileTrajectory>;
+  circularConfig: CircularConfig;
+}) {
+  if (mode === "motion") {
+    const current = motionState(motionConfig, elapsed);
+    const positions = sampleValues(duration, (time) => motionState(motionConfig, time).position);
+    const min = Math.min(...positions);
+    const max = Math.max(...positions);
+    const carX = mapRange(current.position, min, max, 110, 690);
+    const direction = Math.sign(current.velocity || motionConfig.initialVelocity || motionConfig.acceleration || 1);
+    const arrowEnd = clamp(carX + direction * Math.min(90, Math.max(18, Math.abs(current.velocity) * 8)), 48, 752);
+    return (
+      <svg viewBox="0 0 800 250" role="img" aria-label="Sabit ivmeli doğrusal hareket: araba, hız ve ivme yönleri" className="h-56 w-full sm:h-64">
+        <defs>
+          <linearGradient id="motionCarV2" x1="0" x2="1">
+            <stop offset="0" stopColor="#0284c7" />
+            <stop offset="1" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+        {[110, 226, 342, 458, 574, 690].map((x) => <line key={x} x1={x} x2={x} y1="35" y2="190" stroke="#94a3b8" opacity=".2" strokeDasharray="4 7" />)}
+        <line x1="42" x2="758" y1="181" y2="181" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+        <line x1="42" x2="758" y1="190" y2="190" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="13 12" />
+        <text x="45" y="216" fontSize="12" fill="#64748b">−x</text>
+        <text x="755" y="216" fontSize="12" textAnchor="end" fill="#64748b">+x</text>
+        <g transform={"translate(" + carX + ",0)"}>
+          <rect x="-35" y="125" width="70" height="43" rx="10" fill="url(#motionCarV2)" />
+          <path d="M-20 125 L-9 105 H17 L27 125" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" />
+          <circle cx="-19" cy="172" r="10" fill="#1e293b" /><circle cx="20" cy="172" r="10" fill="#1e293b" />
+          <circle cx="-19" cy="172" r="4" fill="#cbd5e1" /><circle cx="20" cy="172" r="4" fill="#cbd5e1" />
+        </g>
+        {Math.abs(current.velocity) > 0.05 && <ArrowLine x1={carX} y1="94" x2={arrowEnd} y2="94" color="#16a34a" width={5} />}
+        {Math.abs(motionConfig.acceleration) > 0.05 && <ArrowLine x1={carX} y1="62" x2={clamp(carX + Math.sign(motionConfig.acceleration) * 48, 48, 752)} y2="62" color="#f97316" width={4} />}
+        <text x="48" y="82" fontSize="11" fill="#15803d">Hız v</text>
+        <text x="48" y="49" fontSize="11" fill="#c2410c">İvme a</text>
+        <rect x="530" y="18" width="222" height="48" rx="12" fill="#e0f2fe" opacity=".92" />
+        <text x="545" y="38" fontSize="11" fontWeight="700" fill="#075985">Konum: {formatNumber(current.position)} m</text>
+        <text x="545" y="54" fontSize="10" fill="#075985">Hız: {signed(current.velocity, "m/s")}</text>
+        <text x="400" y="239" textAnchor="middle" fontSize="11" fill="#64748b">Cismin yönü, hızın işaretiyle belirlenir · İvme hızın değişimini gösterir</text>
       </svg>
+    );
+  }
+
+  if (mode === "force") {
+    const values = sampleValues(duration, (time) => forceState(forceConfig, time, 0.02).position);
+    const current = forceState(forceConfig, elapsed, 0.01);
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const blockX = mapRange(current.position, min, max, 90, 710);
+    const appliedLength = Math.min(155, Math.abs(forceConfig.appliedForce) * 1.5);
+    const frictionLength = Math.min(130, Math.abs(current.friction) * 1.5);
+    const appliedDirection = Math.sign(forceConfig.appliedForce);
+    const frictionDirection = Math.sign(current.friction);
+    return (
+      <svg viewBox="0 0 800 280" role="img" aria-label="Statik ve kinetik sürtünmeli yatay düzlemde cisim ve kuvvet vektörleri" className="h-60 w-full sm:h-64">
+        <defs>
+          <linearGradient id="forceBlockV2" x1="0" x2="1">
+            <stop offset="0" stopColor="#7c3aed" />
+            <stop offset="1" stopColor="#2563eb" />
+          </linearGradient>
+        </defs>
+        {[90, 214, 338, 462, 586, 710].map((x) => <line key={x} x1={x} x2={x} y1="22" y2="232" stroke="#94a3b8" opacity=".18" strokeDasharray="4 7" />)}
+        <line x1="38" x2="762" y1="218" y2="218" stroke="#64748b" strokeWidth="5" strokeLinecap="round" />
+        <path d="M40 226 H760" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="12 10" />
+        <g transform={"translate(" + blockX + ",0)"}>
+          <rect x="-35" y="164" width="70" height="50" rx="9" fill="url(#forceBlockV2)" />
+          <text x="0" y="195" textAnchor="middle" fontSize="18" fontWeight="800" fill="white">{formatNumber(forceConfig.mass, 1)} kg</text>
+          {appliedDirection !== 0 && <ArrowLine x1={0} y1="145" x2={appliedDirection * appliedLength} y2="145" color="#16a34a" width={5} />}
+          {frictionDirection !== 0 && <ArrowLine x1={0} y1="117" x2={frictionDirection * frictionLength} y2="117" color="#ea580c" width={4} />}
+          <ArrowLine x1="0" y1="163" x2="0" y2="112" color="#0ea5e9" width={4} />
+          <ArrowLine x1="0" y1="215" x2="0" y2="260" color="#64748b" width={4} />
+        </g>
+        <text x="42" y="34" fontSize="11" fontWeight="700" fill="#15803d">Uygulanan kuvvet F</text>
+        <text x="42" y="53" fontSize="11" fontWeight="700" fill="#c2410c">Sürtünme kuvveti Fs</text>
+        <text x="400" y="270" textAnchor="middle" fontSize="11" fill="#64748b">Yukarı: normal kuvvet · Aşağı: ağırlık · Yatay: uygulanan kuvvet ve sürtünme</text>
+        <rect x="530" y="20" width="220" height="48" rx="12" fill={current.frictionMode === "static" ? "#dcfce7" : "#ffedd5"} />
+        <text x="545" y="40" fontSize="11" fontWeight="800" fill={current.frictionMode === "static" ? "#166534" : "#9a3412"}>
+          {current.frictionMode === "static" ? "Statik sürtünme · Cisim tutunuyor" : "Kinetik sürtünme · Cisim kayıyor"}
+        </text>
+        <text x="545" y="56" fontSize="10" fill="#475569">Net kuvvet: {formatNumber(current.netForce)} N</text>
+      </svg>
+    );
+  }
+
+  if (mode === "projectile") {
+    const points = projectile.sample(100);
+    const maxX = Math.max(projectile.range, 0.1);
+    const maxY = Math.max(projectile.maxHeight, 0.1);
+    const toX = (x: number) => 35 + (x / maxX) * 680;
+    const toY = (y: number) => 258 - (y / maxY) * 210;
+    const current = projectile.stateAt(elapsed);
+    const path = points.map((point) => formatNumber(toX(point.x), 1) + "," + formatNumber(toY(point.y), 1)).join(" ");
+    const ballX = toX(current.x);
+    const ballY = toY(current.y);
+    const velocityScale = 2.2;
+    return (
+      <svg viewBox="0 0 760 300" role="img" aria-label="Hava direnci seçeneğiyle açılı atış yörüngesi" className="h-64 w-full sm:h-72">
+        {[35, 205, 375, 545, 715].map((x) => <line key={x} x1={x} x2={x} y1="30" y2="260" stroke="#94a3b8" opacity=".18" strokeDasharray="4 7" />)}
+        {[48, 100, 152, 204, 258].map((y) => <line key={y} x1="35" x2="715" y1={y} y2={y} stroke="#94a3b8" opacity=".16" strokeDasharray="4 7" />)}
+        <line x1="25" x2="735" y1="258" y2="258" stroke="#64748b" strokeWidth="3" />
+        <polyline points={path} fill="none" stroke="#0284c7" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="35" cy={toY(Math.max(0, projectile.points[0].y))} r="5" fill="#64748b" />
+        <circle cx={toX(projectile.range)} cy="258" r="5" fill="#16a34a" />
+        <circle cx={ballX} cy={ballY} r="10" fill="#f97316" stroke="white" strokeWidth="3" />
+        <ArrowLine x1={ballX} y1={ballY} x2={clamp(ballX + current.vx * velocityScale, 35, 730)} y2={clamp(ballY - current.vy * velocityScale, 25, 258)} color="#16a34a" width={3} />
+        <text x="35" y="282" fontSize="10" fill="#64748b">Atış noktası · {formatNumber(forceConfig.gravity, 2)} m/s² değil, g kullanılır</text>
+        <text x="715" y="282" fontSize="10" textAnchor="end" fill="#64748b">Menzil: {formatNumber(projectile.range)} m</text>
+      </svg>
+    );
+  }
+
+  const current = circularState(circularConfig, elapsed);
+  const centerX = 400;
+  const centerY = 145;
+  const radiusPx = 108;
+  const ballX = centerX + Math.cos(current.angle) * radiusPx;
+  const ballY = centerY - Math.sin(current.angle) * radiusPx;
+  const tangentScale = 25 / circularConfig.speed;
+  const inwardX = centerX - ballX;
+  const inwardY = centerY - ballY;
+  return (
+    <svg viewBox="0 0 800 290" role="img" aria-label="Düzgün çembersel hareket; hız teğet, merkezcil ivme merkeze doğru" className="h-64 w-full sm:h-72">
+      <defs>
+        <linearGradient id="circleBallV2" x1="0" x2="1">
+          <stop offset="0" stopColor="#0ea5e9" />
+          <stop offset="1" stopColor="#6366f1" />
+        </linearGradient>
+      </defs>
+      <circle cx={centerX} cy={centerY} r={radiusPx} fill="#e0f2fe" fillOpacity=".26" stroke="#64748b" strokeWidth="3" strokeDasharray="8 7" />
+      <line x1={centerX - 160} x2={centerX + 160} y1={centerY} y2={centerY} stroke="#94a3b8" opacity=".18" />
+      <line x1={centerX} x2={centerX} y1="10" y2="280" stroke="#94a3b8" opacity=".18" />
+      <line x1={centerX} y1={centerY} x2={ballX} y2={ballY} stroke="#64748b" strokeWidth="2.5" strokeDasharray="6 5" />
+      <circle cx={centerX} cy={centerY} r="7" fill="#334155" />
+      <circle cx={ballX} cy={ballY} r="14" fill="url(#circleBallV2)" stroke="white" strokeWidth="4" />
+      <ArrowLine x1={ballX} y1={ballY} x2={ballX + current.vx * tangentScale} y2={ballY - current.vy * tangentScale} color="#16a34a" width={5} />
+      <ArrowLine x1={ballX} y1={ballY} x2={ballX + inwardX * 0.46} y2={ballY + inwardY * 0.46} color="#f97316" width={5} />
+      <text x={centerX + 18} y={centerY + 18} fontSize="12" fill="#334155">Merkez</text>
+      <text x="42" y="42" fontSize="12" fontWeight="700" fill="#15803d">Teğetsel hız v</text>
+      <text x="42" y="62" fontSize="12" fontWeight="700" fill="#c2410c">Merkezcil ivme aₘ</text>
+      <text x="400" y="276" textAnchor="middle" fontSize="11" fill="#64748b">Hızın yönü sürekli değişir; sürat sabittir ve ivme merkeze doğrudur.</text>
+      <rect x="590" y="25" width="170" height="60" rx="12" fill="#ede9fe" />
+      <text x="606" y="48" fontSize="11" fontWeight="700" fill="#5b21b6">Yarıçap: {formatNumber(circularConfig.radius)} m</text>
+      <text x="606" y="67" fontSize="11" fill="#5b21b6">Açısal hız: {formatNumber(current.angularSpeed)} rad/s</text>
+    </svg>
+  );
+}
+
+function ModelNote({
+  formula,
+  explanation,
+  challenge
+}: {
+  formula: string;
+  explanation: string;
+  challenge: string;
+}) {
+  return (
+    <div className="space-y-3 rounded-2xl border border-sky-200 bg-sky-50/80 p-4 text-sky-950 dark:border-sky-400/20 dark:bg-sky-400/5 dark:text-sky-100">
+      <div className="flex items-center gap-2">
+        <BookOpen className="h-4 w-4 shrink-0" />
+        <h3 className="text-xs font-black">Fizik modeli</h3>
+      </div>
+      <p className="rounded-xl border border-sky-200/80 bg-white/75 px-3 py-2 text-sm font-black tracking-wide dark:border-sky-300/10 dark:bg-slate-950/50">{formula}</p>
+      <p className="text-xs leading-5">{explanation}</p>
+      <div className="border-t border-sky-200 pt-3 dark:border-sky-400/15">
+        <p className="text-[10px] font-black uppercase tracking-wider text-sky-700 dark:text-sky-300">Küçük deney önerisi</p>
+        <p className="mt-1 text-xs leading-5">{challenge}</p>
+      </div>
     </div>
   );
 }
@@ -147,87 +423,146 @@ export function PhysicsSimulationLab() {
   const [mode, setMode] = useState<SimulationMode>("motion");
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState(1);
 
-  const [initialVelocity, setInitialVelocity] = useState(4);
-  const [acceleration, setAcceleration] = useState(1);
+  const [motionInitialPosition, setMotionInitialPosition] = useState(0);
+  const [motionInitialVelocity, setMotionInitialVelocity] = useState(4);
+  const [motionAcceleration, setMotionAcceleration] = useState(1);
+
   const [mass, setMass] = useState(5);
-  const [appliedForce, setAppliedForce] = useState(30);
-  const [friction, setFriction] = useState(5);
+  const [appliedForce, setAppliedForce] = useState(36);
+  const [staticFriction, setStaticFriction] = useState(0.55);
+  const [kineticFriction, setKineticFriction] = useState(0.35);
+  const [forceInitialVelocity, setForceInitialVelocity] = useState(0);
+
   const [launchSpeed, setLaunchSpeed] = useState(20);
   const [launchAngle, setLaunchAngle] = useState(45);
+  const [launchHeight, setLaunchHeight] = useState(0);
+  const [gravity, setGravity] = useState(9.81);
+  const [airResistance, setAirResistance] = useState(false);
+  const [projectileMass, setProjectileMass] = useState(0.2);
+  const [dragCoefficient, setDragCoefficient] = useState(0.47);
+  const [area, setArea] = useState(0.02);
 
-  const gravity = 9.8;
-  const angleRadians = (launchAngle * Math.PI) / 180;
-  const flightDuration = (2 * launchSpeed * Math.sin(angleRadians)) / gravity;
-  const simulationDuration = mode === "projectile" ? Math.max(flightDuration, 0.1) : 6;
+  const [circularMass, setCircularMass] = useState(2);
+  const [circularSpeed, setCircularSpeed] = useState(5);
+  const [circularRadius, setCircularRadius] = useState(3);
 
-  const motionPosition = initialVelocity * elapsed + 0.5 * acceleration * elapsed * elapsed;
-  const motionVelocity = initialVelocity + acceleration * elapsed;
-  const netForce = Math.max(0, appliedForce - friction);
-  const forceAcceleration = netForce / mass;
-  const forceVelocity = forceAcceleration * elapsed;
-  const forcePosition = 0.5 * forceAcceleration * elapsed * elapsed;
+  const fixedDuration = 8;
+  const motionConfig: MotionConfig = {
+    initialPosition: motionInitialPosition,
+    initialVelocity: motionInitialVelocity,
+    acceleration: motionAcceleration
+  };
+  const forceConfig: ForceConfig = {
+    mass,
+    appliedForce,
+    staticFrictionCoefficient: staticFriction,
+    kineticFrictionCoefficient: kineticFriction,
+    gravity,
+    initialVelocity: forceInitialVelocity
+  };
+  const projectileConfig: ProjectileConfig = {
+    launchSpeed,
+    angleDegrees: launchAngle,
+    launchHeight,
+    gravity,
+    airResistance,
+    mass: projectileMass,
+    dragCoefficient,
+    area,
+    airDensity: 1.225
+  };
+  const circularConfig: CircularConfig = {
+    mass: circularMass,
+    speed: circularSpeed,
+    radius: circularRadius
+  };
 
-  const projectileX = launchSpeed * Math.cos(angleRadians) * elapsed;
-  const projectileY = Math.max(0, launchSpeed * Math.sin(angleRadians) * elapsed - 0.5 * gravity * elapsed * elapsed);
-  const projectileRange = (launchSpeed * launchSpeed * Math.sin(2 * angleRadians)) / gravity;
-  const projectileHeight = (launchSpeed * launchSpeed * Math.sin(angleRadians) ** 2) / (2 * gravity);
-  const projectileCurrentSpeed = Math.sqrt(
-    (launchSpeed * Math.cos(angleRadians)) ** 2 +
-    (launchSpeed * Math.sin(angleRadians) - gravity * elapsed) ** 2
+  const projectile = useMemo(
+    () => buildProjectileTrajectory(projectileConfig, 0.01),
+    [launchSpeed, launchAngle, launchHeight, gravity, airResistance, projectileMass, dragCoefficient, area]
   );
+  const circular = circularState(circularConfig, 0);
+  const duration = mode === "projectile"
+    ? Math.max(projectile.flightTime, 0.1)
+    : mode === "circular"
+      ? Math.min(Math.max(circular.period * 2, 4), 20)
+      : fixedDuration;
 
-  const motionPositionSamples = useMemo(
-    () => Array.from({ length: 41 }, (_, index) => {
-      const t = (index / 40) * 6;
-      return initialVelocity * t + 0.5 * acceleration * t * t;
-    }),
-    [initialVelocity, acceleration]
+  const currentMotion = motionState(motionConfig, elapsed);
+  const currentForce = forceState(forceConfig, elapsed, 0.01);
+  const currentProjectile = projectile.stateAt(elapsed);
+  const currentCircular = circularState(circularConfig, elapsed);
+  const currentProgress = (clamp(elapsed, 0, duration) / Math.max(duration, 1e-9)) * 100;
+
+  const motionPositionValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => motionState(motionConfig, time).position),
+    [motionInitialPosition, motionInitialVelocity, motionAcceleration]
   );
-  const motionVelocitySamples = useMemo(
-    () => Array.from({ length: 41 }, (_, index) => initialVelocity + acceleration * ((index / 40) * 6)),
-    [initialVelocity, acceleration]
+  const motionVelocityValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => motionState(motionConfig, time).velocity),
+    [motionInitialPosition, motionInitialVelocity, motionAcceleration]
   );
-  const forcePositionSamples = useMemo(
-    () => Array.from({ length: 41 }, (_, index) => 0.5 * forceAcceleration * (((index / 40) * 6) ** 2)),
-    [forceAcceleration]
+  const forcePositionValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => forceState(forceConfig, time, 0.02).position),
+    [mass, appliedForce, staticFriction, kineticFriction, gravity, forceInitialVelocity]
   );
-  const forceVelocitySamples = useMemo(
-    () => Array.from({ length: 41 }, (_, index) => forceAcceleration * ((index / 40) * 6)),
-    [forceAcceleration]
+  const forceVelocityValues = useMemo(
+    () => sampleValues(fixedDuration, (time) => forceState(forceConfig, time, 0.02).velocity),
+    [mass, appliedForce, staticFriction, kineticFriction, gravity, forceInitialVelocity]
   );
-  const projectilePath = useMemo(() => {
-    return Array.from({ length: 61 }, (_, index) => {
-      const t = (index / 60) * flightDuration;
-      const x = launchSpeed * Math.cos(angleRadians) * t;
-      const y = Math.max(0, launchSpeed * Math.sin(angleRadians) * t - 0.5 * gravity * t * t);
-      const px = 34 + (x / Math.max(projectileRange, 0.1)) * 690;
-      const py = 142 - (y / Math.max(projectileHeight, 0.1)) * 112;
-      return formatNumber(px, 1) + "," + formatNumber(py, 1);
-    }).join(" ");
-  }, [angleRadians, flightDuration, launchSpeed, projectileHeight, projectileRange]);
+  const projectileHeightValues = useMemo(
+    () => sampleValues(Math.max(projectile.flightTime, 0.1), (time) => projectile.stateAt(time).y),
+    [projectile]
+  );
+  const projectileVerticalVelocityValues = useMemo(
+    () => sampleValues(Math.max(projectile.flightTime, 0.1), (time) => projectile.stateAt(time).vy),
+    [projectile]
+  );
+  const circularAngleValues = useMemo(
+    () => sampleValues(duration, (time) => (circularState(circularConfig, time).angle * 180) / Math.PI),
+    [circularMass, circularSpeed, circularRadius, duration]
+  );
+  const circularAccelerationValues = useMemo(
+    () => sampleValues(duration, () => circular.centripetalAcceleration),
+    [circular.centripetalAcceleration, duration]
+  );
 
   useEffect(() => {
     if (!running) return;
-    const timer = window.setInterval(() => {
-      setElapsed((current) => Math.min(simulationDuration, current + 0.06));
-    }, 50);
-    return () => window.clearInterval(timer);
-  }, [running, simulationDuration]);
+    let animationFrame = 0;
+    let previousTimestamp = 0;
+
+    const advance = (timestamp: number) => {
+      if (previousTimestamp === 0) previousTimestamp = timestamp;
+      const delta = Math.min((timestamp - previousTimestamp) / 1000, 0.05);
+      previousTimestamp = timestamp;
+      setElapsed((current) => Math.min(duration, current + delta * playbackRate));
+      animationFrame = window.requestAnimationFrame(advance);
+    };
+
+    animationFrame = window.requestAnimationFrame(advance);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [running, duration, playbackRate]);
 
   useEffect(() => {
-    if (running && elapsed >= simulationDuration) setRunning(false);
-  }, [elapsed, running, simulationDuration]);
+    if (running && elapsed >= duration) setRunning(false);
+  }, [elapsed, running, duration]);
 
   function restart() {
     setRunning(false);
     setElapsed(0);
   }
 
+  function change<T>(setter: Setter<T>, value: T) {
+    restart();
+    setter(value);
+  }
+
   function chooseMode(nextMode: SimulationMode) {
     setMode(nextMode);
-    setRunning(false);
-    setElapsed(0);
+    restart();
   }
 
   function playPause() {
@@ -235,162 +570,163 @@ export function PhysicsSimulationLab() {
       setRunning(false);
       return;
     }
-    if (elapsed >= simulationDuration) setElapsed(0);
+    if (elapsed >= duration) setElapsed(0);
     setRunning(true);
   }
 
-  const progress = simulationDuration > 0 ? (elapsed / simulationDuration) * 100 : 0;
-  const motionMin = Math.min(0, initialVelocity * 6 + 0.5 * Math.min(0, acceleration) * 36);
-  const motionMax = Math.max(1, initialVelocity * 6 + 0.5 * Math.max(0, acceleration) * 36);
-  const motionRatio = clamp((motionPosition - motionMin) / Math.max(1, motionMax - motionMin), 0, 1);
-  const forceMaxDistance = Math.max(1, forcePosition);
-  const forceRatio = clamp(forcePosition / Math.max(1, 0.5 * forceAcceleration * 36), 0, 1);
-  const projectileDisplayX = 34 + (projectileX / Math.max(projectileRange, 0.1)) * 690;
-  const projectileDisplayY = 142 - (projectileY / Math.max(projectileHeight, 0.1)) * 112;
+  function stepForward() {
+    setRunning(false);
+    setElapsed((current) => Math.min(duration, current + 0.1));
+  }
 
-  const tabs: { id: SimulationMode; title: string; subtitle: string }[] = [
-    { id: "motion", title: "Hareket", subtitle: "x = v₀t + ½at²" },
-    { id: "force", title: "Kuvvet", subtitle: "ΣF = ma" },
-    { id: "projectile", title: "Atışlar", subtitle: "İki boyutlu hareket" }
+  const tabs = [
+    { id: "motion" as const, title: "Doğrusal hareket", formula: "x = x₀ + v₀t + ½at²", icon: Gauge, detail: "Konum, hız ve ivme" },
+    { id: "force" as const, title: "Newton ve sürtünme", formula: "ΣF = ma", icon: Weight, detail: "Statik / kinetik sürtünme" },
+    { id: "projectile" as const, title: "Atış hareketi", formula: "x(t), y(t)", icon: ArrowDown, detail: "Hava direnci seçeneği" },
+    { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" }
   ];
 
+  let sceneTitle = "Doğrusal hareket düzeneği";
+  if (mode === "force") sceneTitle = "Yatay düzlem · kuvvet diyagramı";
+  if (mode === "projectile") sceneTitle = "İki boyutlu atış yörüngesi";
+  if (mode === "circular") sceneTitle = "Düzgün çembersel hareket";
+
+  let interpretation = "Sabit ivmede hız eşit zaman aralıklarında eşit miktarda değişir.";
+  if (mode === "motion") {
+    if (Math.abs(currentMotion.acceleration) < 1e-8) interpretation = "İvme sıfır. Cisim sabit hızla ilerler; ilk hızı da sıfırsa durgun kalır.";
+    else if (currentMotion.velocity * currentMotion.acceleration < 0) interpretation = "Hız ve ivme zıt yönlü. Cismin sürati azalıyor; hız sıfırı geçerse yön değiştirebilir.";
+    else interpretation = "Hız ve ivme aynı yönde. Cismin sürati artıyor.";
+  }
+  if (mode === "force") {
+    interpretation = currentForce.frictionMode === "static"
+      ? "Uygulanan kuvvet maksimum statik sürtünmeyi aşmıyor. Sürtünme kuvveti uygulanan kuvveti dengeliyor; cisim kaymıyor."
+      : "Cisim kayıyor. Kinetik sürtünme hareket yönüne zıt; net kuvvet ivmenin yönünü belirliyor.";
+  }
+  if (mode === "projectile") {
+    interpretation = airResistance
+      ? "Hava direnci açık. Sürükleme kuvveti hız vektörüne zıt ve hızın karesiyle orantılı; yatay hız artık sabit değil."
+      : "Hava direnci kapalı. Yatay ivme sıfır, düşey ivme −g; yörünge ideal koşullarda paraboldür.";
+  }
+  if (mode === "circular") {
+    interpretation = "Sürat sabit olsa da hız vektörünün yönü değişir. Merkezcil ivme ve kuvvet her an merkeze doğrudur.";
+  }
+
+  let formula = "x = x₀ + v₀t + ½at²   ·   v = v₀ + at";
+  let explanation = "Tek boyutlu harekette ivme sabit kabul edilir. Pozitif yön seçildikten sonra hız ve ivmenin işaretleri hareketin yönünü ve sürat değişimini açıklar.";
+  let challenge = "İlk hızı sabit tutup ivmeyi iki katına çıkar. Aynı sürede yer değiştirme nasıl değişiyor?";
+  if (mode === "force") {
+    formula = "Fnet = Fuyg + Fs   ·   a = Fnet / m";
+    explanation = "Cisim duruyorsa statik sürtünme, uygulanan kuvveti maksimum μsN değerine kadar dengeler. Kayma başladığında kinetik sürtünme μkN büyüklüğündedir ve hızın ters yönündedir. Yatay düzlemde N = mg alınır.";
+    challenge = "Kuvveti yavaşça artır. Cisim hangi eşikte harekete başlıyor? Sonra kütleyi artırıp aynı kuvveti uygula.";
+  }
+  if (mode === "projectile") {
+    formula = "Fdrag = ½ρCdAv²   ·   m·a = ΣF";
+    explanation = airResistance
+      ? "Hava direnci açıkken hareket denklemleri dördüncü mertebe Runge–Kutta yöntemiyle sayısal çözülür. Sürükleme kuvveti hız vektörünün ters yönündedir. Hava yoğunluğu 1,225 kg/m³ kabul edilir."
+      : "Hava direnci kapalıyken yatay hız sabit, düşey ivme −g kabul edilir. İlk yükseklik sıfır olmak zorunda değildir; cisim yer seviyesinin üzerindeyse uçuş süresi de buna göre hesaplanır.";
+    challenge = "Önce Dünya'da 45° ile atış yap. Sonra Ay yerçekimini seç. Aynı hız ve açıda uçuş süresinin ve menzilin nasıl değiştiğini karşılaştır.";
+  }
+  if (mode === "circular") {
+    formula = "ω = v / r   ·   aₘ = v² / r   ·   Fₘ = mv² / r";
+    explanation = "Düzgün çembersel harekette sürat ve açısal hız sabittir. Hız vektörü yörüngeye teğet, merkezcil ivme ise merkeze doğrudur. Merkezcil kuvvet ayrı bir kuvvet türü değil, net radyal kuvvettir.";
+    challenge = "Yarıçapı yarıya indirirken sürati sabit tut. Merkezcil ivme ve kuvvet kaç katına çıkıyor?";
+  }
+
   return (
-    <section className="space-y-4">
-      <div className="rounded-3xl border border-sky-200/80 bg-gradient-to-br from-[#082c48] via-[#123e70] to-[#264c9a] p-5 text-white shadow-lg shadow-sky-950/10 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <section className="space-y-5">
+      <div className="relative overflow-hidden rounded-[28px] border border-sky-200/70 bg-[radial-gradient(circle_at_80%_5%,rgba(56,189,248,.25),transparent_32%),linear-gradient(125deg,#071d33,#102f55_55%,#233c79)] p-5 text-white shadow-xl shadow-sky-950/10 sm:p-7">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-14 h-64 w-64 rounded-full border border-white/10 shadow-[0_0_0_18px_rgba(255,255,255,.025),0_0_0_40px_rgba(255,255,255,.02)]" />
+        <div className="relative flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.14em] text-sky-100">
-              <Atom className="h-3.5 w-3.5" /> NETROTA · DENEY ALANI
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.16em] text-sky-100">
+              <Atom className="h-3.5 w-3.5" /> NETROTA · FİZİK LABORATUVARI
             </span>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Fiziği yalnızca okuma, deneyerek öğren.</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-sky-50/90">
-              Değerleri değiştir, deneyi çalıştır ve sonuçların grafiklerde nasıl değiştiğini izle. Bütün hesaplamalar tarayıcında anlık yapılır.
+            <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-4xl">Deney yap. Ölç. Sebebini anla.</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-sky-50/85">
+              Fiziksel büyüklükleri değiştir, hareketi gerçek zamanlı izle. Deneyin modeli, varsayımları ve ölçümleri aynı ekranda.
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-bold text-sky-50">
-            <Sparkles className="h-4 w-4" /> 3 etkileşimli deney
+          <div className="flex flex-wrap gap-2 text-[10px] font-bold text-sky-50">
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">4 etkileşimli deney</span>
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Canlı grafikler</span>
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Fiziksel model açıklamaları</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Fizik simülasyonu seçimi">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={mode === tab.id}
-            onClick={() => chooseMode(tab.id)}
-            className={
-              "min-h-16 rounded-2xl border p-2.5 text-left transition sm:p-3 " +
-              (mode === tab.id
-                ? "border-sky-700 bg-sky-700 text-white shadow-md shadow-sky-900/15"
-                : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200")
-            }
-          >
-            <span className="block text-xs font-black sm:text-sm">{tab.title}</span>
-            <span className={"mt-1 block text-[9px] sm:text-[10px] " + (mode === tab.id ? "text-sky-100" : "text-slate-500 dark:text-slate-400")}>{tab.subtitle}</span>
-          </button>
-        ))}
+      <div className="grid grid-cols-2 gap-2 xl:grid-cols-4" role="tablist" aria-label="Fizik deneyini seç">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const selected = mode === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => chooseMode(tab.id)}
+              className={
+                "group min-h-[104px] rounded-2xl border p-3 text-left transition sm:p-4 " +
+                (selected
+                  ? "border-sky-700 bg-sky-700 text-white shadow-lg shadow-sky-900/15"
+                  : "border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100")
+              }
+            >
+              <span className={"flex h-9 w-9 items-center justify-center rounded-xl " + (selected ? "bg-white/15 text-white" : "bg-sky-50 text-sky-800 dark:bg-sky-400/10 dark:text-sky-200")}>
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="mt-2 block text-xs font-black sm:text-sm">{tab.title}</span>
+              <span className={"mt-1 block text-[10px] " + (selected ? "text-sky-100" : "text-slate-500 dark:text-slate-400")}>{tab.detail}</span>
+            </button>
+          );
+        })}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.25fr)_minmax(300px,.75fr)]">
-        <div className="min-w-0 space-y-3">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-              <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-sky-700 dark:text-sky-300">CANLI DENEY GÖRÜNÜMÜ</p>
-                <h3 className="mt-0.5 text-sm font-extrabold">
-                  {mode === "motion" ? "Doğrusal hareket düzeneği" : mode === "force" ? "Yatay düzlemde kuvvet" : "Açılı atış düzeneği"}
-                </h3>
+      <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(310px,.65fr)]">
+        <div className="min-w-0 space-y-4">
+          <div className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5 dark:border-slate-800 sm:px-5">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">DENEY DÜZENEĞİ</p>
+                <h3 className="mt-1 text-sm font-extrabold">{sceneTitle}</h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Canlı hesaplama
+              <span className={"inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold " + (running ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-400/10 dark:text-emerald-200" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>
+                <span className={"h-1.5 w-1.5 rounded-full " + (running ? "animate-pulse bg-emerald-500" : "bg-slate-400")} />
+                {running ? "Deney çalışıyor" : elapsed >= duration ? "Deney tamamlandı" : "Beklemede"}
               </span>
             </div>
-
-            <div className="bg-gradient-to-b from-sky-50/70 to-white p-2 dark:from-sky-950/20 dark:to-slate-950 sm:p-4">
-              {mode === "motion" && (
-                <svg viewBox="0 0 800 190" role="img" aria-label="Doğrusal hareket eden araba simülasyonu" className="h-48 w-full">
-                  <defs>
-                    <linearGradient id="motion-car" x1="0" x2="1">
-                      <stop offset="0" stopColor="#0284c7" />
-                      <stop offset="1" stopColor="#6366f1" />
-                    </linearGradient>
-                  </defs>
-                  {[80, 210, 340, 470, 600, 730].map((x) => <line key={x} x1={x} x2={x} y1="28" y2="154" stroke="#94a3b8" opacity=".2" strokeDasharray="4 7" />)}
-                  <line x1="34" x2="766" y1="144" y2="144" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
-                  <line x1="34" x2="766" y1="151" y2="151" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="12 10" />
-                  <circle cx="34" cy="144" r="5" fill="#0f172a" />
-                  <text x="34" y="174" fontSize="12" fill="#64748b">Başlangıç</text>
-                  <g transform={"translate(" + (52 + motionRatio * 650) + ",0)"}>
-                    <rect x="-27" y="91" width="56" height="34" rx="9" fill="url(#motion-car)" />
-                    <path d="M-14 91 L-5 76 H15 L24 91" fill="#7dd3fc" stroke="#0369a1" strokeWidth="2" />
-                    <circle cx="-15" cy="128" r="8" fill="#1e293b" />
-                    <circle cx="18" cy="128" r="8" fill="#1e293b" />
-                    <circle cx="-15" cy="128" r="3" fill="#cbd5e1" />
-                    <circle cx="18" cy="128" r="3" fill="#cbd5e1" />
-                  </g>
-                  <text x="400" y="30" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0369a1">Tek boyutta sabit ivme</text>
-                  <path d="M52 57 H160" stroke="#0ea5e9" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M150 49 L162 57 L150 65" fill="none" stroke="#0ea5e9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <text x="52" y="46" fontSize="11" fill="#0369a1">+x yönü</text>
-                </svg>
-              )}
-
-              {mode === "force" && (
-                <svg viewBox="0 0 800 190" role="img" aria-label="Kuvvet uygulanan blok simülasyonu" className="h-48 w-full">
-                  <defs>
-                    <linearGradient id="force-block" x1="0" x2="1">
-                      <stop offset="0" stopColor="#7c3aed" />
-                      <stop offset="1" stopColor="#2563eb" />
-                    </linearGradient>
-                  </defs>
-                  {[80, 210, 340, 470, 600, 730].map((x) => <line key={x} x1={x} x2={x} y1="20" y2="158" stroke="#94a3b8" opacity=".2" strokeDasharray="4 7" />)}
-                  <line x1="28" x2="772" y1="145" y2="145" stroke="#64748b" strokeWidth="4" />
-                  <path d="M28 151 H772" stroke="#94a3b8" strokeWidth="2" strokeDasharray="7 8" />
-                  <g transform={"translate(" + (48 + forceRatio * 650) + ",0)"}>
-                    <rect x="-25" y="92" width="52" height="50" rx="8" fill="url(#force-block)" />
-                    <text x="1" y="122" textAnchor="middle" fontSize="16" fontWeight="800" fill="white">m</text>
-                    <path d="M-1 84 V50 H-15 M-1 50 H13" fill="none" stroke="#7c3aed" strokeWidth="2" />
-                  </g>
-                  <path d="M90 61 H215 M203 51 L217 61 L203 71" fill="none" stroke="#16a34a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                  <text x="94" y="44" fontSize="12" fontWeight="700" fill="#15803d">Uygulanan kuvvet</text>
-                  <path d="M90 78 H35 M47 68 L33 78 L47 88" fill="none" stroke="#ea580c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <text x="34" y="105" fontSize="11" fill="#c2410c">Sürtünme</text>
-                  <text x="400" y="25" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0369a1">Net kuvvet hareketi belirler</text>
-                </svg>
-              )}
-
-              {mode === "projectile" && (
-                <svg viewBox="0 0 760 178" role="img" aria-label="Atış hareketi yörünge simülasyonu" className="h-48 w-full">
-                  {[100, 220, 340, 460, 580, 700].map((x) => <line key={x} x1={x} x2={x} y1="16" y2="146" stroke="#94a3b8" opacity=".2" strokeDasharray="4 7" />)}
-                  {[35, 75, 115].map((y) => <line key={y} x1="24" x2="736" y1={y} y2={y} stroke="#94a3b8" opacity=".16" strokeDasharray="4 7" />)}
-                  <line x1="24" x2="736" y1="145" y2="145" stroke="#64748b" strokeWidth="3" />
-                  <polyline points={projectilePath} fill="none" stroke="#0284c7" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M34 145 L48 145 L48 132" fill="none" stroke="#64748b" strokeWidth="2" />
-                  <circle cx={projectileDisplayX} cy={projectileDisplayY} r="10" fill="#f97316" stroke="white" strokeWidth="3" />
-                  <circle cx="34" cy="145" r="5" fill="#0f172a" />
-                  <text x="34" y="166" fontSize="10" fill="#64748b">Atış noktası</text>
-                  <text x="716" y="166" textAnchor="end" fontSize="10" fill="#64748b">Yatay uzaklık</text>
-                  <text x="380" y="14" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0369a1">Hava direnci ihmal edilmiştir</text>
-                </svg>
-              )}
+            <div className="bg-[radial-gradient(circle_at_50%_45%,rgba(14,165,233,.08),transparent_62%),linear-gradient(180deg,#f8fcff,#ffffff)] px-2 py-3 dark:bg-[radial-gradient(circle_at_50%_45%,rgba(14,165,233,.09),transparent_62%),linear-gradient(180deg,#0b1728,#080f1c)] sm:px-4">
+              <ExperimentScene
+                mode={mode}
+                elapsed={elapsed}
+                duration={duration}
+                motionConfig={motionConfig}
+                forceConfig={forceConfig}
+                projectile={projectile}
+                circularConfig={circularConfig}
+              />
             </div>
-
-            <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800">
+            <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-                  <Timer className="h-4 w-4 text-sky-600" />
-                  Simülasyon zamanı: <span className="font-black tabular-nums text-slate-950 dark:text-white">{formatNumber(elapsed)} s</span>
-                  <span className="text-slate-400">/ {formatNumber(simulationDuration)} s</span>
+                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <Timer className="h-4 w-4 text-sky-600 dark:text-sky-300" />
+                  <span>Simülasyon zamanı</span>
+                  <strong className="font-black tabular-nums text-slate-950 dark:text-white">{formatNumber(elapsed, 2)} s</strong>
+                  <span className="text-slate-400">/ {formatNumber(duration, 2)} s</span>
                 </div>
-                <div className="flex gap-2">
-                  <button type="button" onClick={playPause} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-700 px-4 text-xs font-extrabold text-white transition hover:bg-sky-800">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={playPause}
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-sky-700 px-4 text-xs font-extrabold text-white shadow-sm transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+                  >
                     {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                    {running ? "Duraklat" : elapsed >= simulationDuration ? "Yeniden oynat" : "Başlat"}
+                    {running ? "Duraklat" : elapsed >= duration ? "Yeniden oynat" : "Başlat"}
                   </button>
-                  <button type="button" onClick={restart} aria-label="Simülasyonu başa sar" className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                  <button type="button" onClick={stepForward} title="0,1 saniye ilerle" aria-label="0,1 saniye ilerle" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                    +0,1 s
+                  </button>
+                  <button type="button" onClick={restart} title="Deneyi sıfırla" aria-label="Deneyi sıfırla" className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                     <RotateCcw className="h-4 w-4" />
                   </button>
                 </div>
@@ -398,120 +734,158 @@ export function PhysicsSimulationLab() {
               <input
                 type="range"
                 min="0"
-                max={simulationDuration}
+                max={duration}
                 step="0.01"
-                value={Math.min(elapsed, simulationDuration)}
-                aria-label="Simülasyon zamanını elle ayarla"
-                onChange={(event) => {
-                  setRunning(false);
-                  setElapsed(Number(event.target.value));
-                }}
+                value={Math.min(elapsed, duration)}
+                aria-label="Deney zamanını seç"
+                onChange={(event) => { setRunning(false); setElapsed(Number(event.target.value)); }}
                 className="h-2 w-full cursor-pointer accent-sky-600"
               />
-              <div className="flex justify-between text-[10px] text-slate-400">
-                <span>Başlangıç</span>
-                <span>Deney sonu</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                <div className="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-[width]" style={{ width: progress + "%" }} />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex gap-1.5" aria-label="Oynatma hızı">
+                  {[0.5, 1, 2].map((rate) => (
+                    <button key={rate} type="button" onClick={() => setPlaybackRate(rate)} aria-pressed={playbackRate === rate} className={"rounded-lg px-2.5 py-1.5 text-[10px] font-extrabold " + (playbackRate === rate ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>
+                      {rate.toLocaleString("tr-TR")}×
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                  <span className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <span className="block h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" style={{ width: currentProgress + "%" }} />
+                  </span>
+                  %{formatNumber(currentProgress, 0)}
+                </div>
               </div>
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {mode === "motion" && (
-              <>
-                <GraphCard title="Konum – zaman grafiği" subtitle="Eğim, hızın nasıl değiştiğini gösterir." values={motionPositionSamples} />
-                <GraphCard title="Hız – zaman grafiği" subtitle="Grafiğin eğimi ivmeye eşittir." values={motionVelocitySamples} color="#7c3aed" />
-              </>
-            )}
-            {mode === "force" && (
-              <>
-                <GraphCard title="Konum – zaman grafiği" subtitle="Net kuvvet arttıkça konum daha hızlı değişir." values={forcePositionSamples} />
-                <GraphCard title="Hız – zaman grafiği" subtitle="Sabit net kuvvette hız doğrusal artar." values={forceVelocitySamples} color="#7c3aed" />
-              </>
-            )}
-            {mode === "projectile" && (
-              <div className="sm:col-span-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-                <div className="flex items-center gap-2 text-xs font-extrabold"><ArrowLeftRight className="h-4 w-4 text-sky-600" /> Yörünge ve hareket bileşenleri</div>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <Metric label="Yatay hız" value={formatNumber(launchSpeed * Math.cos(angleRadians))} unit="m/s" />
-                  <Metric label="İlk düşey hız" value={formatNumber(launchSpeed * Math.sin(angleRadians))} unit="m/s" accent="violet" />
-                  <Metric label="Anlık yükseklik" value={formatNumber(projectileY)} unit="m" accent="amber" />
-                  <Metric label="Anlık sürat" value={formatNumber(projectileCurrentSpeed)} unit="m/s" accent="emerald" />
-                </div>
-              </div>
-            )}
+            {mode === "motion" && <>
+              <ChartCard title="Konum – zaman" subtitle="Eğrinin eğimi anlık hızı verir." values={motionPositionValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Doğrunun eğimi ivmedir." values={motionVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "force" && <>
+              <ChartCard title="Konum – zaman" subtitle="Cisim duruyorsa konum çizgisi yatay kalır." values={forcePositionValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Hız – zaman" subtitle="Sürtünme yönü ve net kuvvet eğimi belirler." values={forceVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "projectile" && <>
+              <ChartCard title="Yükseklik – zaman" subtitle="Tepe noktasında düşey hız sıfırdır." values={projectileHeightValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Düşey hız – zaman" subtitle={airResistance ? "Hava direnci düşey hareketi de etkiler." : "Eğim −g değerindedir."} values={projectileVerticalVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "circular" && <>
+              <ChartCard title="Açısal konum – zaman" subtitle="Dönme açısı sabit açısal hızla artar." values={circularAngleValues} elapsed={elapsed} duration={duration} unit="°" />
+              <ChartCard title="Merkezcil ivme – zaman" subtitle="Sürat ve yarıçap sabitse sabit kalır." values={circularAccelerationValues} elapsed={elapsed} duration={duration} unit="m/s²" lineColor="#7c3aed" />
+            </>}
           </div>
         </div>
 
-        <aside className="space-y-3">
-          <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
-            <div className="flex items-center gap-2">
-              {mode === "motion" ? <Gauge className="h-4 w-4 text-sky-700 dark:text-sky-300" /> : mode === "force" ? <Weight className="h-4 w-4 text-sky-700 dark:text-sky-300" /> : <ArrowDown className="h-4 w-4 text-sky-700 dark:text-sky-300" />}
-              <h3 className="text-sm font-black">Deney ayarları</h3>
+        <aside className="min-w-0 space-y-4">
+          <div className="rounded-[26px] border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-black tracking-[.15em] text-sky-700 dark:text-sky-300">DENEYİ TASARLA</p>
+                <h3 className="mt-1 text-base font-black">Parametreler</h3>
+              </div>
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sky-700 shadow-sm dark:bg-slate-950 dark:text-sky-200"><Zap className="h-4 w-4" /></span>
             </div>
-            <p className="mt-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
-              {mode === "motion" ? "Başlangıç hızını ve sabit ivmeyi değiştirerek cismin hareketini incele." : mode === "force" ? "Kütle, uygulanan kuvvet ve sürtünmenin ivmeye etkisini gözlemle." : "İlk hız ve atış açısını değiştirerek menzil ile maksimum yüksekliği karşılaştır."}
-            </p>
+            <p className="mt-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">Bir değeri değiştirince deney başa alınır. Sonuçlar, seçtiğin fizik modeline göre yeniden hesaplanır.</p>
+
             <div className="mt-4 space-y-3">
-              {mode === "motion" && (
-                <>
-                  <RangeControl label="Başlangıç hızı (v₀)" value={initialVelocity} min={0} max={20} step={0.5} unit="m/s" onChange={(value) => { restart(); setInitialVelocity(value); }} />
-                  <RangeControl label="İvme (a)" value={acceleration} min={-2} max={3} step={0.1} unit="m/s²" onChange={(value) => { restart(); setAcceleration(value); }} hint="Negatif ivme, seçilen +x yönüne göre yavaşlama anlamına gelebilir." />
-                </>
-              )}
-              {mode === "force" && (
-                <>
-                  <RangeControl label="Cismin kütlesi (m)" value={mass} min={1} max={20} step={0.5} unit="kg" onChange={(value) => { restart(); setMass(value); }} />
-                  <RangeControl label="Uygulanan kuvvet (F)" value={appliedForce} min={0} max={100} step={1} unit="N" onChange={(value) => { restart(); setAppliedForce(value); }} />
-                  <RangeControl label="Sürtünme kuvveti" value={friction} min={0} max={40} step={1} unit="N" onChange={(value) => { restart(); setFriction(value); }} hint="Basitleştirilmiş modelde sürtünme sabit ve harekete zıt yöndedir." />
-                </>
-              )}
-              {mode === "projectile" && (
-                <>
-                  <RangeControl label="İlk hız (v₀)" value={launchSpeed} min={5} max={40} step={1} unit="m/s" onChange={(value) => { restart(); setLaunchSpeed(value); }} />
-                  <RangeControl label="Atış açısı (θ)" value={launchAngle} min={15} max={75} step={1} unit="°" onChange={(value) => { restart(); setLaunchAngle(value); }} hint="Açı yatay doğrultuya göre ölçülür." />
-                </>
-              )}
+              {mode === "motion" && <>
+                <SliderControl label="İlk konum (x₀)" value={motionInitialPosition} min={-20} max={20} step={0.5} unit="m" onChange={(value) => change(setMotionInitialPosition, value)} />
+                <SliderControl label="İlk hız (v₀)" value={motionInitialVelocity} min={-15} max={15} step={0.5} unit="m/s" onChange={(value) => change(setMotionInitialVelocity, value)} hint="İşaret, seçilen x eksenindeki yönü belirtir." />
+                <SliderControl label="Sabit ivme (a)" value={motionAcceleration} min={-4} max={4} step={0.1} unit="m/s²" onChange={(value) => change(setMotionAcceleration, value)} hint="Hız ve ivme aynı yönlüyse sürat artar; zıt yönlüyse azalır." />
+              </>}
+
+              {mode === "force" && <>
+                <SliderControl label="Kütle (m)" value={mass} min={1} max={30} step={0.5} unit="kg" onChange={(value) => change(setMass, value)} />
+                <SliderControl label="Uygulanan kuvvet (F)" value={appliedForce} min={-150} max={150} step={1} unit="N" onChange={(value) => change(setAppliedForce, value)} hint="Pozitif sağa, negatif sola kuvvet uygular." />
+                <SliderControl label="Başlangıç hızı" value={forceInitialVelocity} min={-10} max={10} step={0.5} unit="m/s" onChange={(value) => change(setForceInitialVelocity, value)} hint="Sürtünme hıza zıt yönde etki eder." />
+                <SliderControl label="Statik sürtünme katsayısı (μs)" value={staticFriction} min={0} max={1.2} step={0.01} unit="" onChange={(value) => { restart(); setStaticFriction(value); if (kineticFriction > value) setKineticFriction(value); }} hint="Cisim dururken kaymayı başlatmak için aşılması gereken eşik: Fs,max = μsN." />
+                <SliderControl label="Kinetik sürtünme katsayısı (μk)" value={kineticFriction} min={0} max={staticFriction} step={0.01} unit="" onChange={(value) => change(setKineticFriction, value)} hint="Kayma başladıktan sonra sürtünme büyüklüğü yaklaşık μkN olur." />
+              </>}
+
+              {mode === "projectile" && <>
+                <SliderControl label="İlk hız (v₀)" value={launchSpeed} min={1} max={45} step={0.5} unit="m/s" onChange={(value) => change(setLaunchSpeed, value)} />
+                <SliderControl label="Atış açısı (θ)" value={launchAngle} min={0} max={85} step={1} unit="°" onChange={(value) => change(setLaunchAngle, value)} hint="Yatay doğrultudan yukarıya ölçülür." />
+                <SliderControl label="Atış yüksekliği (y₀)" value={launchHeight} min={0} max={30} step={0.5} unit="m" onChange={(value) => change(setLaunchHeight, value)} />
+                <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Yerçekimi ivmesi (g)</p>
+                  <div className="mt-2 grid grid-cols-3 gap-1.5">
+                    {GRAVITY_PRESETS.map((preset) => (
+                      <button key={preset.label} type="button" onClick={() => change(setGravity, preset.value)} aria-pressed={Math.abs(gravity - preset.value) < 0.001} className={"rounded-xl px-2 py-2 text-[10px] font-extrabold " + (Math.abs(gravity - preset.value) < 0.001 ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>
+                        {preset.label}<span className="mt-0.5 block text-[9px] opacity-75">{formatNumber(preset.value)} m/s²</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
+                  <span className="flex min-w-0 items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-200"><Wind className="h-4 w-4 shrink-0 text-sky-600" /> Hava direnci</span>
+                  <button type="button" role="switch" aria-checked={airResistance} onClick={() => change(setAirResistance, !airResistance)} className={"relative h-7 w-12 shrink-0 rounded-full transition " + (airResistance ? "bg-sky-700" : "bg-slate-300 dark:bg-slate-700")}>
+                    <span className={"absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all " + (airResistance ? "left-6" : "left-1")} />
+                  </button>
+                </div>
+                {airResistance && <>
+                  <SliderControl label="Cisim kütlesi" value={projectileMass} min={0.05} max={5} step={0.05} unit="kg" onChange={(value) => change(setProjectileMass, value)} />
+                  <SliderControl label="Sürükleme katsayısı (Cd)" value={dragCoefficient} min={0.05} max={1.5} step={0.01} unit="" onChange={(value) => change(setDragCoefficient, value)} />
+                  <SliderControl label="Önden görünen alan (A)" value={area} min={0.002} max={0.08} step={0.001} unit="m²" onChange={(value) => change(setArea, value)} />
+                </>}
+              </>}
+
+              {mode === "circular" && <>
+                <SliderControl label="Kütle (m)" value={circularMass} min={0.2} max={20} step={0.2} unit="kg" onChange={(value) => change(setCircularMass, value)} />
+                <SliderControl label="Sürat (v)" value={circularSpeed} min={0.5} max={20} step={0.5} unit="m/s" onChange={(value) => change(setCircularSpeed, value)} />
+                <SliderControl label="Yarıçap (r)" value={circularRadius} min={0.5} max={12} step={0.1} unit="m" onChange={(value) => change(setCircularRadius, value)} />
+              </>}
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
-            <h3 className="text-sm font-black">Anlık sonuçlar</h3>
-            {mode === "motion" && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Metric label="Konum değişimi" value={formatNumber(motionPosition)} unit="m" />
-                <Metric label="Anlık hız" value={formatNumber(motionVelocity)} unit="m/s" accent="violet" />
-                <Metric label="İvme" value={formatNumber(acceleration)} unit="m/s²" accent="amber" />
-                <Metric label="Geçen süre" value={formatNumber(elapsed)} unit="s" accent="emerald" />
-              </div>
-            )}
-            {mode === "force" && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Metric label="Net kuvvet" value={formatNumber(netForce)} unit="N" />
-                <Metric label="İvme" value={formatNumber(forceAcceleration)} unit="m/s²" accent="violet" />
-                <Metric label="Anlık hız" value={formatNumber(forceVelocity)} unit="m/s" accent="amber" />
-                <Metric label="Alınan yol" value={formatNumber(forcePosition)} unit="m" accent="emerald" />
-              </div>
-            )}
-            {mode === "projectile" && (
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Metric label="Maksimum menzil" value={formatNumber(projectileRange)} unit="m" />
-                <Metric label="Maksimum yükseklik" value={formatNumber(projectileHeight)} unit="m" accent="violet" />
-                <Metric label="Uçuş süresi" value={formatNumber(flightDuration)} unit="s" accent="amber" />
-                <Metric label="Anlık yatay konum" value={formatNumber(projectileX)} unit="m" accent="emerald" />
-              </div>
-            )}
+          <div className="rounded-[26px] border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+            <div className="flex items-center gap-2">
+              <Activity className="h-4 w-4 text-sky-600 dark:text-sky-300" />
+              <h3 className="text-sm font-black">Canlı ölçümler</h3>
+            </div>
+            {mode === "motion" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Konum" value={formatNumber(currentMotion.position)} unit="m" />
+              <MetricCard label="Hız" value={formatNumber(currentMotion.velocity)} unit="m/s" tone="violet" />
+              <MetricCard label="Sürat" value={formatNumber(Math.abs(currentMotion.velocity))} unit="m/s" tone="amber" />
+              <MetricCard label="İvme" value={formatNumber(currentMotion.acceleration)} unit="m/s²" tone="emerald" />
+            </div>}
+            {mode === "force" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Net kuvvet" value={formatNumber(currentForce.netForce)} unit="N" />
+              <MetricCard label="İvme" value={formatNumber(currentForce.acceleration)} unit="m/s²" tone="violet" />
+              <MetricCard label="Sürtünme" value={formatNumber(currentForce.friction)} unit="N" tone="amber" />
+              <MetricCard label="Hız" value={formatNumber(currentForce.velocity)} unit="m/s" tone="emerald" />
+              <MetricCard label="Normal kuvvet" value={formatNumber(currentForce.normal)} unit="N" />
+              <MetricCard label="Maks. statik sürtünme" value={formatNumber(currentForce.maxStaticFriction)} unit="N" tone="violet" />
+            </div>}
+            {mode === "projectile" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Menzil" value={formatNumber(projectile.range)} unit="m" />
+              <MetricCard label="Maks. yükseklik" value={formatNumber(projectile.maxHeight)} unit="m" tone="violet" />
+              <MetricCard label="Uçuş süresi" value={formatNumber(projectile.flightTime)} unit="s" tone="amber" />
+              <MetricCard label="Anlık hız" value={formatNumber(Math.hypot(currentProjectile.vx, currentProjectile.vy))} unit="m/s" tone="emerald" />
+              <MetricCard label="Yatay hız" value={formatNumber(currentProjectile.vx)} unit="m/s" />
+              <MetricCard label="Düşey hız" value={formatNumber(currentProjectile.vy)} unit="m/s" tone="violet" />
+            </div>}
+            {mode === "circular" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Merkezcil ivme" value={formatNumber(currentCircular.centripetalAcceleration)} unit="m/s²" />
+              <MetricCard label="Merkezcil kuvvet" value={formatNumber(currentCircular.centripetalForce)} unit="N" tone="violet" />
+              <MetricCard label="Açısal hız" value={formatNumber(currentCircular.angularSpeed)} unit="rad/s" tone="amber" />
+              <MetricCard label="Periyot" value={formatNumber(currentCircular.period)} unit="s" tone="emerald" />
+            </div>}
+            <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+              <p className="font-extrabold">Şu anda ne oluyor?</p>
+              <p className="mt-1">{interpretation}</p>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-sky-200 bg-sky-50/80 p-4 text-xs leading-5 text-sky-950 dark:border-sky-400/20 dark:bg-sky-400/5 dark:text-sky-100">
-            <p className="font-black">Fizik modeli ve varsayımlar</p>
-            {mode === "motion" && <p className="mt-1">Tek boyutlu doğrusal hareket, sabit ivme ve ihmal edilebilir direnç kabul edilir. x = v₀t + ½at² ve v = v₀ + at bağıntıları kullanılır.</p>}
-            {mode === "force" && <p className="mt-1">Cisim başlangıçta durur. Uygulanan kuvvet sürtünmeyi aşarsa Fnet = F − Fs ve a = Fnet / m olur. Bu, sabit sürtünmeli yatay düzlemin öğretim amaçlı basit modelidir.</p>}
-            {mode === "projectile" && <p className="mt-1">Atış ve düşüş seviyeleri aynıdır; hava direnci yok sayılır ve g = 9,8 m/s² alınır. Yatay hız sabit, düşey ivme −g değerindedir.</p>}
-          </div>
+          <ModelNote formula={formula} explanation={explanation} challenge={challenge} />
         </aside>
+      </div>
+
+      <div className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
+        <p>Bu deneyler ideal fizik modellerini kullanır. Atışta hava direnci açıldığında standart hava yoğunluğu ve küresel cisim yaklaşımı uygulanır; rüzgâr, kaldırma kuvveti ve ses hızına bağlı etkiler hesaba katılmaz. Kuvvet deneyinde yatay yüzey, sabit sürtünme katsayıları ve rijit cisim varsayılır.</p>
       </div>
     </section>
   );
