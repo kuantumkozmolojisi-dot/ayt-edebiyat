@@ -796,7 +796,7 @@ export function PhysicsSimulationLab() {
   const [springInitialDisplacement, setSpringInitialDisplacement] = useState(0.35);
   const [springInitialVelocity, setSpringInitialVelocity] = useState(0);
 
-  const [waveAmplitude, setWaveAmplitude] = useState(0.6);
+  const [waveAmplitude, setWaveAmplitude] = useState(0.08);
   const [waveTension, setWaveTension] = useState(100);
   const [waveLinearDensity, setWaveLinearDensity] = useState(0.25);
   const [waveFrequency, setWaveFrequency] = useState(5);
@@ -1482,7 +1482,7 @@ export function PhysicsSimulationLab() {
                   <SliderControl label="İlk darbe hızı" value={coilPulseVelocity} min={0.1} max={1.5} step={0.05} unit="m/s" onChange={(value) => change(setCoilPulseVelocity, value)} />
                   <SliderControl label="Bağlantı sönümü (c)" value={coilDamping} min={0} max={0.15} step={0.005} unit="N·s/m" onChange={(value) => change(setCoilDamping, value)} hint="Sönüm sıfırsa ideal zincirin mekanik enerjisi korunur." />
                 </> : <>
-                  <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.02} max={0.25} step={0.005} unit="m" onChange={(value) => change(setWaveAmplitude, value)} hint="Küçük genlik yaklaşımında ip eğimi küçük kalır." />
+                  <SliderControl label="Genlik (A)" value={Math.min(waveAmplitude, currentWave.wavelength * 0.05)} min={0.001} max={Math.max(0.001, Math.min(0.25, currentWave.wavelength * 0.05))} step={0.001} unit="m" onChange={(value) => change(setWaveAmplitude, value)} hint="Genlik, küçük-eğim ip modeli için dalga boyunun en fazla %5'iyle sınırlandırılır." />
                   <SliderControl label="İp gerilimi (T)" value={waveTension} min={10} max={500} step={5} unit="N" onChange={(value) => change(setWaveTension, value)} />
                   <SliderControl label="Doğrusal yoğunluk (μ)" value={waveLinearDensity} min={0.02} max={1} step={0.01} unit="kg/m" onChange={(value) => change(setWaveLinearDensity, value)} />
                   <SliderControl label="Frekans (f)" value={waveFrequency} min={0.5} max={20} step={0.5} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
@@ -1564,6 +1564,7 @@ export function PhysicsSimulationLab() {
               <MetricCard label="Dalga hızı √(T/μ)" value={formatNumber(currentWave.waveSpeed)} unit="m/s" />
               <MetricCard label="Frekans" value={formatNumber(waveFrequency)} unit="Hz" tone="violet" />
               <MetricCard label="Türetilen dalga boyu" value={formatNumber(currentWave.wavelength)} unit="m" tone="amber" />
+              <MetricCard label="Kullanılan genlik" value={formatNumber(currentWave.amplitude)} unit="m" tone="emerald" />
               <MetricCard label="Seçili nokta y" value={formatNumber(currentWave.displacement)} unit="m" tone="emerald" />
               <MetricCard label="Enine parçacık hızı" value={formatNumber(currentWave.transverseVelocity)} unit="m/s" />
               <MetricCard label="Ortalama dalga gücü" value={formatNumber(currentWave.averagePower)} unit="W" tone="violet" />
@@ -1587,6 +1588,7 @@ export function PhysicsSimulationLab() {
             {mode === "pendulum" && <div className="mt-3 grid grid-cols-2 gap-2">
               <MetricCard label="Açısal konum" value={formatNumber(currentPendulum.angle * 180 / Math.PI)} unit="°" />
               <MetricCard label="Açısal hız" value={formatNumber(currentPendulum.angularVelocity)} unit="rad/s" tone="violet" />
+              <MetricCard label="İp gerilmesi" value={formatNumber(currentPendulum.tension)} unit="N" tone="emerald" />
               <MetricCard label="Kinetik enerji" value={formatNumber(currentPendulum.kineticEnergy)} unit="J" tone="amber" />
               <MetricCard label="Potansiyel enerji" value={formatNumber(currentPendulum.potentialEnergy)} unit="J" tone="emerald" />
               <MetricCard label="Mekanik enerji" value={formatNumber(currentPendulum.mechanicalEnergy)} unit="J" />
