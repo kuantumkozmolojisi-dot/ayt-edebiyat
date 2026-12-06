@@ -1149,7 +1149,7 @@ export function PhysicsSimulationLab() {
             </span>
             <h2 className="mt-4 text-2xl font-black tracking-tight sm:text-4xl">Deney yap. Ölç. Sebebini anla.</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-sky-50/85">
-              Fiziksel büyüklükleri değiştir, hareketi gerçek zamanlı izle. Yay titreşimi ve ilerleyen dalgalar dâhil altı deneyin modeli, varsayımları ve ölçümleri aynı ekranda.
+              Fiziksel büyüklükleri değiştir, hareketi gerçek zamanlı izle. Eğik düzlem, çarpışma, büyük açılı sarkaç, gerilmiş ip dalgası ve diğer deneylerde fiziksel parametreleri değiştir; hareketi, enerjiyi ve momentumu aynı ekranda ölç.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-sky-50">
