@@ -853,7 +853,10 @@ export function PhysicsSimulationLab() {
     { id: "projectile" as const, title: "Atış hareketi", formula: "x(t), y(t)", icon: ArrowDown, detail: "Hava direnci seçeneği" },
     { id: "circular" as const, title: "Çembersel hareket", formula: "aₘ = v² / r", icon: CircleDot, detail: "Teğetsel hız, merkezcil ivme" },
     { id: "spring" as const, title: "Yay ve basit harmonik", formula: "F = −kx − cv", icon: Activity, detail: "Kütle–yay–sönüm sistemi" },
-    { id: "wave" as const, title: "Yay üzerinde dalga", formula: "y = A sin(kx − ωt)", icon: Waves, detail: "Genlik, dalga boyu, frekans" }
+    { id: "wave" as const, title: "Yay üzerinde dalga", formula: "c = √(T / μ)", icon: Waves, detail: "Gerilim ve yoğunluğa bağlı dalga" },
+    { id: "incline" as const, title: "Eğik düzlem", formula: "ΣF∥ = ma", icon: Weight, detail: "Ağırlık bileşeni ve sürtünme" },
+    { id: "pendulum" as const, title: "Gerçek sarkaç", formula: "θ'' = −(g/L) sinθ", icon: Timer, detail: "Büyük açı ve enerji kaybı" },
+    { id: "collision" as const, title: "Çarpışma masası", formula: "pönce = psonra", icon: ArrowLeftRight, detail: "Momentum ve esneklik katsayısı" }
   ];
 
   let sceneTitle = "Doğrusal hareket düzeneği";
@@ -861,7 +864,10 @@ export function PhysicsSimulationLab() {
   if (mode === "projectile") sceneTitle = "İki boyutlu atış yörüngesi";
   if (mode === "circular") sceneTitle = "Düzgün çembersel hareket";
   if (mode === "spring") sceneTitle = "Yatay yay–kütle düzeneği";
-  if (mode === "wave") sceneTitle = "Yay üzerinde ilerleyen enine dalga";
+  if (mode === "wave") sceneTitle = "Gerilmiş ipte ilerleyen enine dalga";
+  if (mode === "incline") sceneTitle = "Sürtünmeli eğik düzlem düzeneği";
+  if (mode === "pendulum") sceneTitle = "Büyük açılı fiziksel sarkaç";
+  if (mode === "collision") sceneTitle = "İki arabalı çarpışma masası";
 
   let interpretation = "Sabit ivmede hız eşit zaman aralıklarında eşit miktarda değişir.";
   if (mode === "motion") {
@@ -886,7 +892,22 @@ export function PhysicsSimulationLab() {
     interpretation = "Yay kuvveti uzama veya sıkışmaya zıt yönde etki eder. Sönüm kuvveti de hızın ters yönündedir; enerji zamanla azalır.";
   }
   if (mode === "wave") {
-    interpretation = "Dalga sağa ilerlerken ip üzerindeki her nokta denge konumu çevresinde enine titreşir. Dalga enerji taşır; ip bütünüyle ilerlemez.";
+    interpretation = "İpteki her nokta enine titreşir. Dalga hızı artık keyfî seçilmiyor: ip gerilimi ve doğrusal yoğunluk tarafından belirleniyor; frekans değişince dalga boyu buna göre değişiyor.";
+  }
+  if (mode === "incline") {
+    interpretation = currentIncline.frictionMode === "static"
+      ? "Statik sürtünme, eğim boyunca ağırlık bileşenini ve uygulanan kuvveti dengeliyor. Blok kaymıyor."
+      : "Blok eğik düzlem üzerinde kayıyor. Kinetik sürtünme hareket yönüne zıt; ivme net eğim doğrultusu kuvvetinden geliyor.";
+  }
+  if (mode === "pendulum") {
+    interpretation = "Sarkaç büyük açıda da tam sin(θ) geri çağırıcı terimiyle hareket ediyor. Sönüm varsa mekanik enerji azalıyor; küçük açı periyodu yalnızca karşılaştırma değeri.";
+  }
+  if (mode === "collision") {
+    interpretation = collision.collisionTime === null
+      ? "Arabalar birbirine yaklaşmıyor; dış yatay kuvvet yok varsayımıyla hızları sabit kalıyor."
+      : currentCollision.collided
+        ? "Çarpışma gerçekleşti. Toplam momentum korunuyor; kinetik enerjideki azalma esneklik katsayısına bağlı."
+        : "Arabalar sabit hızlarla birbirine yaklaşıyor. Temas anında momentum korunumu ve esneklik katsayısı uygulanacak.";
   }
 
   let formula = "x = x₀ + v₀t + ½at²   ·   v = v₀ + at";
@@ -915,9 +936,24 @@ export function PhysicsSimulationLab() {
     challenge = "Sönüm katsayısını sıfıra yaklaştırıp titreşimi izle. Ardından kütleyi artır: doğal periyot nasıl değişiyor?";
   }
   if (mode === "wave") {
-    formula = "y(x,t) = A sin(kx − ωt)   ·   vdalga = fλ";
-    explanation = "Bu deney, +x yönünde ilerleyen ideal sinüzoidal enine dalgayı modeller. Dalga boyu λ, frekans f, açısal frekans ω=2πf ve dalga sayısı k=2π/λ'dır. İp üzerindeki parçacıklar enine hareket eder; dalga enerjiyi taşır.";
-    challenge = "Frekansı sabit tutup dalga boyunu artır. Dalga hızının nasıl değiştiğini v=fλ bağıntısıyla kontrol et.";
+    formula = "c = √(T / μ)   ·   λ = c / f   ·   y = A sin(kx − ωt)";
+    explanation = "Gerilmiş ideal ipte dalga hızı c=√(T/μ) bağıntısından gelir. T ip gerilimi (N), μ birim uzunluk başına kütledir (kg/m). Frekans f seçildiğinde dalga boyu λ=c/f olarak türetilir. Küçük eğim, sabit gerilim, esnek ip ve ihmal edilebilir sönüm varsayılır.";
+    challenge = "Gerilimi dört katına çıkar. Doğrusal yoğunluğu sabit tutarsan dalga hızı ve dalga boyu iki katına çıkar; grafikte kontrol et.";
+  }
+  if (mode === "incline") {
+    formula = "N = mg cosθ   ·   F∥ = mg sinθ + Fuyg − Fs";
+    explanation = "Eğim doğrultusundaki ağırlık bileşeni mg sinθ, yüzeye dik normal kuvvet mg cosθ'dır. Cisim dururken statik sürtünme |Fs|≤μsN sınırına kadar denge kurar. Kayma başladıktan sonra kinetik sürtünme μkN büyüklüğündedir ve hızın ters yönündedir. Pozitif eksen eğim boyunca aşağı seçilmiştir.";
+    challenge = "Eğim açısını artırırken bloğun hangi açıda kaymaya başladığını bul. Bu sınır, sürtünme katsayısıyla nasıl ilişkilidir?";
+  }
+  if (mode === "pendulum") {
+    formula = "θ'' + (c / mL²) θ' + (g / L) sinθ = 0";
+    explanation = "Noktasal kütle, kütlesiz ve uzamayan ip varsayılır. Geri çağırıcı tork tam sinθ ile hesaplanır; küçük açı yaklaşımı kullanılmaz. Pivot sönümü cθ' torkunu temsil eder. Potansiyel enerji mgL(1−cosθ), kinetik enerji ½m(Lθ')²'dir.";
+    challenge = "Başlangıç açısını 10°'den 60°'ye çıkar. Gerçek periyodun küçük-açı tahmininden nasıl uzaklaştığını gözle.";
+  }
+  if (mode === "collision") {
+    formula = "pönce = psonra   ·   e = (v₂ − v₁) / (u₁ − u₂)";
+    explanation = "Çarpışma süresince yatay dış impuls ihmal edilir; toplam momentum korunur. Esneklik katsayısı e=1 ise kinetik enerji de korunur; e=0 ise cisimler çarpışma sonrası ortak hıza geçer. 0<e<1 durumunda kinetik enerjinin bir bölümü deformasyon, ısı ve ses gibi iç enerji biçimlerine dönüşür.";
+    challenge = "Aynı kütleli iki arabada e=1 seç: hız aktarımını izle. Sonra e=0 seçip birlikte hareket ettiklerini ve kinetik enerji kaybını karşılaştır.";
   }
 
   return (
@@ -938,7 +974,7 @@ export function PhysicsSimulationLab() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold text-sky-50">
-            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">6 etkileşimli deney</span>
+            <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">9 fiziksel deney</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Canlı grafikler</span>
             <span className="rounded-xl border border-white/15 bg-white/10 px-3 py-2">Fiziksel model açıklamaları</span>
             <button type="button" onClick={toggleFullscreen} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70" aria-label={isFullscreen ? "Tam ekrandan çık" : "Simülasyonu tam ekranda aç"}>
@@ -949,7 +985,7 @@ export function PhysicsSimulationLab() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6" role="tablist" aria-label="Fizik deneyini seç">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-3" role="tablist" aria-label="Fizik deneyini seç">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const selected = mode === tab.id;
@@ -1003,6 +1039,10 @@ export function PhysicsSimulationLab() {
                 spring={spring}
                 springConfig={springConfig}
                 waveConfig={waveConfig}
+                inclineConfig={inclineConfig}
+                pendulum={pendulum}
+                pendulumConfig={pendulumConfig}
+                collision={collision}
               />
             </div>
             <div className="space-y-3 border-t border-slate-100 p-4 dark:border-slate-800 sm:p-5">
