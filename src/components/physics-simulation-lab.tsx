@@ -1297,8 +1297,20 @@ export function PhysicsSimulationLab() {
               <ChartCard title="Hız – zaman" subtitle="Denge noktasından geçerken sürat en yüksek değerine yaklaşır." values={springVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
             </>}
             {mode === "wave" && <>
-              <ChartCard title="Seçili ip noktası – zaman" subtitle="Aynı ip parçacığı denge konumu çevresinde titreşir." values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
-              <ChartCard title="Enine hız – zaman" subtitle="Parçacık hızı, yer değiştirmeye göre çeyrek periyot faz farklıdır." values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+              <ChartCard title="Seçili ip noktası – zaman" subtitle="Aynı ip parçasının denge konumu çevresindeki titreşimi." values={waveParticleValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Enine hız – zaman" subtitle="Yer değiştirme ve parçacık hızı arasında faz farkı vardır." values={waveParticleVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "incline" && <>
+              <ChartCard title="Eğim boyunca konum – zaman" subtitle="Statik sürtünme yeterliyse konum değişmez." values={inclinePositionValues} elapsed={elapsed} duration={duration} unit="m" />
+              <ChartCard title="Eğim boyunca hız – zaman" subtitle="Sürtünme ve ağırlığın paralel bileşeni birlikte etki eder." values={inclineVelocityValues} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
+            </>}
+            {mode === "pendulum" && <>
+              <ChartCard title="Açısal konum – zaman" subtitle="Büyük açıda sin(θ) kullanılır; küçük açı doğrusal yaklaşımı değildir." values={pendulumAngleValues} elapsed={elapsed} duration={duration} unit="°" />
+              <ChartCard title="Mekanik enerji – zaman" subtitle="Sönüm yoksa korunur; pivot sönümünde azalır." values={pendulumEnergyValues} elapsed={elapsed} duration={duration} unit="J" lineColor="#7c3aed" />
+            </>}
+            {mode === "collision" && <>
+              <ChartCard title="Araba 1 hızı – zaman" subtitle="Temas anında çarpışma yasasına göre anlık hız değişimi." values={collisionVelocity1Values} elapsed={elapsed} duration={duration} unit="m/s" />
+              <ChartCard title="Araba 2 hızı – zaman" subtitle="Momentum aktarımı ve esneklik katsayısı." values={collisionVelocity2Values} elapsed={elapsed} duration={duration} unit="m/s" lineColor="#7c3aed" />
             </>}
           </div>
         </div>
@@ -1374,6 +1386,34 @@ export function PhysicsSimulationLab() {
                 <SliderControl label="İp gerilimi (T)" value={waveTension} min={10} max={500} step={5} unit="N" onChange={(value) => change(setWaveTension, value)} />
                 <SliderControl label="Doğrusal yoğunluk (μ)" value={waveLinearDensity} min={0.02} max={1} step={0.01} unit="kg/m" onChange={(value) => change(setWaveLinearDensity, value)} />
                 <SliderControl label="Frekans (f)" value={waveFrequency} min={0.5} max={20} step={0.5} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
+              </>}
+              {mode === "incline" && <>
+                <SliderControl label="Kütle (m)" value={inclineMass} min={0.5} max={20} step={0.5} unit="kg" onChange={(value) => change(setInclineMass, value)} />
+                <SliderControl label="Eğim açısı (θ)" value={inclineAngle} min={0} max={60} step={1} unit="°" onChange={(value) => change(setInclineAngle, value)} />
+                <SliderControl label="Eğim boyunca dış kuvvet" value={inclineAppliedForce} min={-40} max={40} step={1} unit="N" onChange={(value) => change(setInclineAppliedForce, value)} hint="Pozitif aşağı, negatif yukarı yöndedir." />
+                <SliderControl label="İlk hız" value={inclineInitialVelocity} min={-3} max={3} step={0.1} unit="m/s" onChange={(value) => change(setInclineInitialVelocity, value)} />
+                <SliderControl label="Statik sürtünme (μs)" value={inclineStaticFriction} min={0} max={1.2} step={0.01} unit="" onChange={(value) => { restart(); setInclineStaticFriction(value); if (inclineKineticFriction > value) setInclineKineticFriction(value); }} />
+                <SliderControl label="Kinetik sürtünme (μk)" value={inclineKineticFriction} min={0} max={inclineStaticFriction} step={0.01} unit="" onChange={(value) => change(setInclineKineticFriction, value)} />
+              </>}
+              {mode === "pendulum" && <>
+                <SliderControl label="Kütle (m)" value={pendulumMass} min={0.1} max={5} step={0.1} unit="kg" onChange={(value) => change(setPendulumMass, value)} />
+                <SliderControl label="İp uzunluğu (L)" value={pendulumLength} min={0.4} max={3.5} step={0.05} unit="m" onChange={(value) => change(setPendulumLength, value)} />
+                <SliderControl label="İlk açı (θ₀)" value={pendulumInitialAngle} min={-75} max={75} step={1} unit="°" onChange={(value) => change(setPendulumInitialAngle, value)} hint="Açı düşey denge doğrultusundan ölçülür." />
+                <SliderControl label="İlk açısal hız" value={pendulumInitialAngularVelocity} min={-3} max={3} step={0.05} unit="rad/s" onChange={(value) => change(setPendulumInitialAngularVelocity, value)} />
+                <SliderControl label="Pivot sönümü (c)" value={pendulumDamping} min={0} max={0.4} step={0.005} unit="N·m·s" onChange={(value) => change(setPendulumDamping, value)} hint="Sönüm torku −cω; sıfırda ideal enerji korunumu." />
+              </>}
+              {mode === "collision" && <>
+                <SliderControl label="Araba 1 kütlesi" value={collisionMass1} min={0.3} max={5} step={0.1} unit="kg" onChange={(value) => change(setCollisionMass1, value)} />
+                <SliderControl label="Araba 2 kütlesi" value={collisionMass2} min={0.3} max={5} step={0.1} unit="kg" onChange={(value) => change(setCollisionMass2, value)} />
+                <SliderControl label="Araba 1 ilk hızı" value={collisionVelocity1} min={-5} max={8} step={0.1} unit="m/s" onChange={(value) => change(setCollisionVelocity1, value)} />
+                <SliderControl label="Araba 2 ilk hızı" value={collisionVelocity2} min={-5} max={8} step={0.1} unit="m/s" onChange={(value) => change(setCollisionVelocity2, value)} />
+                <SliderControl label="Başlangıç aralığı" value={collisionSeparation} min={1} max={10} step={0.1} unit="m" onChange={(value) => change(setCollisionSeparation, value)} />
+                <SliderControl label="Esneklik katsayısı (e)" value={collisionRestitution} min={0} max={1} step={0.05} unit="" onChange={(value) => change(setCollisionRestitution, value)} hint="1: tam esnek, 0: tam esnek olmayan çarpışma." />
+                <div className="grid grid-cols-3 gap-1.5">
+                  {[{ label: "Esnek", value: 1 }, { label: "Kısmi", value: 0.5 }, { label: "Yapışma", value: 0 }].map((preset) => (
+                    <button key={preset.label} type="button" onClick={() => change(setCollisionRestitution, preset.value)} aria-pressed={Math.abs(collisionRestitution - preset.value) < 1e-8} className={"rounded-xl px-2 py-2 text-[10px] font-extrabold " + (Math.abs(collisionRestitution - preset.value) < 1e-8 ? "bg-indigo-700 text-white" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300")}>{preset.label}</button>
+                  ))}
+                </div>
               </>}
             </div>
           </div>
