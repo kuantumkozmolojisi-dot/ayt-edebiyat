@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Swords } from "lucide-react";
+import { Activity, AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Swords } from "lucide-react";
 
 const literatureItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
@@ -30,7 +30,8 @@ const biologyItems = [
 const physicsItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
   { href: "/fizik", label: "Fizik", icon: Atom },
-  { href: "/fizik#konular", label: "Konular", icon: BookOpen }
+  { href: "/fizik#konular", label: "Konular", icon: BookOpen },
+  { href: "/fizik/simulasyon", label: "Simülasyon", icon: Activity }
 ];
 
 export function MobileBottomNav() {
@@ -48,7 +49,7 @@ export function MobileBottomNav() {
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
-      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isHistorySection ? "grid-cols-5" : isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
+      <div className={"mx-auto grid max-w-xl gap-0.5 " + (isHistorySection ? "grid-cols-5" : isPhysicsSection ? "grid-cols-4" : isBiologySection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
           const active = href === "/" || href === "/tarih" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (

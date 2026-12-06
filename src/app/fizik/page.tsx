@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Atom, BookOpenText, GraduationCap } from "lucide-react";
+import { Activity, ArrowRight, Atom, BookOpenText, Download, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { physicsGrades } from "@/lib/subjects/physics";
 import { physicsLessonCount } from "@/lib/physics-lessons";
@@ -53,6 +53,24 @@ export default function PhysicsHomePage() {
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">2028+ · TYMM</span>
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Resmî kazanım sırası</span>
             <span className="rounded-lg border border-white/15 bg-white/10 px-3 py-2">Tam ekran okuma</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-[#0b1729] via-[#112c43] to-[#123d4c] p-5 text-white shadow-lg sm:p-6">
+        <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
+          <div className="flex items-start gap-3">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-100/20 bg-cyan-300/10 text-cyan-200"><Activity className="h-6 w-6" /></span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-black tracking-[.16em] text-cyan-200">UYGULAMALI FİZİK · ETKİLEŞİMLİ LABORATUVAR</p>
+              <h2 className="mt-1 text-lg font-black tracking-tight sm:text-xl">Fizik Simülasyon Laboratuvarı</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-sky-50/80">Hareket ve kuvveti altı deneyde keşfet: parametreleri değiştir, animasyonu adım adım izle, canlı ölçümleri ve grafikleri karşılaştır.</p>
+              <p className="mt-2 text-[11px] font-semibold text-cyan-100/80">Yatay düzlem · Eğik düzlem · Serbest düşme · Eğik atış · Çarpışma · Dairesel hareket</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 sm:justify-end">
+            <Link href="/fizik/simulasyon" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 text-xs font-black text-slate-950 transition hover:bg-cyan-200"><Activity className="h-4 w-4" /> Laboratuvarı aç <ArrowRight className="h-4 w-4" /></Link>
+            <a href="/fizik-horizontal-verileri.csv" download className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-bold text-white transition hover:bg-white/15"><Download className="h-4 w-4" /> Örnek CSV</a>
           </div>
         </div>
       </section>

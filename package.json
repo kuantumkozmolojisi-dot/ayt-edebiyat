@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate:questions && npm run validate:auth && npm run validate:offline-cache && npm run validate:history && npm run validate:history-questions && npm run validate:answer-keys && npm run validate:physics && npm run validate:assessment-questions && next build",
+    "build": "npm run validate:questions && npm run validate:auth && npm run validate:offline-cache && npm run validate:history && npm run validate:history-questions && npm run validate:answer-keys && npm run validate:physics && npm run validate:assessment-questions && npm run validate:physics-simulation && next build",
     "start": "next start",
     "lint": "next lint",
     "validate:questions": "node scripts/validate-question-bank.mjs && node scripts/validate-biology-question-bank.mjs && node scripts/validate-new-biology-questions.mjs && node scripts/validate-additional-question-batches.mjs && node scripts/validate-cell-division-preview.mjs",
@@ -16,7 +16,8 @@
     "validate:answer-keys": "node scripts/validate-answer-key-policy.mjs",
     "smoke:public": "node scripts/smoke-public-flows.mjs",
     "validate:physics": "node scripts/validate-physics-curriculum.mjs",
-    "validate:assessment-questions": "node scripts/validate-assessment-questions.mjs"
+    "validate:assessment-questions": "node scripts/validate-assessment-questions.mjs",
+    "validate:physics-simulation": "node scripts/validate-physics-simulation.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",

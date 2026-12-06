@@ -1,13 +1,13 @@
 const SHELL_CACHE = "ayt-edebiyat-shell-v1";
-const STATIC_CACHE = "ayt-edebiyat-static-v1";
+const STATIC_CACHE = "ayt-edebiyat-static-v2";
 const PAGE_CACHE = "ayt-edebiyat-public-pages-v2";
 const CURRENT_CACHES = [SHELL_CACHE, STATIC_CACHE, PAGE_CACHE];
-const SHELL_ASSETS = ["/offline.html", "/icon-192", "/icon-512", "/apple-icon"];
+const SHELL_ASSETS = ["/offline.html", "/icon-192", "/icon-512", "/apple-icon", "/fizik-laboratuvari.html", "/fizik-horizontal-verileri.csv"];
 
 function isPublicPage(pathname) {
   if ([
     "/konular", "/donemler", "/yazarlar", "/eserler", "/akimlar",
-    "/sozluk", "/flash-kartlar", "/cevrimdisi"
+    "/sozluk", "/flash-kartlar", "/cevrimdisi", "/fizik/simulasyon"
   ].includes(pathname)) return true;
 
   return ["/konular/", "/donemler/", "/yazarlar/", "/eserler/"]
@@ -83,7 +83,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.startsWith("/_next/static/") ||
-      /\.(?:png|jpg|jpeg|svg|webp|ico|woff2?)$/i.test(url.pathname)) {
+      /\.(?:html|csv|png|jpg|jpeg|svg|webp|ico|woff2?)$/i.test(url.pathname)) {
     event.respondWith((async () => {
       const cached = await caches.match(request);
       if (cached) return cached;

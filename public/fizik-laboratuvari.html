@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1424">
+<title>Fizik Laboratuvarı — Hareket ve Kuvvet</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1220;--panel:#101c2e;--panel2:#15243a;--line:#263952;--text:#eef5ff;--muted:#9aacc5;--blue:#61a9ff;--cyan:#48d3df;--orange:#ffb454;--red:#ff7585;--green:#55d6a4;--purple:#b69aff;--shadow:0 14px 40px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#17365b55,transparent 65%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.app{max-width:1440px;margin:auto;padding:22px 22px 44px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#2a8de8,#36c7ce);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #1a91d544}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:800;text-transform:uppercase}.brand h1{font-size:clamp(20px,3vw,28px);line-height:1.1;margin:3px 0 0}.top-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid var(--line);background:#15243a;border-radius:999px;padding:7px 11px;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:7px}.dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #55d6a488}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 18px}.intro h2{font-size:19px;margin:0 0 4px}.intro p{margin:0;color:var(--muted);font-size:13px}.experiment-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}.experiment{border:1px solid var(--line);background:linear-gradient(160deg,#15253b,#101a2a);color:var(--text);border-radius:14px;padding:12px 10px;text-align:left;min-height:83px;transition:.18s transform,.18s border-color,.18s background}.experiment:hover{transform:translateY(-2px);border-color:#5484b8}.experiment.active{background:linear-gradient(145deg,#164777,#153248);border-color:#4aa5df;box-shadow:inset 0 0 0 1px #4aa5df55}.experiment .ico{font-size:20px;display:block;margin-bottom:5px}.experiment strong{display:block;font-size:12px}.experiment small{color:var(--muted);font-size:10px}.main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,.85fr);gap:16px;align-items:start}.card{background:linear-gradient(160deg,#122036,#0f1a2b);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.card-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.card-head h3{font-size:15px;margin:0}.card-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.scene-card{min-width:0}.scene-wrap{padding:12px 14px 4px;position:relative}.scene-canvas{display:block;width:100%;height:auto;aspect-ratio:900/470;border-radius:12px;background:linear-gradient(180deg,#0d1c31,#0b1727);border:1px solid #233953}.scene-hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 2px 2px}.hud-chip{font-size:11px;color:var(--muted);border:1px solid #293e59;background:#0d1a2b;border-radius:8px;padding:5px 8px}.hud-chip b{color:var(--text);font-variant-numeric:tabular-nums}.transport{padding:12px 14px 15px;border-top:1px solid var(--line);margin-top:8px}.transport-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #38516f;background:#1b2d45;color:var(--text);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.16s;min-height:38px}.btn:hover{background:#25405f;border-color:#5b8fbe}.btn.primary{background:linear-gradient(135deg,#237bd2,#1d9cac);border-color:#349ec5;color:white}.btn.primary:hover{filter:brightness(1.12)}.btn.subtle{background:#111e30;border-color:#2b405a;color:var(--muted)}.btn.icon{width:39px;padding:0;font-size:16px}.btn:disabled{opacity:.35;cursor:not-allowed}.speed-select,.select{background:#111f32;color:var(--text);border:1px solid #38516f;border-radius:10px;padding:9px 10px;min-height:38px}.transport-spacer{flex:1}.timeline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:12px}.time-label{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.range{width:100%;accent-color:var(--cyan);cursor:pointer}.right-col{display:grid;gap:16px}.control-content{padding:14px 16px;display:grid;gap:14px}.control-field{display:grid;gap:7px}.field-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.field-top label{font-size:12px;color:#c3d3e8;font-weight:650}.field-value{font-size:12px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}.field-bottom{display:flex;align-items:center;gap:9px}.field-bottom input[type=range]{flex:1;min-width:0}.field-bottom input[type=number]{width:82px;background:#0c1929;border:1px solid #2d435e;border-radius:8px;padding:7px 8px;color:var(--text);font-size:12px}.field-hint{display:flex;justify-content:space-between;color:#7187a3;font-size:10px}.quick-actions{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 15px}.quick-actions .btn{font-size:11px;min-height:32px;padding:6px 9px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:14px}.metric{background:#0b1829;border:1px solid #263b55;border-radius:12px;padding:11px 12px;min-width:0}.metric .label{font-size:10px;color:var(--muted);margin-bottom:5px}.metric .value{font-size:clamp(19px,2.2vw,25px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric .unit{font-size:10px;color:#7890ad;margin-top:2px}.explain{margin:0 14px 14px;border:1px solid #2a405c;background:#0e1d30;border-radius:11px;padding:11px 12px;color:#a9bad0;font-size:11px}.explain strong{display:block;color:#eaf4ff;font-size:12px;margin-bottom:4px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:13px}.chart-box{border:1px solid #263b55;background:#0b1829;border-radius:12px;padding:10px;min-width:0}.chart-title{font-size:11px;font-weight:800;margin-bottom:7px;color:#d9e8f8}.chart-canvas{display:block;width:100%;height:auto;aspect-ratio:2.15/1}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:5px}.legend span{display:inline-flex;gap:5px;align-items:center}.swatch{height:7px;width:7px;border-radius:50%;display:inline-block}.footer-note{color:#7187a3;font-size:10px;padding:0 15px 14px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1b3551;border:1px solid #4e789e;color:#f0f7ff;padding:10px 15px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.section-title{padding:14px 16px 0;font-size:12px;color:#c9d9ed;font-weight:800}.hidden{display:none!important}
+@media(max-width:1050px){.experiment-grid{grid-template-columns:repeat(3,1fr)}.main-grid{grid-template-columns:minmax(0,1.4fr) minmax(285px,.9fr)}}
+@media(max-width:760px){.app{padding:14px 12px 30px}.topbar{align-items:flex-start}.top-meta .pill:last-child{display:none}.intro{display:block}.experiment-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.experiment{min-height:72px;padding:9px}.main-grid{grid-template-columns:1fr}.right-col{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.transport-row .transport-spacer{display:none}.transport-row .btn{flex:1}.speed-select{flex:1}.card-head{padding:13px}.scene-wrap{padding:9px}.scene-hud{justify-content:flex-start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.brand h1{font-size:19px}.logo{width:42px;height:42px}.btn{padding:8px 9px}.timeline{grid-template-columns:auto 1fr auto;gap:6px}.time-label{font-size:10px}.field-bottom input[type=number]{width:72px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">⚛</div><div><div class="eyebrow">Etkileşimli fizik</div><h1>Fizik Laboratuvarı</h1></div></div>
+    <div class="top-meta"><span class="pill"><i class="dot"></i> Çevrimdışı çalışır</span><span class="pill">Hareket & Kuvvet <b>·</b> v3.0</span></div>
+  </header>
+  <section class="intro"><div><h2>Deneyini seç, parametreleri değiştir ve fiziği keşfet.</h2><p>Canlı animasyon, gerçek zamanlı ölçümler ve hareket grafikleri tek ekranda.</p></div></section>
+  <nav class="experiment-grid" id="experimentGrid" aria-label="Deney seçimi"></nav>
+  <main class="main-grid">
+    <section class="card scene-card">
+      <div class="card-head"><div><h3 id="sceneTitle">Yatay düzlem</h3><p id="sceneSubtitle">Net kuvvet, sürtünme ve doğrusal hareket</p></div><span class="pill" id="statusPill"><i class="dot"></i> Hazır</span></div>
+      <div class="scene-wrap">
+        <canvas class="scene-canvas" id="scene" width="900" height="470" aria-label="Fizik deneyinin hareketli sahnesi"></canvas>
+        <div class="scene-hud"><span class="hud-chip">Zaman: <b id="hudTime">0.00 s</b></span><span class="hud-chip">Durum: <b id="hudState">Başlangıç</b></span><span class="hud-chip">Model: <b id="hudModel">1 boyutlu hareket</b></span></div>
+      </div>
+      <div class="transport">
+        <div class="transport-row">
+          <button class="btn primary" id="playBtn" title="Simülasyonu oynat">▶ Oynat</button>
+          <button class="btn" id="pauseBtn" title="Simülasyonu duraklat">Ⅱ Duraklat</button>
+          <button class="btn icon" id="stepBackBtn" title="0,1 saniye geri">↶</button>
+          <button class="btn icon" id="stepBtn" title="0,1 saniye ileri">＋</button>
+          <button class="btn subtle" id="resetBtn" title="Deneyi başa sar">↺ Başa sar</button>
+          <button class="btn subtle" id="csvBtn" title="Simülasyon verisini CSV olarak indir">⇩ CSV</button>
+          <button class="btn subtle" id="pngBtn" title="Deney sahnesini PNG olarak indir">▧ PNG</button>
+          <span class="transport-spacer"></span>
+          <label class="time-label" for="speedSelect">Hız</label>
+          <select class="speed-select" id="speedSelect" aria-label="Oynatma hızı"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <div class="timeline"><span class="time-label" id="timeCurrent">0.00 s</span><input class="range" type="range" id="timeRange" min="0" max="30" step="0.01" value="0" aria-label="Simülasyon zaman çizgisi"><span class="time-label" id="timeEnd">30.00 s</span></div>
+      </div>
+    </section>
+    <aside class="right-col">
+      <section class="card">
+        <div class="card-head"><div><h3>Deney ayarları</h3><p>Değerleri değiştir; sahne ve sonuçlar güncellensin.</p></div><span class="pill">⚙ Parametreler</span></div>
+        <div class="control-content" id="controls"></div>
+        <div class="quick-actions" id="quickActions"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><div><h3>Anlık ölçümler</h3><p id="metricSubtitle">Seçili deneyin fiziksel büyüklükleri</p></div><span class="pill">∑ Canlı veri</span></div>
+        <div class="metrics" id="metrics"></div>
+        <div class="explain" id="explain"><strong>Fizik notu</strong>Ölçümler seçili fizik modeline göre hesaplanır.</div>
+      </section>
+    </aside>
+  </main>
+  <section class="card" style="margin-top:16px">
+    <div class="card-head"><div><h3>Grafik laboratuvarı</h3><p>Grafikteki işaretçi, simülasyondaki mevcut zamanı gösterir.</p></div><span class="pill">📈 Canlı grafik</span></div>
+    <div class="charts"><div class="chart-box"><div class="chart-title" id="chartTitle1">Konum – zaman</div><canvas class="chart-canvas" id="chart1" width="620" height="285"></canvas><div class="legend" id="legend1"></div></div><div class="chart-box"><div class="chart-title" id="chartTitle2">Hız – zaman</div><canvas class="chart-canvas" id="chart2" width="620" height="285"></canvas><div class="legend" id="legend2"></div></div></div>
+    <div class="footer-note">Grafikler sayısal simülasyon verilerinden çizilir. İdeal modellerde hava direnci ve belirtilmeyen dış etkiler ihmal edilir.</div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const MAX_TIME=30, DT=.01;
+const experiments=[
+ {id:'horizontal',name:'Yatay düzlem',short:'Kuvvet ve sürtünme',icon:'🧱',subtitle:'Net kuvvet, sürtünme ve doğrusal hareket',model:'Newton’un 2. yasası'},
+ {id:'incline',name:'Eğik düzlem',short:'Eğim ve normal kuvvet',icon:'📐',subtitle:'Eğim boyunca kuvvet bileşenleri ve sürtünme',model:'Eğim doğrultusunda hareket'},
+ {id:'freefall',name:'Serbest düşme',short:'Yerçekimi ve düşüş',icon:'🍎',subtitle:'Yükseklik, ilk hız ve yerçekimi ivmesi',model:'Düşey doğrusal hareket'},
+ {id:'projectile',name:'Eğik atış',short:'Parabolik yörünge',icon:'🏀',subtitle:'Yatay ve düşey hareketin birleşimi',model:'İki boyutlu atış hareketi'},
+ {id:'collision',name:'Çarpışma',short:'Momentum ve enerji',icon:'💥',subtitle:'İki cismin çarpışması ve esneklik katsayısı',model:'1 boyutlu çarpışma'},
+ {id:'circular',name:'Dairesel hareket',short:'Merkezcil kuvvet',icon:'🌀',subtitle:'Yörünge, periyot ve merkezcil ivme',model:'Düzgün çembersel hareket'}
+];
+const defaults={
+ horizontal:{m:2,F:10,mu:.2,g:9.81,v0:0},
+ incline:{m:3,F:0,mu:.15,g:9.81,v0:0,angle:30},
+ freefall:{h:30,v0:0,g:9.81,m:1},
+ projectile:{speed:20,angle:45,h:2,g:9.81},
+ collision:{m1:2,m2:3,u1:5,u2:-2,e:1},
+ circular:{m:2,r:3,speed:8}
+};
+const fields={
+ horizontal:[['m','Kütle','kg',.5,20,.5],['F','Uygulanan kuvvet','N',-100,100,1],['mu','Sürtünme katsayısı','',0,1,.01],['g','Yerçekimi ivmesi','m/s²',1,20,.01],['v0','Başlangıç hızı','m/s',-30,30,.5]],
+ incline:[['m','Kütle','kg',.5,20,.5],['F','Uygulanan kuvvet · eğim boyunca','N',-100,100,1],['angle','Eğim açısı','°',0,60,1],['mu','Sürtünme katsayısı','',0,1,.01],['g','Yerçekimi ivmesi','m/s²',1,20,.01],['v0','Başlangıç hızı','m/s',-20,20,.5]],
+ freefall:[['h','Başlangıç yüksekliği','m',1,100,1],['v0','İlk düşey hız · yukarı +','m/s',-30,30,.5],['g','Yerçekimi ivmesi','m/s²',1,20,.01],['m','Kütle','kg',.5,20,.5]],
+ projectile:[['speed','İlk hız','m/s',0,50,.5],['angle','Atış açısı','°',0,90,1],['h','Başlangıç yüksekliği','m',0,100,1],['g','Yerçekimi ivmesi','m/s²',1,20,.01]],
+ collision:[['m1','1. cismin kütlesi','kg',.5,20,.5],['u1','1. cismin ilk hızı','m/s',-20,20,.5],['m2','2. cismin kütlesi','kg',.5,20,.5],['u2','2. cismin ilk hızı','m/s',-20,20,.5],['e','Esneklik katsayısı','',0,1,.05]],
+ circular:[['m','Kütle','kg',.5,20,.5],['r','Yörünge yarıçapı','m',.5,20,.5],['speed','Teğetsel hız','m/s',0,50,.5]]
+};
+const labels={m:'Kütle',F:'Uygulanan kuvvet',mu:'Sürtünme katsayısı',g:'Yerçekimi ivmesi',v0:'Başlangıç hızı',angle:'Açı',h:'Yükseklik',speed:'Hız',r:'Yarıçap',m1:'1. cismin kütlesi',m2:'2. cismin kütlesi',u1:'1. cismin ilk hızı',u2:'2. cismin ilk hızı',e:'Esneklik katsayısı'};
+let exp='horizontal',cfg=structuredClone(defaults.horizontal),history=[],current=0,running=false,lastStamp=0,raf=0,playbackSpeed=1,collisionAt=null,toastTimer=0;
+const scene=$('scene'),ctx=scene.getContext('2d'),chart1=$('chart1'),chart2=$('chart2');
+const fmt=(n,d=2)=>Number.isFinite(n)?Number(n).toFixed(d):'—';
+const nice=n=>Math.abs(n)>=100?fmt(n,1):fmt(n,2);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function showToast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1700)}
+function buildExperimentNav(){const grid=$('experimentGrid');grid.innerHTML='';experiments.forEach(e=>{const b=document.createElement('button');b.className='experiment'+(e.id===exp?' active':'');b.type='button';b.innerHTML=`<span class="ico">${e.icon}</span><strong>${e.name}</strong><small>${e.short}</small>`;b.addEventListener('click',()=>selectExperiment(e.id));grid.appendChild(b)})}
+function buildControls(){const root=$('controls');root.innerHTML='';fields[exp].forEach(([key,label,unit,min,max,step])=>{const row=document.createElement('div');row.className='control-field';const val=cfg[key];const display=unit==='°'?`${fmt(val,1)}°`:unit?`${fmt(val,2)} ${unit}`:fmt(val,2);row.innerHTML=`<div class="field-top"><label for="range-${key}">${label}</label><span class="field-value" id="value-${key}">${display}</span></div><div class="field-bottom"><input class="range" type="range" id="range-${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label}"><input type="number" id="number-${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${label} sayısal değer"></div><div class="field-hint"><span>${min} ${unit}</span><span>${max} ${unit}</span></div>`;root.appendChild(row);const range=$(`range-${key}`),number=$(`number-${key}`);const update=v=>{let n=Number(v);if(!Number.isFinite(n))return;n=clamp(n,min,max);const q=Math.round(n/step)*step;cfg[key]=Number(q.toFixed(5));range.value=cfg[key];number.value=cfg[key];const valstr=unit==='°'?`${fmt(cfg[key],1)}°`:unit?`${fmt(cfg[key],2)} ${unit}`:fmt(cfg[key],2);$(`value-${key}`).textContent=valstr;resetSimulation(false)};range.addEventListener('input',e=>update(e.target.value));number.addEventListener('change',e=>update(e.target.value));number.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();number.blur()}})});buildQuickActions()}
+function buildQuickActions(){const root=$('quickActions');root.innerHTML='';const actions=exp==='horizontal'||exp==='incline'?[['🌍 Dünya',()=>{cfg.g=9.81;syncControls();showToast('Dünya yerçekimi ayarlandı')}],['🌙 Ay',()=>{cfg.g=1.62;syncControls();showToast('Ay yerçekimi ayarlandı')}],['🧊 Sürtünmesiz',()=>{cfg.mu=0;syncControls();showToast('Sürtünme sıfırlandı')}]]:exp==='freefall'||exp==='projectile'?[['🌍 Dünya',()=>{cfg.g=9.81;syncControls()}],['🌙 Ay',()=>{cfg.g=1.62;syncControls()}],['🪐 Jüpiter',()=>{cfg.g=24.79;syncControls()}]]:exp==='collision'?[['💎 Tam esnek',()=>{cfg.e=1;syncControls()}],['🧱 Yapışmalı',()=>{cfg.e=0;syncControls()}],['⚖ Eşit kütle',()=>{cfg.m1=cfg.m2;syncControls()}]]:[['🐢 Yavaş',()=>{cfg.speed=2;syncControls()}],['⚡ Hızlı',()=>{cfg.speed=20;syncControls()}],['↻ Büyük yarıçap',()=>{cfg.r=10;syncControls()}]];actions.forEach(([name,fn])=>{const b=document.createElement('button');b.className='btn subtle';b.type='button';b.textContent=name;b.addEventListener('click',fn);root.appendChild(b)});const reset=document.createElement('button');reset.className='btn subtle';reset.type='button';reset.textContent='↺ Varsayılan ayarlar';reset.addEventListener('click',()=>{cfg=structuredClone(defaults[exp]);buildControls();resetSimulation();showToast('Deney varsayılan ayarlara döndü')});root.appendChild(reset)}
+function syncControls(){buildControls();resetSimulation()}
+function selectExperiment(id){stop();exp=id;cfg=structuredClone(defaults[id]);current=0;buildExperimentNav();buildControls();resetSimulation();const e=experiments.find(x=>x.id===id);$('sceneTitle').textContent=e.name;$('sceneSubtitle').textContent=e.subtitle;$('hudModel').textContent=e.model;showToast(`${e.name} deneyi açıldı`)}
+function frictionStep(m,drive,normal,mu,v){const limit=mu*normal;if(Math.abs(v)>1e-5){const f=-Math.sign(v)*limit;return {a:(drive+f)/m,f}}if(Math.abs(drive)<=limit){return {a:0,f:-drive}}const f=-Math.sign(drive)*limit;return {a:(drive+f)/m,f}}
+function buildHistory(){history=[];collisionAt=null;let s={t:0,x:0,v:(exp==='horizontal'||exp==='incline')?cfg.v0:0,y:exp==='freefall'?cfg.h:0,vy:exp==='freefall'?cfg.v0:0,x1:-2.5,x2:2.5,v1:cfg.u1||0,v2:cfg.u2||0,hit:false};
+ const steps=Math.round(MAX_TIME/DT);
+ for(let i=0;i<=steps;i++){
+  s.t=i*DT;
+  if(exp==='horizontal'||exp==='incline'){
+   const m=cfg.m,g=cfg.g,theta=exp==='incline'?cfg.angle*Math.PI/180:0;
+   const drive=exp==='horizontal'?cfg.F:cfg.F-m*g*Math.sin(theta);
+   const normal=exp==='horizontal'?m*g:m*g*Math.cos(theta);
+   const fr=frictionStep(m,drive,normal,cfg.mu,s.v);s.a=fr.a;s.f=fr.f;s.normal=normal;
+   history.push({...s});
+   if(i<steps){let nv=s.v+s.a*DT;if(s.v*nv<0)nv=0;s.x+=(s.v+nv)*.5*DT;s.v=nv;}
+  }else if(exp==='freefall'){
+   history.push({...s});
+   if(i<steps&&!s.landed){let nvy=s.vy-cfg.g*DT,ny=s.y+(s.vy+nvy)*.5*DT;if(ny<=0){ny=0;nvy=0;s.landed=true}s.y=ny;s.vy=nvy;}
+  }else if(exp==='projectile'){
+   const theta=cfg.angle*Math.PI/180,vx=cfg.speed*Math.cos(theta),vy0=cfg.speed*Math.sin(theta);
+   const impactTime=(vy0+Math.sqrt(vy0*vy0+2*cfg.g*cfg.h))/cfg.g;
+   const tt=Math.min(s.t,impactTime);s.vx=s.t>=impactTime?0:vx;s.x=vx*tt;s.y=Math.max(0,cfg.h+vy0*tt-.5*cfg.g*tt*tt);s.vy=s.t>=impactTime?0:vy0-cfg.g*tt;s.landed=s.t>=impactTime-1e-9;
+   history.push({...s});
+  }else if(exp==='collision'){
+   history.push({...s});
+   if(i<steps&&!s.hit){const nx1=s.x1+s.v1*DT,nx2=s.x2+s.v2*DT;if(nx1+.5>=nx2-.5&&s.v1>s.v2){const m1=cfg.m1,m2=cfg.m2,e=cfg.e;const a=((m1-e*m2)*s.v1+(1+e)*m2*s.v2)/(m1+m2);const b=((m2-e*m1)*s.v2+(1+e)*m1*s.v1)/(m1+m2);s.x1=nx1;s.x2=nx1+1;s.v1=a;s.v2=b;s.hit=true;collisionAt=s.t+DT;}else{s.x1=nx1;s.x2=nx2;}}
+   else if(i<steps&&s.hit){s.x1+=s.v1*DT;s.x2+=s.v2*DT;}
+  }else if(exp==='circular'){
+   s.theta=(cfg.speed/Math.max(cfg.r,.0001))*s.t;s.x=cfg.r*Math.cos(s.theta);s.y=cfg.r*Math.sin(s.theta);s.v=cfg.speed;s.ax=-(cfg.speed*cfg.speed/cfg.r)*Math.cos(s.theta);s.ay=-(cfg.speed*cfg.speed/cfg.r)*Math.sin(s.theta);history.push({...s});
+  }
+ }
+}
+function resetSimulation(render=true){stop();buildHistory();current=0;$('timeRange').max=MAX_TIME;$('timeRange').value=0;$('timeCurrent').textContent='0.00 s';$('timeEnd').textContent=`${MAX_TIME.toFixed(2)} s`;updateView();if(render)drawAll()}
+function stop(){running=false;cancelAnimationFrame(raf);$('playBtn').textContent='▶ Oynat';$('statusPill').innerHTML='<i class="dot"></i> Duraklatıldı'}
+function play(){if(current>=MAX_TIME-.001)current=0;running=true;lastStamp=0;$('playBtn').textContent='⏸ Oynuyor';$('statusPill').innerHTML='<i class="dot"></i> Çalışıyor';raf=requestAnimationFrame(tick)}
+function tick(stamp){if(!running)return;if(!lastStamp)lastStamp=stamp;const elapsed=Math.min((stamp-lastStamp)/1000,.06);lastStamp=stamp;current=Math.min(MAX_TIME,current+elapsed*playbackSpeed);updateView();if(current>=MAX_TIME){stop();$('hudState').textContent='Süre tamamlandı';return}raf=requestAnimationFrame(tick)}
+function seek(t){current=clamp(t,0,MAX_TIME);updateView()}
+function at(){const index=Math.min(history.length-1,Math.floor(current/DT));return history[index]||history[0]}
+function updateView(){const s=at();$('timeRange').value=current;$('timeCurrent').textContent=`${current.toFixed(2)} s`;$('hudTime').textContent=`${current.toFixed(2)} s`;$('speedSelect').value=playbackSpeed;
+ let state='Hareket ediyor';if(current<.001)state='Başlangıç';if(exp==='freefall'&&s.landed)state='Yere ulaştı';if(exp==='projectile'&&s.landed)state='Yere çarptı';if(exp==='collision'&&s.hit)state='Çarpışma gerçekleşti';if((exp==='horizontal'||exp==='incline')&&Math.abs(s.v)<.001&&Math.abs(s.a)<.001)state='Dengede / durgun';$('hudState').textContent=state;renderMetrics(s);drawAll()}
+function metric(label,value,unit){return `<div class="metric"><div class="label">${label}</div><div class="value">${value}</div><div class="unit">${unit||' '}</div></div>`}
+function renderMetrics(s){let html='',note='',m1='',m2='';
+ if(exp==='horizontal'||exp==='incline'){
+  html=metric('İvme',fmt(s.a),'m/s²')+metric('Anlık hız',fmt(s.v),'m/s')+metric('Yer değiştirme',fmt(s.x),'m')+metric('Sürtünme kuvveti',fmt(s.f),'N')+metric('Net kuvvet',fmt(cfg.m*s.a),'N')+metric('Normal kuvvet',fmt(s.normal),'N');
+  note=`<strong>${Math.abs(s.a)<1e-5?'Denge / sabit hız':'Newton’un ikinci yasası'}</strong>Net kuvvet ${fmt(cfg.m*s.a)} N. ${exp==='incline'?'Eğim boyunca pozitif yön yukarı kabul edilir.':'Yatay eksende sağ yön pozitif kabul edilir.'} Sürtünme hareketi veya hareket etme eğilimini ters yönde etkiler.`;
+ }else if(exp==='freefall'){
+  const impact=history.find(x=>x.landed);const hitTime=impact?impact.t:null;
+  html=metric('Anlık hız',fmt(s.vy),'m/s · yukarı +')+metric('Yükseklik',fmt(s.y),'m')+metric('Düşey ivme',fmt(s.landed?0:-cfg.g),'m/s²')+metric('Ağırlık',fmt(cfg.m*cfg.g),'N')+metric('Yere ulaşma',hitTime===null?'30 s içinde değil':fmt(hitTime)+' s','');
+  note=`<strong>${s.landed?'Cisim yere ulaştı':'Serbest düşme'}</strong>Yukarı yön pozitif alınmıştır. Yerçekimi ivmesi daima aşağı yönlüdür. Kütle, hava direnci yok sayıldığında düşme ivmesini değiştirmez.`;
+ }else if(exp==='projectile'){
+  const tEnd=history.find(x=>x.landed)?.t??MAX_TIME;
+  html=metric('Yatay konum',fmt(s.x),'m')+metric('Yükseklik',fmt(s.y),'m')+metric('Hız büyüklüğü',fmt(Math.hypot(s.vx,s.vy)),'m/s')+metric('Yatay hız',fmt(s.vx),'m/s')+metric('Düşey hız',fmt(s.vy),'m/s')+metric('Uçuş süresi',tEnd===MAX_TIME?'30 s+':fmt(tEnd)+' s','')+metric('Tepe yüksekliği',fmt(cfg.h+Math.pow(cfg.speed*Math.sin(cfg.angle*Math.PI/180),2)/(2*cfg.g)),'m');
+  note=`<strong>${s.landed?'Atış tamamlandı':'Parabolik hareket'}</strong>Yatay hız hava direnci olmadığı için sabittir. Düşey hız yerçekimi nedeniyle değişir. Mavi yörünge, topun teorik yolunu gösterir.`;
+ }else if(exp==='collision'){
+  const p0=cfg.m1*cfg.u1+cfg.m2*cfg.u2,p1=cfg.m1*s.v1+cfg.m2*s.v2;
+  const e0=.5*cfg.m1*cfg.u1**2+.5*cfg.m2*cfg.u2**2,e1=.5*cfg.m1*s.v1**2+.5*cfg.m2*s.v2**2;
+  html=metric('1. cismin hızı',fmt(s.v1),'m/s')+metric('2. cismin hızı',fmt(s.v2),'m/s')+metric('Toplam momentum',fmt(p1),'kg·m/s')+metric('Momentum farkı',fmt(p1-p0),'kg·m/s')+metric('Kinetik enerji',fmt(e1),'J')+metric('Enerji değişimi',fmt(e1-e0),'J');
+  note=`<strong>${s.hit?'Çarpışma gerçekleşti':'Cisimler yaklaşıyor veya uzaklaşıyor'}</strong>${s.hit?'Çarpışma sonrası hızlar esneklik katsayısına göre hesaplanır.':'Çarpışmanın gerçekleşmesi için soldaki cismin sağdakine yetişmesi gerekir.'} Momentum korunur; kinetik enerji yalnızca tam esnek çarpışmada korunur.`;
+ }else{
+  const a=cfg.speed**2/cfg.r,F=cfg.m*a,T=cfg.speed?2*Math.PI*cfg.r/cfg.speed:Infinity;
+  html=metric('Merkezcil ivme',fmt(a),'m/s²')+metric('Merkezcil kuvvet',fmt(F),'N')+metric('Periyot',fmt(T),'s')+metric('Frekans',fmt(cfg.speed?1/T:0),'Hz')+metric('Açısal hız',fmt(cfg.speed/cfg.r),'rad/s')+metric('Açısal konum',fmt(s.theta*180/Math.PI),'°');
+  note=`<strong>Düzgün çembersel hareket</strong>Sürat sabit olsa da hız vektörünün yönü değişir. Merkezcil ivme ve net merkezcil kuvvet daima merkeze doğrudur.`;
+ }
+ $('metrics').innerHTML=html;$('explain').innerHTML=note;
+}
+function arrow(c,x1,y1,x2,y2,color,width=4){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);if(l<3)return;c.strokeStyle=color;c.fillStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(dy,dx),h=11;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5));c.lineTo(x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5));c.closePath();c.fill()}
+function text(c,s,x,y,color='#d8e7f9',size=13,align='left'){c.fillStyle=color;c.font=`600 ${size}px system-ui,sans-serif`;c.textAlign=align;c.fillText(s,x,y)}
+function drawGrid(c){c.clearRect(0,0,900,470);const g=c.createLinearGradient(0,0,900,470);g.addColorStop(0,'#10243b');g.addColorStop(1,'#091626');c.fillStyle=g;c.fillRect(0,0,900,470);c.strokeStyle='#29415b55';c.lineWidth=1;for(let x=0;x<=900;x+=45){c.beginPath();c.moveTo(x,0);c.lineTo(x,470);c.stroke()}for(let y=0;y<=470;y+=45){c.beginPath();c.moveTo(0,y);c.lineTo(900,y);c.stroke()} }
+function rounded(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function drawBlock(c,x,y,color='#2489d8',w=62,h=48){rounded(c,x-w/2,y-h/2,w,h,9,color,'#8fcaff');c.fillStyle='#ffffffaa';c.beginPath();c.arc(x-w*.2,y-h*.2,3,0,Math.PI*2);c.fill();c.fillStyle='#8a9db4';for(const dx of [-w*.27,w*.27]){c.beginPath();c.arc(x+dx,y+h/2+5,7,0,Math.PI*2);c.fill();c.fillStyle='#d2deec';c.beginPath();c.arc(x+dx,y+h/2+5,2.5,0,Math.PI*2);c.fill();c.fillStyle='#8a9db4'}}
+function drawScene(){const c=ctx,s=at();drawGrid(c);if(exp==='horizontal'){
+ c.strokeStyle='#8ca4bf';c.lineWidth=4;c.beginPath();c.moveTo(45,365);c.lineTo(855,365);c.stroke();for(let x=65;x<855;x+=40){c.strokeStyle='#829bb555';c.lineWidth=1;c.beginPath();c.moveTo(x,365);c.lineTo(x,374);c.stroke()}
+ const px=clamp(450+s.x*17,100,800),py=310;drawBlock(c,px,py);
+ if(cfg.F!==0)arrow(c,px,py-56,px+Math.sign(cfg.F)*clamp(Math.abs(cfg.F)*1.7,20,145),py-56,'#ffb454');if(Math.abs(s.f)>.01)arrow(c,px,py-87,px+Math.sign(s.f)*clamp(Math.abs(s.f)*1.7,20,125),py-87,'#ff7585');if(Math.abs(s.v)>.01)arrow(c,px,py-118,px+Math.sign(s.v)*clamp(Math.abs(s.v)*3,20,110),py-118,'#56d9e3');
+ text(c,`m = ${cfg.m} kg`,px,py+65,'#dcecff',13,'center');text(c,`x = ${fmt(s.x)} m`,450,425,'#9db3cc',12,'center');text(c,'Uygulanan kuvvet',45,42,'#ffb454',12);text(c,'Sürtünme',45,61,'#ff7585',12);text(c,'Hız',45,80,'#56d9e3',12);
+ }else if(exp==='incline'){
+ const a=cfg.angle*Math.PI/180,L=620,bx=145,by=375,ex=bx+L*Math.cos(a),ey=by-L*Math.sin(a);c.fillStyle='#223b55';c.beginPath();c.moveTo(bx,by);c.lineTo(ex,ey);c.lineTo(ex,by);c.closePath();c.fill();c.strokeStyle='#9bb3ce';c.lineWidth=4;c.beginPath();c.moveTo(bx,by);c.lineTo(ex,ey);c.stroke();c.strokeStyle='#8da5bf';c.lineWidth=2;c.beginPath();c.moveTo(bx,by);c.lineTo(ex,by);c.stroke();
+ const dist=clamp(s.x*17,-75,160),px=clamp(bx+Math.cos(a)*(120+dist),95,ex-30),py=by-Math.sin(a)*(120+dist);c.save();c.translate(px,py-23);c.rotate(-a);rounded(c,-28,-24,56,48,7,'#2489d8','#8fcaff');c.restore();
+ const ux=Math.cos(a),uy=-Math.sin(a),nx=Math.sin(a),ny=Math.cos(a);arrow(c,px,py,px+ux*clamp(cfg.F*1.3,-115,115),py+uy*clamp(cfg.F*1.3,-115,115),'#ffb454');if(Math.abs(s.f)>.1)arrow(c,px,py,px-Math.sign(s.v||-s.f)*ux*clamp(Math.abs(s.f)*1.4,18,100),py+Math.sign(s.v||-s.f)*Math.sin(a)*clamp(Math.abs(s.f)*1.4,18,100),'#ff7585');arrow(c,px,py,px+nx*74,py+ny*74,'#55d6a4');arrow(c,px,py,px,py+85,'#b69aff');
+ text(c,`${cfg.angle}°`,bx+65,by-15,'#d8e7f9',14);text(c,`x = ${fmt(s.x)} m`,450,435,'#9db3cc',12,'center');
+ }else if(exp==='freefall'){
+ c.strokeStyle='#90a8c3';c.lineWidth=4;c.beginPath();c.moveTo(80,390);c.lineTo(820,390);c.stroke();const scale=260/Math.max(cfg.h,1),y=clamp(390-s.y*scale,90,390);c.strokeStyle='#6a8aa955';c.setLineDash([7,7]);c.beginPath();c.moveTo(450,82);c.lineTo(450,390);c.stroke();c.setLineDash([]);c.fillStyle='#7aa2c9';c.beginPath();c.arc(450,y,19,0,Math.PI*2);c.fill();c.strokeStyle='#d4e9ff';c.lineWidth=3;c.stroke();c.fillStyle='#b7d4f2';c.beginPath();c.arc(443,y-6,5,0,Math.PI*2);c.fill();arrow(c,495,y,495,y+75,'#b69aff');if(Math.abs(s.vy)>.01)arrow(c,535,y,535,y-Math.sign(s.vy)*clamp(Math.abs(s.vy)*2,20,85),'#56d9e3');text(c,`h = ${fmt(s.y)} m`,470,y-28,'#dcecff',13);text(c,`g = ${cfg.g} m/s²`,625,60,'#b69aff',13);text(c,'Zemin',450,423,'#9db3cc',12,'center');
+ }else if(exp==='projectile'){
+ const theta=cfg.angle*Math.PI/180,vx=cfg.speed*Math.cos(theta),vy=cfg.speed*Math.sin(theta),tEnd=(vy+Math.sqrt(vy*vy+2*cfg.g*cfg.h))/cfg.g,range=vx*tEnd,maxY=cfg.h+vy*vy/(2*cfg.g),scale=Math.min(690/Math.max(range,1),280/Math.max(maxY,1));const ox=95,oy=390; c.strokeStyle='#8ca4bf';c.lineWidth=3;c.beginPath();c.moveTo(50,oy);c.lineTo(855,oy);c.stroke();c.strokeStyle='#55d6a4';c.lineWidth=4;c.beginPath();for(let i=0;i<=100;i++){const t=tEnd*i/100,x=ox+vx*t*scale,y=oy-(cfg.h+vy*t-.5*cfg.g*t*t)*scale;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();const x=ox+s.x*scale,y=oy-s.y*scale;c.fillStyle='#ffb454';c.beginPath();c.arc(x,y,14,0,Math.PI*2);c.fill();c.strokeStyle='#ffe0b1';c.lineWidth=3;c.stroke();arrow(c,x,y,x+clamp(vx*3,-85,85),y-clamp(s.vy*3,-85,85),'#56d9e3');text(c,`x = ${fmt(s.x)} m`,x,y+33,'#e3efff',12,'center');text(c,`y = ${fmt(s.y)} m`,x+40,y-20,'#e3efff',12);text(c,`Menzil: ${fmt(range)} m`,690,48,'#9ce8c5',13,'right');
+ }else if(exp==='collision'){
+ const minX=Math.min(...history.filter((_,i)=>i%15===0).map(q=>q.x1),...history.filter((_,i)=>i%15===0).map(q=>q.x2),-3),maxX=Math.max(...history.filter((_,i)=>i%15===0).map(q=>q.x1),...history.filter((_,i)=>i%15===0).map(q=>q.x2),3),scale=700/Math.max(maxX-minX,5),map=x=>100+(x-minX)*scale; c.strokeStyle='#8ca4bf';c.lineWidth=3;c.beginPath();c.moveTo(45,350);c.lineTo(855,350);c.stroke();const x1=map(s.x1),x2=map(s.x2);drawBlock(c,x1,300,'#2489d8',clamp(43+cfg.m1*2,44,76),45);drawBlock(c,x2,300,'#db963f',clamp(43+cfg.m2*2,44,76),45);if(Math.abs(s.v1)>.05)arrow(c,x1,235,x1+Math.sign(s.v1)*clamp(Math.abs(s.v1)*5,22,95),235,'#56d9e3');if(Math.abs(s.v2)>.05)arrow(c,x2,235,x2+Math.sign(s.v2)*clamp(Math.abs(s.v2)*5,22,95),235,'#ffb454');text(c,`1. cisim · ${fmt(s.v1)} m/s`,x1,385,'#b8dcff',12,'center');text(c,`2. cisim · ${fmt(s.v2)} m/s`,x2,413,'#ffcf91',12,'center');if(s.hit){text(c,'ÇARPIŞMA GERÇEKLEŞTİ',450,70,'#9ce8c5',15,'center')}
+ }else if(exp==='circular'){
+ const R=clamp(150*cfg.r/Math.max(cfg.r,5),65,155),cx=450,cy=240,theta=s.theta,x=cx+R*Math.cos(theta),y=cy-R*Math.sin(theta);c.strokeStyle='#5b7d9d';c.lineWidth=3;c.setLineDash([8,7]);c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();c.setLineDash([]);c.strokeStyle='#8a6bd0';c.lineWidth=4;c.beginPath();c.arc(cx,cy,15,0,Math.PI*2);c.fillStyle='#8a6bd0';c.fill();c.stroke();c.strokeStyle='#7192b3';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();c.fillStyle='#ffb454';c.beginPath();c.arc(x,y,17,0,Math.PI*2);c.fill();c.strokeStyle='#ffe0b1';c.lineWidth=3;c.stroke();arrow(c,x,y,x-Math.sin(theta)*75,y-Math.cos(theta)*75,'#56d9e3');arrow(c,x,y,cx,cy,'#ff7585');text(c,`r = ${cfg.r} m`,cx+R/2,cy-R/2-12,'#d9caff',13);text(c,`θ = ${fmt(theta*180/Math.PI)}°`,450,430,'#9db3cc',13,'center');
+ }
+}
+function getChartSeries(){const data=history;let a=[],b=[],titles=[];if(exp==='horizontal'||exp==='incline'){a=[{name:'Konum',color:'#56d9e3',vals:data.map(p=>p.x)}];b=[{name:'Hız',color:'#ffb454',vals:data.map(p=>p.v)}];titles=['Konum – zaman (m)','Hız – zaman (m/s)']}else if(exp==='freefall'){a=[{name:'Yükseklik',color:'#56d9e3',vals:data.map(p=>p.y)}];b=[{name:'Düşey hız',color:'#ffb454',vals:data.map(p=>p.vy)}];titles=['Yükseklik – zaman (m)','Düşey hız – zaman (m/s)']}else if(exp==='projectile'){a=[{name:'Yatay konum',color:'#56d9e3',vals:data.map(p=>p.x)},{name:'Yükseklik',color:'#ffb454',vals:data.map(p=>p.y)}];b=[{name:'Yatay hız',color:'#56d9e3',vals:data.map(p=>p.vx)},{name:'Düşey hız',color:'#ffb454',vals:data.map(p=>p.vy)}];titles=['Konum bileşenleri – zaman (m)','Hız bileşenleri – zaman (m/s)']}else if(exp==='collision'){a=[{name:'1. cisim',color:'#56d9e3',vals:data.map(p=>p.x1)},{name:'2. cisim',color:'#ffb454',vals:data.map(p=>p.x2)}];b=[{name:'1. cismin hızı',color:'#56d9e3',vals:data.map(p=>p.v1)},{name:'2. cismin hızı',color:'#ffb454',vals:data.map(p=>p.v2)}];titles=['Konum – zaman (m)','Hız – zaman (m/s)']}else{a=[{name:'Açısal konum',color:'#56d9e3',vals:data.map(p=>p.theta*180/Math.PI)}];b=[{name:'Sürat',color:'#ffb454',vals:data.map(()=>cfg.speed)}];titles=['Açısal konum – zaman (°)','Sürat – zaman (m/s)']}return {a,b,titles}}
+function drawChart(canvas,series,t){const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height,L=48,R=12,T=13,B=31,gw=W-L-R,gh=H-T-B;c.clearRect(0,0,W,H);c.fillStyle='#0b1829';c.fillRect(0,0,W,H);const samples=history.filter((p,i)=>i%5===0||i===history.length-1),vals=series.flatMap(q=>q.vals.filter(Number.isFinite));let lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(Math.abs(hi-lo)<1e-7){hi+=1;lo-=1}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;const xOf=tt=>L+tt/MAX_TIME*gw,yOf=v=>T+(hi-v)/(hi-lo)*gh;c.font='10px system-ui';c.textAlign='right';c.textBaseline='middle';for(let i=0;i<=4;i++){const y=T+gh*i/4,v=hi-(hi-lo)*i/4;c.strokeStyle='#2a4059';c.lineWidth=1;c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillStyle='#859bb5';c.fillText(fmt(v,1),L-7,y)}for(let i=0;i<=6;i++){const x=L+gw*i/6;c.strokeStyle='#243950';c.beginPath();c.moveTo(x,T);c.lineTo(x,T+gh);c.stroke();c.fillStyle='#859bb5';c.textAlign='center';c.fillText(fmt(MAX_TIME*i/6,0),x,H-14)}series.forEach(q=>{c.strokeStyle=q.color;c.lineWidth=2.5;c.lineJoin='round';c.beginPath();q.vals.forEach((v,i)=>{const x=xOf(i*DT),y=yOf(v);if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke()});const marker=xOf(t);c.strokeStyle='#f1f6ff';c.setLineDash([4,4]);c.lineWidth=1.5;c.beginPath();c.moveTo(marker,T);c.lineTo(marker,T+gh);c.stroke();c.setLineDash([]);c.fillStyle='#f1f6ff';c.beginPath();c.arc(marker,yOf(series[0].vals[Math.min(series[0].vals.length-1,Math.floor(t/DT))]||0),4,0,Math.PI*2);c.fill()}
+function drawCharts(){const data=getChartSeries();$('chartTitle1').textContent=data.titles[0];$('chartTitle2').textContent=data.titles[1];$('legend1').innerHTML=data.a.map(q=>`<span><i class="swatch" style="background:${q.color}"></i>${q.name}</span>`).join('');$('legend2').innerHTML=data.b.map(q=>`<span><i class="swatch" style="background:${q.color}"></i>${q.name}</span>`).join('');drawChart(chart1,data.a,current);drawChart(chart2,data.b,current)}
+function drawAll(){drawScene();drawCharts()}
+$('playBtn').addEventListener('click',play);$('pauseBtn').addEventListener('click',()=>{stop();$('statusPill').innerHTML='<i class="dot"></i> Duraklatıldı'});$('resetBtn').addEventListener('click',()=>{resetSimulation();showToast('Simülasyon başa sarıldı')});$('stepBtn').addEventListener('click',()=>{stop();seek(current+.1)});$('stepBackBtn').addEventListener('click',()=>{stop();seek(current-.1)});$('timeRange').addEventListener('input',e=>{stop();seek(Number(e.target.value))});$('speedSelect').addEventListener('change',e=>{playbackSpeed=Number(e.target.value);showToast(`Oynatma hızı ${e.target.value}×`)});
+$('csvBtn').addEventListener('click',()=>{const keys=exp==='horizontal'||exp==='incline'?['t','x','v','a','f','normal']:exp==='freefall'?['t','y','vy','landed']:exp==='projectile'?['t','x','y','vx','vy','landed']:exp==='collision'?['t','x1','x2','v1','v2','hit']:['t','theta','x','y','v','ax','ay'];const rows=[keys.join(';'),...history.map(row=>keys.map(k=>typeof row[k]==='number'?String(Number(row[k].toFixed(6))).replace('.',','):(row[k]??'')).join(';'))];const blob=new Blob(['\ufeff'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`fizik-${exp}-verileri.csv`;a.click();URL.revokeObjectURL(url);showToast('Simülasyon verisi CSV olarak indirildi')});
+$('pngBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=scene.toDataURL('image/png');a.download=`fizik-${exp}-sahnesi.png`;a.click();showToast('Deney sahnesi PNG olarak kaydedildi')});
+// Rebuild the model when switching experiments, and start with a complete first frame.
+buildExperimentNav();buildControls();resetSimulation();
+})();
+</script>
+</body>
+</html>

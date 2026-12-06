@@ -13,6 +13,9 @@ assert.ok(policyStart >= 0 && policyEnd > policyStart, "Service worker public-pa
 const publicPagePolicy = serviceWorker.slice(policyStart, policyEnd);
 
 assert.ok(serviceWorker.includes("ayt-edebiyat-public-pages-v2"), "Page-cache version must change so older cached HTML is purged.");
+assert.ok(publicPagePolicy.includes('"/fizik/simulasyon"'), "The public Physics simulation page must be eligible for safe offline caching.");
+assert.ok(serviceWorker.includes('"/fizik-laboratuvari.html"') && serviceWorker.includes('"/fizik-horizontal-verileri.csv"'), "Physics lab assets must be included in the offline shell.");
+assert.ok(serviceWorker.includes("(?:html|csv|png|jpg"), "Static HTML and CSV assets must be cacheable for offline simulation use.");
 assert.ok(!publicPagePolicy.includes('"/"'), "The personalized homepage must never be cached as a public page.");
 assert.ok(!publicPagePolicy.includes('"/notlarim"'), "The personal notes route must never be cached as a public page.");
 assert.ok(

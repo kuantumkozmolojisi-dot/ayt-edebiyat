@@ -36,7 +36,8 @@ const biologyPrimaryLinks = [
 const physicsPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/fizik", label: "Genel bakış" },
-  { href: "/fizik#konular", label: "Konu haritası" }
+  { href: "/fizik#konular", label: "Konu haritası" },
+  { href: "/fizik/simulasyon", label: "Simülasyon" }
 ];
 
 const studyLinks = [
@@ -130,7 +131,8 @@ export function SiteHeader() {
               links: [
                 { href: "/fizik", label: "Genel bakış" },
                 { href: "/fizik#siniflar", label: "Sınıf seçimi" },
-                { href: "/fizik#konular", label: "Konu haritası" }
+                { href: "/fizik#konular", label: "Konu haritası" },
+                { href: "/fizik/simulasyon", label: "Simülasyon laboratuvarı" }
               ]
             }
           ]
