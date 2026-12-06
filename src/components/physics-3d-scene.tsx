@@ -1,0 +1,450 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { AdvancedExperimentId, AdvancedParameters } from "@/lib/physics-advanced-engine.mjs";
+
+type Props = {
+  experiment: AdvancedExperimentId;
+  params: AdvancedParameters;
+  elapsed: number;
+  running: boolean;
+};
+
+type SceneRuntime = {
+  update: (time: number, params: AdvancedParameters) => void;
+};
+
+function colorMaterial(color: number, roughness = 0.42, metalness = 0.08, transparent = false) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness, transparent, opacity: transparent ? 0.34 : 1, side: transparent ? THREE.DoubleSide : THREE.FrontSide });
+}
+
+function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId, params: AdvancedParameters): SceneRuntime {
+  const world = new THREE.Group();
+  scene.add(world);
+  const mat = (color: number, roughness = 0.42, metalness = 0.08, transparent = false) => colorMaterial(color, roughness, metalness, transparent);
+  const mesh = (geometry: THREE.BufferGeometry, material: THREE.Material, position: [number, number, number], parent: THREE.Object3D = world) => {
+    const object = new THREE.Mesh(geometry, material);
+    object.position.set(...position);
+    object.castShadow = true;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
+  };
+  const line = (points: THREE.Vector3[], color = 0x334155, opacity = 1, parent: THREE.Object3D = world) => {
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity });
+    const object = new THREE.Line(geometry, material);
+    parent.add(object);
+    return object;
+  };
+  const tube = (curve: THREE.Curve<THREE.Vector3>, radius: number, color: number, segments = 100) =>
+    mesh(new THREE.TubeGeometry(curve, segments, radius, 8, false), mat(color, 0.3, 0.62), [0, 0, 0]);
+  const sphere = (radius: number, color: number, position: [number, number, number]) =>
+    mesh(new THREE.SphereGeometry(radius, 32, 22), mat(color, 0.22, 0.22), position);
+  const box = (size: [number, number, number], color: number, position: [number, number, number], transparent = false) =>
+    mesh(new THREE.BoxGeometry(...size), mat(color, 0.34, 0.12, transparent), position);
+
+  let update: SceneRuntime["update"] = () => {};
+
+  if (experiment === "coaster") {
+    const points = [
+      new THREE.Vector3(-4.1, 2.9, 0), new THREE.Vector3(-3.25, 2.25, 0),
+      new THREE.Vector3(-2.1, 0.65, 0), new THREE.Vector3(-0.5, -0.1, 0),
+      new THREE.Vector3(0.9, 0.55, 0), new THREE.Vector3(2.05, 1.85, 0),
+      new THREE.Vector3(3.1, 0.35, 0), new THREE.Vector3(4.1, -0.45, 0)
+    ];
+    const track = new THREE.CatmullRomCurve3(points);
+    tube(track, 0.07, 0x2563eb, 160);
+    const railOffset = 0.13;
+    const railA = points.map((point) => new THREE.Vector3(point.x, point.y, point.z + railOffset));
+    const railB = points.map((point) => new THREE.Vector3(point.x, point.y, point.z - railOffset));
+    tube(new THREE.CatmullRomCurve3(railA), 0.035, 0xf59e0b, 160);
+    tube(new THREE.CatmullRomCurve3(railB), 0.035, 0xf59e0b, 160);
+    for (let i = 0; i < 8; i += 1) {
+      const point = track.getPointAt(i / 8);
+      box([0.09, Math.max(0.3, point.y + 1.1), 0.08], 0x64748b, [point.x, (point.y - 1.1) / 2, -0.35]);
+    }
+    const car = mesh(new THREE.SphereGeometry(0.25, 28, 20), mat(0xf97316, 0.2, 0.15), [-4.1, 2.9, 0]);
+    const carBase = box([0.56, 0.18, 0.42], 0x0f766e, [-4.1, 2.55, 0]);
+    const wheels = [-0.19, 0.19].map((x) => mesh(new THREE.TorusGeometry(0.1, 0.035, 8, 18), mat(0x0f172a, 0.3, 0.2), [-4.1 + x, 2.47, 0.22]));
+    update = (time) => {
+      const p = track.getPointAt(THREE.MathUtils.clamp(time / 12, 0, 1));
+      car.position.copy(p);
+      carBase.position.set(p.x, p.y - 0.32, 0);
+      wheels.forEach((wheel, index) => wheel.position.set(p.x + (index === 0 ? -0.19 : 0.19), p.y - 0.43, 0.22));
+    };
+  } else if (experiment === "orbit") {
+    sphere(1.25, 0xf59e0b, [0, 0, 0]);
+    sphere(1.29, 0x1d4ed8, [0, 0, 0]);
+    const atmosphere = mesh(new THREE.SphereGeometry(1.34, 36, 28), mat(0x38bdf8, 0.2, 0.05, true), [0, 0, 0]);
+    atmosphere.scale.set(1.01, 1.01, 1.01);
+    const orbit = mesh(new THREE.TorusGeometry(3.3, 0.025, 8, 120), mat(0x38bdf8, 0.3, 0.4), [0, 0, 0]);
+    orbit.rotation.x = Math.PI / 2;
+    const satellite = new THREE.Group();
+    world.add(satellite);
+    mesh(new THREE.BoxGeometry(0.45, 0.22, 0.35), mat(0x64748b, 0.25, 0.75), [0, 0, 0], satellite);
+    const panelA = box([0.48, 0.04, 0.5], 0x0284c7, [-0.58, 0, 0], false); satellite.add(panelA);
+    const panelB = box([0.48, 0.04, 0.5], 0x0284c7, [0.58, 0, 0], false); satellite.add(panelB);
+    update = (time) => {
+      const angle = (time / 12) * Math.PI * 2;
+      satellite.position.set(Math.cos(angle) * 3.3, 0, Math.sin(angle) * 3.3);
+      satellite.rotation.y = -angle;
+    };
+  } else if (experiment === "torque") {
+    const pivot = sphere(0.25, 0xf59e0b, [0, 0, 0]);
+    const axle = mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 24), mat(0x475569, 0.25, 0.8), [0, 0, 0]);
+    const rotor = new THREE.Group();
+    world.add(rotor);
+    const disk = mesh(new THREE.CylinderGeometry(1.05, 1.05, 0.18, 64), mat(0x0ea5e9, 0.28, 0.36), [0, 0, 0], rotor);
+    disk.rotation.x = Math.PI / 2;
+    const rim = mesh(new THREE.TorusGeometry(1.05, 0.055, 10, 64), mat(0x7c3aed, 0.24, 0.5), [0, 0, 0], rotor);
+    const arm = box([2.5, 0.13, 0.15], 0xf97316, [1.25, 0.12, 0]);
+    arm.parent = rotor;
+    const handle = sphere(0.16, 0x22c55e, [2.5, 0.12, 0]); handle.parent = rotor;
+    update = (time) => {
+      const angle = (Number(params.force) * Number(params.radius) * Math.sin(Number(params.angle) * Math.PI / 180) / Math.max(0.1, Number(params.mass) * Number(params.radius) ** 2 * (params.body === "hoop" ? 1 : 0.5))) * time * time * 0.25;
+      rotor.rotation.y = angle;
+    };
+  } else if (experiment === "buoyancy") {
+    box([3.6, 2.8, 2.4], 0x93c5fd, [0, 0, 0], true);
+    box([3.45, 0.035, 2.25], 0x38bdf8, [0, 0.5, 0], true);
+    const water = box([3.45, 1.25, 2.25], 0x60a5fa, [0, -0.18, 0], true);
+    water.material = mat(0x38bdf8, 0.08, 0.05, true);
+    const body = mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), mat(0xf97316, 0.28, 0.12), [0, 0.65, 0]);
+    const wire = mesh(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 2.8, 2.4)), new THREE.LineBasicMaterial({color:0x334155}), [0,0,0]);
+    update = (_time, next) => {
+      const fraction = THREE.MathUtils.clamp(Number(next.objectDensity) / Math.max(1, Number(next.fluidDensity)), 0.05, 1);
+      body.position.y = 0.5 + (0.9 - fraction * 0.9) / 2 - 0.25;
+    };
+  } else if (experiment === "hydraulic") {
+    const fluid = box([3.6, 0.55, 1.2], 0x38bdf8, [0, -0.4, 0], true);
+    const leftBarrel = mesh(new THREE.CylinderGeometry(0.38, 0.38, 1.65, 32, 1, true), mat(0x64748b, 0.32, 0.6), [-1.25, 0.15, 0]);
+    const rightBarrel = mesh(new THREE.CylinderGeometry(0.68, 0.68, 1.65, 32, 1, true), mat(0x64748b, 0.32, 0.6), [1.25, 0.15, 0]);
+    const piston1 = box([0.75, 0.16, 0.75], 0xf97316, [-1.25, 0.95, 0]);
+    const piston2 = box([1.35, 0.16, 1.35], 0x22c55e, [1.25, 0.95, 0]);
+    line([new THREE.Vector3(-1.25, -0.7, 0), new THREE.Vector3(-1.25, -1.1, 0), new THREE.Vector3(1.25, -1.1, 0), new THREE.Vector3(1.25, -0.7, 0)], 0x0ea5e9, 0.9);
+    update = (_time, next) => {
+      const travel = Number(next.inputDistance);
+      const ratio = Number(next.smallArea) / Math.max(0.0001, Number(next.largeArea));
+      piston1.position.y = 0.9 - Math.min(0.75, travel * 1.1);
+      piston2.position.y = 0.9 - Math.min(0.75, travel * ratio * 1.1);
+    };
+  } else if (experiment === "gas") {
+    box([4.2, 3.1, 2.2], 0x38bdf8, [0, 0, 0], true);
+    const bounds = new THREE.Box3(new THREE.Vector3(-1.9, -1.35, -0.95), new THREE.Vector3(1.9, 1.35, 0.95));
+    const particles = Array.from({ length: 48 }, (_, index) => {
+      const particle = sphere(0.07 + (index % 3) * 0.012, index % 3 === 0 ? 0xf97316 : 0x2563eb, [
+        -1.7 + Math.random() * 3.4, -1.2 + Math.random() * 2.4, -0.8 + Math.random() * 1.6
+      ]);
+      return { particle, phase: index * 1.73 };
+    });
+    update = (time, next) => {
+      const scale = Math.sqrt(Number(next.temperature) / 320);
+      particles.forEach(({particle, phase}) => {
+        const t = time * 2.1 * scale + phase;
+        const pos = particle.position;
+        pos.x = THREE.MathUtils.clamp(pos.x + Math.sin(t * 1.11) * 0.013 * scale, -1.8, 1.8);
+        pos.y = THREE.MathUtils.clamp(pos.y + Math.cos(t * 0.93) * 0.014 * scale, -1.25, 1.25);
+        pos.z = THREE.MathUtils.clamp(pos.z + Math.sin(t * 0.77) * 0.012 * scale, -0.9, 0.9);
+      });
+    };
+  } else if (experiment === "thermo") {
+    mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.8, 48, 1, true), mat(0x64748b, 0.22, 0.6, true), [0, -0.2, 0]);
+    const base = mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.16, 48), mat(0x475569, 0.3, 0.8), [0, -1.62, 0]);
+    const piston = mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.18, 48), mat(0xf97316, 0.32, 0.48), [0, 0.65, 0]);
+    const particles = Array.from({length:22},(_,i)=>sphere(0.07,0xf59e0b,[(Math.sin(i*2.4))*0.7,-0.6+(i%7)*0.25,Math.cos(i*1.7)*0.7]));
+    update = (_time, next) => {
+      const ratio = THREE.MathUtils.clamp(Number(next.endVolume) / Math.max(0.001, Number(next.startVolume)), 0.5, 4);
+      piston.position.y = 1.0 - (ratio - 1) * 0.4;
+      particles.forEach((particle, index) => {
+        particle.position.y = -0.6 + ((index * 0.19 + _time * 0.18) % Math.max(0.45, piston.position.y + 1.15));
+      });
+    };
+  } else if (experiment === "interference") {
+    const sourceA = sphere(0.22, 0x22c55e, [-1.6, 0, 0]);
+    const sourceB = sphere(0.22, 0xf97316, [1.6, 0, 0]);
+    const geometry = new THREE.PlaneGeometry(5.5, 4.2, 64, 48);
+    geometry.rotateX(-Math.PI / 2);
+    const surface = mesh(geometry, new THREE.MeshStandardMaterial({color:0x38bdf8, roughness:0.32, metalness:0.08, side:THREE.DoubleSide, wireframe:false}), [0, -0.7, -1.7]);
+    const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
+    const baseY = Array.from({length:positions.count},(_,i)=>positions.getY(i));
+    update = (time, next) => {
+      const wavelength = Number(next.wavelength) / 550;
+      const d = Number(next.separation);
+      for (let i = 0; i < positions.count; i += 1) {
+        const x = positions.getX(i);
+        const z = positions.getZ(i);
+        const r1 = Math.hypot(x + d, z + 1.5);
+        const r2 = Math.hypot(x - d, z + 1.5);
+        const phase = ((r1 - r2) / Math.max(0.2, wavelength)) * Math.PI * 2 - time * 2.5;
+        positions.setY(i, baseY[i] + Math.sin(phase) * 0.22);
+      }
+      positions.needsUpdate = true;
+      geometry.computeVertexNormals();
+    };
+  } else if (experiment === "doppler") {
+    const source = sphere(0.34, 0xf97316, [-2.6, 0.2, 0]);
+    const observer = sphere(0.28, 0x2563eb, [2.6, 0.2, 0]);
+    const rings = Array.from({length:7},(_,i)=>{
+      const ring = mesh(new THREE.TorusGeometry(0.8,0.025,8,48),mat(i%2?0x0ea5e9:0x8b5cf6,0.25,0.35),[0,0.2,0]);
+      ring.rotation.y = Math.PI/2;
+      return ring;
+    });
+    update = (time, next) => {
+      const speed = THREE.MathUtils.clamp(Number(next.sourceSpeed)/343,-0.3,0.3);
+      source.position.x = -2.6 + speed * time * 2.6;
+      rings.forEach((ring,index)=>{
+        const pulse = ((time*0.32 + index/7)%1);
+        const radius = 0.35 + pulse * 2.8;
+        ring.scale.setScalar(radius / 0.8);
+        ring.position.set(source.position.x - pulse * 1.15,0.2,0);
+      });
+    };
+  } else if (experiment === "optics") {
+    box([7.2,0.12,0.24],0x64748b,[0,-0.3,0]);
+    const lens = mesh(new THREE.SphereGeometry(0.85,40,32),mat(0x67e8f9,0.08,0.03,true),[0,0.5,0]);
+    lens.scale.set(0.34,1.35,1.0);
+    const object = new THREE.Group(); world.add(object);
+    line([new THREE.Vector3(-2.6,-0.25,0),new THREE.Vector3(-2.6,1.5,0)],0xf97316,1);
+    sphere(0.1,0xf97316,[-2.6,1.5,0]);
+    const imageLine = line([new THREE.Vector3(0,0.5,0),new THREE.Vector3(0,0.5,0)],0x22c55e,1);
+    const ray1 = line([new THREE.Vector3(-2.6,1.5,0),new THREE.Vector3(0,1.5,0),new THREE.Vector3(3,0.5,0)],0xf59e0b,0.9);
+    update = (_time,next) => {
+      const f = Number(next.focalLength);
+      const doValue = Number(next.objectDistance);
+      const denom = 1/f - 1/doValue;
+      const di = Math.abs(denom)<1e-4 ? 100 : 1/denom;
+      const mapped = THREE.MathUtils.clamp(di/20,-3.3,3.3);
+      const mag = -di/doValue;
+      imageLine.geometry.dispose();
+      const y = 0.5 + THREE.MathUtils.clamp(mag * Number(next.objectHeight)/3,-2.2,2.2);
+      imageLine.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(mapped,0.5,0),new THREE.Vector3(mapped,y,0)]);
+      ray1.geometry.dispose();
+      ray1.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.6,1.5,0),new THREE.Vector3(0,1.5,0),new THREE.Vector3(mapped,y,0)]);
+    };
+  } else if (experiment === "electrostatics") {
+    const chargeA = sphere(0.34, 0xef4444, [-1.6, 0.25, 0]);
+    const chargeB = sphere(0.34, 0x2563eb, [1.6, 0.25, 0]);
+    const fieldLines = Array.from({length:12},(_,i)=>{
+      const a = (i/12)*Math.PI*2;
+      const z = Math.cos(a)*0.45;
+      const y = Math.sin(a)*0.45;
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.6,0.25,0),
+        new THREE.Vector3(-1.25,y+0.25,z),
+        new THREE.Vector3(0,y*2+0.25,z*1.7),
+        new THREE.Vector3(1.3,y+0.25,z)
+      ]);
+      return tube(curve,0.012,0x7c3aed,32);
+    });
+    let previousSign1 = Math.sign(Number(params.charge1));
+    let previousSign2 = Math.sign(Number(params.charge2));
+    update = (_time,next) => {
+      const sign1 = Math.sign(Number(next.charge1));
+      const sign2 = Math.sign(Number(next.charge2));
+      if (sign1 !== previousSign1) {
+        chargeA.material = mat(sign1 >= 0 ? 0xef4444 : 0x2563eb,0.22,0.2);
+        previousSign1 = sign1;
+      }
+      if (sign2 !== previousSign2) {
+        chargeB.material = mat(sign2 >= 0 ? 0xef4444 : 0x2563eb,0.22,0.2);
+        previousSign2 = sign2;
+      }
+      chargeB.position.x = 1.6 * THREE.MathUtils.clamp(Number(next.distance)/18,0.5,2.5);
+      fieldLines.forEach((fieldLine)=>{fieldLine.visible = sign1 !== 0 || sign2 !== 0;});
+    };
+  } else if (experiment === "circuit") {
+    const battery = mesh(new THREE.CylinderGeometry(0.28,0.28,1.0,32),mat(0x22c55e,0.3,0.3),[-2.5,0,0]);
+    const resistor1 = box([0.95,0.38,0.4],0xf97316,[-0.5,0.8,0]);
+    const resistor2 = box([0.95,0.38,0.4],0x8b5cf6,[1.6,0.8,0]);
+    const points = [new THREE.Vector3(-2.5,0.5,0),new THREE.Vector3(-2.5,1.0,0),new THREE.Vector3(-0.5,1.0,0),new THREE.Vector3(1.6,1.0,0),new THREE.Vector3(2.6,1,0),new THREE.Vector3(2.6,-1,0),new THREE.Vector3(-2.5,-1,0),new THREE.Vector3(-2.5,-0.5,0)];
+    const circuitPath = new THREE.CatmullRomCurve3(points);
+    tube(circuitPath,0.035,0x475569,120);
+    const electrons = Array.from({length:12},(_,i)=>sphere(0.07,0x38bdf8,[0,0,0]));
+    update = (time,next) => {
+      const current = Number(next.voltage)/(Math.max(1,Number(next.resistance1))+Math.max(1,Number(next.resistance2)));
+      electrons.forEach((electron,index)=>electron.position.copy(circuitPath.getPointAt((index/12 + time*(0.02+current*0.02))%1)));
+      resistor2.position.y = next.connection === "parallel" ? -0.15 : 0.8;
+    };
+  } else if (experiment === "capacitor") {
+    const plateA = box([0.18,2.2,1.4],0x2563eb,[-0.65,0,0]);
+    const plateB = box([0.18,2.2,1.4],0xf97316,[0.65,0,0]);
+    const fieldLines = Array.from({length:9},(_,i)=>line([new THREE.Vector3(-0.55,-0.9+i*0.22,0),new THREE.Vector3(0.55,-0.9+i*0.22,0)],0x0ea5e9,0.7));
+    const chargeDots = Array.from({length:30},(_,i)=>sphere(0.045,i%2?0xf97316:0x2563eb,[-0.65+(i%2)*1.3,-1+(i%10)*0.2,Math.sin(i)*0.4]));
+    update = (time,next) => {
+      const tau = Math.max(0.001,Number(next.resistance)*1000*Number(next.capacitance)*1e-6);
+      const fraction = next.mode === "discharge" ? Math.exp(-time/tau) : 1-Math.exp(-time/tau);
+      chargeDots.forEach((dot,index)=>{dot.visible = fraction > (index%10)/12;});
+      fieldLines.forEach((item)=>{item.visible=fraction>0.02;});
+    };
+  } else if (experiment === "magnetism") {
+    const magnet = box([0.5,1.0,0.5],0x2563eb,[0,0,0]);
+    const pathPoints = Array.from({length:180},(_,i)=>{
+      const t = i/179*Math.PI*5;
+      return new THREE.Vector3(Math.cos(t)*1.1, t/Math.PI*0.28-0.7, Math.sin(t)*1.1);
+    });
+    const helix = new THREE.CatmullRomCurve3(pathPoints);
+    tube(helix,0.025,0x8b5cf6,180);
+    const particle = sphere(0.16,0xf97316,[1.1,-0.7,0]);
+    const fieldRings = Array.from({length:4},(_,i)=>{
+      const ring=mesh(new THREE.TorusGeometry(0.8+i*0.42,0.014,6,64),mat(0x38bdf8,0.35,0.25),[0,0,0]);
+      return ring;
+    });
+    update = (time,next) => {
+      const angle=Number(next.angle)*Math.PI/180;
+      const phase=(time/12)*Math.PI*5;
+      particle.position.copy(helix.getPointAt((time/12)%1));
+      magnet.rotation.y=phase*0.05;
+      fieldRings.forEach((ring)=>{ring.rotation.x=angle;});
+    };
+  } else if (experiment === "induction") {
+    for(let i=0;i<18;i+=1){
+      const turn=mesh(new THREE.TorusGeometry(1.0,0.035,8,48),mat(0xf59e0b,0.24,0.72),[0,0,0]);
+      turn.position.x=-1.5+i*0.18;
+      turn.rotation.y=Math.PI/2;
+    }
+    const magnet=box([1.3,0.38,0.38],0x2563eb,[-2.3,0.2,0]);
+    box([0.04,0.42,0.42],0xef4444,[-2.9,0.2,0]);
+    box([0.04,0.42,0.42],0xffffff,[-1.7,0.2,0]);
+    const meter=mesh(new THREE.CylinderGeometry(0.62,0.62,0.16,48),mat(0xf8fafc,0.18,0.1),[2.5,0.45,0]);
+    const needle=box([0.07,0.65,0.07],0xef4444,[2.5,0.78,0]);
+    update = (time,next) => {
+      const phase=time*Number(next.frequency)*0.5*Math.PI;
+      magnet.position.x=-2.3+Math.sin(phase)*1.35;
+      needle.rotation.z=Math.sin(phase)*0.8*Number(next.turns)/240;
+      needle.rotation.z=THREE.MathUtils.clamp(needle.rotation.z,-1.1,1.1);
+    };
+  }
+
+  const floor = mesh(new THREE.PlaneGeometry(24,24), mat(0xdbeafe,0.92,0), [0,-2.05,0]);
+  floor.rotation.x = -Math.PI/2;
+  const grid = new THREE.GridHelper(18,18,0x93c5fd,0xcbd5e1);
+  grid.position.y = -2.04;
+  world.add(grid);
+
+  return { update };
+}
+
+export default function Physics3DScene({ experiment, params, elapsed, running }: Props) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const runtimeRef = useRef<SceneRuntime | null>(null);
+  const liveRef = useRef({ params, elapsed, running });
+  const [supported, setSupported] = useState<boolean | null>(null);
+  const [error, setError] = useState(false);
+
+  useEffect(() => { liveRef.current = { params, elapsed, running }; }, [params, elapsed, running]);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    let renderer: THREE.WebGLRenderer | null = null;
+    let controls: OrbitControls | null = null;
+    let frame = 0;
+    let resizeObserver: ResizeObserver | null = null;
+    let disposed = false;
+
+    try {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xeaf4ff);
+      scene.fog = new THREE.Fog(0xeaf4ff, 11, 24);
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
+      camera.position.set(7, 5.4, 9.5);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+      renderer.setSize(Math.max(300, host.clientWidth), 330);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.shadowMap.enabled = false;
+      renderer.domElement.setAttribute("aria-label", "Fare veya dokunma ile döndürülebilen etkileşimli üç boyutlu fizik deneyi");
+      renderer.domElement.style.display = "block";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "330px";
+      renderer.domElement.style.touchAction = "pan-y";
+      host.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x64748b, 2.0));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+      keyLight.position.set(6, 9, 7);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0x7dd3fc, 1.0, 22);
+      rimLight.position.set(-5, 4, -4);
+      scene.add(rimLight);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 0.2, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.075;
+      controls.enablePan = false;
+      controls.minDistance = 5;
+      controls.maxDistance = 17;
+      controls.minPolarAngle = 0.22;
+      controls.maxPolarAngle = Math.PI * 0.48;
+      runtimeRef.current = createPhysicsScene(scene, experiment, liveRef.current.params);
+      setSupported(true);
+      setError(false);
+
+      const resize = () => {
+        if (!renderer || !host || disposed) return;
+        const width = Math.max(300, host.clientWidth);
+        const height = 330;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+      resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(host);
+      resize();
+
+      const animate = () => {
+        if (disposed || !renderer || !controls) return;
+        frame = requestAnimationFrame(animate);
+        const live = liveRef.current;
+        runtimeRef.current?.update(live.elapsed, live.params);
+        controls.update();
+        renderer.render(scene, camera);
+      };
+      animate();
+
+      return () => {
+        disposed = true;
+        cancelAnimationFrame(frame);
+        resizeObserver?.disconnect();
+        controls?.dispose();
+        runtimeRef.current = null;
+        scene.traverse((object) => {
+          const meshObject = object as THREE.Mesh;
+          meshObject.geometry?.dispose?.();
+          if (Array.isArray(meshObject.material)) meshObject.material.forEach((item) => item.dispose());
+          else if (meshObject.material) meshObject.material.dispose();
+        });
+        renderer?.dispose();
+        if (renderer?.domElement.parentElement === host) host.removeChild(renderer.domElement);
+      };
+    } catch {
+      setSupported(false);
+      setError(true);
+      renderer?.dispose();
+      return () => { disposed = true; };
+    }
+  }, [experiment]);
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-100 shadow-inner dark:border-sky-400/20 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950">
+      <div className="absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-wide text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200">
+        <span className="h-2 w-2 rounded-full bg-emerald-500" /> 3B ETKİLEŞİMLİ SAHNE
+      </div>
+      <div className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 px-3 py-1.5 text-[10px] font-bold text-white">Sürükle · Döndür · Yakınlaştır</div>
+      <div ref={hostRef} className="min-h-[330px] w-full" />
+      {supported === false && (
+        <div className="absolute inset-0 flex items-center justify-center bg-slate-100/95 p-6 text-center text-xs font-semibold text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">
+          {error ? "Bu cihazın tarayıcısında WebGL açılamadı. Deneyin sayısal modeli ve grafikleri çalışmaya devam eder; 3B sahne için donanım hızlandırmasını açabilirsin." : "3B sahne hazırlanıyor…"}
+        </div>
+      )}
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-white/80 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-900/80 dark:text-slate-300">
+        Anlık zaman: {elapsed.toFixed(1)} s {running ? "· Çalışıyor" : "· Duraklatıldı"}
+      </div>
+    </div>
+  );
+}
