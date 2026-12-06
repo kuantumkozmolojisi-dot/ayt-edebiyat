@@ -4,7 +4,7 @@ import { PhysicsSimulationLab } from "@/components/physics-simulation-lab";
 
 export const metadata = {
   title: "Fizik Simülasyon Laboratuvarı",
-  description: "Doğrusal hareket, Newton yasaları ve sürtünme, hava dirençli atış ve düzgün çembersel hareketi etkileşimli deneylerle keşfet."
+  description: "Hareket, Newton yasaları, atış, çembersel hareket, yay titreşimi ve ilerleyen dalgaları etkileşimli deneylerle keşfet."
 };
 
 export default function PhysicsSimulationPage() {
@@ -13,9 +13,9 @@ export default function PhysicsSimulationPage() {
       <PageHeading
         eyebrow="FİZİK · İNTERAKTİF LABORATUVAR"
         title="Fizik Simülasyon Laboratuvarı"
-        description="Bir parametreyi değiştir, deneyi çalıştır ve fiziksel sonuçları ölç. Hareket çizimleri, vektörler, canlı grafikler ve model açıklamaları birlikte çalışır."
+        description="Bir parametreyi değiştir, animasyonu izle ve fiziksel sonuçları ölç. Altı deneyde hareket çizimleri, yay titreşimi, dalga profilleri, vektörler, canlı grafikler ve tam ekran görünüm birlikte çalışır."
         icon={<Atom />}
-        meta="4 deney · Fiziksel modelleme · Anlık ölçümler"
+        meta="6 deney · Fiziksel modelleme · Anlık ölçümler"
       />
       <PhysicsSimulationLab />
       <p className="text-center text-[10px] leading-5 text-muted-foreground">
