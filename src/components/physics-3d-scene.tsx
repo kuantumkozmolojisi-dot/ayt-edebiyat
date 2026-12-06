@@ -79,7 +79,7 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
     mesh(new THREE.BoxGeometry(0.48, 0.035, 0.54), mat(0x7dd3fc, 0.18, 0.1, true), [-0.03, 0.36, 0], car);
     const cartWheels: THREE.Mesh[] = [];
     for (const x of [-0.27, 0.27]) {
-      for (const z of [-0.34, 0.34]) {
+      for (const z of [-0.13, 0.13]) {
         const wheel = mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.12, 24), mat(0x0f172a, 0.35, 0.12), [x, -0.15, z], car);
         wheel.rotation.x = Math.PI / 2;
         cartWheels.push(wheel);
@@ -89,7 +89,7 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
       const progress = THREE.MathUtils.clamp(time / 12, 0, 1);
       const p = track.getPointAt(progress);
       const tangent = track.getTangentAt(progress);
-      car.position.set(p.x, p.y + 0.2, p.z);
+      car.position.set(p.x, p.y + 0.34, p.z);
       car.rotation.set(0, 0, Math.atan2(tangent.y, tangent.x));
       cartWheels.forEach((wheel) => { wheel.rotation.x = Math.PI / 2; });
     };
@@ -123,8 +123,12 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
     rim.rotation.x = Math.PI / 2;
     mesh(new THREE.BoxGeometry(2.5, 0.13, 0.15), mat(0xf97316, 0.34, 0.12), [1.25, 0.24, 0], rotor);
     mesh(new THREE.SphereGeometry(0.16, 28, 20), mat(0x22c55e, 0.22, 0.12), [2.5, 0.24, 0], rotor);
-    update = (time) => {
-      const angle = (Number(params.force) * Number(params.radius) * Math.sin(Number(params.angle) * Math.PI / 180) / Math.max(0.1, Number(params.mass) * Number(params.radius) ** 2 * (params.body === "hoop" ? 1 : 0.5))) * time * time * 0.25;
+    update = (time, next) => {
+      const radius = Math.max(0.05, Number(next.radius));
+      const inertiaFactor = next.body === "hoop" ? 1 : 0.5;
+      const angularAcceleration = Number(next.force) * radius * Math.sin(Number(next.angle) * Math.PI / 180) /
+        Math.max(0.1, Number(next.mass) * radius ** 2 * inertiaFactor);
+      const angle = angularAcceleration * time * time * 0.25;
       rotor.rotation.y = angle;
     };
   } else if (experiment === "buoyancy") {
@@ -154,7 +158,7 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
       // Volume conservation: the small input piston descends while the larger
       // output piston rises by the inverse area ratio.
       piston1.position.y = 0.95 - inputTravel;
-      piston2.position.y = 0.95 + THREE.MathUtils.clamp(inputTravel * areaRatio, 0, 0.38);
+      piston2.position.y = 0.95 + THREE.MathUtils.clamp(inputTravel * areaRatio, 0, 0.28);
     };
   } else if (experiment === "gas") {
     box([4.2, 3.1, 2.2], 0x38bdf8, [0, 0, 0], true);
@@ -246,23 +250,32 @@ function createPhysicsScene(scene: THREE.Scene, experiment: AdvancedExperimentId
     box([7.2,0.12,0.24],0x64748b,[0,-0.3,0]);
     const lens = mesh(new THREE.SphereGeometry(0.85,40,32),mat(0x67e8f9,0.08,0.03,true),[0,0.5,0]);
     lens.scale.set(0.34,1.35,1.0);
-    const object = new THREE.Group(); world.add(object);
-    line([new THREE.Vector3(-2.6,-0.25,0),new THREE.Vector3(-2.6,1.5,0)],0xf97316,1);
-    sphere(0.1,0xf97316,[-2.6,1.5,0]);
-    const imageLine = line([new THREE.Vector3(0,0.5,0),new THREE.Vector3(0,0.5,0)],0x22c55e,1);
-    const ray1 = line([new THREE.Vector3(-2.6,1.5,0),new THREE.Vector3(0,1.5,0),new THREE.Vector3(3,0.5,0)],0xf59e0b,0.9);
+    const objectPole = line([new THREE.Vector3(-1.2,-0.3,0),new THREE.Vector3(-1.2,0.5,0)],0xf97316,1);
+    const objectTip = sphere(0.1,0xf97316,[-1.2,0.5,0]);
+    const imageLine = line([new THREE.Vector3(1.2,-0.3,0),new THREE.Vector3(1.2,0.5,0)],0x22c55e,1);
+    const ray1 = line([new THREE.Vector3(-1.2,0.5,0),new THREE.Vector3(0,0.5,0),new THREE.Vector3(1.2,-0.3,0)],0xf59e0b,0.9);
+    const ray2 = line([new THREE.Vector3(-1.2,0.5,0),new THREE.Vector3(0,0.5,0),new THREE.Vector3(1.2,0.5,0)],0x0ea5e9,0.65);
     update = (_time,next) => {
-      const f = Number(next.focalLength);
-      const doValue = Number(next.objectDistance);
-      const denom = 1/f - 1/doValue;
-      const di = Math.abs(denom)<1e-4 ? 100 : 1/denom;
-      const mapped = THREE.MathUtils.clamp(di/20,-3.3,3.3);
-      const mag = -di/doValue;
+      const f = Math.max(0.01, Number(next.focalLength));
+      const doValue = Math.max(0.01, Number(next.objectDistance));
+      const denominator = 1/f - 1/doValue;
+      const di = Math.abs(denominator)<1e-5 ? Math.sign(denominator || 1) * 10000 : 1/denominator;
+      const mappedImageX = THREE.MathUtils.clamp(di/20,-3.3,3.3);
+      const objectX = -THREE.MathUtils.clamp(doValue/25,0.65,3.0);
+      const magnification = -di/doValue;
+      const objectHeight = THREE.MathUtils.clamp(Number(next.objectHeight)*0.15,0.12,1.2);
+      const imageHeight = THREE.MathUtils.clamp(magnification*objectHeight,-2.2,2.2);
+      const objectTop = new THREE.Vector3(objectX,0.5+objectHeight,0);
+      const imageTop = new THREE.Vector3(mappedImageX,0.5+imageHeight,0);
+      objectPole.geometry.dispose();
+      objectPole.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(objectX,-0.3,0),objectTop]);
+      objectTip.position.copy(objectTop);
       imageLine.geometry.dispose();
-      const y = 0.5 + THREE.MathUtils.clamp(mag * Number(next.objectHeight)/3,-2.2,2.2);
-      imageLine.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(mapped,0.5,0),new THREE.Vector3(mapped,y,0)]);
+      imageLine.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(mappedImageX,-0.3,0),imageTop]);
       ray1.geometry.dispose();
-      ray1.geometry = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.6,1.5,0),new THREE.Vector3(0,1.5,0),new THREE.Vector3(mapped,y,0)]);
+      ray1.geometry = new THREE.BufferGeometry().setFromPoints([objectTop,new THREE.Vector3(0,objectTop.y,0),imageTop]);
+      ray2.geometry.dispose();
+      ray2.geometry = new THREE.BufferGeometry().setFromPoints([objectTop,new THREE.Vector3(0,0.5,0),imageTop]);
     };
   } else if (experiment === "electrostatics") {
     const chargeA = sphere(0.34, 0xef4444, [-1.6, 0.25, 0]);
@@ -428,7 +441,9 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
       scene.background = new THREE.Color(0xeaf4ff);
       scene.fog = new THREE.Fog(0xeaf4ff, 11, 24);
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
-      camera.position.set(7, 5.4, 9.5);
+      camera.position.set(7.5, 5.8, 10.5);
+      camera.fov = 48;
+      camera.updateProjectionMatrix();
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
       const initialWidth = Math.max(1, host.clientWidth);
