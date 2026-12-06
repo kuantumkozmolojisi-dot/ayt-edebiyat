@@ -1353,6 +1353,7 @@ export function PhysicsSimulationLab() {
                   <SliderControl label="Cisim kütlesi" value={projectileMass} min={0.05} max={5} step={0.05} unit="kg" onChange={(value) => change(setProjectileMass, value)} />
                   <SliderControl label="Sürükleme katsayısı (Cd)" value={dragCoefficient} min={0.05} max={1.5} step={0.01} unit="" onChange={(value) => change(setDragCoefficient, value)} />
                   <SliderControl label="Önden görünen alan (A)" value={area} min={0.002} max={0.08} step={0.001} unit="m²" onChange={(value) => change(setArea, value)} />
+                  <SliderControl label="Yatay rüzgâr hızı" value={windVelocityX} min={-15} max={15} step={0.5} unit="m/s" onChange={(value) => change(setWindVelocityX, value)} hint="Pozitif değer atış yönünde, negatif değer karşı yönde esen rüzgârdır." />
                 </>}
               </>}
 
@@ -1369,9 +1370,10 @@ export function PhysicsSimulationLab() {
                 <SliderControl label="İlk hız (v₀)" value={springInitialVelocity} min={-2} max={2} step={0.05} unit="m/s" onChange={(value) => change(setSpringInitialVelocity, value)} />
               </>}
               {mode === "wave" && <>
-                <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.1} max={1.2} step={0.05} unit="m" onChange={(value) => change(setWaveAmplitude, value)} />
-                <SliderControl label="Dalga boyu (λ)" value={waveLength} min={1} max={12} step={0.25} unit="m" onChange={(value) => change(setWaveLength, value)} />
-                <SliderControl label="Frekans (f)" value={waveFrequency} min={0.1} max={3} step={0.05} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
+                <SliderControl label="Genlik (A)" value={waveAmplitude} min={0.02} max={0.25} step={0.005} unit="m" onChange={(value) => change(setWaveAmplitude, value)} hint="Küçük genlik yaklaşımında ip eğimi küçük kalır." />
+                <SliderControl label="İp gerilimi (T)" value={waveTension} min={10} max={500} step={5} unit="N" onChange={(value) => change(setWaveTension, value)} />
+                <SliderControl label="Doğrusal yoğunluk (μ)" value={waveLinearDensity} min={0.02} max={1} step={0.01} unit="kg/m" onChange={(value) => change(setWaveLinearDensity, value)} />
+                <SliderControl label="Frekans (f)" value={waveFrequency} min={0.5} max={20} step={0.5} unit="Hz" onChange={(value) => change(setWaveFrequency, value)} />
               </>}
             </div>
           </div>
@@ -1418,12 +1420,36 @@ export function PhysicsSimulationLab() {
               <MetricCard label="Yay potansiyel enerjisi" value={formatNumber(0.5 * springConstant * currentSpring.displacement * currentSpring.displacement)} unit="J" tone="violet" />
             </div>}
             {mode === "wave" && <div className="mt-3 grid grid-cols-2 gap-2">
-              <MetricCard label="Dalga hızı (v=fλ)" value={formatNumber(currentWave.waveSpeed)} unit="m/s" />
+              <MetricCard label="Dalga hızı √(T/μ)" value={formatNumber(currentWave.waveSpeed)} unit="m/s" />
               <MetricCard label="Frekans" value={formatNumber(waveFrequency)} unit="Hz" tone="violet" />
-              <MetricCard label="Dalga boyu" value={formatNumber(waveLength)} unit="m" tone="amber" />
+              <MetricCard label="Türetilen dalga boyu" value={formatNumber(currentWave.wavelength)} unit="m" tone="amber" />
               <MetricCard label="Seçili nokta y" value={formatNumber(currentWave.displacement)} unit="m" tone="emerald" />
               <MetricCard label="Enine parçacık hızı" value={formatNumber(currentWave.transverseVelocity)} unit="m/s" />
-              <MetricCard label="Dalga sayısı" value={formatNumber(currentWave.waveNumber)} unit="rad/m" tone="violet" />
+              <MetricCard label="Ortalama dalga gücü" value={formatNumber(currentWave.averagePower)} unit="W" tone="violet" />
+            </div>}
+            {mode === "incline" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Normal kuvvet" value={formatNumber(currentIncline.normalForce)} unit="N" />
+              <MetricCard label="Ağırlık bileşeni" value={formatNumber(currentIncline.gravityAlongSlope)} unit="N" tone="violet" />
+              <MetricCard label="Sürtünme" value={formatNumber(currentIncline.friction)} unit="N" tone="amber" />
+              <MetricCard label="Net kuvvet" value={formatNumber(currentIncline.netForce)} unit="N" tone="emerald" />
+              <MetricCard label="Eğim boyunca hız" value={formatNumber(currentIncline.velocity)} unit="m/s" />
+              <MetricCard label="İvme" value={formatNumber(currentIncline.acceleration)} unit="m/s²" tone="violet" />
+            </div>}
+            {mode === "pendulum" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Açısal konum" value={formatNumber(currentPendulum.angle * 180 / Math.PI)} unit="°" />
+              <MetricCard label="Açısal hız" value={formatNumber(currentPendulum.angularVelocity)} unit="rad/s" tone="violet" />
+              <MetricCard label="Kinetik enerji" value={formatNumber(currentPendulum.kineticEnergy)} unit="J" tone="amber" />
+              <MetricCard label="Potansiyel enerji" value={formatNumber(currentPendulum.potentialEnergy)} unit="J" tone="emerald" />
+              <MetricCard label="Mekanik enerji" value={formatNumber(currentPendulum.mechanicalEnergy)} unit="J" />
+              <MetricCard label="Gerçek periyot tahmini" value={formatNumber(pendulum.estimatedPeriod)} unit="s" tone="violet" />
+            </div>}
+            {mode === "collision" && <div className="mt-3 grid grid-cols-2 gap-2">
+              <MetricCard label="Momentum" value={formatNumber(currentCollision.momentum)} unit="kg·m/s" />
+              <MetricCard label="Kinetik enerji" value={formatNumber(currentCollision.kineticEnergy)} unit="J" tone="violet" />
+              <MetricCard label="Çarpışma anı" value={collision.collisionTime === null ? "Yok" : formatNumber(collision.collisionTime)} unit={collision.collisionTime === null ? "" : "s"} tone="amber" />
+              <MetricCard label="Enerji kaybı" value={formatNumber(collision.energyLost)} unit="J" tone="emerald" />
+              <MetricCard label="Araba 1 son hızı" value={formatNumber(collision.finalVelocity1)} unit="m/s" />
+              <MetricCard label="Araba 2 son hızı" value={formatNumber(collision.finalVelocity2)} unit="m/s" tone="violet" />
             </div>}
             <div className="mt-3 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-700 dark:bg-slate-900 dark:text-slate-300">
               <p className="font-extrabold">Şu anda ne oluyor?</p>
@@ -1437,7 +1463,7 @@ export function PhysicsSimulationLab() {
 
       <div className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-5 text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-        <p>Bu deneyler ideal fizik modellerini kullanır. Atışta hava direnci açıldığında standart hava yoğunluğu ve küresel cisim yaklaşımı uygulanır; rüzgâr, kaldırma kuvveti ve ses hızına bağlı etkiler hesaba katılmaz. Kuvvet deneyinde yatay yüzey ve sabit sürtünme katsayıları; yay deneyinde doğrusal Hooke yayı ve viskoz sönüm; dalga deneyinde ise tek boyutlu ideal sinüzoidal enine dalga varsayılır.</p>
+        <p>Her deney, ekranda açıklanan fizik modelinin sınırları içinde hesaplanır. Atışta küresel cisim için kuadratik sürükleme ve yatay rüzgâr; eğik düzlemde sabit açılı rijit yüzey; sarkaçta noktasal kütle, kütlesiz-uzamayan ip ve viskoz pivot sönümü; çarpışmada tek boyutlu temas ve ihmal edilebilir dış yatay impuls; dalgada küçük eğimli, gerilmiş ideal ip varsayılır. Hava kaldırması, dönme/spin, yuvarlanma direnci, ip esnemesi ve üç boyutlu etkiler modele alınmamıştır; gerçek deneylerde bu etkiler sonucu değiştirebilir.</p>
       </div>
     </section>
   );
