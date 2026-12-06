@@ -30,7 +30,7 @@ const biologyItems = [
 const physicsItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
   { href: "/laboratuvar", label: "Laboratuvar", icon: Microscope },
-  { href: "/fizik", label: "Fizik", icon: Atom }
+  { href: "/fizik/simulasyon", label: "Simülasyon", icon: Atom }
 ];
 
 const laboratoryItems = [
@@ -57,7 +57,7 @@ export function MobileBottomNav() {
     >
       <div className={"mx-auto grid max-w-xl gap-0.5 " + (isHistorySection ? "grid-cols-5" : isLaboratorySection || isBiologySection || isPhysicsSection ? "grid-cols-3" : "grid-cols-6")}>
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" || href === "/tarih" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+          const active = href === "/" ? pathname === "/" : href === "/tarih" || href === "/tyt-biyoloji" || href === "/fizik" ? pathname === href : pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}
