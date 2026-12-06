@@ -3,7 +3,9 @@ import {
   motionState,
   forceState,
   buildProjectileTrajectory,
-  circularState
+  circularState,
+  buildSpringTrajectory,
+  waveState
 } from "../src/lib/physics-simulation-engine.mjs";
 
 const close = (actual, expected, tolerance, label) => {
@@ -99,4 +101,29 @@ close(circular.period, Math.PI, 1e-12, "period");
 close(circular.centripetalAcceleration, 8, 1e-12, "centripetal acceleration");
 close(circular.centripetalForce, 24, 1e-12, "centripetal force");
 
-console.log("Physics simulation engine checks passed: kinematics, static/kinetic friction, force balance, stopping, projectile range/time/height, launch height, quadratic drag and circular motion.");
+
+
+const springConfig = {
+  mass: 1,
+  springConstant: 16,
+  dampingCoefficient: 0.4,
+  initialDisplacement: 0.25,
+  initialVelocity: 0
+};
+const spring = buildSpringTrajectory(springConfig, 0.0025);
+close(spring.naturalPeriod, Math.PI / 2, 1e-12, "spring natural period");
+close(spring.stateAt(0).displacement, 0.25, 1e-12, "spring initial displacement");
+close(spring.stateAt(0).springForce, -4, 1e-12, "Hooke restoring force");
+assert.ok(spring.stateAt(0.5).displacement < spring.stateAt(0).displacement, "spring must move back toward equilibrium after release");
+assert.ok(
+  spring.points.at(-1).displacement ** 2 + spring.points.at(-1).velocity ** 2 <
+    spring.points[0].displacement ** 2 + spring.points[0].velocity ** 2,
+  "damping must reduce oscillator amplitude and energy envelope"
+);
+
+const wave = waveState({ amplitude: 0.5, wavelength: 4, frequency: 2 }, 0, 1);
+close(wave.waveSpeed, 8, 1e-12, "travelling wave speed");
+close(wave.displacement, 0.5, 1e-12, "travelling wave displacement at quarter wavelength");
+close(wave.transverseVelocity, 0, 1e-10, "wave particle velocity at maximum displacement");
+
+console.log("Physics simulation engine checks passed: kinematics, static/kinetic friction, force balance, stopping, projectile range/time/height, launch height, quadratic drag, circular motion, damped spring and travelling waves.");
