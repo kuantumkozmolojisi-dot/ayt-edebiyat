@@ -9,7 +9,8 @@ import {
   inclinedPlaneState,
   buildPendulumTrajectory,
   buildCollisionSimulation,
-  buildLongitudinalSpringWave
+  buildLongitudinalSpringWave,
+  buildRollingInclineSimulation
 } from "../src/lib/physics-simulation-engine.mjs";
 
 const close = (actual, expected, tolerance, label) => {
@@ -319,3 +320,60 @@ assert.ok(
 );
 
 console.log("Physics engine checks passed: kinematics, friction, projectile drag and wind, circular motion, damped spring, medium-based transverse and discrete longitudinal wave propagation/energy, incline friction thresholds, nonlinear pendulum energy/period, and elastic/inelastic collision conservation.");
+
+
+// Rolling rigid-body verification: inertia changes acceleration, static friction
+// enforces the no-slip constraint, and kinetic friction dissipates mechanical energy.
+const rollingSphere = buildRollingInclineSimulation({
+  body: "solid-sphere",
+  mass: 1.2,
+  radius: 0.15,
+  angleDegrees: 20,
+  rampLength: 6,
+  gravity: 9.81,
+  staticFrictionCoefficient: 0.5,
+  kineticFrictionCoefficient: 0.3
+});
+assert.equal(rollingSphere.rollingWithoutSlipping, true, "a sufficiently rough incline permits pure rolling");
+close(rollingSphere.beta, 2 / 5, 1e-12, "solid sphere inertia factor");
+close(rollingSphere.acceleration, 9.81 * Math.sin(20 * Math.PI / 180) / 1.4, 1e-10, "solid sphere rolling acceleration");
+const rollingSphereEnd = rollingSphere.stateAt(rollingSphere.duration);
+close(rollingSphereEnd.distance, 6, 1e-10, "rolling sphere reaches the end of the ramp");
+close(rollingSphereEnd.speed, rollingSphereEnd.angularSpeed * rollingSphere.radius, 1e-10, "pure rolling contact constraint");
+close(rollingSphereEnd.gravitationalEnergyReleased, rollingSphereEnd.kineticEnergy, 1e-8, "pure rolling conserves mechanical energy");
+close(rollingSphereEnd.dissipatedEnergy, 0, 1e-10, "static friction does no work in ideal rolling");
+close(rollingSphereEnd.energyBalanceError, 0, 1e-10, "rolling energy accounting");
+
+const rollingHoop = buildRollingInclineSimulation({
+  body: "hoop",
+  mass: 1.2,
+  radius: 0.15,
+  angleDegrees: 20,
+  rampLength: 6,
+  gravity: 9.81,
+  staticFrictionCoefficient: 0.5,
+  kineticFrictionCoefficient: 0.3
+});
+assert.ok(rollingHoop.acceleration < rollingSphere.acceleration, "a hoop accelerates more slowly than a solid sphere");
+close(rollingHoop.beta, 1, 1e-12, "hoop inertia factor");
+assert.ok(rollingHoop.duration > rollingSphere.duration, "the hoop takes longer to descend the same ramp");
+
+const slippingSphere = buildRollingInclineSimulation({
+  body: "solid-sphere",
+  mass: 1.2,
+  radius: 0.15,
+  angleDegrees: 20,
+  rampLength: 6,
+  gravity: 9.81,
+  staticFrictionCoefficient: 0.05,
+  kineticFrictionCoefficient: 0.03
+});
+assert.equal(slippingSphere.rollingWithoutSlipping, false, "insufficient static friction must cause slipping");
+assert.equal(slippingSphere.stateAt(0.5).frictionMode, "kinetic");
+assert.ok(slippingSphere.stateAt(0.5).slipSpeed > 0, "sliding contact must have nonzero relative slip speed");
+const slippingEnd = slippingSphere.stateAt(slippingSphere.duration);
+assert.ok(slippingEnd.dissipatedEnergy > 0, "kinetic friction must dissipate mechanical energy while slipping");
+assert.ok(slippingEnd.gravitationalEnergyReleased > slippingEnd.kineticEnergy, "slipping body must retain less mechanical energy than released gravitational energy");
+close(slippingEnd.energyBalanceError, 0, 1e-9, "slipping energy accounting");
+
+console.log("Rolling incline checks passed: body inertia, no-slip threshold, rotation/translation coupling, energy conservation, kinetic slip and frictional dissipation.");
