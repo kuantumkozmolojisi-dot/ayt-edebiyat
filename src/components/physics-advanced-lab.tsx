@@ -12,6 +12,7 @@ import {
   getAdvancedExperiment,
   isAdvancedMissionComplete
 } from "@/lib/physics-advanced-engine.mjs";
+import { PhysicsSimulationLab, type SimulationMode } from "./physics-simulation-lab";
 import type {
   AdvancedExperimentId,
   AdvancedParameter,
@@ -25,6 +26,22 @@ const Physics3DScene = dynamic(() => import("./physics-3d-scene"), {
 });
 
 const GROUPS = ["Tümü", "Mekanik", "Akışkanlar", "Isı ve Termodinamik", "Dalgalar ve Optik", "Elektrik", "Manyetizma"];
+
+const LEGACY_EXPERIMENTS: Array<{
+  id: string; mode: SimulationMode; title: string; group: string; subtitle: string; description: string;
+}> = [
+  { id: "legacy-motion", mode: "motion", title: "Doğrusal Hareket", group: "Mekanik", subtitle: "Konum, hız ve ivme", description: "Sabit ivmeli hareket ve konum-zaman ilişkisi" },
+  { id: "legacy-force", mode: "force", title: "Newton ve Sürtünme", group: "Mekanik", subtitle: "Kuvvet dengesi ve net kuvvet", description: "Statik ve kinetik sürtünme ile Newton yasaları" },
+  { id: "legacy-projectile", mode: "projectile", title: "Açılı Atış", group: "Mekanik", subtitle: "Hava direnci ve yörünge", description: "Rüzgâr, sürükleme ve iki boyutlu atış hareketi" },
+  { id: "legacy-circular", mode: "circular", title: "Çembersel Hareket", group: "Mekanik", subtitle: "Merkezcil kuvvet ve periyot", description: "Dairesel yörüngede hız ve ivme" },
+  { id: "legacy-spring", mode: "spring", title: "Yay–Kütle Sistemi", group: "Mekanik", subtitle: "Titreşim ve sönüm", description: "Yay kuvveti, titreşim ve mekanik enerji" },
+  { id: "legacy-wave", mode: "wave", title: "Mekanik Dalgalar", group: "Dalgalar ve Optik", subtitle: "Enine ve boyuna dalga", description: "İp dalgası ve yay üzerindeki darbe hareketi" },
+  { id: "legacy-incline", mode: "incline", title: "Eğik Düzlem", group: "Mekanik", subtitle: "Ağırlık bileşenleri ve sürtünme", description: "Eğim boyunca kuvvetler ve hareket" },
+  { id: "legacy-pendulum", mode: "pendulum", title: "Basit Sarkaç", group: "Mekanik", subtitle: "Açısal hareket ve enerji", description: "Büyük açılarda sarkaç dinamiği ve sönüm" },
+  { id: "legacy-collision", mode: "collision", title: "Çarpışmalar", group: "Mekanik", subtitle: "Momentum ve enerji", description: "Esneklik katsayısı ve çarpışma sonrası hızlar" },
+  { id: "legacy-rolling", mode: "rolling", title: "Yuvarlanma ve Kayma", group: "Mekanik", subtitle: "Öteleme ve dönme enerjisi", description: "Farklı katı cisimlerde kaymadan yuvarlanma şartı" }
+];
+
 const ICON_BY_GROUP: Record<string, typeof Atom> = {
   "Mekanik": Gauge,
   "Akışkanlar": Waves,
@@ -149,7 +166,9 @@ function Graph({ result }: { result: AdvancedExperimentResult }) {
 }
 
 export function AdvancedPhysicsLab() {
-  const [activeId, setActiveId] = useState<AdvancedExperimentId>("coaster");
+  const [activeSelection, setActiveSelection] = useState<string>("legacy-motion");
+  const activeId = (activeSelection.startsWith("legacy-") ? "coaster" : activeSelection) as AdvancedExperimentId;
+  const selectedLegacy = LEGACY_EXPERIMENTS.find((item) => item.id === activeSelection) ?? null;
   const [params, setParams] = useState<AdvancedParameters>({ ...getAdvancedExperiment("coaster").defaults });
   const [activeGroup, setActiveGroup] = useState("Tümü");
   const [search, setSearch] = useState("");
@@ -164,7 +183,7 @@ export function AdvancedPhysicsLab() {
 
   const experiment = useMemo(() => getAdvancedExperiment(activeId), [activeId]);
   const result = useMemo(() => calculateAdvancedExperiment(activeId, params, elapsed), [activeId, params, elapsed]);
-  const filteredExperiments = useMemo(() => ADVANCED_EXPERIMENTS.filter((item) => {
+  const filteredExperiments = useMemo(() => [...LEGACY_EXPERIMENTS, ...ADVANCED_EXPERIMENTS].filter((item) => {
     const inGroup = activeGroup === "Tümü" || item.group === activeGroup;
     const needle = search.trim().toLocaleLowerCase("tr-TR");
     const matches = !needle || (item.title + " " + item.subtitle + " " + item.description).toLocaleLowerCase("tr-TR").includes(needle);
@@ -192,13 +211,15 @@ export function AdvancedPhysicsLab() {
     return () => cancelAnimationFrame(frameRef.current);
   }, [running, speed, experiment.duration]);
 
-  function chooseExperiment(id: AdvancedExperimentId) {
-    setActiveId(id);
-    setParams({ ...getAdvancedExperiment(id).defaults });
+  function chooseExperiment(id: string) {
+    setActiveSelection(id);
     setElapsed(0);
     elapsedRef.current = 0;
     setRunning(false);
     setMissionResult(null);
+    if (id.startsWith("legacy-")) return;
+    const nextId = id as AdvancedExperimentId;
+    setParams({ ...getAdvancedExperiment(nextId).defaults });
   }
 
   function updateParameter(key: string, value: number | string) {
@@ -227,15 +248,15 @@ export function AdvancedPhysicsLab() {
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.14em] text-sky-100">
             <Sparkles className="h-3.5 w-3.5" /> FİZİK · 3B DENEY SERİSİ
           </div>
-          <span className="rounded-full bg-emerald-400/15 px-3 py-1.5 text-[10px] font-black tracking-wide text-emerald-200">15 YENİ DENEY · 3B ETKİLEŞİM</span>
+          <span className="rounded-full bg-emerald-400/15 px-3 py-1.5 text-[10px] font-black tracking-wide text-emerald-200">25 DENEY · TEK LABORATUVAR</span>
         </div>
-        <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">İleri Fizik Laboratuvarı</h2>
+        <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Fizik Simülasyon Laboratuvarı</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-200">
-          Deney düzeneğini değiştir, 3B sahneyi parmağınla döndür ve fizik yasalarının ölçümlere nasıl yansıdığını izle. Her deneyde ayarlanabilir parametreler, anlık sonuçlar, grafik, formül ve küçük bir keşif görevi bulunur.
+          Mekanikten elektromanyetizmaya 25 deneyi tek bir çalışma alanında keşfet. Parametreleri değiştir, üç boyutlu düzeneği döndür, simülasyonu çalıştır ve ölçümlerin grafiklerle nasıl değiştiğini incele.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
-            ["25", "Toplam deney"], ["15", "Yeni fizik modeli"], ["3B", "Döndürülebilir sahne"], ["Canlı", "Ölçüm ve grafik"]
+            ["25", "Fizik deneyi"], ["7", "Bilim alanı"], ["3B", "Etkileşimli düzenek"], ["Canlı", "Ölçüm ve grafik"]
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-white/10 bg-white/10 p-3">
               <p className="text-xl font-black">{value}</p>
@@ -249,7 +270,7 @@ export function AdvancedPhysicsLab() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="text-lg font-black">Deney kataloğu</h3>
-            <p className="mt-1 text-xs text-muted-foreground">15 yeni deney arasından birini seç.</p>
+            <p className="mt-1 text-xs text-muted-foreground">25 deneyin tamamı aynı katalogda. Bir deney seçerek laboratuvarı aç.</p>
           </div>
           <label className="relative w-full sm:max-w-xs">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -274,7 +295,7 @@ export function AdvancedPhysicsLab() {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {filteredExperiments.map((item, index) => {
             const Icon = ICON_BY_GROUP[item.group] ?? Atom;
-            const selected = item.id === activeId;
+            const selected = item.id === activeSelection;
             return (
               <button
                 key={item.id}
@@ -296,6 +317,9 @@ export function AdvancedPhysicsLab() {
         {filteredExperiments.length === 0 && <p className="rounded-xl border border-dashed p-5 text-center text-sm text-muted-foreground">Bu filtrede deney bulunamadı.</p>}
       </div>
 
+      {selectedLegacy ? (
+        <PhysicsSimulationLab key={activeSelection} initialMode={selectedLegacy.mode} embedded />
+      ) : (
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.22fr)_minmax(320px,.78fr)]">
         <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -388,6 +412,7 @@ export function AdvancedPhysicsLab() {
           </div>
         </aside>
       </div>
+      )}
     </section>
   );
 }
