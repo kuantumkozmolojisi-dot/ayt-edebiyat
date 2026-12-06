@@ -598,6 +598,8 @@ function ExperimentScene({
     const maxPosition = Math.max(...positions);
     const x1 = mapRange(current.x1, minPosition, maxPosition, 90, 710);
     const x2 = mapRange(current.x2, minPosition, maxPosition, 90, 710);
+    const pixelsPerMeter = 620 / Math.max(maxPosition - minPosition, 1e-6);
+    const cartWidth = clamp(collision.cartLength * pixelsPerMeter, 18, 84);
     const arrowLength1 = Math.sign(current.velocity1) * Math.min(100, Math.abs(current.velocity1) * 12);
     const arrowLength2 = Math.sign(current.velocity2) * Math.min(100, Math.abs(current.velocity2) * 12);
     return (
@@ -616,14 +618,14 @@ function ExperimentScene({
         {Array.from({ length: 18 }, (_, index) => <line key={index} x1={58 + index * 40} y1="231" x2={70 + index * 40} y2="242" stroke="#94a3b8" strokeWidth="2" />)}
         <line x1={x1} x2={x2} y1="258" y2="258" stroke="#94a3b8" strokeWidth="1" strokeDasharray="4 5" />
         <g transform={`translate(${x1},0)`}>
-          <rect x="-42" y="156" width="84" height="58" rx="12" fill="url(#collisionCartOneV3)" stroke="white" strokeWidth="3" />
-          <circle cx="-24" cy="217" r="9" fill="#1e293b" /><circle cx="24" cy="217" r="9" fill="#1e293b" />
+          <rect x={-cartWidth / 2} y="156" width={cartWidth} height="58" rx="10" fill="url(#collisionCartOneV3)" stroke="white" strokeWidth="3" />
+          <circle cx={-cartWidth * 0.27} cy="217" r="8" fill="#1e293b" /><circle cx={cartWidth * 0.27} cy="217" r="8" fill="#1e293b" />
           <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₁</text>
           <ArrowLine x1="0" y1="137" x2={arrowLength1} y2="137" color="#16a34a" width={4} />
         </g>
         <g transform={`translate(${x2},0)`}>
-          <rect x="-42" y="156" width="84" height="58" rx="12" fill="url(#collisionCartTwoV3)" stroke="white" strokeWidth="3" />
-          <circle cx="-24" cy="217" r="9" fill="#1e293b" /><circle cx="24" cy="217" r="9" fill="#1e293b" />
+          <rect x={-cartWidth / 2} y="156" width={cartWidth} height="58" rx="10" fill="url(#collisionCartTwoV3)" stroke="white" strokeWidth="3" />
+          <circle cx={-cartWidth * 0.27} cy="217" r="8" fill="#1e293b" /><circle cx={cartWidth * 0.27} cy="217" r="8" fill="#1e293b" />
           <text x="0" y="190" textAnchor="middle" fontSize="16" fontWeight="900" fill="white">m₂</text>
           <ArrowLine x1="0" y1="118" x2={arrowLength2} y2="118" color="#16a34a" width={4} />
         </g>
@@ -922,7 +924,7 @@ export function PhysicsSimulationLab() {
   );
   const waveParticleValues = useMemo(
     () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).displacement),
-    [waveAmplitude, waveLength, waveFrequency]
+    [waveAmplitude, waveTension, waveLinearDensity, waveFrequency]
   );
   const waveParticleVelocityValues = useMemo(
     () => sampleValues(fixedDuration, (time) => waveState(waveConfig, time, 6).transverseVelocity),
