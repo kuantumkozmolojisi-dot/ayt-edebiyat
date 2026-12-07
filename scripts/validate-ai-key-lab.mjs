@@ -17,8 +17,8 @@ assert.ok(client.includes('id: "openai"') && client.includes('id: "google"') && 
 assert.ok(client.includes("aistudio.google.com/app/apikey"), "Google AI Studio key creation must be linked.");
 assert.ok(client.includes("platform.openai.com/api-keys"), "OpenAI API key creation must remain linked.");
 assert.ok(client.includes("console.anthropic.com/settings/keys"), "Anthropic key creation must be linked.");
-assert.ok(client.includes("setApiKey("")") && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
-assert.ok(client.includes("setProvider(nextProvider)") && client.includes("setApiKey("")"), "Switching providers must clear the previous provider key.");
+assert.ok(client.includes('setApiKey("")') && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
+assert.ok(client.includes("setProvider(nextProvider)") && client.includes('setApiKey("")'), "Switching providers must clear the previous provider key.");
 assert.ok(!/(?:window\.)?(?:localStorage|sessionStorage|indexedDB)\.(?:setItem|getItem|put|open)\s*\(|document\.cookie\s*=/.test(client), "API keys and chat must not be persisted in browser storage.");
 assert.ok(!/console\.(?:log|info|warn|error)\s*\(/.test(client), "The AI client must not log API key or prompt data.");
 assert.ok(client.includes("Anahtar varsayılan olarak gizlenir"), "The interface must explain key masking and transient storage.");
