@@ -65,12 +65,12 @@ async function upstreamErrorMessage(response: Response, provider: Provider, apiK
     .slice(0, 420);
   let hint = "";
 
-  if (provider === "google" && response.status === 403) {
+  if (provider === "google" && /reported as leaked|key.*leaked|leaked.*key/i.test(detail)) {
+    hint = " Bu anahtar Google tarafından sızdırılmış olarak engellenmiş olabilir; yeni anahtar oluştur.";
+  } else if (provider === "google" && response.status === 403) {
     hint = " Google AI Studio > Projects bölümünde bu projenin Gemini API erişimini kontrol et.";
   } else if (provider === "google" && response.status === 429) {
     hint = " Ücretsiz katmandaki istek/token kotası dolmuş veya hız sınırına ulaşılmış olabilir.";
-  } else if (provider === "google" && /reported as leaked|key.*leaked|leaked.*key/i.test(detail)) {
-    hint = " Bu anahtar Google tarafından sızdırılmış olarak engellenmiş olabilir; yeni anahtar oluştur.";
   } else if (response.status === 404) {
     hint = " Model kimliğini listeden seçerek tekrar dene.";
   }
