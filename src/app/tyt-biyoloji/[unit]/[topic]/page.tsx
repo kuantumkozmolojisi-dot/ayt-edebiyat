@@ -118,7 +118,7 @@ export default function BiologyTopicPage({
                 <h2 className="mt-1 text-xl font-black tracking-tight">Konuyu adım adım öğren</h2>
                 <p className="mt-1 text-xs leading-5 text-muted-foreground">Bölümleri sırayla çalış; örnekleri ve kavram ayrımlarını not al.</p>
               </div>
-              <TopicLessonContent content={lesson.detail} />
+              <TopicLessonContent content={lesson.detail} theme="emerald" />
             </section>
           )}
 

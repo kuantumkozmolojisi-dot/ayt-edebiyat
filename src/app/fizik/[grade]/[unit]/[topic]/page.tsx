@@ -160,7 +160,7 @@ export default function PhysicsTopicPage({
                   <h2 className="mt-1 text-xl font-black tracking-tight">Konuyu adım adım öğren</h2>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">Temel fikirleri, bağıntıları ve sınavda karıştırılabilecek ayrımları sırayla çalış.</p>
                 </div>
-                <TopicLessonContent content={lesson.detail} />
+                <TopicLessonContent content={lesson.detail} theme="sky" />
               </section>
             </ReadingMode>
           )}

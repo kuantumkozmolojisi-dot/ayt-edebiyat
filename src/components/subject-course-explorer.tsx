@@ -263,7 +263,7 @@ export function SubjectCourseExplorer({
 
               {section.visibleTopics.length ? <TopicRows topics={section.visibleTopics} tone={theme} /> : null}
 
-              {section.visibleUnits.map((unit, unitIndex) => {
+              {section.visibleUnits.map((unit) => {
                 const key = section.id + "::" + unit.id;
                 const open = query.trim().length > 0 || selectedUnit === key || expanded.has(key);
                 return (

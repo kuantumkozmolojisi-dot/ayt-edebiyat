@@ -1,6 +1,13 @@
 import { BookOpenCheck, Lightbulb, GraduationCap } from "lucide-react";
 
 type LessonSection = { title: string; lines: string[] };
+type LessonTheme = "violet" | "emerald" | "sky";
+
+const lessonTones: Record<LessonTheme, { icon: string; bullet: string }> = {
+  violet: { icon: "text-violet-600 dark:text-violet-300", bullet: "bg-violet-500" },
+  emerald: { icon: "text-emerald-600 dark:text-emerald-300", bullet: "bg-emerald-500" },
+  sky: { icon: "text-sky-600 dark:text-sky-300", bullet: "bg-sky-500" }
+};
 
 function splitSections(content: string): LessonSection[] {
   const sections: LessonSection[] = [];
@@ -20,69 +27,120 @@ function splitSections(content: string): LessonSection[] {
   return sections;
 }
 
-function RichLine({ line }: { line: string }) {
+function RichLine({ line, bulletColor }: { line: string; bulletColor: string }) {
   const isBullet = line.startsWith("- ");
   const content = isBullet ? line.slice(2) : line;
   const parts = content.split(/(https?:\/\/[^\s)]+)/g);
 
   return (
-    <div className={isBullet ? "flex gap-3 text-sm leading-7 text-slate-700 dark:text-slate-300" : "text-sm leading-7 text-slate-700 dark:text-slate-300"}>
-      {isBullet && <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" />}
+    <p className={"max-w-3xl text-[15px] leading-8 text-slate-700 dark:text-slate-300 " + (isBullet ? "flex items-start gap-3" : "")}>
+      {isBullet ? (
+        <span className={"mt-[13px] h-1.5 w-1.5 shrink-0 rounded-full " + bulletColor} aria-hidden="true" />
+      ) : null}
       <span>
         {parts.map((part, index) =>
           /^https?:\/\//.test(part) ? (
-            <a key={index} href={part} target="_blank" rel="noreferrer" className="break-all font-medium text-violet-700 underline underline-offset-2 dark:text-violet-300">{part}</a>
+            <a
+              key={index}
+              href={part}
+              target="_blank"
+              rel="noreferrer"
+              className="break-all font-semibold text-violet-700 underline decoration-violet-300 underline-offset-4 dark:text-violet-300"
+            >
+              {part}
+            </a>
           ) : part
         )}
       </span>
-    </div>
+    </p>
   );
 }
 
-export function TopicLessonContent({ content }: { content: string | null }) {
+export function TopicLessonContent({
+  content,
+  theme = "violet"
+}: {
+  content: string | null;
+  theme?: LessonTheme;
+}) {
   const sections = splitSections(content ?? "");
+  const tone = lessonTones[theme];
+
   if (!sections.length) {
-    return <p className="text-sm leading-7 text-muted-foreground">Bu konunun ayrıntılı anlatımı hazırlanıyor.</p>;
+    return (
+      <div className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        Bu konunun ayrıntılı anlatımı hazırlanıyor.
+      </div>
+    );
   }
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center gap-2 rounded-2xl border border-violet-100 bg-violet-50/70 px-4 py-3 text-sm text-violet-950 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-100">
-        <BookOpenCheck size={18} className="shrink-0" />
-        <span>Konuyu bölüm bölüm çalış. Önemli ayrımları ve örnekleri özellikle not al.</span>
+      <div className="flex items-start gap-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-900">
+        <BookOpenCheck size={18} className={"mt-0.5 shrink-0 " + tone.icon} />
+        <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+          Konuyu sırayla oku. Önemli kavramları ve örnekleri kendi notlarına ekle.
+        </p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <article className="rounded-2xl border border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900 sm:px-7">
         {sections.map((section, index) => (
-          <section key={section.title} className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <section
+            key={section.title + "-" + index}
+            className="border-b border-slate-100 py-5 last:border-b-0 dark:border-slate-800 sm:py-7"
+          >
             <div className="mb-3 flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-xs font-extrabold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="pt-1 text-base font-bold leading-6 text-slate-950 dark:text-white">{section.title}</h3>
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11px] font-black text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="pt-1 text-base font-extrabold leading-6 text-slate-950 dark:text-white sm:text-lg">
+                {section.title}
+              </h3>
             </div>
-            <div className="space-y-2.5">
-              {section.lines.map((line, lineIndex) => <RichLine key={lineIndex} line={line} />)}
+            <div className="space-y-3 pl-0 sm:pl-11">
+              {section.lines.map((line, lineIndex) => (
+                <RichLine key={lineIndex} line={line} bulletColor={tone.bullet} />
+              ))}
             </div>
           </section>
         ))}
-      </div>
+      </article>
     </div>
   );
 }
 
 export function TopicExamNotes({ content }: { content: string | null }) {
-  const lines = (content ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
+  const lines = (content ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  if (!lines.length) {
+    return (
+      <div className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        Bu konu için sınav notları hazırlanıyor.
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 dark:border-amber-900 dark:bg-amber-950/30">
+    <div className="space-y-3">
+      <aside className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-400/15 dark:bg-amber-400/5 sm:p-5">
         <div className="mb-3 flex items-center gap-2 text-amber-950 dark:text-amber-100">
-          <Lightbulb size={19} />
-          <h3 className="font-bold">Sınavda dikkat et</h3>
+          <Lightbulb size={18} className="shrink-0" />
+          <h3 className="text-sm font-extrabold">Sınavda dikkat et</h3>
         </div>
         <div className="space-y-2.5">
-          {lines.map((line, index) => <RichLine key={index} line={line.startsWith("- ") ? line : "- " + line} />)}
+          {lines.map((line, index) => (
+            <RichLine
+              key={index}
+              line={line.startsWith("- ") ? line : "- " + line}
+              bulletColor="bg-amber-500"
+            />
+          ))}
         </div>
-      </div>
-      <div className="flex items-start gap-3 rounded-2xl border bg-slate-50 p-4 text-sm leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-        <GraduationCap className="mt-0.5 shrink-0" size={19} />
+      </aside>
+      <div className="flex items-start gap-3 px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+        <GraduationCap className="mt-0.5 h-4 w-4 shrink-0" />
         <p>Bu notlar hızlı tekrar içindir. Önce ayrıntılı anlatımı öğrenip ardından soru çözerek bilgiyi pekiştir.</p>
       </div>
     </div>

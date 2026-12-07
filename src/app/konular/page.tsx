@@ -4,7 +4,10 @@ import { PageHeading } from "@/components/page-heading";
 import { SubjectCourseExplorer, type SubjectCatalogSection } from "@/components/subject-course-explorer";
 import { getPeriods, getTopics } from "@/lib/queries";
 
-export const metadata = { title: "Edebiyat Konu Anlatımları", description: "YKS Edebiyat konularını dönemlerine göre ara, filtrele ve doğrudan çalış." };
+export const metadata = {
+  title: "Edebiyat Konu Anlatımları",
+  description: "YKS Edebiyat konularını dönemlerine göre ara, sırayla keşfet ve doğrudan çalış."
+};
 
 function periodOf(topic: any) {
   return Array.isArray(topic.periods) ? topic.periods[0] : topic.periods;
@@ -25,15 +28,22 @@ export default async function TopicsPage() {
       return {
         id: period.slug,
         title: period.name,
-        eyebrow: period.start_year && period.end_year ? period.start_year + "–" + period.end_year : "EDEBİYAT DÖNEMİ",
+        eyebrow: period.start_year && period.end_year
+          ? period.start_year + "–" + period.end_year
+          : "EDEBİYAT DÖNEMİ",
         description: period.summary || undefined,
         topics: rows
       };
     })
     .filter((section: SubjectCatalogSection) => (section.topics?.length ?? 0) > 0);
 
-  const groupedSlugs = new Set(sections.flatMap((section) => (section.topics ?? []).map((topic) => topic.href)));
-  const ungrouped = topics.filter((topic: any) => !groupedSlugs.has("/konular/" + topic.slug));
+  const groupedSlugs = new Set(sections.flatMap(
+    (section) => (section.topics ?? []).map((topic) => topic.href)
+  ));
+  const ungrouped = topics.filter(
+    (topic: any) => !groupedSlugs.has("/konular/" + topic.slug)
+  );
+
   if (ungrouped.length) {
     sections.push({
       id: "diger-konular",
@@ -48,28 +58,32 @@ export default async function TopicsPage() {
     });
   }
 
-  const total = topics.length;
-
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-8">
+    <div className="mx-auto max-w-5xl space-y-5 pb-8">
       <PageHeading
-        eyebrow="AYT EDEBİYAT ÇALIŞMA MERKEZİ"
-        title="Edebiyat Konu Kataloğu"
-        description="Dönemleri aç, aradığın konuyu bul ve kısa özetten ayrıntılı anlatıma doğrudan geç."
+        eyebrow="AYT EDEBİYAT"
+        title="Edebiyat Konuları"
+        description="Edebiyat tarihini dönem dönem takip et. Bir dönemi aç, konu başlığını seç ve çalışmaya başla."
         icon={<BookOpenText />}
-        meta={total + " yayımlanmış konu"}
+        meta={topics.length + " konu · " + sections.length + " dönem ve başlık"}
         action={
-          <Link href="/ozetler" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-violet-600/15 transition hover:bg-violet-700">
-            <FileText className="h-4 w-4" /> Konu özetleri
+          <Link
+            href="/ozetler"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-violet-600 px-3.5 text-xs font-bold text-white shadow-sm transition hover:bg-violet-700"
+          >
+            <FileText className="h-4 w-4" />
+            Konu özetleri
           </Link>
         }
       />
+
       <SubjectCourseExplorer
         sections={sections}
         theme="violet"
-        searchPlaceholder="Edebiyat konusu, dönem veya yazar ara..."
-        heading="Dönemleri keşfet, konunu seç"
-        description="Tarih kataloğundaki gibi dönem dönem ilerle. Bir konu adını aratabilir veya dönem filtresiyle listeyi daraltabilirsin."
+        sectionMode="accordion"
+        searchPlaceholder="Eser, yazar, dönem veya konu ara..."
+        heading="Dönemleri keşfet"
+        description="Dönemler kapalı ve düzenli bir listede. İlgilendiğin döneme dokununca o dönemin konuları açılır."
       />
     </div>
   );
