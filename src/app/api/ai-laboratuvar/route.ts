@@ -60,8 +60,8 @@ async function upstreamErrorMessage(response: Response, provider: Provider, apiK
   const code = payload?.error?.status ?? payload?.error?.code;
   const safeDetail = detail
     .split(apiKey).join("[API anahtarı gizlendi]")
-    .replace(/(?:AQ\\.[A-Za-z0-9._-]{12,}|AIza[A-Za-z0-9_-]{20,})/g, "[API anahtarı gizlendi]")
-    .replace(/\\s+/g, " ")
+    .replace(/(?:AQ\.[A-Za-z0-9._-]{12,}|AIza[A-Za-z0-9_-]{20,})/g, "[API anahtarı gizlendi]")
+    .replace(/\s+/g, " ")
     .slice(0, 420);
   let hint = "";
 
@@ -132,7 +132,7 @@ async function listModels(provider: Provider, apiKey: string): Promise<{ models:
 
     models = collected
       .filter((item) => Array.isArray(item.supportedGenerationMethods) && item.supportedGenerationMethods.includes("generateContent"))
-      .map((item) => item.name?.replace(/^models\\//, "") || item.baseModelId || "")
+      .map((item) => item.name?.replace(/^models\//, "") || item.baseModelId || "")
       .filter((id) => /^gemini-[A-Za-z0-9._-]+$/i.test(id));
   } else {
     const endpoint = provider === "anthropic"
