@@ -232,7 +232,10 @@ function validateMessages(value: unknown): { messages?: ChatMessage[]; error?: s
   return { messages };
 }
 
-async function generateAnswer(provider: Provider, apiKey: string, model: string, messages: ChatMessage[]): Promise<{ answer: string; error?: never; status?: never } | { error: string; status: number; answer?: never }> {
+async function generateAnswer(provider: Provider, apiKey: string, model: string, messages: ChatMessage[]): Promise<
+  | { answer: string; usedModel: string; error?: never; status?: never; retryable?: never }
+  | { error: string; status: number; answer?: never; usedModel?: never; retryable?: boolean }
+> {
   const headers = providerHeaders(provider, apiKey);
   let endpoint: string;
   let requestBody: Record<string, unknown>;
@@ -275,9 +278,13 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
   });
 
   if (!response.ok) {
+    const error = await upstreamErrorMessage(response, provider, apiKey);
     return {
-      error: await upstreamErrorMessage(response, provider, apiKey),
-      status: upstreamStatus(response.status)
+      error,
+      status: upstreamStatus(response.status),
+      retryable: provider === "google" && (
+        response.status === 503 || /\\bUNAVAILABLE\\b|high demand|currently experiencing high demand/i.test(error)
+      )
     };
   }
 
@@ -322,7 +329,25 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
       status: 502
     };
   }
-  return { answer };
+  return { answer, usedModel: model };
+}
+
+function selectGoogleFlashFallback(models: string[], requestedModel: string) {
+  const alternatives = models.filter((candidate) =>
+    candidate !== requestedModel &&
+    isGoogleChatModel(candidate) &&
+    /flash/i.test(candidate)
+  );
+
+  const rank = (candidate: string) => {
+    if (/^gemini-3\\.5-flash-lite$/i.test(candidate)) return 0;
+    if (/flash-lite/i.test(candidate) && !/(preview|experimental|\\bexp\\b)/i.test(candidate)) return 1;
+    if (/flash/i.test(candidate) && !/(preview|experimental|\\bexp\\b)/i.test(candidate)) return 2;
+    if (/flash-lite/i.test(candidate)) return 3;
+    return 4;
+  };
+
+  return alternatives.sort((a, b) => rank(a) - rank(b))[0] ?? "";
 }
 
 export async function POST(request: NextRequest) {
@@ -408,10 +433,40 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await generateAnswer(provider, apiKey, model, messages);
-    if (result.error) return json({ error: result.error }, result.status ?? 502);
+    if (result.error) {
+      if (provider === "google" && result.retryable) {
+        const available = await listModels("google", apiKey);
+        const fallbackModel = available.models
+          ? selectGoogleFlashFallback(available.models, model)
+          : "";
+
+        if (fallbackModel) {
+          const fallbackResult = await generateAnswer("google", apiKey, fallbackModel, messages);
+          if (!fallbackResult.error) {
+            const notice = model + " şu anda Google tarafında yoğun. Yanıt, otomatik olarak " +
+              fallbackModel + " modeliyle üretildi.";
+            return json(isTest
+              ? { tested: true, answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, fallbackUsed: true, notice }
+              : { answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, fallbackUsed: true, notice });
+          }
+
+          return json({
+            error: result.error + " Otomatik yedek model (" + fallbackModel + ") de şu anda yanıt veremedi: " + fallbackResult.error
+          }, fallbackResult.status ?? 502);
+        }
+
+        const fallbackIssue = available.error
+          ? " Alternatif model listesi alınamadı: " + available.error
+          : " Kullanılabilir başka bir Flash sohbet modeli bulunamadı.";
+        return json({ error: result.error + fallbackIssue }, result.status ?? 502);
+      }
+
+      return json({ error: result.error }, result.status ?? 502);
+    }
+
     return json(isTest
-      ? { tested: true, answer: result.answer ?? "" }
-      : { answer: result.answer ?? "" });
+      ? { tested: true, answer: result.answer ?? "", modelUsed: result.usedModel }
+      : { answer: result.answer ?? "", modelUsed: result.usedModel });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       return json({ error: "İstek zaman aşımına uğradı. Tekrar deneyebilirsin." }, 504);
