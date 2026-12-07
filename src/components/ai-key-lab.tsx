@@ -17,16 +17,43 @@ import {
   Unplug
 } from "lucide-react";
 
-type Message = {
-  role: "user" | "assistant";
-  content: string;
-};
+type Provider = "openai" | "google" | "anthropic";
+type Message = { role: "user" | "assistant"; content: string };
+type ApiResult = { models?: string[]; answer?: string; error?: string };
 
-type ApiResult = {
-  models?: string[];
-  answer?: string;
-  error?: string;
-};
+const PROVIDERS: Array<{
+  id: Provider;
+  name: string;
+  detail: string;
+  placeholder: string;
+  keyUrl: string;
+  keyLink: string;
+}> = [
+  {
+    id: "openai",
+    name: "OpenAI",
+    detail: "GPT modelleri",
+    placeholder: "sk-...",
+    keyUrl: "https://platform.openai.com/api-keys",
+    keyLink: "OpenAI Platform"
+  },
+  {
+    id: "google",
+    name: "Google Gemini",
+    detail: "Google AI Studio",
+    placeholder: "AIza...",
+    keyUrl: "https://aistudio.google.com/app/apikey",
+    keyLink: "Google AI Studio"
+  },
+  {
+    id: "anthropic",
+    name: "Anthropic Claude",
+    detail: "Claude modelleri",
+    placeholder: "sk-ant-...",
+    keyUrl: "https://console.anthropic.com/settings/keys",
+    keyLink: "Claude Console"
+  }
+];
 
 async function callAiApi(payload: Record<string, unknown>): Promise<ApiResult> {
   const response = await fetch("/api/ai-laboratuvar", {
@@ -37,13 +64,12 @@ async function callAiApi(payload: Record<string, unknown>): Promise<ApiResult> {
   });
 
   const result = await response.json().catch(() => ({})) as ApiResult;
-  if (!response.ok) {
-    throw new Error(result.error || "İstek tamamlanamadı.");
-  }
+  if (!response.ok) throw new Error(result.error || "İstek tamamlanamadı.");
   return result;
 }
 
 export function AiKeyLab() {
+  const [provider, setProvider] = useState<Provider>("openai");
   const [apiKey, setApiKey] = useState("");
   const [showKey, setShowKey] = useState(false);
   const [models, setModels] = useState<string[]>([]);
@@ -55,10 +81,24 @@ export function AiKeyLab() {
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(false);
 
+  const selectedProvider = PROVIDERS.find((item) => item.id === provider) ?? PROVIDERS[0];
   const canSend = useMemo(
-    () => connected && Boolean(selectedModel) && Boolean(draft.trim()) && !sending,
+    () => connected && Boolean(selectedModel.trim()) && Boolean(draft.trim()) && !sending,
     [connected, selectedModel, draft, sending]
   );
+
+  function changeProvider(nextProvider: Provider) {
+    if (nextProvider === provider || connecting || sending) return;
+    setProvider(nextProvider);
+    setApiKey("");
+    setShowKey(false);
+    setModels([]);
+    setSelectedModel("");
+    setMessages([]);
+    setDraft("");
+    setConnected(false);
+    setError("");
+  }
 
   async function connectKey(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
@@ -66,24 +106,30 @@ export function AiKeyLab() {
 
     const candidate = apiKey.trim();
     if (candidate.length < 20) {
-      setError("Önce geçerli bir OpenAI API anahtarı gir.");
+      setError("Önce seçtiğin sağlayıcıya ait geçerli bir API anahtarı gir.");
       return;
     }
 
     setConnecting(true);
+    setConnected(false);
+    setModels([]);
+    setSelectedModel("");
     try {
-      const result = await callAiApi({ action: "models", apiKey: candidate });
+      const result = await callAiApi({ action: "models", provider, apiKey: candidate });
       const available = result.models ?? [];
       if (available.length === 0) {
-        throw new Error("Bu anahtarla kullanılabilir bir metin modeli bulunamadı.");
+        throw new Error("Bu anahtarla metin üretebilen bir model listelenemedi.");
       }
 
       setModels(available);
-      setSelectedModel(
-        available.find((model) => model === "gpt-6.2-sol") ??
-        available.find((model) => model.startsWith("gpt-")) ??
-        available[0]
-      );
+      const preferred =
+        provider === "google"
+          ? available.find((model) => /flash/i.test(model))
+          : provider === "anthropic"
+            ? available.find((model) => /sonnet/i.test(model)) ?? available.find((model) => /haiku/i.test(model))
+            : available.find((model) => /^gpt-/i.test(model));
+      setSelectedModel(preferred ?? available[0]);
+      setMessages([]);
       setConnected(true);
       setError("");
     } catch (err) {
@@ -113,8 +159,9 @@ export function AiKeyLab() {
     try {
       const result = await callAiApi({
         action: "respond",
+        provider,
         apiKey: apiKey.trim(),
-        model: selectedModel,
+        model: selectedModel.trim(),
         messages: conversation
       });
       if (!result.answer) throw new Error("Modelden yanıt alınamadı.");
@@ -147,21 +194,52 @@ export function AiKeyLab() {
           </span>
           <div className="min-w-0">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-white/80 px-2.5 py-1 text-[10px] font-black tracking-[.12em] text-violet-800 dark:border-violet-400/20 dark:bg-slate-900/80 dark:text-violet-200">
-              <Sparkles className="h-3 w-3" /> KENDİ API ANAHTARINLA
+              <Sparkles className="h-3 w-3" /> ÇOKLU MODEL DESTEĞİ
             </span>
-            <h2 className="mt-2 text-xl font-black tracking-tight text-slate-950 dark:text-white">Modelini bağla ve sohbete başla</h2>
+            <h2 className="mt-2 text-xl font-black tracking-tight text-slate-950 dark:text-white">Kendi anahtarınla sohbet et</h2>
             <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-              OpenAI anahtarını gir, hesabının erişebildiği modellerden birini seç ve kendi API kullanımınla denemeler yap.
+              Sağlayıcını seç, kendi API anahtarını güvenli bağlantıyla doğrula, erişebildiğin modellerden birini aç ve sohbete başla.
             </p>
           </div>
         </div>
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-violet-700 dark:text-violet-300" />
-            <h2 className="font-black">1. OpenAI API anahtarı</h2>
+        <div className="flex items-center gap-2">
+          <KeyRound className="h-5 w-5 text-violet-700 dark:text-violet-300" />
+          <h2 className="font-black">1. Yapay zekâ sağlayıcını seç</h2>
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-3" role="group" aria-label="Yapay zekâ sağlayıcısı">
+          {PROVIDERS.map((item) => {
+            const active = provider === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => changeProvider(item.id)}
+                disabled={connecting || sending}
+                aria-pressed={active}
+                className={
+                  "flex min-h-[76px] items-center justify-between gap-3 rounded-xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 disabled:opacity-60 " +
+                  (active
+                    ? "border-violet-400 bg-violet-50 ring-1 ring-violet-300 dark:border-violet-400/50 dark:bg-violet-400/10"
+                    : "border-slate-200 bg-slate-50 hover:border-violet-300 hover:bg-white dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-slate-900")
+                }
+              >
+                <span>
+                  <span className="block text-sm font-black">{item.name}</span>
+                  <span className="mt-1 block text-[11px] text-muted-foreground">{item.detail}</span>
+                </span>
+                {active ? <CheckCircle2 className="h-5 w-5 shrink-0 text-violet-700 dark:text-violet-300" /> : null}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="font-black">{selectedProvider.name} API anahtarı</h3>
+            <p className="mt-1 text-xs text-muted-foreground">Anahtarın yalnızca bağlantı ve sohbet isteklerinde kullanılır.</p>
           </div>
           {connected ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
@@ -175,23 +253,26 @@ export function AiKeyLab() {
         </div>
 
         <form onSubmit={connectKey} className="mt-4 space-y-3">
-          <label htmlFor="openai-api-key" className="block text-sm font-bold">Gizli API anahtarın</label>
+          <label htmlFor="provider-api-key" className="block text-sm font-bold">Gizli API anahtarın</label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <div className="relative min-w-0 flex-1">
               <input
-                id="openai-api-key"
+                id="provider-api-key"
                 type={showKey ? "text" : "password"}
                 value={apiKey}
                 onChange={(event) => {
                   setApiKey(event.target.value);
-                  if (connected) setConnected(false);
+                  setConnected(false);
+                  setModels([]);
+                  setSelectedModel("");
+                  setMessages([]);
                 }}
                 autoComplete="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                placeholder="sk-..."
+                placeholder={selectedProvider.placeholder}
                 maxLength={512}
-                aria-label="OpenAI API anahtarı"
+                aria-label={selectedProvider.name + " API anahtarı"}
                 className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-12 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
               />
               <button
@@ -213,10 +294,10 @@ export function AiKeyLab() {
             </button>
           </div>
           <p className="text-xs leading-5 text-muted-foreground">
-            Anahtar yalnızca bu sayfa açıkken bellekte tutulur. Uygulama tarafından veritabanına veya tarayıcı kalıcı depolamasına kaydedilmez. İstek sırasında NetRota sunucusuna iletilir ve oradan OpenAI API'ye gönderilir.
+            Anahtar varsayılan olarak gizlenir; tarayıcıda localStorage, oturum deposu veya veritabanına kaydedilmez. İstek, NetRota'nın aynı kaynaklı sunucu uç noktasından seçtiğin sağlayıcıya iletilir. Sayfadan ayrıldığında uygulama belleğinden silinir.
           </p>
-          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center text-xs font-bold text-violet-700 underline underline-offset-4 dark:text-violet-300">
-            OpenAI Platform'da API anahtarı oluştur
+          <a href={selectedProvider.keyUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center text-xs font-bold text-violet-700 underline underline-offset-4 dark:text-violet-300">
+            {selectedProvider.keyLink} üzerinden API anahtarı oluştur
           </a>
         </form>
       </section>
@@ -226,7 +307,7 @@ export function AiKeyLab() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-black">2. Modelini seç</h2>
-              <p className="mt-1 text-xs text-muted-foreground">Anahtarının erişebildiği metin modelleri listelenir. İstersen model kimliğini elle de yazabilirsin.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Anahtarının erişebildiği ve metin üretebilen modeller listelenir. Model kimliğini elle de düzenleyebilirsin.</p>
             </div>
             <button
               type="button"
@@ -238,15 +319,15 @@ export function AiKeyLab() {
           </div>
           <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
             <input
-              list="openai-model-list"
+              list="provider-model-list"
               value={selectedModel}
               onChange={(event) => setSelectedModel(event.target.value)}
-              placeholder="Örn. gpt-6.2-sol"
+              placeholder="Listeden bir model seç"
               maxLength={128}
               className="h-12 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
               aria-label="Kullanılacak model"
             />
-            <datalist id="openai-model-list">
+            <datalist id="provider-model-list">
               {models.map((model) => <option key={model} value={model} />)}
             </datalist>
             <span className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3 text-xs font-bold text-emerald-800 dark:border-emerald-400/10 dark:bg-emerald-400/5 dark:text-emerald-200">
@@ -262,7 +343,7 @@ export function AiKeyLab() {
             <MessageSquareText className="h-5 w-5 text-violet-700 dark:text-violet-300" />
             <div>
               <h2 className="font-black">3. Yapay zekâ sohbeti</h2>
-              <p className="text-[11px] text-muted-foreground">Sohbet geçmişi bu sayfanın belleğinde kalır.</p>
+              <p className="text-[11px] text-muted-foreground">Sohbet geçmişi yalnızca bu sayfanın belleğinde kalır.</p>
             </div>
           </div>
           <button
@@ -283,7 +364,7 @@ export function AiKeyLab() {
               </span>
               <h3 className="mt-4 font-black">Henüz mesaj yok</h3>
               <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
-                Önce API anahtarını doğrula, sonra merak ettiğin soruyu aşağıya yaz.
+                Sağlayıcını seçip API anahtarını doğrula; ardından ilk mesajını gönderebilirsin.
               </p>
             </div>
           ) : (
@@ -297,7 +378,7 @@ export function AiKeyLab() {
                 )}
               >
                 <p className="mb-1 text-[10px] font-black uppercase tracking-[.14em] opacity-65">
-                  {message.role === "user" ? "Sen" : "OpenAI"}
+                  {message.role === "user" ? "Sen" : selectedProvider.name}
                 </p>
                 <p className="whitespace-pre-wrap break-words">{message.content}</p>
               </article>
@@ -345,15 +426,15 @@ export function AiKeyLab() {
         <div className="flex items-start gap-3 rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-4 dark:border-emerald-400/15 dark:bg-emerald-400/5">
           <LockKeyhole className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
           <div>
-            <h3 className="text-sm font-black text-emerald-900 dark:text-emerald-100">Anahtar saklanmaz</h3>
-            <p className="mt-1 text-xs leading-5 text-emerald-900/80 dark:text-emerald-100/75">Anahtar veritabanına veya localStorage'a yazılmaz. Sayfadan ayrılınca uygulama belleğinden silinir.</p>
+            <h3 className="text-sm font-black text-emerald-900 dark:text-emerald-100">Anahtar kalıcı olarak saklanmaz</h3>
+            <p className="mt-1 text-xs leading-5 text-emerald-900/80 dark:text-emerald-100/75">Anahtar ve sohbet geçmişi veritabanına, localStorage'a veya oturum deposuna yazılmaz. İstediğin an bağlantıyı kesip anahtarı bellekten temizleyebilirsin.</p>
           </div>
         </div>
         <div className="flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/70 p-4 dark:border-amber-400/15 dark:bg-amber-400/5">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" />
           <div>
             <h3 className="text-sm font-black text-amber-900 dark:text-amber-100">Kullanım ücretleri</h3>
-            <p className="mt-1 text-xs leading-5 text-amber-900/80 dark:text-amber-100/75">API kullanımı OpenAI hesabına yazılır. Model ve token miktarına göre ücret oluşabilir; kullanımını OpenAI Platform'dan takip et.</p>
+            <p className="mt-1 text-xs leading-5 text-amber-900/80 dark:text-amber-100/75">API ücretleri seçtiğin sağlayıcının hesabına yazılır. Model ve token miktarına göre ücret oluşabilir; kullanımını ilgili sağlayıcı panelinden takip et.</p>
           </div>
         </div>
       </section>
