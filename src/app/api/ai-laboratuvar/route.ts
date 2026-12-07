@@ -42,7 +42,18 @@ export async function POST(request: NextRequest) {
     return json({ error: "İstek biçimi geçersiz." }, 415);
   }
 
-  const rawBody = await request.text();
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 48000) {
+    return json({ error: "İstek çok büyük. Sohbet geçmişini kısaltıp tekrar dene." }, 413);
+  }
+
+  let rawBody = "";
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "İstek okunamadı." }, 400);
+  }
+
   if (rawBody.length > 48000) {
     return json({ error: "İstek çok büyük. Sohbet geçmişini kısaltıp tekrar dene." }, 413);
   }
