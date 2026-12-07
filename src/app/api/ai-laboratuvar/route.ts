@@ -49,7 +49,35 @@ function providerError(provider: Provider, status: number) {
 }
 
 function upstreamStatus(status: number) {
-  return [400, 401, 403, 404, 429].includes(status) ? status : 502;
+  return [400, 401, 402, 403, 404, 408, 429].includes(status) ? status : 502;
+}
+
+async function upstreamErrorMessage(response: Response, provider: Provider, apiKey: string) {
+  const payload = await response.json().catch(() => null) as {
+    error?: { message?: string; status?: string; code?: string | number };
+  } | null;
+  const detail = typeof payload?.error?.message === "string" ? payload.error.message : "";
+  const code = payload?.error?.status ?? payload?.error?.code;
+  const safeDetail = detail
+    .split(apiKey).join("[API anahtarı gizlendi]")
+    .replace(/(?:AQ\\.[A-Za-z0-9._-]{12,}|AIza[A-Za-z0-9_-]{20,})/g, "[API anahtarı gizlendi]")
+    .replace(/\\s+/g, " ")
+    .slice(0, 420);
+  let hint = "";
+
+  if (provider === "google" && response.status === 403) {
+    hint = " Google AI Studio > Projects bölümünde bu projenin Gemini API erişimini kontrol et.";
+  } else if (provider === "google" && response.status === 429) {
+    hint = " Ücretsiz katmandaki istek/token kotası dolmuş veya hız sınırına ulaşılmış olabilir.";
+  } else if (provider === "google" && /reported as leaked|key.*leaked|leaked.*key/i.test(detail)) {
+    hint = " Bu anahtar Google tarafından sızdırılmış olarak engellenmiş olabilir; yeni anahtar oluştur.";
+  } else if (response.status === 404) {
+    hint = " Model kimliğini listeden seçerek tekrar dene.";
+  }
+
+  const base = providerError(provider, response.status);
+  const diagnostic = [code ? String(code) : "", safeDetail].filter(Boolean).join(" — ");
+  return base + (diagnostic ? " Google/sağlayıcı ayrıntısı: " + diagnostic + "." : "") + hint;
 }
 
 function providerHeaders(provider: Provider, apiKey: string): HeadersInit {
@@ -68,52 +96,75 @@ function providerHeaders(provider: Provider, apiKey: string): HeadersInit {
 
 async function listModels(provider: Provider, apiKey: string): Promise<{ models: string[]; error?: never; status?: never } | { error: string; status: number; models?: never }> {
   const headers = providerHeaders(provider, apiKey);
-  let endpoint: string;
-
-  if (provider === "google") {
-    endpoint = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100";
-  } else if (provider === "anthropic") {
-    endpoint = "https://api.anthropic.com/v1/models?limit=100";
-  } else {
-    endpoint = "https://api.openai.com/v1/models";
-  }
-
-  const response = await fetch(endpoint, {
-    method: "GET",
-    headers,
-    cache: "no-store",
-    signal: AbortSignal.timeout(20000)
-  });
-
-  if (!response.ok) {
-    return {
-      error: providerError(provider, response.status),
-      status: upstreamStatus(response.status)
-    };
-  }
-
-  const payload = await response.json() as {
-    data?: Array<{ id?: string }>;
-    models?: Array<{ name?: string; baseModelId?: string; supportedGenerationMethods?: string[] }>;
-  };
-
   let models: string[] = [];
+
   if (provider === "google") {
-    models = (payload.models ?? [])
+    type GoogleModel = { name?: string; baseModelId?: string; supportedGenerationMethods?: string[] };
+    let pageToken = "";
+    const collected: GoogleModel[] = [];
+
+    // Google paginates models.list. Read all pages so the selector is not limited
+    // to whichever models happen to be on the first page.
+    for (let page = 0; page < 10; page += 1) {
+      const url = new URL("https://generativelanguage.googleapis.com/v1beta/models");
+      url.searchParams.set("pageSize", "100");
+      if (pageToken) url.searchParams.set("pageToken", pageToken);
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers,
+        cache: "no-store",
+        signal: AbortSignal.timeout(20000)
+      });
+
+      if (!response.ok) {
+        return {
+          error: await upstreamErrorMessage(response, provider, apiKey),
+          status: upstreamStatus(response.status)
+        };
+      }
+
+      const payload = await response.json() as { models?: GoogleModel[]; nextPageToken?: string };
+      collected.push(...(payload.models ?? []));
+      pageToken = payload.nextPageToken ?? "";
+      if (!pageToken) break;
+    }
+
+    models = collected
       .filter((item) => Array.isArray(item.supportedGenerationMethods) && item.supportedGenerationMethods.includes("generateContent"))
-      .map((item) => item.baseModelId || item.name?.replace(/^models\//, "") || "")
-      .filter((id) => /^gemini-[A-Za-z0-9._-]+$/.test(id));
+      .map((item) => item.name?.replace(/^models\\//, "") || item.baseModelId || "")
+      .filter((id) => /^gemini-[A-Za-z0-9._-]+$/i.test(id));
   } else {
+    const endpoint = provider === "anthropic"
+      ? "https://api.anthropic.com/v1/models?limit=100"
+      : "https://api.openai.com/v1/models";
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000)
+    });
+
+    if (!response.ok) {
+      return {
+        error: await upstreamErrorMessage(response, provider, apiKey),
+        status: upstreamStatus(response.status)
+      };
+    }
+
+    const payload = await response.json() as { data?: Array<{ id?: string }> };
     models = (payload.data ?? [])
       .map((item) => typeof item.id === "string" ? item.id : "")
       .filter((id) => provider === "anthropic" ? /^claude-[A-Za-z0-9._-]+$/i.test(id) : /^(gpt-|o[1-9](?:-|$)|chatgpt-)/i.test(id))
       .filter((id) => !/(embedding|transcribe|tts|realtime|audio|moderation|image|search-preview)/i.test(id));
   }
 
-  const uniqueModels = [...new Set(models)].slice(0, 100);
+  const uniqueModels = [...new Set(models)].slice(0, 200);
   if (uniqueModels.length === 0) {
     return {
-      error: "Bu anahtarla metin üretimi destekleyen bir model listelenemedi. API erişimini ve model izinlerini kontrol et.",
+      error: provider === "google"
+        ? "Google anahtarıyla generateContent destekleyen Gemini modeli listelenemedi. API erişimini ve Google AI Studio proje izinlerini kontrol et."
+        : "Bu anahtarla metin üretimi destekleyen bir model listelenemedi. API erişimini ve model izinlerini kontrol et.",
       status: 422
     };
   }
@@ -198,7 +249,7 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
 
   if (!response.ok) {
     return {
-      error: providerError(provider, response.status),
+      error: await upstreamErrorMessage(response, provider, apiKey),
       status: upstreamStatus(response.status)
     };
   }
@@ -206,7 +257,8 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
   const payload = await response.json() as {
     output?: Array<{ type?: string; content?: Array<{ type?: string; text?: string }> }>;
     content?: Array<{ type?: string; text?: string }>;
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }; finishReason?: string }>;
+    promptFeedback?: { blockReason?: string };
   };
 
   let answer = "";
@@ -233,7 +285,15 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
   }
 
   if (!answer) {
-    return { error: "Model yanıt üretti ancak okunabilir metin alınamadı.", status: 502 };
+    const candidateReason = payload.candidates?.[0]?.finishReason;
+    const blockReason = payload.promptFeedback?.blockReason;
+    const reason = blockReason || candidateReason;
+    return {
+      error: reason
+        ? "Google model bu isteğe metin döndürmedi. Yanıt durumu: " + reason + ". Farklı bir model veya daha kısa bir mesaj dene."
+        : "Model yanıt üretti ancak okunabilir metin alınamadı.",
+      status: 502
+    };
   }
   return { answer };
 }
@@ -294,7 +354,8 @@ export async function POST(request: NextRequest) {
       return json({ models: result.models ?? [] });
     }
 
-    if (action !== "respond") {
+    const isTest = action === "test";
+    if (action !== "respond" && !isTest) {
       return json({ error: "İşlem türü geçersiz." }, 400);
     }
 
@@ -303,14 +364,22 @@ export async function POST(request: NextRequest) {
       return json({ error: "Geçerli bir model seç." }, 400);
     }
 
-    const validated = validateMessages(body.messages);
-    if (validated.error || !validated.messages) {
-      return json({ error: validated.error ?? "Sohbet geçmişi geçersiz." }, 400);
+    let messages: ChatMessage[];
+    if (isTest) {
+      messages = [{ role: "user", content: "Sadece 'Bağlantı testi başarılı.' yaz." }];
+    } else {
+      const validated = validateMessages(body.messages);
+      if (validated.error || !validated.messages) {
+        return json({ error: validated.error ?? "Sohbet geçmişi geçersiz." }, 400);
+      }
+      messages = validated.messages;
     }
 
-    const result = await generateAnswer(provider, apiKey, model, validated.messages);
+    const result = await generateAnswer(provider, apiKey, model, messages);
     if (result.error) return json({ error: result.error }, result.status ?? 502);
-    return json({ answer: result.answer ?? "" });
+    return json(isTest
+      ? { tested: true, answer: result.answer ?? "" }
+      : { answer: result.answer ?? "" });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       return json({ error: "İstek zaman aşımına uğradı. Tekrar deneyebilirsin." }, 504);
