@@ -35,9 +35,9 @@ for (const endpoint of [
   assert.ok(route.includes(endpoint), "The proxy is missing provider endpoint: " + endpoint);
 }
 assert.ok(route.includes('"x-goog-api-key": apiKey'), "Gemini requests must use the Google API key header.");
-assert.ok(route.includes('"x-api-key": apiKey'), "Claude requests must use the Anthropic API key header.");
+assert.ok(route.includes('Authorization: "Bearer " + apiKey'), "Claude requests must use the documented Anthropic bearer authentication.");
 assert.ok(route.includes("supportedGenerationMethods") && route.includes("generateContent"), "Gemini model picker must filter for text generation support.");
-assert.ok(route.includes("anthropic-version"), "Anthropic requests must include the API version header.");
+assert.ok(route.includes("anthropic-version") && route.includes('"2026-10-21"'), "Anthropic requests must use the current API version.");
 assert.ok(route.includes("store: false"), "OpenAI responses must not be stored as provider conversations.");
 assert.ok(route.includes("max_output_tokens: 1200") && route.includes("maxOutputTokens: 1200") && route.includes("max_tokens: 1200"), "All providers must apply an output token ceiling.");
 assert.ok(route.includes("sameOrigin(request)"), "The proxy must reject cross-origin requests.");
