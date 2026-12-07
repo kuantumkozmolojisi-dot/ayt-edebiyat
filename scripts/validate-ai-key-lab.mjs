@@ -50,7 +50,7 @@ assert.ok(!isGoogleTextChatModel("gemini-2.5-flash-preview-tts"), "The reported 
 assert.ok(!isGoogleTextChatModel("gemini-3.1-flash-tts-preview"), "Gemini TTS model variants must be filtered.");
 assert.ok(isGoogleTextChatModel("gemini-3.8-flash"), "The current Gemini Flash chat model must remain selectable.");
 assert.ok(isGoogleTextChatModel("gemini-3.5-flash-lite"), "The lightweight Gemini chat fallback must remain selectable.");
-assert.ok(client.includes("gemini-3.8-flash") && client.includes("gemini-3.5-flash-lite"), "Gemini 3.8 Flash should be preferred, with 3.5 Flash-Lite as a fallback.");
+assert.ok(client.includes("gemini-3\\.8-flash") && client.includes("gemini-3\\.5-flash-lite"), "Gemini 3.8 Flash should be preferred, with 3.5 Flash-Lite as a fallback.");
 assert.ok(client.includes("Ses üretimi (TTS)") && client.includes("Gerçek yanıtla test et"), "The UI must explain filtered audio models and offer a real response test.");
 assert.ok(route.includes("nextPageToken") && route.includes("pageToken"), "Gemini model discovery must follow pagination.");
 assert.ok(route.includes("upstreamErrorMessage") && route.includes("payload.error.message"), "Provider errors must preserve useful diagnostic details.");
