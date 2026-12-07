@@ -26,31 +26,36 @@ const historyPrimaryLinks = [
   { href: "/tarih/konular", label: "Konular" },
   { href: "/tarih/kavramlar", label: "Kavramlar" },
   { href: "/tarih/kronoloji", label: "Kronoloji" },
-  { href: "/tarih/haritalar", label: "Haritalar" }
+  { href: "/tarih/haritalar", label: "Haritalar" },
+  { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
 ];
 const biologyPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/tyt-biyoloji", label: "Genel bakış" },
-  { href: "/tyt-biyoloji/testler", label: "Konu testleri" }
+  { href: "/tyt-biyoloji/testler", label: "Konu testleri" },
+  { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
 ];
 const physicsPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
   { href: "/fizik", label: "Genel bakış" },
-  { href: "/fizik#konular", label: "Konu haritası" }
+  { href: "/fizik#konular", label: "Konu haritası" },
+  { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
 ];
 const scienceLabPrimaryLinks = [
   { href: "/", label: "Ana sayfa" },
   { href: "/laboratuvar", label: "Laboratuvar merkezi" },
   { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
-  { href: "/fizik", label: "Fizik öğrenme alanı" }
+  { href: "/fizik", label: "Fizik öğrenme alanı" },
+  { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
 ];
 
 const studyLinks = [
   { href: "/tyt-biyoloji", label: "TYT Biyoloji Çalışma Merkezi" },
   { href: "/fizik", label: "Fizik Öğrenme Alanı" },
   { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+  { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" },
   { href: "/", label: "Ana sayfa" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
@@ -96,7 +101,8 @@ export function SiteHeader() {
             { href: "/", label: "Ana sayfa" },
             { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
             { href: "/fizik/simulasyon", label: "Fizik simülasyonları" },
-            { href: "/fizik", label: "Fizik öğrenme alanı" }
+            { href: "/fizik", label: "Fizik öğrenme alanı" },
+            { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
           ]
         }
       ]
@@ -104,7 +110,7 @@ export function SiteHeader() {
     ? [
         {
           title: "DERSLER",
-          links: [{ href: "/", label: "Ana sayfa" }]
+          links: [{ href: "/", label: "Ana sayfa" }, { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }]
         },
         {
           title: "TARİH",
@@ -126,7 +132,8 @@ export function SiteHeader() {
               { href: "/edebiyat", label: "Edebiyat" },
               { href: "/tarih", label: "Tarih" },
               { href: "/fizik", label: "Fizik" },
-              { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
+              { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+              { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
             ]
           },
           {
@@ -146,7 +153,8 @@ export function SiteHeader() {
                 { href: "/edebiyat", label: "Edebiyat" },
                 { href: "/tarih", label: "Tarih" },
                 { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
-                { href: "/laboratuvar", label: "Bilim Laboratuvarı" }
+                { href: "/laboratuvar", label: "Bilim Laboratuvarı" },
+                { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
               ]
             },
             {
@@ -165,7 +173,8 @@ export function SiteHeader() {
             { href: "/edebiyat", label: "Edebiyat" },
             { href: "/tarih", label: "Tarih" },
             { href: "/tyt-biyoloji", label: "TYT Biyoloji" },
-            { href: "/fizik", label: "Fizik" }
+            { href: "/fizik", label: "Fizik" },
+            { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }
           ]
         }]
       : [
@@ -196,6 +205,7 @@ export function SiteHeader() {
             title: "ARAÇLAR",
             links: [
               { href: "/testler", label: "Testler" },
+              { href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" },
               { href: "/flash-kartlar", label: "Bilgi Kartları" },
               { href: "/oyunlar", label: "Tüm oyunlar" },
               { href: "/oyunlar/yazar-eser", label: "Yazar–Eser Oyunu" },
