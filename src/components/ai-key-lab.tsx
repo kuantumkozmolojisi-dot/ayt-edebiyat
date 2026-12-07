@@ -128,7 +128,9 @@ export function AiKeyLab() {
       setModels(available);
       const preferred =
         provider === "google"
-          ? available.find((model) => /flash/i.test(model))
+          ? available.find((model) => /^gemini-3\\.8-flash$/i.test(model))
+            ?? available.find((model) => /^gemini-3\\.5-flash-lite$/i.test(model))
+            ?? available.find((model) => /flash/i.test(model))
           : provider === "anthropic"
             ? available.find((model) => /sonnet/i.test(model)) ?? available.find((model) => /haiku/i.test(model))
             : available.find((model) => /^gpt-/i.test(model));
@@ -273,7 +275,7 @@ export function AiKeyLab() {
           </div>
           {connected ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Anahtar ve model listesi alındı
+              <CheckCircle2 className="h-3.5 w-3.5" /> Sohbet modelleri hazır
             </span>
           ) : (
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
@@ -337,8 +339,8 @@ export function AiKeyLab() {
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-black">2. Modelini seç</h2>
-              <p className="mt-1 text-xs text-muted-foreground">Modeli listeden seçebilir veya tam model kimliğini elle yazabilirsin. Liste yalnızca API'nin generateContent destekli modellerini gösterir.</p>
+              <h2 className="font-black">2. Sohbet modelini seç</h2>
+              <p className="mt-1 text-xs text-muted-foreground">Listede metin yanıtı üretmek için uygun modeller bulunur. Ses üretimi (TTS), görsel üretimi ve embedding modelleri otomatik olarak çıkarılır.</p>
             </div>
             <button
               type="button"
@@ -351,7 +353,7 @@ export function AiKeyLab() {
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="min-w-0">
-              <label htmlFor="provider-model-select" className="mb-1.5 block text-xs font-bold">Listeden seç ({models.length})</label>
+              <label htmlFor="provider-model-select" className="mb-1.5 block text-xs font-bold">Sohbet modelleri ({models.length})</label>
               <select
                 id="provider-model-select"
                 value={models.includes(selectedModel) ? selectedModel : ""}
@@ -363,7 +365,11 @@ export function AiKeyLab() {
                 className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
               >
                 <option value="">Bir model seç...</option>
-                {models.map((model) => <option key={model} value={model}>{model}</option>)}
+                {models.map((model) => (
+                  <option key={model} value={model}>
+                    {model === "gemini-3.8-flash" && provider === "google" ? model + " · Önerilen" : model}
+                  </option>
+                ))}
               </select>
             </div>
             <div className="min-w-0">
@@ -377,7 +383,7 @@ export function AiKeyLab() {
                   setModelTestPassed(false);
                   setError("");
                 }}
-                placeholder={provider === "google" ? "gemini-3.1-flash" : "Model kimliği"}
+                placeholder={provider === "google" ? "gemini-3.8-flash" : "Model kimliği"}
                 maxLength={128}
                 autoCapitalize="none"
                 autoComplete="off"
@@ -389,7 +395,7 @@ export function AiKeyLab() {
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] leading-5 text-muted-foreground">
-              Google Gemini için model kimliğini <strong>gemini-...</strong> biçiminde gir; başına <strong>models/</strong> ekleme.
+              Google Gemini için <strong>gemini-...</strong> kimliğini kullan. TTS/ses modelleri metin sohbeti desteklemez; elle girilen model de test sırasında denetlenir.
             </p>
             <button
               type="button"
@@ -398,16 +404,23 @@ export function AiKeyLab() {
               className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 text-xs font-extrabold text-violet-800 transition hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200 dark:hover:bg-violet-400/15"
             >
               <ShieldCheck className="h-4 w-4" />
-              {modelTesting ? "Gerçek istek deneniyor..." : "Seçili modeli test et"}
+              {modelTesting ? "Yanıt testi yapılıyor..." : "Gerçek yanıtla test et"}
             </button>
           </div>
 
           {modelTestPassed ? (
             <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
-              Model gerçek bir üretim isteğine yanıt verdi. Sohbet için hazır.
+              Bağlantı başarılı: {selectedModel}. Model metin yanıtı üretebiliyor.
             </p>
           ) : null}
         </section>
+      ) : null}
+
+      {error ? (
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">
+          <p className="mb-1 text-xs font-black uppercase tracking-wide">İşlem tamamlanamadı</p>
+          {error}
+        </div>
       ) : null}
 
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -437,7 +450,7 @@ export function AiKeyLab() {
               </span>
               <h3 className="mt-4 font-black">Henüz mesaj yok</h3>
               <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
-                Sağlayıcını seç, API anahtarını doğrula ve kullanacağın modeli seç; istersen önce model testi yapabilirsin.
+                Önce API anahtarını doğrula. Ardından sohbet modelini seçip gerçek yanıt testi yap; hazır olduğunda sohbete başlayabilirsin.
               </p>
             </div>
           ) : (
@@ -488,12 +501,6 @@ export function AiKeyLab() {
           </div>
         </form>
       </section>
-
-      {error ? (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">
-          {error}
-        </div>
-      ) : null}
 
       <section className="grid gap-3 sm:grid-cols-2">
         <div className="flex items-start gap-3 rounded-2xl border border-emerald-200/70 bg-emerald-50/70 p-4 dark:border-emerald-400/15 dark:bg-emerald-400/5">
