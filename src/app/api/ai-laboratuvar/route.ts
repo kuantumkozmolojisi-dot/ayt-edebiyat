@@ -58,12 +58,18 @@ export async function POST(request: NextRequest) {
     return json({ error: "İstek çok büyük. Sohbet geçmişini kısaltıp tekrar dene." }, 413);
   }
 
-  let body: Record<string, unknown>;
+  let parsedBody: unknown;
   try {
-    body = JSON.parse(rawBody) as Record<string, unknown>;
+    parsedBody = JSON.parse(rawBody);
   } catch {
     return json({ error: "İstek okunamadı." }, 400);
   }
+
+  if (!parsedBody || typeof parsedBody !== "object" || Array.isArray(parsedBody)) {
+    return json({ error: "İstek gövdesi geçersiz." }, 400);
+  }
+
+  const body = parsedBody as Record<string, unknown>;
 
   const action = body.action;
   const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
