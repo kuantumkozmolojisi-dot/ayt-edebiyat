@@ -531,7 +531,7 @@ export default function Physics3DScene({ experiment, params, elapsed, running }:
         <span className="h-2 w-2 rounded-full bg-emerald-500" /> 3B ETKİLEŞİMLİ SAHNE
       </div>
       <div className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 px-3 py-1.5 text-[10px] font-bold text-white">Sürükle · Döndür · Yakınlaştır</div>
-      <div ref={hostRef} className="h-[210px] w-full sm:h-[280px] lg:h-[330px]" />
+      <div ref={hostRef} className="h-[290px] w-full sm:h-[380px] lg:h-[460px]" />
       {supported === false && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-100/95 p-6 text-center text-xs font-semibold text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">
           {error ? "Bu cihazın tarayıcısında WebGL açılamadı. Deneyin sayısal modeli ve grafikleri çalışmaya devam eder; 3B sahne için donanım hızlandırmasını açabilirsin." : "3B sahne hazırlanıyor…"}

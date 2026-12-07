@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ClipboardList, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { ReadingMode } from "@/components/reading-mode";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
 import { getBiologyLesson } from "@/lib/biology-lessons";
 import { tytBiologyUnits } from "@/lib/subjects/tyt-biyoloji";
@@ -48,7 +49,7 @@ export default function BiologyTopicPage({
 
   return (
     <article className="mx-auto max-w-5xl space-y-6 pb-8">
-      <Link href="/tyt-biyoloji" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-300">
+      <Link href="/tyt-biyoloji" replace className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800 dark:text-emerald-300">
         <ArrowLeft className="h-4 w-4" /> TYT Biyoloji çalışma merkezine dön
       </Link>
 
@@ -95,6 +96,7 @@ export default function BiologyTopicPage({
             ))}
           </nav>
 
+          <ReadingMode title={topic.title}>
           {tab === "ozet" && (
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <p className="text-xs font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">HIZLI KAVRAMA</p>
@@ -131,6 +133,8 @@ export default function BiologyTopicPage({
               <TopicExamNotes content={lesson.exam_note} />
             </section>
           )}
+
+          </ReadingMode>
 
           <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />

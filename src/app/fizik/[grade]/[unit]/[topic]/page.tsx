@@ -79,7 +79,7 @@ export default function PhysicsTopicPage({
 
   return (
     <article className="mx-auto max-w-5xl space-y-6 pb-8">
-      <Link href="/fizik" className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-sky-700 hover:text-sky-800 dark:text-sky-300">
+      <Link href="/fizik" replace className="inline-flex min-h-10 items-center gap-2 text-sm font-bold text-sky-700 hover:text-sky-800 dark:text-sky-300">
         <ArrowLeft className="h-4 w-4" /> Fizik çalışma alanına dön
       </Link>
 

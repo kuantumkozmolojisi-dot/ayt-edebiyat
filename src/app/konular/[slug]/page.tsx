@@ -103,7 +103,7 @@ export default async function TopicPage({
       </ReadingMode>}
 
       <div className="flex flex-col justify-between gap-3 border-t pt-5 sm:flex-row sm:items-center">
-        <Link href="/konular" className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
+        <Link href="/konular" replace className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
           <ArrowLeft size={16} /> Tüm konulara dön
         </Link>
         <Link href="/testler" className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-200 px-4 py-2.5 text-sm font-bold text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/40">

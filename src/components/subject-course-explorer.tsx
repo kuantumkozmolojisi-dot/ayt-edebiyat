@@ -381,30 +381,32 @@ export function SubjectCourseExplorer({
                     <ChevronDown className={"h-4 w-4 shrink-0 text-slate-400 transition " + (sectionOpen ? "rotate-180" : "")} />
                   </button>
                 ) : (
-                  <div className="flex items-start gap-3 border-b border-slate-100 px-4 py-4 dark:border-slate-800">
-                    <span className={"flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-black " + tone.icon}>
-                      <BookOpen className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      {section.eyebrow ? (
-                        <p className={"text-[9px] font-black uppercase tracking-[.14em] " + tone.accent}>
-                          {section.eyebrow}
-                        </p>
-                      ) : null}
-                      <h3 className="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">{section.title}</h3>
-                      {section.description ? (
-                        <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{section.description}</p>
-                      ) : null}
+                  <div className="border-b border-slate-100 px-4 py-4 dark:border-slate-800">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className={"flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-black " + tone.icon}>
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        {section.eyebrow ? (
+                          <p className={"break-words text-[9px] font-black uppercase tracking-[.14em] " + tone.accent}>
+                            {section.eyebrow}
+                          </p>
+                        ) : null}
+                        <h3 className="mt-1 break-words text-base font-extrabold leading-6 text-slate-900 dark:text-white">{section.title}</h3>
+                        {section.description ? (
+                          <p className="mt-1 break-words text-sm leading-6 text-slate-500 dark:text-slate-400">{section.description}</p>
+                        ) : null}
+                      </div>
                     </div>
                     {section.sourceUrl ? (
                       <a
                         href={section.sourceUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className={"inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-2 text-[10px] font-bold " + tone.icon}
+                        className={"ml-[52px] mt-3 inline-flex max-w-[calc(100%-52px)] items-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold whitespace-normal break-words " + tone.icon}
                       >
-                        {section.sourceLabel ?? "MEB kaynağı"}
-                        <ExternalLink className="h-3 w-3" />
+                        <span className="min-w-0 break-words">{section.sourceLabel ?? "MEB kaynağı"}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" />
                       </a>
                     ) : null}
                   </div>

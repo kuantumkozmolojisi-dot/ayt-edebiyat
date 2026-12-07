@@ -2,14 +2,19 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const [explorer, literature, biology, physics, biologyMap, physicsMap, lessonContent] = await Promise.all([
+const [explorer, literature, biology, physics, biologyMap, physicsMap, lessonContent, advancedLab, legacyLab, readingMode, biologyTopic, backButton] = await Promise.all([
   read("../src/components/subject-course-explorer.tsx"),
   read("../src/app/konular/page.tsx"),
   read("../src/app/tyt-biyoloji/page.tsx"),
   read("../src/app/fizik/page.tsx"),
   read("../src/lib/subjects/tyt-biyoloji.ts"),
   read("../src/lib/subjects/physics.ts"),
-  read("../src/components/topic-lesson-content.tsx")
+  read("../src/components/topic-lesson-content.tsx"),
+  read("../src/components/physics-advanced-lab.tsx"),
+  read("../src/components/physics-simulation-lab.tsx"),
+  read("../src/components/reading-mode.tsx"),
+  read("../src/app/tyt-biyoloji/[unit]/[topic]/page.tsx"),
+  read("../src/components/back-button.tsx")
 ]);
 
 assert.ok(explorer.includes('type="search"'), "shared subject catalog must provide a real search field");
@@ -41,5 +46,16 @@ for (const id of ['"9"', '"10"', '"11"', '"12"', '"yks-2027-tyt"', '"yks-2027-ay
 
 assert.ok(!lessonContent.includes("lg:grid-cols-2"), "long lesson text must remain in one readable column");
 assert.ok(lessonContent.includes("max-w-3xl"), "lesson paragraphs must keep a comfortable reading width");
+
+assert.ok(explorer.includes("ml-[52px] mt-3 inline-flex max-w-[calc(100%-52px)]"), "mobile source link must sit below rather than beside the heading");
+assert.ok(advancedLab.includes("grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-3"), "advanced simulation controls must use a responsive horizontal grid");
+assert.ok(advancedLab.includes("Maximize2") && advancedLab.includes("toggleFullscreen"), "advanced simulator must retain fullscreen mode");
+assert.ok(legacyLab.includes("grid min-w-0 grid-cols-1 items-start gap-4"), "legacy simulation must use a full-width scene");
+assert.ok(legacyLab.includes("Maximize2") && legacyLab.includes("Tam ekran"), "legacy embedded simulations must retain a visible fullscreen control");
+assert.ok(legacyLab.includes("mt-4 grid grid-cols-2 gap-2 sm:grid-cols-2 xl:grid-cols-3"), "legacy parameter controls must be arranged side by side");
+assert.ok(biologyTopic.includes("<ReadingMode title={topic.title}>"), "Biology topic tabs must retain fullscreen reading");
+assert.ok(readingMode.includes("Tam ekran oku"), "shared reading mode control must remain available");
+assert.ok(backButton.includes("router.replace(fallbackHref)"), "Back action must replace the closed history entry");
+assert.ok(!backButton.includes("router.back()"), "Back action must not leave the closed page in the browser history");
 
 console.log("Subject UI checks passed: search, expandable periods/units, Physics pathway tabs, original topic/test URLs, and single-column lesson reading.");

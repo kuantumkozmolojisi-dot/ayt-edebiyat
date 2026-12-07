@@ -19,11 +19,11 @@ export default function PhysicsSimulationPage({ searchParams }: { searchParams?:
         meta="v0.5.0 · Geliştirme aşamasında · 25 deney · 3B sahneler · Canlı ölçümler"
       />
       <div className="flex flex-wrap gap-2">
-        <Link href="/laboratuvar" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 text-xs font-extrabold text-sky-900 transition hover:bg-sky-50 dark:border-sky-400/20 dark:bg-slate-900 dark:text-sky-100 dark:hover:bg-slate-800">
+        <Link href="/laboratuvar" replace className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sky-200 bg-white px-4 text-xs font-extrabold text-sky-900 transition hover:bg-sky-50 dark:border-sky-400/20 dark:bg-slate-900 dark:text-sky-100 dark:hover:bg-slate-800">
           <ArrowLeft className="h-4 w-4" /> Bilim Laboratuvarına dön
         </Link>
         {searchParams?.from === "testler" && (
-          <Link href="/testler?ders=fizik" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-extrabold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+          <Link href="/testler?ders=fizik" replace className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-extrabold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
             Fizik testlerine geri dön
           </Link>
         )}

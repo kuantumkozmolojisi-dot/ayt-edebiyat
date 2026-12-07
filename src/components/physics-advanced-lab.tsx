@@ -178,6 +178,7 @@ export function AdvancedPhysicsLab() {
   const [missionResult, setMissionResult] = useState<boolean | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const labElementRef = useRef<HTMLElement | null>(null);
+  const selectedPanelRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef(0);
   const lastFrameRef = useRef(0);
   const elapsedRef = useRef(0);
@@ -265,6 +266,7 @@ export function AdvancedPhysicsLab() {
     elapsedRef.current = 0;
     setRunning(false);
     setMissionResult(null);
+    requestAnimationFrame(() => selectedPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     if (id.startsWith("legacy-")) return;
     const nextId = id as AdvancedExperimentId;
     setParams({ ...getAdvancedExperiment(nextId).defaults });
@@ -354,61 +356,11 @@ export function AdvancedPhysicsLab() {
         </div>
       </div>
 
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h3 className="text-lg font-black">Deney kataloğu</h3>
-            <p className="mt-1 text-xs text-muted-foreground">25 deneyin tamamı aynı katalogda. Bir deney seçerek laboratuvarı aç.</p>
-          </div>
-          <label className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Deney ara…"
-              className="min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900"
-            />
-          </label>
-        </div>
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {GROUPS.map((group) => (
-            <button
-              key={group}
-              type="button"
-              onClick={() => setActiveGroup(group)}
-              className={"min-h-9 shrink-0 rounded-full border px-3 text-xs font-bold transition " + (activeGroup === group ? "border-sky-700 bg-sky-700 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-sky-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300")}
-            >{group}</button>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {filteredExperiments.map((item, index) => {
-            const Icon = ICON_BY_GROUP[item.group] ?? Atom;
-            const selected = item.id === activeSelection;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => chooseExperiment(item.id)}
-                aria-pressed={selected}
-                className={"min-h-[118px] rounded-2xl border p-3 text-left transition " + (selected ? "border-sky-500 bg-sky-50 shadow-md ring-2 ring-sky-500/15 dark:border-sky-400 dark:bg-sky-950/40" : "border-slate-200 bg-white hover:border-sky-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-900")}
-              >
-                <span className="flex items-center justify-between gap-2">
-                  <span className={"flex h-8 w-8 items-center justify-center rounded-xl " + (selected ? "bg-sky-700 text-white" : "bg-slate-100 text-sky-700 dark:bg-slate-800 dark:text-sky-300")}><Icon className="h-4 w-4" /></span>
-                  <span className="text-[9px] font-black tabular-nums text-slate-400">{String(index + 1).padStart(2, "0")}</span>
-                </span>
-                <span className="mt-2 block text-xs font-black leading-4">{item.title}</span>
-                <span className="mt-1 block text-[10px] leading-4 text-slate-500 dark:text-slate-400">{item.subtitle}</span>
-              </button>
-            );
-          })}
-        </div>
-        {filteredExperiments.length === 0 && <p className="rounded-xl border border-dashed p-5 text-center text-sm text-muted-foreground">Bu filtrede deney bulunamadı.</p>}
-      </div>
-
+      <div ref={selectedPanelRef} id="selected-experiment" className="scroll-mt-4">
       {selectedLegacy ? (
         <PhysicsSimulationLab key={activeSelection} initialMode={selectedLegacy.mode} embedded />
       ) : (
-      <div className="grid min-w-0 grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] items-start gap-2 sm:gap-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(260px,.8fr)]">
+      <div className="min-w-0 space-y-3">
         <div className="min-w-0 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -462,18 +414,14 @@ export function AdvancedPhysicsLab() {
               className="h-2 w-full cursor-pointer accent-sky-600"
             />
           </div>
-          <Metrics result={result} />
-          <Graph result={result} />
-        </div>
-
-        <aside className="sticky top-2 min-w-0 max-h-[calc(100dvh-1rem)] space-y-3 overflow-y-auto overscroll-contain pr-1 pb-3">
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+        <aside className="grid min-w-0 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 md:col-span-2 xl:col-span-2">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-sky-600" />
               <h4 className="text-sm font-black">Deney düzeneği</h4>
             </div>
             <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Bir parametreyi değiştir; ölçümler ve 3B sahne anında güncellensin.</p>
-            <div className="mt-3 space-y-2">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2 xl:grid-cols-3">
               {experiment.parameters.map((parameter) => (
                 <ParameterField key={parameter.key} parameter={parameter} value={params[parameter.key]} onChange={(value) => updateParameter(parameter.key, value)} />
               ))}
@@ -506,13 +454,71 @@ export function AdvancedPhysicsLab() {
             )}
           </section>
 
-          <div className="rounded-2xl border border-slate-200 p-3 text-[10px] leading-5 text-muted-foreground dark:border-slate-700">
+          <div className="rounded-2xl border border-slate-200 p-3 text-[10px] leading-5 text-muted-foreground dark:border-slate-700 md:col-span-2 xl:col-span-3">
             <span className="inline-flex items-center gap-1.5 font-black"><Atom className="h-3.5 w-3.5" /> Bilimsel dürüstlük notu</span>
             <p className="mt-1">Sahne, deneyin fizik modelini 3B olarak temsil eder. Ölçüm sonuçları sahnedeki dekoratif hareketlerden değil, ayrı hesaplanan fizik denklemlerinden üretilir. Her deneyde belirtilen ideal varsayımlar geçerlidir.</p>
           </div>
         </aside>
+          <Metrics result={result} />
+          <Graph result={result} />
+        </div>
+
+
       </div>
       )}
+      </div>
+
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-black">Deney kataloğu</h3>
+            <p className="mt-1 text-xs text-muted-foreground">25 deneyin tamamı aynı katalogda. Bir deney seçerek laboratuvarı aç.</p>
+          </div>
+          <label className="relative w-full sm:max-w-xs">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Deney ara…"
+              className="min-h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-sky-500 dark:border-slate-700 dark:bg-slate-900"
+            />
+          </label>
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {GROUPS.map((group) => (
+            <button
+              key={group}
+              type="button"
+              onClick={() => setActiveGroup(group)}
+              className={"min-h-9 shrink-0 rounded-full border px-3 text-xs font-bold transition " + (activeGroup === group ? "border-sky-700 bg-sky-700 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-sky-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300")}
+            >{group}</button>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {filteredExperiments.map((item, index) => {
+            const Icon = ICON_BY_GROUP[item.group] ?? Atom;
+            const selected = item.id === activeSelection;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => chooseExperiment(item.id)}
+                aria-pressed={selected}
+                className={"min-h-[118px] rounded-2xl border p-3 text-left transition " + (selected ? "border-sky-500 bg-sky-50 shadow-md ring-2 ring-sky-500/15 dark:border-sky-400 dark:bg-sky-950/40" : "border-slate-200 bg-white hover:border-sky-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-900")}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className={"flex h-8 w-8 items-center justify-center rounded-xl " + (selected ? "bg-sky-700 text-white" : "bg-slate-100 text-sky-700 dark:bg-slate-800 dark:text-sky-300")}><Icon className="h-4 w-4" /></span>
+                  <span className="text-[9px] font-black tabular-nums text-slate-400">{String(index + 1).padStart(2, "0")}</span>
+                </span>
+                <span className="mt-2 block text-xs font-black leading-4">{item.title}</span>
+                <span className="mt-1 block text-[10px] leading-4 text-slate-500 dark:text-slate-400">{item.subtitle}</span>
+              </button>
+            );
+          })}
+        </div>
+        {filteredExperiments.length === 0 && <p className="rounded-xl border border-dashed p-5 text-center text-sm text-muted-foreground">Bu filtrede deney bulunamadı.</p>}
+      </div>
+
     </section>
   );
 }

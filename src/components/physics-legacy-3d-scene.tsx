@@ -309,7 +309,7 @@ export default function LegacyPhysics3DScene({ mode, params, state, elapsed, run
     <div className="relative overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-100 dark:border-sky-400/20 dark:from-slate-900 dark:via-slate-950 dark:to-indigo-950">
       <div className="absolute left-3 top-3 z-10 rounded-full border border-white/80 bg-white/85 px-3 py-1.5 text-[10px] font-black tracking-wide text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-200">3B ETKİLEŞİMLİ SAHNE</div>
       <div className="absolute right-3 top-3 z-10 rounded-full bg-slate-900/75 px-3 py-1.5 text-[10px] font-bold text-white">Dokun · Sürükle · Döndür · Yakınlaştır</div>
-      <div ref={hostRef} className="h-[210px] w-full sm:h-[280px] lg:h-[330px]" />
+      <div ref={hostRef} className="h-[290px] w-full sm:h-[380px] lg:h-[460px]" />
       {supported === false && <div className="absolute inset-0 flex items-center justify-center bg-slate-100/95 p-6 text-center text-xs font-semibold text-slate-600 dark:bg-slate-900/95 dark:text-slate-300">Bu cihazda WebGL açılamadı. Hesaplamalar ve grafikler çalışmaya devam eder; 3B görünüm için tarayıcı donanım hızlandırmasını kontrol edebilirsin.</div>}
       <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-white/80 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-900/80 dark:text-slate-300">{elapsed.toFixed(1)} s · {running ? "Çalışıyor" : "Duraklatıldı"}</div>
     </div>
