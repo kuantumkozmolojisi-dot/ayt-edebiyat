@@ -19,7 +19,7 @@ import {
 
 type Provider = "openai" | "google" | "anthropic";
 type Message = { role: "user" | "assistant"; content: string };
-type ApiResult = { models?: string[]; answer?: string; tested?: boolean; error?: string };
+type ApiResult = { models?: string[]; answer?: string; tested?: boolean; error?: string; modelUsed?: string; fallbackUsed?: boolean; notice?: string };
 
 const PROVIDERS: Array<{
   id: Provider;
@@ -79,11 +79,22 @@ export function AiKeyLab() {
   const [connecting, setConnecting] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [connected, setConnected] = useState(false);
   const [modelTesting, setModelTesting] = useState(false);
   const [modelTestPassed, setModelTestPassed] = useState(false);
 
   const selectedProvider = PROVIDERS.find((item) => item.id === provider) ?? PROVIDERS[0];
+
+  function reportModelResult(result: ApiResult) {
+    if (result.fallbackUsed && result.modelUsed) {
+      setSelectedModel(result.modelUsed);
+      setNotice(result.notice ?? ("Google modeli yoğun olduğu için yanıt " + result.modelUsed + " ile üretildi."));
+    } else {
+      setNotice("");
+    }
+  }
+
   const canSend = useMemo(
     () => connected && Boolean(selectedModel.trim()) && Boolean(draft.trim()) && !sending && !modelTesting,
     [connected, selectedModel, draft, sending, modelTesting]
@@ -101,11 +112,13 @@ export function AiKeyLab() {
     setConnected(false);
     setModelTestPassed(false);
     setError("");
+    setNotice("");
   }
 
   async function connectKey(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
     setError("");
+    setNotice("");
 
     const candidate = apiKey.trim();
     if (candidate.length < 20) {
@@ -166,6 +179,7 @@ export function AiKeyLab() {
         throw new Error("Seçilen model bağlantı testini tamamlayamadı.");
       }
       setModelTestPassed(true);
+      reportModelResult(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Model testi başarısız oldu.");
     } finally {
@@ -183,6 +197,7 @@ export function AiKeyLab() {
     }
 
     setError("");
+    setNotice("");
     setSending(true);
     const userMessage: Message = { role: "user", content: prompt };
     const conversation = [...messages.slice(-11), userMessage];
@@ -196,6 +211,7 @@ export function AiKeyLab() {
         messages: conversation
       });
       if (!result.answer) throw new Error("Modelden yanıt alınamadı.");
+      reportModelResult(result);
       setMessages((current) => [...current, userMessage, { role: "assistant", content: result.answer ?? "" }]);
       setDraft("");
     } catch (err) {
@@ -215,6 +231,7 @@ export function AiKeyLab() {
     setConnected(false);
     setModelTestPassed(false);
     setError("");
+    setNotice("");
   }
 
   return (
@@ -361,6 +378,7 @@ export function AiKeyLab() {
                   setSelectedModel(event.target.value);
                   setModelTestPassed(false);
                   setError("");
+                  setNotice("");
                 }}
                 className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
               >
@@ -382,6 +400,7 @@ export function AiKeyLab() {
                   setSelectedModel(event.target.value);
                   setModelTestPassed(false);
                   setError("");
+                  setNotice("");
                 }}
                 placeholder={provider === "google" ? "gemini-3.8-flash" : "Model kimliği"}
                 maxLength={128}
@@ -420,6 +439,13 @@ export function AiKeyLab() {
         <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-800 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-200">
           <p className="mb-1 text-xs font-black uppercase tracking-wide">İşlem tamamlanamadı</p>
           {error}
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div role="status" className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+          <p className="mb-1 text-xs font-black uppercase tracking-wide">Otomatik model geçişi</p>
+          {notice}
         </div>
       ) : null}
 
