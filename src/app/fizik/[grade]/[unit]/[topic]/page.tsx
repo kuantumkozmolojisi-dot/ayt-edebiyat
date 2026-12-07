@@ -102,9 +102,11 @@ export default function PhysicsTopicPage({
                 {priorityLabel[lesson.priority]}
               </span>
             </div>
-            <h2 className="mt-4 text-xl font-black tracking-tight">Konu özeti</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
-            <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">{lesson.priorityReason}</p>
+            <ReadingMode title={topic.title + " · Konu özeti"}>
+              <h2 className="mt-4 text-xl font-black tracking-tight">Konu özeti</h2>
+              <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+              <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">{lesson.priorityReason}</p>
+            </ReadingMode>
           </section>
 
           <nav aria-label="Fizik konu çalışma bölümleri" className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -160,7 +162,7 @@ export default function PhysicsTopicPage({
                   <h2 className="mt-1 text-xl font-black tracking-tight">Konuyu adım adım öğren</h2>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">Temel fikirleri, bağıntıları ve sınavda karıştırılabilecek ayrımları sırayla çalış.</p>
                 </div>
-                <TopicLessonContent content={lesson.detail} theme="sky" />
+                <TopicLessonContent content={lesson.detail} />
               </section>
             </ReadingMode>
           )}

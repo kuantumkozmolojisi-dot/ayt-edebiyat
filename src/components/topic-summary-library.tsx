@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, BookOpenText, Search, SlidersHorizontal } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { ReadingMode } from "@/components/reading-mode";
 
 export type TopicSummaryItem = {
   id: string;
@@ -109,9 +110,11 @@ export function TopicSummaryLibrary({ topics }: { topics: TopicSummaryItem[] }) 
                   </div>
                   <h3 className="mt-4 text-xl font-extrabold leading-7 tracking-tight text-slate-950 dark:text-white">{topic.title}</h3>
                   <div className="mt-5 flex-1 rounded-2xl border border-violet-100/80 bg-violet-50/55 px-5 py-5 dark:border-violet-400/10 dark:bg-violet-400/[0.06] sm:px-6 sm:py-6">
-                    <p className="text-[15px] leading-8 text-slate-700 dark:text-slate-200 sm:text-base sm:leading-9 whitespace-pre-line">
-                      {topic.summary || "Bu konu için kısa özet hazırlanıyor."}
-                    </p>
+                    <ReadingMode title={topic.title + " · Kısa özet"}>
+                      <p className="text-[15px] leading-8 text-slate-700 dark:text-slate-200 sm:text-base sm:leading-9 whitespace-pre-line">
+                        {topic.summary || "Bu konu için kısa özet hazırlanıyor."}
+                      </p>
+                    </ReadingMode>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link href={`/konular/${topic.slug}?tab=detay`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-violet-600/15 transition hover:bg-violet-700">

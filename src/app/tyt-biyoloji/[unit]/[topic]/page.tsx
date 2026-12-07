@@ -67,7 +67,9 @@ export default function BiologyTopicPage({
             <div className="flex items-center gap-2 text-xs font-black tracking-[.14em] text-emerald-800 dark:text-emerald-200">
               <CheckCircle2 className="h-4 w-4" /> KONU İÇERİĞİ HAZIR
             </div>
-            <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+            <ReadingMode title={`${topic.title} · Ders özeti`}>
+              <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+            </ReadingMode>
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {lesson.objectives.map((objective) => (
                 <div key={objective} className="flex items-start gap-2 rounded-xl border border-emerald-100 bg-white/80 p-3 text-xs leading-5 text-slate-700 dark:border-emerald-400/10 dark:bg-slate-900/70 dark:text-slate-200">
@@ -96,8 +98,8 @@ export default function BiologyTopicPage({
             ))}
           </nav>
 
-          <ReadingMode title={topic.title}>
           {tab === "ozet" && (
+            <ReadingMode title={`${topic.title} · Kısa özet`}>
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <p className="text-xs font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">HIZLI KAVRAMA</p>
               <h2 className="mt-2 text-xl font-black tracking-tight">Bu konuda bilmen gerekenler</h2>
@@ -111,9 +113,11 @@ export default function BiologyTopicPage({
                 </Link>
               </div>
             </section>
+            </ReadingMode>
           )}
 
           {tab === "detay" && (
+            <ReadingMode title={`${topic.title} · Konu anlatımı`}>
             <section className="space-y-4">
               <div>
                 <p className="text-xs font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">DERS NOTU</p>
@@ -122,9 +126,11 @@ export default function BiologyTopicPage({
               </div>
               <TopicLessonContent content={lesson.detail} theme="emerald" />
             </section>
+            </ReadingMode>
           )}
 
           {tab === "sinav" && (
+            <ReadingMode title={`${topic.title} · Sınav notları`}>
             <section className="space-y-4">
               <div>
                 <p className="text-xs font-black tracking-[.16em] text-amber-700 dark:text-amber-300">HIZLI TEKRAR</p>
@@ -132,9 +138,8 @@ export default function BiologyTopicPage({
               </div>
               <TopicExamNotes content={lesson.exam_note} />
             </section>
+            </ReadingMode>
           )}
-
-          </ReadingMode>
 
           <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
             <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
