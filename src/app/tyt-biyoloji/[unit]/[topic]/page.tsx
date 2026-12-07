@@ -67,7 +67,9 @@ export default function BiologyTopicPage({
             <div className="flex items-center gap-2 text-xs font-black tracking-[.14em] text-emerald-800 dark:text-emerald-200">
               <CheckCircle2 className="h-4 w-4" /> KONU İÇERİĞİ HAZIR
             </div>
-            <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+            <ReadingMode title={`${topic.title} · Ders özeti`}>
+              <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
+            </ReadingMode>
             <div className="mt-5 grid gap-2 sm:grid-cols-2">
               {lesson.objectives.map((objective) => (
                 <div key={objective} className="flex items-start gap-2 rounded-xl border border-emerald-100 bg-white/80 p-3 text-xs leading-5 text-slate-700 dark:border-emerald-400/10 dark:bg-slate-900/70 dark:text-slate-200">
