@@ -40,7 +40,7 @@ for (const endpoint of [
 assert.ok(route.includes('"x-goog-api-key": apiKey'), "Gemini requests must use the Google API key header.");
 assert.ok(route.includes('Authorization: "Bearer " + apiKey'), "Claude requests must use the documented Anthropic bearer authentication.");
 assert.ok(route.includes("supportedGenerationMethods") && route.includes("generateContent"), "Gemini model picker must filter for text generation support.");
-assert.ok(route.includes("GOOGLE_NON_CHAT_MODEL_PATTERN") && route.includes("!GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId)"), "Google chat model filtering must reject specialized output-only model families.");
+assert.ok(route.includes("GOOGLE_NON_CHAT_MODEL_PATTERN") && route.includes("!GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId + \" \" + metadata)"), "Google chat model filtering must reject specialized output-only model families.");
 assert.ok(route.includes("displayName?: string") && route.includes("description?: string") && route.includes("isGoogleChatModel(modelId, metadata)"), "Gemini filtering must inspect model names and metadata.");
 assert.ok(route.includes("response modalities") && route.includes("yalnızca ses çıktısı üretiyor"), "Audio-only Gemini modality errors must be translated into a clear chat-model explanation.");
 assert.ok(route.includes('provider === "google" && !isGoogleChatModel(model)'), "Manually entered audio-only Google models must be rejected before an upstream call.");
