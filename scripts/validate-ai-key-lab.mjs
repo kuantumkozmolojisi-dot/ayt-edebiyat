@@ -30,7 +30,7 @@ assert.ok(client.includes("API ücretleri seçtiğin sağlayıcının hesabına 
 for (const endpoint of [
   "https://api.openai.com/v1/models",
   "https://api.openai.com/v1/responses",
-  "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+  "https://generativelanguage.googleapis.com/v1beta/models",
   "https://generativelanguage.googleapis.com/v1beta/models/",
   "https://api.anthropic.com/v1/models?limit=100",
   "https://api.anthropic.com/v1/messages"
