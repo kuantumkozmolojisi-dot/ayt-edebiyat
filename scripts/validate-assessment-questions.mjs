@@ -70,6 +70,9 @@ for (const bank of banks) {
   assert.deepEqual(answerCounts, { A: 4, B: 4, C: 4, D: 4, E: 4 }, bank.subject + " answer keys must be evenly distributed.");
 }
 
+const physicsQuestion3 = read("src/lib/physics-assessment-20.ts");
+assert.ok(physicsQuestion3.includes("ikinci yasasını kullanarak net kuvvet ve kütleden ivmeyi hesaplar."), "Physics question 3 objective must match its acceleration problem.");
+
 const helper = read("src/lib/assessment-question.ts");
 assert.ok(helper.includes("five distinct options") && helper.includes("Missing ") && helper.includes("https://"), "Assessment question runtime validation is missing.");
 assert.ok(helper.includes("source_verified: true") && helper.includes('reviewed_at: "2026-12-04T17:00:00+03:00"') && helper.includes("needs_review: false") && helper.includes("published: true"), "Published question metadata must be verified and reviewed.");
