@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Microscope, Swords, Sparkles } from "lucide-react";
+import { AlertCircle, Atom, BookOpen, ClipboardList, Gamepad2, Home, Landmark, Dna, Microscope, Swords, Sparkles, MessageSquareText } from "lucide-react";
 
 const literatureItems = [
   { href: "/", label: "Ana sayfa", icon: Home },
@@ -59,7 +59,7 @@ export function MobileBottomNav() {
 
   return (
     <nav
-      aria-label={isLaboratorySection ? "Bilim laboratuvarı gezinmesi" : isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : isPhysicsSection ? "Fizik gezinmesi" : "Edebiyat gezinmesi"}
+      aria-label={isAiLabSection ? "Yapay zekâ laboratuvarı gezinmesi" : isLaboratorySection ? "Bilim laboratuvarı gezinmesi" : isHistorySection ? "Tarih gezinmesi" : isBiologySection ? "Biyoloji gezinmesi" : isPhysicsSection ? "Fizik gezinmesi" : "Edebiyat gezinmesi"}
       className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-white/95 px-1 pt-2 shadow-[0_-10px_35px_-25px_rgba(15,23,42,.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
       style={{ paddingBottom: "max(.25rem, env(safe-area-inset-bottom))" }}
     >
