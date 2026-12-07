@@ -128,8 +128,8 @@ export function AiKeyLab() {
       setModels(available);
       const preferred =
         provider === "google"
-          ? available.find((model) => /^gemini-3\\.8-flash$/i.test(model))
-            ?? available.find((model) => /^gemini-3\\.5-flash-lite$/i.test(model))
+          ? available.find((model) => /^gemini-3\.8-flash$/i.test(model))
+            ?? available.find((model) => /^gemini-3\.5-flash-lite$/i.test(model))
             ?? available.find((model) => /flash/i.test(model))
           : provider === "anthropic"
             ? available.find((model) => /sonnet/i.test(model)) ?? available.find((model) => /haiku/i.test(model))
