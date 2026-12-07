@@ -4,7 +4,7 @@ import { PageHeading } from "@/components/page-heading";
 
 export const metadata = {
   title: "Yapay Zekâ Laboratuvarı",
-  description: "Kendi OpenAI API anahtarınla modelini bağla ve yapay zekâ sohbeti yap."
+  description: "OpenAI, Google Gemini veya Anthropic API anahtarınla modelini bağla ve sohbet et."
 };
 
 export default function AiLabPage() {
@@ -13,7 +13,7 @@ export default function AiLabPage() {
       <PageHeading
         eyebrow="KİŞİSEL API ÇALIŞMA ALANI"
         title="Yapay Zekâ Laboratuvarı"
-        description="Kendi OpenAI API anahtarını doğrula, hesabındaki modellerden birini seç ve doğrudan dene."
+        description="OpenAI, Google AI Studio veya Anthropic anahtarını doğrula; erişebildiğin modellerden birini seç ve doğrudan dene."
         icon={<Bot />}
         meta="Anahtar ve sohbet geçmişi uygulamada kalıcı olarak saklanmaz."
       />
