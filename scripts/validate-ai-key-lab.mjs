@@ -11,10 +11,13 @@ const home = read("src/app/page.tsx");
 
 assert.ok(page.includes("AiKeyLab"), "AI laboratory page must render the key lab.");
 assert.ok(client.includes('type={showKey ? "text" : "password"}'), "API key input must be masked by default.");
+assert.ok(client.includes('id="provider-model-select"') && client.includes('id="provider-model-manual"'), "Models must be selectable from a native dropdown or entered manually.");
+assert.ok(client.includes('action: "test"') && client.includes("testSelectedModel"), "A real generation test must be available before chat.");
 assert.ok(client.includes('fetch("/api/ai-laboratuvar"'), "The client must call the same-origin server proxy.");
 assert.ok(client.includes('useState<Provider>("openai")'), "The existing OpenAI default must remain available.");
 assert.ok(client.includes('id: "openai"') && client.includes('id: "google"') && client.includes('id: "anthropic"'), "OpenAI, Google Gemini and Anthropic must be selectable.");
 assert.ok(client.includes("aistudio.google.com/app/apikey"), "Google AI Studio key creation must be linked.");
+assert.ok(client.includes("AQ... veya AIza..."), "Google auth keys and standard keys must both be clearly accepted.");
 assert.ok(client.includes("platform.openai.com/api-keys"), "OpenAI API key creation must remain linked.");
 assert.ok(client.includes("console.anthropic.com/settings/keys"), "Anthropic key creation must be linked.");
 assert.ok(client.includes('setApiKey("")') && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
@@ -37,6 +40,9 @@ for (const endpoint of [
 assert.ok(route.includes('"x-goog-api-key": apiKey'), "Gemini requests must use the Google API key header.");
 assert.ok(route.includes('Authorization: "Bearer " + apiKey'), "Claude requests must use the documented Anthropic bearer authentication.");
 assert.ok(route.includes("supportedGenerationMethods") && route.includes("generateContent"), "Gemini model picker must filter for text generation support.");
+assert.ok(route.includes("nextPageToken") && route.includes("pageToken"), "Gemini model discovery must follow pagination.");
+assert.ok(route.includes("upstreamErrorMessage") && route.includes("payload.error.message"), "Provider errors must preserve useful diagnostic details.");
+assert.ok(route.includes('action === "test"') && route.includes("tested: true"), "The server must support a real generation test action.");
 assert.ok(route.includes("anthropic-version") && route.includes('"2026-10-21"'), "Anthropic requests must use the current API version.");
 assert.ok(route.includes("store: false"), "OpenAI responses must not be stored as provider conversations.");
 assert.ok(route.includes("max_output_tokens: 1200") && route.includes("maxOutputTokens: 1200") && route.includes("max_tokens: 1200"), "All providers must apply an output token ceiling.");
