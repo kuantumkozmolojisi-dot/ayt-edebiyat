@@ -13,6 +13,7 @@ import {
   Lightbulb,
   Landmark,
   Swords,
+  Sparkles,
   Target,
   Trophy
 } from "lucide-react";
@@ -44,7 +45,8 @@ const toolTiles: Tile[] = [
   { href: "/oyunlar/carki-felek", title: "Çarkıfelek", description: "Çevir, konunu bul", eyebrow: "OYNA", art: "🎡", icon: Disc3, tone: "blue" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlışlarını tekrar çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
   { href: "/oyunlar", title: "Tüm oyunlar", description: "Eğlenerek pekiştir", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" },
-  { href: "/sozluk", title: "Sözlük", description: "Edebiyat terimleri", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" }
+  { href: "/sozluk", title: "Sözlük", description: "Edebiyat terimleri", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" },
+  { href: "/ai-laboratuvar", title: "Yapay Zekâ Laboratuvarı", description: "Kendi API anahtarınla model çalıştır", eyebrow: "DENE", art: "🤖", icon: Sparkles, tone: "indigo" }
 ];
 
 function turkeyDate(date: Date) {
