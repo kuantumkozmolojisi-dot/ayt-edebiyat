@@ -49,13 +49,16 @@ assert.ok(advancedScene.includes("const objectX = -THREE.MathUtils.clamp(doValue
 assert.ok(advancedScene.includes("const parallelGroup = new THREE.Group()"), "parallel circuit wiring must have its own connected layout");
 assert.ok(advancedScene.includes("const equivalent = parallel ? 1 / (1 / r1 + 1 / r2) : r1 + r2"), "circuit animation must use the selected connection model");
 
-// The experiment and its controls must occupy neighbouring columns, with a
-// bounded, independently scrollable settings panel on compact devices too.
-for (const [name, source] of [["legacy", legacyLab], ["advanced", advancedLab]]) {
-  assert.ok(source.includes("grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)]"), name + " layout must remain two-column on mobile");
-  assert.ok(source.includes("sticky top-2 min-w-0 max-h-[calc(100dvh-1rem)]"), name + " parameter panel must remain visible and independently scrollable");
-}
-assert.ok(legacyScene.includes("h-[210px] w-full sm:h-[280px] lg:h-[330px]"), "legacy WebGL canvas must resize in the split layout");
-assert.ok(advancedScene.includes("h-[210px] w-full sm:h-[280px] lg:h-[330px]"), "advanced WebGL canvas must resize in the split layout");
+// Mobile layout regression checks: each experiment keeps a broad scene first,
+// with the parameter cards directly below it and arranged in easy-to-tap columns.
+assert.ok(legacyLab.includes("grid min-w-0 grid-cols-1 items-start gap-4"), "legacy lab must keep the experiment scene full width");
+assert.ok(advancedLab.includes("min-w-0 space-y-3"), "advanced lab must keep the experiment scene full width");
+assert.ok(legacyLab.includes("mt-4 grid grid-cols-2 gap-2 sm:grid-cols-2 xl:grid-cols-3"), "legacy parameters must be arranged in a compact horizontal grid below the scene");
+assert.ok(advancedLab.includes("mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2 xl:grid-cols-3"), "advanced parameters must be arranged in a compact horizontal grid below the scene");
+assert.ok(legacyLab.includes("Maximize2") && legacyLab.includes("Tam ekran"), "embedded legacy experiments must expose fullscreen control");
+assert.ok(advancedLab.includes("Maximize2") && advancedLab.includes("toggleFullscreen"), "advanced experiments must expose fullscreen control");
+assert.ok(legacyScene.includes("h-[290px] w-full sm:h-[380px] lg:h-[460px]"), "legacy WebGL canvas must use the enlarged full-width scene");
+assert.ok(advancedScene.includes("h-[290px] w-full sm:h-[380px] lg:h-[460px]"), "advanced WebGL canvas must use the enlarged full-width scene");
 
-console.log("Physics scene checks passed: all 10 legacy + 15 advanced scene branches, cart/ramp/wheel/rod alignment, responsive WebGL sizing, parameter-driven objects, connected series/parallel circuits, and side-by-side sticky controls.");
+console.log("Physics scene checks passed: all 10 legacy + 15 advanced scene branches, aligned models, enlarged full-width 3D scenes, fullscreen controls, and horizontal parameter cards.");
+
