@@ -307,7 +307,7 @@ export function AiKeyLab() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-black">2. Modelini seç</h2>
-              <p className="mt-1 text-xs text-muted-foreground">Anahtarının erişebildiği ve metin üretebilen modeller listelenir. Model kimliğini elle de düzenleyebilirsin.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Modeli listeden seçebilir veya tam model kimliğini elle yazabilirsin. Liste yalnızca API'nin generateContent destekli modellerini gösterir.</p>
             </div>
             <button
               type="button"
@@ -317,23 +317,65 @@ export function AiKeyLab() {
               <Unplug className="h-3.5 w-3.5" /> Anahtarı unut
             </button>
           </div>
-          <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
-            <input
-              list="provider-model-list"
-              value={selectedModel}
-              onChange={(event) => setSelectedModel(event.target.value)}
-              placeholder="Listeden bir model seç"
-              maxLength={128}
-              className="h-12 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
-              aria-label="Kullanılacak model"
-            />
-            <datalist id="provider-model-list">
-              {models.map((model) => <option key={model} value={model} />)}
-            </datalist>
-            <span className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3 text-xs font-bold text-emerald-800 dark:border-emerald-400/10 dark:bg-emerald-400/5 dark:text-emerald-200">
-              <CheckCircle2 className="h-4 w-4" /> {models.length} model bulundu
-            </span>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label htmlFor="provider-model-select" className="mb-1.5 block text-xs font-bold">Listeden seç ({models.length})</label>
+              <select
+                id="provider-model-select"
+                value={models.includes(selectedModel) ? selectedModel : ""}
+                onChange={(event) => {
+                  setSelectedModel(event.target.value);
+                  setModelTestPassed(false);
+                  setError("");
+                }}
+                className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
+              >
+                <option value="">Bir model seç...</option>
+                {models.map((model) => <option key={model} value={model}>{model}</option>)}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="provider-model-manual" className="mb-1.5 block text-xs font-bold">Model kimliğini elle gir</label>
+              <input
+                id="provider-model-manual"
+                type="text"
+                value={selectedModel}
+                onChange={(event) => {
+                  setSelectedModel(event.target.value);
+                  setModelTestPassed(false);
+                  setError("");
+                }}
+                placeholder={provider === "google" ? "gemini-3.1-flash" : "Model kimliği"}
+                maxLength={128}
+                autoCapitalize="none"
+                autoComplete="off"
+                spellCheck={false}
+                className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
+              />
+            </div>
           </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11px] leading-5 text-muted-foreground">
+              Google Gemini için model kimliğini <strong>gemini-...</strong> biçiminde gir; başına <strong>models/</strong> ekleme.
+            </p>
+            <button
+              type="button"
+              onClick={testSelectedModel}
+              disabled={!selectedModel.trim() || modelTesting || sending}
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-4 text-xs font-extrabold text-violet-800 transition hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-200 dark:hover:bg-violet-400/15"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              {modelTesting ? "Gerçek istek deneniyor..." : "Seçili modeli test et"}
+            </button>
+          </div>
+
+          {modelTestPassed ? (
+            <p role="status" className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
+              Model gerçek bir üretim isteğine yanıt verdi. Sohbet için hazır.
+            </p>
+          ) : null}
         </section>
       ) : null}
 
@@ -364,7 +406,7 @@ export function AiKeyLab() {
               </span>
               <h3 className="mt-4 font-black">Henüz mesaj yok</h3>
               <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
-                Sağlayıcını seçip API anahtarını doğrula; ardından ilk mesajını gönderebilirsin.
+                Sağlayıcını seç, API anahtarını doğrula ve kullanacağın modeli seç; istersen önce model testi yapabilirsin.
               </p>
             </div>
           ) : (
