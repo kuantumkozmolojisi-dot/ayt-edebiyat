@@ -54,6 +54,10 @@ assert.ok(client.includes("gemini-3\\.8-flash") && client.includes("gemini-3\\.5
 assert.ok(client.includes("Ses üretimi (TTS)") && client.includes("Gerçek yanıtla test et"), "The UI must explain filtered audio models and offer a real response test.");
 assert.ok(route.includes("nextPageToken") && route.includes("pageToken"), "Gemini model discovery must follow pagination.");
 assert.ok(route.includes("upstreamErrorMessage") && route.includes("payload.error.message"), "Provider errors must preserve useful diagnostic details.");
+assert.ok(route.includes("response.status === 503") && route.includes("retryable: provider === \"google\""), "Temporary Gemini 503/UNAVAILABLE responses must be recognized for safe fallback handling.");
+assert.ok(route.includes("selectGoogleFlashFallback") && route.includes("isGoogleChatModel(candidate)") && route.includes("normalized === \"gemini-3.5-flash-lite\""), "Automatic fallback must choose only a listed text-capable Gemini Flash model.");
+assert.ok(route.includes("fallbackUsed: true") && route.includes("modelUsed: fallbackModel") && route.includes("Otomatik olarak "), "A successful fallback must disclose which model produced the answer.");
+assert.ok(client.includes("fallbackUsed?: boolean") && client.includes("setSelectedModel(result.modelUsed)") && client.includes("Otomatik model geçişi"), "The UI must visibly disclose fallback and keep the active model in sync.");
 assert.ok(route.includes('action === "test"') && route.includes("tested: true"), "The server must support a real generation test action.");
 assert.ok(route.includes("anthropic-version") && route.includes('"2026-10-21"'), "Anthropic requests must use the current API version.");
 assert.ok(route.includes("store: false"), "OpenAI responses must not be stored as provider conversations.");
