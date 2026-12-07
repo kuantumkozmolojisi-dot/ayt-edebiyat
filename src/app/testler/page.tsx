@@ -12,7 +12,6 @@ import {
   Sparkles,
   Waves
 } from "lucide-react";
-import { PageHeading } from "@/components/page-heading";
 import { BRAND } from "@/lib/brand";
 import { getQuizzes } from "@/lib/queries";
 import { HISTORY_EXAM_PREVIEW_20 } from "@/lib/history-question-bank";
@@ -146,40 +145,24 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
 
   return (
     <div className="mx-auto max-w-7xl space-y-7 pb-10">
-      <header className="relative isolate overflow-hidden rounded-[30px] border border-slate-800 bg-[radial-gradient(circle_at_84%_12%,rgba(99,102,241,.36),transparent_30%),radial-gradient(circle_at_8%_100%,rgba(14,165,233,.22),transparent_34%),linear-gradient(125deg,#081629,#102b49_58%,#20264e)] p-5 text-white shadow-xl sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-white/10 shadow-[0_0_0_22px_rgba(255,255,255,.025),0_0_0_48px_rgba(255,255,255,.02)]" />
-        <div className="relative">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-black tracking-[.16em] text-sky-100">
-              <Sparkles className="h-3.5 w-3.5" /> NETROTA · ÖLÇ VE GELİŞTİR
+      <header className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-indigo-50 p-5 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[10px] font-black tracking-[.14em] text-indigo-800 dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-indigo-200">
+              <Sparkles className="h-3.5 w-3.5" /> ${BRAND.name} · ÖLÇ VE GELİŞTİR
             </span>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold text-slate-200">
-              4 ders alanı
-            </span>
-          </div>
-
-          <div className="mt-6 max-w-3xl">
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Testler ve denemeler</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
-              Çalışmak istediğin dersi seç. Konu testlerini çöz, süreli denemelerde kendini ölç ve
-              Fizik laboratuvarında öğrendiklerini deneyerek keşfet.
+            <h1 className="mt-4 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">Testler ve denemeler</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Dersini seç, konu testlerini çöz veya süreli denemeyle kendini ölç. Fizik laboratuvarındaki 25 etkileşimli deney de burada.
             </p>
           </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-bold text-slate-100">
-              <BookOpenCheck className="h-3.5 w-3.5 text-violet-200" /> {literature.length} Edebiyat testi
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-bold text-slate-100">
-              <Dna className="h-3.5 w-3.5 text-emerald-200" /> {biology.length} Biyoloji testi
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-bold text-slate-100">
-              <Landmark className="h-3.5 w-3.5 text-amber-200" /> {canShowHistoryExam ? HISTORY_EXAM_PREVIEW_20.length + " Tarih sorusu" : "Tarih alıştırmaları"}
-            </span>
-            <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-bold text-slate-100">
-              <Atom className="h-3.5 w-3.5 text-sky-200" /> {canShowPhysicsExam ? PHYSICS_EXAM_PREVIEW_20.length + " Fizik sorusu · 25 deney" : "25 Fizik deneyi"}
-            </span>
-          </div>
+          <span className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">4 ders alanı</span>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="rounded-xl border border-violet-100 bg-violet-50/80 px-3 py-3 dark:border-violet-400/10 dark:bg-violet-400/5"><p className="text-lg font-black tabular-nums text-violet-800 dark:text-violet-200">${literature.length}</p><p className="text-[11px] font-bold text-violet-700/80 dark:text-violet-200/75">Edebiyat testi</p></div>
+          <div className="rounded-xl border border-emerald-100 bg-emerald-50/80 px-3 py-3 dark:border-emerald-400/10 dark:bg-emerald-400/5"><p className="text-lg font-black tabular-nums text-emerald-800 dark:text-emerald-200">${biology.length + 1}</p><p className="text-[11px] font-bold text-emerald-700/80 dark:text-emerald-200/75">Biyoloji testi ve denemesi</p></div>
+          <div className="rounded-xl border border-amber-100 bg-amber-50/80 px-3 py-3 dark:border-amber-400/10 dark:bg-amber-400/5"><p className="text-lg font-black tabular-nums text-amber-800 dark:text-amber-200">${HISTORY_EXAM_PREVIEW_20.length}</p><p className="text-[11px] font-bold text-amber-700/80 dark:text-amber-200/75">Tarih deneme sorusu</p></div>
+          <div className="rounded-xl border border-sky-100 bg-sky-50/80 px-3 py-3 dark:border-sky-400/10 dark:bg-sky-400/5"><p className="text-lg font-black tabular-nums text-sky-800 dark:text-sky-200">${PHYSICS_EXAM_PREVIEW_20.length}</p><p className="text-[11px] font-bold text-sky-700/80 dark:text-sky-200/75">Fizik deneme sorusu</p></div>
         </div>
       </header>
 
@@ -203,14 +186,14 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
                 scroll={false}
                 aria-current={selected ? "page" : undefined}
                 className={
-                  "group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring " +
+                  "group relative flex min-h-[108px] flex-col justify-between overflow-hidden rounded-2xl border p-3.5 transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4 " +
                   (selected
-                    ? "border-slate-800 bg-slate-900 text-white shadow-lg dark:border-slate-600"
-                    : "border-border bg-card text-foreground hover:border-primary/40")
+                    ? "border-primary/35 bg-primary/[0.06] text-foreground shadow-sm ring-1 ring-primary/10"
+                    : "border-border bg-card text-foreground hover:border-primary/35 hover:bg-muted/40")
                 }
               >
                 <span className="flex items-start justify-between gap-2">
-                  <span className={"flex h-10 w-10 items-center justify-center rounded-xl " + (selected ? "bg-white/10 text-white" : tab.iconBg + " " + tab.accent)}>
+                  <span className={"flex h-10 w-10 items-center justify-center rounded-xl " + (tab.iconBg + " " + tab.accent)}>
                     <Icon className="h-5 w-5" />
                   </span>
                   {selected ? (
@@ -221,8 +204,8 @@ export default async function QuizzesPage({ searchParams }: { searchParams?: { d
                 </span>
                 <span>
                   <span className="block text-sm font-black">{tab.label}</span>
-                  <span className={"mt-1 block text-[11px] leading-4 " + (selected ? "text-slate-300" : "text-muted-foreground")}>{tab.summary}</span>
-                  <span className={"mt-2 block text-[10px] font-extrabold " + (selected ? "text-sky-200" : tab.accent)}>{tab.note}</span>
+                  <span className={"mt-1 block text-[11px] leading-4 " + "text-muted-foreground"}>{tab.summary}</span>
+                  <span className={"mt-2 block text-[10px] font-extrabold " + tab.accent}>{tab.note}</span>
                 </span>
               </Link>
             );
