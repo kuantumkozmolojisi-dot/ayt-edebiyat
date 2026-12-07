@@ -24,6 +24,7 @@ assert.ok(route.includes("https://api.openai.com/v1/responses"), "The proxy must
 assert.ok(route.includes("store: false"), "Responses must not be stored as provider conversations.");
 assert.ok(route.includes("max_output_tokens: 1200"), "The proxy must apply an output token ceiling.");
 assert.ok(route.includes("sameOrigin(request)"), "The proxy must reject cross-origin requests.");
+assert.ok(route.includes("Array.isArray(parsedBody)"), "The proxy must reject null and array JSON bodies.");
 assert.ok(route.includes("rawBody.length > 48000"), "The proxy must cap request size.");
 assert.ok(route.includes("cache: \"no-store\""), "Provider responses must not be cached.");
 assert.ok(!/console\.(?:log|info|warn|error)\s*\(/.test(route), "The proxy must not log keys, prompts or provider payloads.");
