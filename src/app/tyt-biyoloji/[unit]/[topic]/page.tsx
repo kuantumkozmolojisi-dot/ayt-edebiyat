@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpenText, CheckCircle2, ClipboardList, GraduationCap } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
+import { ReadingMode } from "@/components/reading-mode";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
 import { getBiologyLesson } from "@/lib/biology-lessons";
 import { tytBiologyUnits } from "@/lib/subjects/tyt-biyoloji";
@@ -96,6 +97,7 @@ export default function BiologyTopicPage({
           </nav>
 
           {tab === "ozet" && (
+            <ReadingMode title={`${topic.title} · Kısa özet`}>
             <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <p className="text-xs font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">HIZLI KAVRAMA</p>
               <h2 className="mt-2 text-xl font-black tracking-tight">Bu konuda bilmen gerekenler</h2>
@@ -109,9 +111,11 @@ export default function BiologyTopicPage({
                 </Link>
               </div>
             </section>
+            </ReadingMode>
           )}
 
           {tab === "detay" && (
+            <ReadingMode title={`${topic.title} · Konu anlatımı`}>
             <section className="space-y-4">
               <div>
                 <p className="text-xs font-black tracking-[.16em] text-emerald-700 dark:text-emerald-300">DERS NOTU</p>
@@ -120,9 +124,11 @@ export default function BiologyTopicPage({
               </div>
               <TopicLessonContent content={lesson.detail} />
             </section>
+            </ReadingMode>
           )}
 
           {tab === "sinav" && (
+            <ReadingMode title={`${topic.title} · Sınav notları`}>
             <section className="space-y-4">
               <div>
                 <p className="text-xs font-black tracking-[.16em] text-amber-700 dark:text-amber-300">HIZLI TEKRAR</p>
@@ -130,6 +136,7 @@ export default function BiologyTopicPage({
               </div>
               <TopicExamNotes content={lesson.exam_note} />
             </section>
+            </ReadingMode>
           )}
 
           <div className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
