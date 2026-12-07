@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const [explorer, literature, biology, physics, biologyMap, physicsMap, biologyTopic, summaryLibrary] = await Promise.all([
+const [explorer, literature, biology, physics, biologyMap, physicsMap, biologyTopic, physicsTopic, summaryLibrary] = await Promise.all([
   read("../src/components/subject-course-explorer.tsx"),
   read("../src/app/konular/page.tsx"),
   read("../src/app/tyt-biyoloji/page.tsx"),
@@ -10,6 +10,7 @@ const [explorer, literature, biology, physics, biologyMap, physicsMap, biologyTo
   read("../src/lib/subjects/tyt-biyoloji.ts"),
   read("../src/lib/subjects/physics.ts"),
   read("../src/app/tyt-biyoloji/[unit]/[topic]/page.tsx"),
+  read("../src/app/fizik/[grade]/[unit]/[topic]/page.tsx"),
   read("../src/components/topic-summary-library.tsx")
 ]);
 
@@ -28,13 +29,14 @@ assert.ok(biology.includes("SubjectCourseExplorer"), "Biology must use the commo
 assert.ok(biology.includes("topicQuizSlugs[topic.slug]"), "ready Biology topic tests must remain linked");
 assert.ok(biology.includes('"/tyt-biyoloji/" + unit.slug + "/" + topic.slug'), "Biology topic URLs must remain unchanged");
 assert.ok((biologyMap.match(/\{ slug: "/g) ?? []).length >= 18, "Biology topic map must remain intact");
-assert.equal((biologyTopic.match(/<ReadingMode\b/g) ?? []).length, 3, "Biology summary, lesson and exam notes must all be readable in full screen");
+assert.equal((biologyTopic.match(/<ReadingMode\b/g) ?? []).length, 4, "Biology summary, lesson and exam notes must all be readable in full screen");
 assert.ok(biologyTopic.includes("ReadingMode"), "Biology topic page must use the shared reader");
 assert.ok(summaryLibrary.includes("ReadingMode"), "Topic summary archive cards must expose full-screen reading");
 
 assert.ok(physics.includes("SubjectCourseExplorer"), "Physics must use the common finder");
 assert.ok(physics.includes("physicsGrades"), "Physics grade and exam pathways must remain the source of the catalog");
 assert.ok(physics.includes('href: "/fizik/" + grade.id + "/" + unit.slug + "/" + topic.slug'), "Physics topic URLs must remain unchanged");
+assert.equal((physicsTopic.match(/<ReadingMode\b/g) ?? []).length, 4, "Physics summary, lesson, exam notes and summary banner must all be readable in full screen");
 for (const id of ['"9"', '"10"', '"11"', '"12"', '"yks-2027-tyt"', '"yks-2027-ayt"']) {
   assert.ok(physicsMap.includes(id), "Physics learning path " + id + " must remain in the catalog");
 }
