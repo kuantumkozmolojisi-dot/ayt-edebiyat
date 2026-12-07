@@ -66,7 +66,7 @@ function providerHeaders(provider: Provider, apiKey: string): HeadersInit {
   return { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" };
 }
 
-async function listModels(provider: Provider, apiKey: string) {
+async function listModels(provider: Provider, apiKey: string): Promise<{ models: string[]; error?: never; status?: never } | { error: string; status: number; models?: never }> {
   const headers = providerHeaders(provider, apiKey);
   let endpoint: string;
 
@@ -154,7 +154,7 @@ function validateMessages(value: unknown): { messages?: ChatMessage[]; error?: s
   return { messages };
 }
 
-async function generateAnswer(provider: Provider, apiKey: string, model: string, messages: ChatMessage[]) {
+async function generateAnswer(provider: Provider, apiKey: string, model: string, messages: ChatMessage[]): Promise<{ answer: string; error?: never; status?: never } | { error: string; status: number; answer?: never }> {
   const headers = providerHeaders(provider, apiKey);
   let endpoint: string;
   let requestBody: Record<string, unknown>;
