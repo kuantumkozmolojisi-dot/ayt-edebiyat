@@ -8,6 +8,11 @@ type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const PROVIDERS: Provider[] = ["openai", "google", "anthropic"];
 const ANTHROPIC_VERSION = "2026-10-21";
+const GOOGLE_NON_CHAT_MODEL_PATTERN = /(?:^|[-_.])(?:tts|text-to-speech|embedding|embed|imagen|veo|image-generation|live|robotics|transcribe|computer-use)(?:[-_.]|$)/i;
+
+function isGoogleChatModel(modelId: string) {
+  return /^gemini-/i.test(modelId) && !GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId);
+}
 const INSTRUCTIONS =
   "Sen NetRota Yapay Zekâ Laboratuvarı'nda çalışan yardımcı bir yapay zekâsın. Kullanıcı başka bir dil istemedikçe Türkçe, açık, doğru ve öğretici yanıt ver. Emin olmadığın bilgileri kesinmiş gibi sunma.";
 
@@ -64,6 +69,17 @@ async function upstreamErrorMessage(response: Response, provider: Provider, apiK
     .replace(/\s+/g, " ")
     .slice(0, 420);
   let hint = "";
+
+  if (
+    provider === "google" &&
+    response.status === 400 &&
+    /response modalities.*\(TEXT\).*not supported/i.test(detail) &&
+    /\bAUDIO\b/i.test(detail)
+  ) {
+    const modelId = detail.match(/models\/([A-Za-z0-9._-]+)/i)?.[1];
+    return (modelId ? modelId + " modeli" : "Seçilen Gemini modeli") +
+      " yalnızca ses çıktısı üretiyor; metin sohbetini desteklemiyor. Gemini 3.8 Flash veya listelenen başka bir sohbet modelini seç. Ses üretimi modelleri (TTS) sohbet listesinin dışında tutulur.";
+  }
 
   if (provider === "google" && /reported as leaked|key.*leaked|leaked.*key/i.test(detail)) {
     hint = " Bu anahtar Google tarafından sızdırılmış olarak engellenmiş olabilir; yeni anahtar oluştur.";
@@ -133,7 +149,7 @@ async function listModels(provider: Provider, apiKey: string): Promise<{ models:
     models = collected
       .filter((item) => Array.isArray(item.supportedGenerationMethods) && item.supportedGenerationMethods.includes("generateContent"))
       .map((item) => item.name?.replace(/^models\//, "") || item.baseModelId || "")
-      .filter((id) => /^gemini-[A-Za-z0-9._-]+$/i.test(id));
+      .filter((id) => isGoogleChatModel(id));
   } else {
     const endpoint = provider === "anthropic"
       ? "https://api.anthropic.com/v1/models?limit=100"
@@ -163,7 +179,7 @@ async function listModels(provider: Provider, apiKey: string): Promise<{ models:
   if (uniqueModels.length === 0) {
     return {
       error: provider === "google"
-        ? "Google anahtarıyla generateContent destekleyen Gemini modeli listelenemedi. API erişimini ve Google AI Studio proje izinlerini kontrol et."
+        ? "Google anahtarıyla metin sohbetini destekleyen Gemini modeli bulunamadı. Ses üretimi (TTS), görsel üretimi ve embedding modelleri listeden çıkarılır. Google AI Studio proje erişimini kontrol et."
         : "Bu anahtarla metin üretimi destekleyen bir model listelenemedi. API erişimini ve model izinlerini kontrol et.",
       status: 422
     };
@@ -362,6 +378,11 @@ export async function POST(request: NextRequest) {
     const model = typeof body.model === "string" ? body.model.trim() : "";
     if (!/^[A-Za-z0-9._:-]{1,128}$/.test(model)) {
       return json({ error: "Geçerli bir model seç." }, 400);
+    }
+    if (provider === "google" && !isGoogleChatModel(model)) {
+      return json({
+        error: "Bu Gemini modeli metin sohbeti için uygun değil. TTS/ses, görsel üretimi ve embedding modelleri burada kullanılamaz. Gemini 3.8 Flash veya listeden gelen bir sohbet modeli seç."
+      }, 400);
     }
 
     let messages: ChatMessage[];
