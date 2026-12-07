@@ -19,7 +19,7 @@ import {
 
 type Provider = "openai" | "google" | "anthropic";
 type Message = { role: "user" | "assistant"; content: string };
-type ApiResult = { models?: string[]; answer?: string; error?: string };
+type ApiResult = { models?: string[]; answer?: string; tested?: boolean; error?: string };
 
 const PROVIDERS: Array<{
   id: Provider;
@@ -80,15 +80,17 @@ export function AiKeyLab() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [connected, setConnected] = useState(false);
+  const [modelTesting, setModelTesting] = useState(false);
+  const [modelTestPassed, setModelTestPassed] = useState(false);
 
   const selectedProvider = PROVIDERS.find((item) => item.id === provider) ?? PROVIDERS[0];
   const canSend = useMemo(
-    () => connected && Boolean(selectedModel.trim()) && Boolean(draft.trim()) && !sending,
-    [connected, selectedModel, draft, sending]
+    () => connected && Boolean(selectedModel.trim()) && Boolean(draft.trim()) && !sending && !modelTesting,
+    [connected, selectedModel, draft, sending, modelTesting]
   );
 
   function changeProvider(nextProvider: Provider) {
-    if (nextProvider === provider || connecting || sending) return;
+    if (nextProvider === provider || connecting || sending || modelTesting) return;
     setProvider(nextProvider);
     setApiKey("");
     setShowKey(false);
@@ -97,6 +99,7 @@ export function AiKeyLab() {
     setMessages([]);
     setDraft("");
     setConnected(false);
+    setModelTestPassed(false);
     setError("");
   }
 
@@ -114,6 +117,7 @@ export function AiKeyLab() {
     setConnected(false);
     setModels([]);
     setSelectedModel("");
+    setModelTestPassed(false);
     try {
       const result = await callAiApi({ action: "models", provider, apiKey: candidate });
       const available = result.models ?? [];
@@ -139,6 +143,31 @@ export function AiKeyLab() {
       setError(err instanceof Error ? err.message : "API anahtarı doğrulanamadı.");
     } finally {
       setConnecting(false);
+    }
+  }
+
+  async function testSelectedModel() {
+    const model = selectedModel.trim();
+    if (!connected || !apiKey.trim() || !model || modelTesting || sending) return;
+
+    setError("");
+    setModelTestPassed(false);
+    setModelTesting(true);
+    try {
+      const result = await callAiApi({
+        action: "test",
+        provider,
+        apiKey: apiKey.trim(),
+        model
+      });
+      if (!result.tested || !result.answer) {
+        throw new Error("Seçilen model bağlantı testini tamamlayamadı.");
+      }
+      setModelTestPassed(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Model testi başarısız oldu.");
+    } finally {
+      setModelTesting(false);
     }
   }
 
@@ -182,6 +211,7 @@ export function AiKeyLab() {
     setMessages([]);
     setDraft("");
     setConnected(false);
+    setModelTestPassed(false);
     setError("");
   }
 
@@ -243,7 +273,7 @@ export function AiKeyLab() {
           </div>
           {connected ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-200">
-              <CheckCircle2 className="h-3.5 w-3.5" /> Bağlantı doğrulandı
+              <CheckCircle2 className="h-3.5 w-3.5" /> Anahtar ve model listesi alındı
             </span>
           ) : (
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
@@ -265,12 +295,13 @@ export function AiKeyLab() {
                   setConnected(false);
                   setModels([]);
                   setSelectedModel("");
+                  setModelTestPassed(false);
                   setMessages([]);
                 }}
                 autoComplete="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                placeholder={selectedProvider.placeholder}
+                placeholder={provider === "google" ? "AQ... veya AIza..." : selectedProvider.placeholder}
                 maxLength={512}
                 aria-label={selectedProvider.name + " API anahtarı"}
                 className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 pr-12 text-sm outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950"
