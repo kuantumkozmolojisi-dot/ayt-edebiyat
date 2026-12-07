@@ -13,6 +13,26 @@ const GOOGLE_NON_CHAT_MODEL_PATTERN = /(?:^|[-_.])(?:tts|text-to-speech|embeddin
 function isGoogleChatModel(modelId: string, metadata = "") {
   return /^gemini-/i.test(modelId) && !GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId + " " + metadata);
 }
+
+const GOOGLE_RETRY_DELAY_MS = 900;
+
+function isRetryableGoogleOverload(status: number, message: string) {
+  if (status === 503 || /UNAVAILABLE|high demand|currently experiencing high demand/i.test(message)) {
+    return true;
+  }
+
+  if (status !== 429) return false;
+
+  // Retry only explicit short-window rate limits. Daily/monthly or billing quotas
+  // are hard limits and must not trigger another paid request or model switch.
+  const explicitRateLimit = /(?:rate.?limit|per[_\s-]?minute|requests?perminute|tokens?perminute|too many requests|retry.?after|retry.?delay|\bRPM\b|\bTPM\b)/i.test(message);
+  const hardQuota = /(?:per[_\s-]?day|daily quota|quota.{0,40}(?:day|daily)|billing|monthly quota|lifetime quota)/i.test(message);
+  return explicitRateLimit && !hardQuota;
+}
+
+function waitBeforeGoogleRetry() {
+  return new Promise<void>((resolve) => setTimeout(resolve, GOOGLE_RETRY_DELAY_MS));
+}
 const INSTRUCTIONS =
   "Sen NetRota Yapay Zekâ Laboratuvarı'nda çalışan yardımcı bir yapay zekâsın. Kullanıcı başka bir dil istemedikçe Türkçe, açık, doğru ve öğretici yanıt ver. Emin olmadığın bilgileri kesinmiş gibi sunma.";
 
@@ -54,7 +74,7 @@ function providerError(provider: Provider, status: number) {
 }
 
 function upstreamStatus(status: number) {
-  return [400, 401, 402, 403, 404, 408, 429].includes(status) ? status : 502;
+  return [400, 401, 402, 403, 404, 408, 429, 503].includes(status) ? status : 502;
 }
 
 async function upstreamErrorMessage(response: Response, provider: Provider, apiKey: string) {
@@ -282,9 +302,7 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
     return {
       error,
       status: upstreamStatus(response.status),
-      retryable: provider === "google" && (
-        response.status === 503 || /UNAVAILABLE|high demand|currently experiencing high demand/i.test(error)
-      )
+      retryable: provider === "google" && isRetryableGoogleOverload(response.status, error)
     };
   }
 
@@ -437,6 +455,26 @@ export async function POST(request: NextRequest) {
     const result = await generateAnswer(provider, apiKey, model, messages);
     if (result.error) {
       if (provider === "google" && result.retryable) {
+        // First recovery step: retry the same model once after a short pause.
+        await waitBeforeGoogleRetry();
+        const retryResult = await generateAnswer("google", apiKey, model, messages);
+
+        if (!retryResult.error) {
+          const notice = "Google ilk istekte geçici yoğunluk yaşadı. " + model +
+            " modeli 900 ms sonra otomatik olarak yeniden denendi ve yanıt başarıyla alındı.";
+          return json(isTest
+            ? { tested: true, answer: retryResult.answer ?? "", modelUsed: model, retryUsed: true, retryCount: 1, attempts: 2, notice }
+            : { answer: retryResult.answer ?? "", modelUsed: model, retryUsed: true, retryCount: 1, attempts: 2, notice });
+        }
+
+        // A second non-transient error (especially a hard quota) must be shown
+        // directly. Do not hide it by switching models.
+        if (!retryResult.retryable) {
+          return json({ error: retryResult.error }, retryResult.status ?? 502);
+        }
+
+        // Only if the same model is still temporarily unavailable, try a
+        // currently listed chat-capable Flash model as the final recovery step.
         const available = await listModels("google", apiKey);
         const fallbackModel = available.models
           ? selectGoogleFlashFallback(available.models, model)
@@ -445,30 +483,31 @@ export async function POST(request: NextRequest) {
         if (fallbackModel) {
           const fallbackResult = await generateAnswer("google", apiKey, fallbackModel, messages);
           if (!fallbackResult.error) {
-            const notice = model + " şu anda Google tarafında yoğun. Yanıt, otomatik olarak " +
+            const notice = model + " ilk denemeden sonra aynı modelde bir kez otomatik tekrarlandı; yoğunluk sürdüğü için yanıt " +
               fallbackModel + " modeliyle üretildi.";
             return json(isTest
-              ? { tested: true, answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, fallbackUsed: true, notice }
-              : { answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, fallbackUsed: true, notice });
+              ? { tested: true, answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, retryUsed: true, retryCount: 1, attempts: 3, fallbackUsed: true, notice }
+              : { answer: fallbackResult.answer ?? "", modelUsed: fallbackModel, retryUsed: true, retryCount: 1, attempts: 3, fallbackUsed: true, notice });
           }
 
           return json({
-            error: result.error + " Otomatik yedek model (" + fallbackModel + ") de şu anda yanıt veremedi: " + fallbackResult.error
+            error: "İlk istek geçici olarak başarısız oldu. Aynı modelde otomatik tekrar da sonuç vermedi: " +
+              retryResult.error + " Otomatik yedek model (" + fallbackModel + ") de yanıt veremedi: " + fallbackResult.error
           }, fallbackResult.status ?? 502);
         }
 
         const fallbackIssue = available.error
           ? " Alternatif model listesi alınamadı: " + available.error
           : " Kullanılabilir başka bir Flash sohbet modeli bulunamadı.";
-        return json({ error: result.error + fallbackIssue }, result.status ?? 502);
+        return json({ error: retryResult.error + fallbackIssue }, retryResult.status ?? 502);
       }
 
       return json({ error: result.error }, result.status ?? 502);
     }
 
     return json(isTest
-      ? { tested: true, answer: result.answer ?? "", modelUsed: result.usedModel }
-      : { answer: result.answer ?? "", modelUsed: result.usedModel });
+      ? { tested: true, answer: result.answer ?? "", modelUsed: result.usedModel, retryUsed: false, retryCount: 0, attempts: 1 }
+      : { answer: result.answer ?? "", modelUsed: result.usedModel, retryUsed: false, retryCount: 0, attempts: 1 });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
       return json({ error: "İstek zaman aşımına uğradı. Tekrar deneyebilirsin." }, 504);
