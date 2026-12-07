@@ -54,7 +54,7 @@ const drafts: AssessmentQuestionDraft[] = [
     },
     difficulty: "medium",
     questionType: "cikarim",
-    learningObjective: "İvmeli asansörde görünen ağırlığı Newton'un hareket yasalarıyla hesaplar.",
+    learningObjective: "Newton'un ikinci yasasını kullanarak net kuvvet ve kütleden ivmeyi hesaplar.",
     sourceTitle: textbook + " — Newton'ın Hareket Yasaları",
     sourceUrl: source + "51.html"
   },
