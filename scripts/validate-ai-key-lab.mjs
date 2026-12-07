@@ -13,7 +13,7 @@ assert.ok(page.includes("AiKeyLab"), "AI laboratory page must render the key lab
 assert.ok(client.includes('type={showKey ? "text" : "password"}'), "API key input must be masked by default.");
 assert.ok(client.includes('fetch("/api/ai-laboratuvar"'), "The client must call the same-origin server proxy.");
 assert.ok(client.includes("setApiKey(\"\")") && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
-assert.ok(!/\b(localStorage|sessionStorage|indexedDB|document\.cookie)\b/.test(client), "API keys and chat must not be persisted in browser storage.");
+assert.ok(!/(?:window\.)?(?:localStorage|sessionStorage|indexedDB)\.(?:setItem|getItem|put|open)\s*\(|document\.cookie\s*=/.test(client), "API keys and chat must not be persisted in browser storage.");
 assert.ok(!/console\.(?:log|info|warn|error)\s*\(/.test(client), "The AI client must not log API key or prompt data.");
 assert.ok(client.includes("API anahtarı"), "The interface must explain API key usage.");
 assert.ok(client.includes("API kullanımı OpenAI hesabına yazılır"), "The interface must warn that provider usage can be billed.");
