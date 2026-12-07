@@ -19,7 +19,18 @@ import {
 
 type Provider = "openai" | "google" | "anthropic";
 type Message = { role: "user" | "assistant"; content: string };
-type ApiResult = { models?: string[]; answer?: string; tested?: boolean; error?: string; modelUsed?: string; fallbackUsed?: boolean; notice?: string };
+type ApiResult = {
+  models?: string[];
+  answer?: string;
+  tested?: boolean;
+  error?: string;
+  modelUsed?: string;
+  fallbackUsed?: boolean;
+  retryUsed?: boolean;
+  retryCount?: number;
+  attempts?: number;
+  notice?: string;
+};
 
 const PROVIDERS: Array<{
   id: Provider;
@@ -90,6 +101,8 @@ export function AiKeyLab() {
     if (result.fallbackUsed && result.modelUsed) {
       setSelectedModel(result.modelUsed);
       setNotice(result.notice ?? ("Google modeli yoğun olduğu için yanıt " + result.modelUsed + " ile üretildi."));
+    } else if (result.retryUsed || (result.retryCount ?? 0) > 0) {
+      setNotice(result.notice ?? ("Google modeli geçici olarak yoğun olduğu için aynı istek otomatik tekrarlandı. Deneme sayısı: " + (result.attempts ?? 2) + "."));
     } else {
       setNotice("");
     }
@@ -444,7 +457,7 @@ export function AiKeyLab() {
 
       {notice ? (
         <div role="status" className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-          <p className="mb-1 text-xs font-black uppercase tracking-wide">Otomatik model geçişi</p>
+          <p className="mb-1 text-xs font-black uppercase tracking-wide">Otomatik kurtarma</p>
           {notice}
         </div>
       ) : null}
