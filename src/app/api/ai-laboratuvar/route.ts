@@ -7,7 +7,7 @@ type Provider = "openai" | "google" | "anthropic";
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 const PROVIDERS: Provider[] = ["openai", "google", "anthropic"];
-const ANTHROPIC_VERSION = "2023-06-01";
+const ANTHROPIC_VERSION = "2026-10-21";
 const INSTRUCTIONS =
   "Sen NetRota Yapay Zekâ Laboratuvarı'nda çalışan yardımcı bir yapay zekâsın. Kullanıcı başka bir dil istemedikçe Türkçe, açık, doğru ve öğretici yanıt ver. Emin olmadığın bilgileri kesinmiş gibi sunma.";
 
@@ -58,7 +58,7 @@ function providerHeaders(provider: Provider, apiKey: string): HeadersInit {
   }
   if (provider === "anthropic") {
     return {
-      "x-api-key": apiKey,
+      Authorization: "Bearer " + apiKey,
       "anthropic-version": ANTHROPIC_VERSION,
       "Content-Type": "application/json"
     };
