@@ -12,25 +12,44 @@ const home = read("src/app/page.tsx");
 assert.ok(page.includes("AiKeyLab"), "AI laboratory page must render the key lab.");
 assert.ok(client.includes('type={showKey ? "text" : "password"}'), "API key input must be masked by default.");
 assert.ok(client.includes('fetch("/api/ai-laboratuvar"'), "The client must call the same-origin server proxy.");
-assert.ok(client.includes("setApiKey(\"\")") && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
+assert.ok(client.includes('useState<Provider>("openai")'), "The existing OpenAI default must remain available.");
+assert.ok(client.includes('id: "openai"') && client.includes('id: "google"') && client.includes('id: "anthropic"'), "OpenAI, Google Gemini and Anthropic must be selectable.");
+assert.ok(client.includes("aistudio.google.com/app/apikey"), "Google AI Studio key creation must be linked.");
+assert.ok(client.includes("platform.openai.com/api-keys"), "OpenAI API key creation must remain linked.");
+assert.ok(client.includes("console.anthropic.com/settings/keys"), "Anthropic key creation must be linked.");
+assert.ok(client.includes("setApiKey("")") && client.includes("setMessages([])"), "Disconnect must clear the key and chat from memory.");
+assert.ok(client.includes("setProvider(nextProvider)") && client.includes("setApiKey("")"), "Switching providers must clear the previous provider key.");
 assert.ok(!/(?:window\.)?(?:localStorage|sessionStorage|indexedDB)\.(?:setItem|getItem|put|open)\s*\(|document\.cookie\s*=/.test(client), "API keys and chat must not be persisted in browser storage.");
 assert.ok(!/console\.(?:log|info|warn|error)\s*\(/.test(client), "The AI client must not log API key or prompt data.");
-assert.ok(client.includes("API anahtarı"), "The interface must explain API key usage.");
-assert.ok(client.includes("API kullanımı OpenAI hesabına yazılır"), "The interface must warn that provider usage can be billed.");
-assert.ok(client.includes("OpenAI Platform'dan API anahtarı oluştur") || client.includes("platform.openai.com/api-keys"), "The interface must link to OpenAI API key management.");
+assert.ok(client.includes("Anahtar varsayılan olarak gizlenir"), "The interface must explain key masking and transient storage.");
+assert.ok(client.includes("API ücretleri seçtiğin sağlayıcının hesabına yazılır"), "The interface must warn that provider usage can be billed.");
 
-assert.ok(route.includes("https://api.openai.com/v1/models"), "The proxy must validate keys using the fixed OpenAI model endpoint.");
-assert.ok(route.includes("https://api.openai.com/v1/responses"), "The proxy must use the OpenAI Responses API.");
-assert.ok(route.includes("store: false"), "Responses must not be stored as provider conversations.");
-assert.ok(route.includes("max_output_tokens: 1200"), "The proxy must apply an output token ceiling.");
+for (const endpoint of [
+  "https://api.openai.com/v1/models",
+  "https://api.openai.com/v1/responses",
+  "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+  "https://generativelanguage.googleapis.com/v1beta/models/",
+  "https://api.anthropic.com/v1/models?limit=100",
+  "https://api.anthropic.com/v1/messages"
+]) {
+  assert.ok(route.includes(endpoint), "The proxy is missing provider endpoint: " + endpoint);
+}
+assert.ok(route.includes('"x-goog-api-key": apiKey'), "Gemini requests must use the Google API key header.");
+assert.ok(route.includes('"x-api-key": apiKey'), "Claude requests must use the Anthropic API key header.");
+assert.ok(route.includes("supportedGenerationMethods") && route.includes("generateContent"), "Gemini model picker must filter for text generation support.");
+assert.ok(route.includes("anthropic-version"), "Anthropic requests must include the API version header.");
+assert.ok(route.includes("store: false"), "OpenAI responses must not be stored as provider conversations.");
+assert.ok(route.includes("max_output_tokens: 1200") && route.includes("maxOutputTokens: 1200") && route.includes("max_tokens: 1200"), "All providers must apply an output token ceiling.");
 assert.ok(route.includes("sameOrigin(request)"), "The proxy must reject cross-origin requests.");
 assert.ok(route.includes("Array.isArray(parsedBody)"), "The proxy must reject null and array JSON bodies.");
 assert.ok(route.includes("rawBody.length > 48000"), "The proxy must cap request size.");
-assert.ok(route.includes("cache: \"no-store\""), "Provider responses must not be cached.");
+assert.ok(route.includes('cache: "no-store"'), "Provider requests must not be cached.");
+assert.ok(route.includes("AbortSignal.timeout(60000)") && route.includes("AbortSignal.timeout(20000)"), "Provider requests must have timeouts.");
 assert.ok(!/console\.(?:log|info|warn|error)\s*\(/.test(route), "The proxy must not log keys, prompts or provider payloads.");
 assert.ok(!/createSupabase|\.from\s*\(|\.insert\s*\(|\.upsert\s*\(/.test(route), "The proxy must not persist API keys or AI conversations.");
+assert.ok(page.includes("Google AI Studio") && page.includes("Anthropic"), "Page metadata and copy must describe supported providers.");
 assert.ok(header.includes('{ href: "/ai-laboratuvar", label: "Yapay Zekâ Laboratuvarı" }'), "AI lab must be available in the main navigation.");
 assert.ok(bottomNav.includes('href: "/ai-laboratuvar", label: "Yapay zekâ"'), "AI lab must be accessible through mobile bottom navigation.");
 assert.ok(home.includes('href: "/ai-laboratuvar", title: "Yapay Zekâ Laboratuvarı"'), "AI lab must be accessible from the home tools collection.");
 
-console.log("AI key lab checks passed: masked transient key, same-origin server proxy, OpenAI Responses API, no persistence/logging, usage notice, and desktop/mobile navigation.");
+console.log("AI lab checks passed: OpenAI + Gemini + Claude, transient masked keys, same-origin proxy, provider-specific model/chat APIs, no persistence/logging, request caps and navigation.");
