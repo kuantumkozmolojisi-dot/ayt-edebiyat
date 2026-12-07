@@ -283,7 +283,7 @@ async function generateAnswer(provider: Provider, apiKey: string, model: string,
       error,
       status: upstreamStatus(response.status),
       retryable: provider === "google" && (
-        response.status === 503 || /\\bUNAVAILABLE\\b|high demand|currently experiencing high demand/i.test(error)
+        response.status === 503 || /UNAVAILABLE|high demand|currently experiencing high demand/i.test(error)
       )
     };
   }
@@ -340,10 +340,12 @@ function selectGoogleFlashFallback(models: string[], requestedModel: string) {
   );
 
   const rank = (candidate: string) => {
-    if (/^gemini-3\\.5-flash-lite$/i.test(candidate)) return 0;
-    if (/flash-lite/i.test(candidate) && !/(preview|experimental|\\bexp\\b)/i.test(candidate)) return 1;
-    if (/flash/i.test(candidate) && !/(preview|experimental|\\bexp\\b)/i.test(candidate)) return 2;
-    if (/flash-lite/i.test(candidate)) return 3;
+    const normalized = candidate.toLowerCase();
+    const stable = !/(preview|experimental|exp)/i.test(normalized);
+    if (normalized === "gemini-3.5-flash-lite") return 0;
+    if (normalized.includes("flash-lite") && stable) return 1;
+    if (normalized.includes("flash") && stable) return 2;
+    if (normalized.includes("flash-lite")) return 3;
     return 4;
   };
 
