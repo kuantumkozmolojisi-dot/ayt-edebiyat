@@ -10,8 +10,8 @@ const PROVIDERS: Provider[] = ["openai", "google", "anthropic"];
 const ANTHROPIC_VERSION = "2026-10-21";
 const GOOGLE_NON_CHAT_MODEL_PATTERN = /(?:^|[-_.])(?:tts|text-to-speech|embedding|embed|imagen|veo|image-generation|live|robotics|transcribe|computer-use)(?:[-_.]|$)/i;
 
-function isGoogleChatModel(modelId: string) {
-  return /^gemini-/i.test(modelId) && !GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId);
+function isGoogleChatModel(modelId: string, metadata = "") {
+  return /^gemini-/i.test(modelId) && !GOOGLE_NON_CHAT_MODEL_PATTERN.test(modelId + " " + metadata);
 }
 const INSTRUCTIONS =
   "Sen NetRota Yapay Zekâ Laboratuvarı'nda çalışan yardımcı bir yapay zekâsın. Kullanıcı başka bir dil istemedikçe Türkçe, açık, doğru ve öğretici yanıt ver. Emin olmadığın bilgileri kesinmiş gibi sunma.";
@@ -115,7 +115,13 @@ async function listModels(provider: Provider, apiKey: string): Promise<{ models:
   let models: string[] = [];
 
   if (provider === "google") {
-    type GoogleModel = { name?: string; baseModelId?: string; supportedGenerationMethods?: string[] };
+    type GoogleModel = {
+      name?: string;
+      baseModelId?: string;
+      displayName?: string;
+      description?: string;
+      supportedGenerationMethods?: string[];
+    };
     let pageToken = "";
     const collected: GoogleModel[] = [];
 
@@ -148,8 +154,13 @@ async function listModels(provider: Provider, apiKey: string): Promise<{ models:
 
     models = collected
       .filter((item) => Array.isArray(item.supportedGenerationMethods) && item.supportedGenerationMethods.includes("generateContent"))
+      .filter((item) => {
+        const modelId = item.name?.replace(/^models\//, "") || item.baseModelId || "";
+        const metadata = [item.displayName, item.description].filter(Boolean).join(" ");
+        return isGoogleChatModel(modelId, metadata);
+      })
       .map((item) => item.name?.replace(/^models\//, "") || item.baseModelId || "")
-      .filter((id) => isGoogleChatModel(id));
+      .filter(Boolean);
   } else {
     const endpoint = provider === "anthropic"
       ? "https://api.anthropic.com/v1/models?limit=100"
