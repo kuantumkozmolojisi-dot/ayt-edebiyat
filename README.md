@@ -61,6 +61,12 @@ Veritabanında ayrıca inceleme/yayın dışı durumdaki soru kayıtları vardı
 - Paket 11 kolay, 28 orta, 11 zor sorudan oluşur; yedi beceri türü içerir.
 - Soru cevap anahtarı, seçenek açıklamaları, kaynak ve metadata kontrollerinden geçirilmiştir.
 
+## Yeni ders soru paketleri
+
+- Tarih için 20, Fizik için 20 özgün soru ayrı soru paketi olarak hazırlanmıştır. Her derste 4 kolay, 12 orta ve 4 zor soru bulunur.
+- Soru kayıtları kaynak ve ikinci editoryal inceleme tamamlanana kadar `published=false`, `source_verified=false`, `needs_review=true` durumunda tutulur; test motorunda aktif değildir.
+- Eklemeli migration mevcut soru, deneme, kullanıcı ve kişisel çalışma kayıtlarını silmez veya güncellemez.
+
 ## Kayıt ve test davranışı
 
 - Kayıt: ad-soyad, e-posta ve şifre.
@@ -82,6 +88,7 @@ Veritabanında ayrıca inceleme/yayın dışı durumdaki soru kayıtları vardı
 | /eserler | Eser arşivi |
 | /akimlar | Edebî akımlar |
 | /sozluk | Edebiyat sözlüğü |
+| /yazim-rehberi | Yazım kuralları ve sık karıştırılan kelimeler |
 | /testler | Test ve denemeler |
 | /testler/[slug] | Test motoru |
 | /kayit, /giris | Kayıt ve oturum |
