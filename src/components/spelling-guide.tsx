@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks } from "lucide-react";
+import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks, ChevronDown } from "lucide-react";
 
 type WordEntry = {
   correct: string;
@@ -3988,7 +3988,7 @@ const ruleEntries: RuleEntry[] = [
     "note": "Kısaltmanın kendisi noktalı veya noktasız olabilir; TDK Kısaltmalar Dizini'nden biçimini kontrol et."
   }
 ];
-const wordCategories = ["Öne çıkanlar", "Tüm 300", "Bitişik / ayrı", "Özel ad / ifade", "Anlam ayrımı"];
+const alphabetOrder = ["0-9", ..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("tr-TR").normalize("NFC");
@@ -4002,20 +4002,33 @@ function letterOf(value: string) {
 export function SpellingGuide() {
   const [view, setView] = useState<ViewMode>("words");
   const [wordQuery, setWordQuery] = useState("");
-  const [wordCategory, setWordCategory] = useState("Öne çıkanlar");
+  const [selectedLetter, setSelectedLetter] = useState("A");
+  const [visibleCount, setVisibleCount] = useState(24);
   const [ruleQuery, setRuleQuery] = useState("");
   const [ruleCategory, setRuleCategory] = useState("Tüm kurallar");
 
+  const availableLetters = useMemo(
+    () => alphabetOrder.filter((letter) => wordEntries.some((entry) => letterOf(entry.correct) === letter)),
+    []
+  );
+  const letterCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const entry of wordEntries) {
+      const letter = letterOf(entry.correct);
+      counts.set(letter, (counts.get(letter) ?? 0) + 1);
+    }
+    return counts;
+  }, []);
   const filteredWords = useMemo(() => {
     const q = normalize(wordQuery.trim());
-    return wordEntries.filter((entry) => {
-      const categoryMatch =
-        wordCategory === "Tüm 300" ||
-        (wordCategory === "Öne çıkanlar" && entry.priority) ||
-        entry.category === wordCategory;
-      return categoryMatch && (!q || normalize(entry.correct).includes(q));
-    }).sort((a, b) => normalize(a.correct).localeCompare(normalize(b.correct), "tr"));
-  }, [wordQuery, wordCategory]);
+    return wordEntries
+      .filter((entry) => q
+        ? normalize(entry.correct).includes(q)
+        : letterOf(entry.correct) === selectedLetter
+      )
+      .sort((a, b) => normalize(a.correct).localeCompare(normalize(b.correct), "tr"));
+  }, [wordQuery, selectedLetter]);
+  const visibleWords = filteredWords.slice(0, visibleCount);
 
   const ruleCategories = useMemo(() => ["Tüm kurallar", ...Array.from(new Set(ruleEntries.map((rule)=>rule.category)))], []);
   const filteredRules = useMemo(() => {
@@ -4034,7 +4047,7 @@ export function SpellingGuide() {
           <div className="max-w-2xl">
             <p className="text-xs font-black uppercase tracking-[.16em] text-violet-700 dark:text-violet-300">Türkçe yazım merkezi</p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">Doğru yazımı bul, kuralı öğren.</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Kaynaklarda yer alan doğru yazımı ara. Yanlış biçim tahmin etmiyoruz; her maddeyi TDK sözlüğünde ayrıca kontrol edebilirsin.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Harf dizininden yalnızca istediğin harfi aç. Arama alanı 500 maddenin tamamında arar.</p>
           </div>
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300">
             <BookOpen className="h-6 w-6" />
@@ -4066,38 +4079,90 @@ export function SpellingGuide() {
       {view === "words" ? (
         <section className="space-y-4" aria-label="Kelimelerin doğru yazımı">
           <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-            <label htmlFor="spelling-word-search" className="mb-2 block text-sm font-bold text-slate-800 dark:text-slate-100">Bir kelime veya ifade ara</label>
+            <label htmlFor="spelling-word-search" className="mb-2 block text-sm font-bold text-slate-800 dark:text-slate-100">Kelime ara</label>
             <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 focus-within:border-violet-400 focus-within:ring-4 focus-within:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950">
               <Search className="h-5 w-5 shrink-0 text-violet-500" aria-hidden="true" />
-              <input id="spelling-word-search" value={wordQuery} onChange={(e)=>setWordQuery(e.target.value)} placeholder="Örn. antrenman, her şey, art arda..." className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" />
-              {wordQuery && <button type="button" onClick={()=>setWordQuery("")} className="rounded-lg px-2 py-1 text-xs font-bold text-violet-700 hover:bg-violet-50 dark:text-violet-300">Temizle</button>}
+              <input
+                id="spelling-word-search"
+                value={wordQuery}
+                onChange={(e)=>{setWordQuery(e.target.value);setVisibleCount(24);}}
+                placeholder="Örn. antrenman, hiçbir, laboratuvar..."
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
+              />
+              {wordQuery && <button type="button" onClick={()=>{setWordQuery("");setVisibleCount(24);}} className="rounded-lg px-2 py-1 text-xs font-bold text-violet-700 hover:bg-violet-50 dark:text-violet-300">Temizle</button>}
             </div>
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Kelime filtresi">
-              {wordCategories.map((item)=><button key={item} type="button" onClick={()=>setWordCategory(item)} aria-pressed={wordCategory===item} className={wordCategory===item ? "rounded-full bg-violet-600 px-3.5 py-2 text-xs font-bold text-white" : "rounded-full border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>{item}</button>)}
+
+            <div className="mt-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Harf dizini</p>
+                <p className="text-xs text-slate-500">Bir harf seç</p>
+              </div>
+              <div className="grid grid-cols-7 gap-1.5 sm:grid-cols-10 md:grid-cols-12" role="group" aria-label="Alfabetik harf dizini">
+                {availableLetters.map((letter)=>(
+                  <button
+                    key={letter}
+                    type="button"
+                    onClick={()=>{setSelectedLetter(letter);setWordQuery("");setVisibleCount(24);}}
+                    aria-pressed={!wordQuery && selectedLetter===letter}
+                    className={!wordQuery && selectedLetter===letter
+                      ? "flex min-h-12 flex-col items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm"
+                      : "flex min-h-12 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-violet-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"}
+                  >
+                    <span className="text-sm font-extrabold">{letter}</span>
+                    <span className="text-[10px] opacity-75">{letterCounts.get(letter)}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
-              <strong className="text-slate-900 dark:text-white">{filteredWords.length}</strong> / 300 madde gösteriliyor.
-              “Öne çıkanlar”, iki ayrı eğitim listesinin ikisinde de bulunan maddelerdir.
-            </p>
           </div>
 
-          {filteredWords.length ? (
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredWords.map((entry)=>(
-                <article key={entry.correct} className="flex min-h-24 flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="text-base font-extrabold tracking-tight text-slate-950 dark:text-white">{entry.correct}</h3>
-                    {entry.priority && <span className="rounded-full bg-violet-50 px-2 py-1 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">İki listede ortak</span>}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{entry.category}</span>
-                    <a href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(entry.correct)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">TDK'de ara <ExternalLink className="h-3 w-3" /></a>
-                  </div>
-                  <p className="border-t border-slate-100 pt-2 text-[10px] leading-4 text-slate-400 dark:border-slate-800 dark:text-slate-500">Kaynak: {entry.sources.join(" · ")}</p>
-                </article>
-              ))}
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+              <div>
+                <h3 className="font-extrabold text-slate-950 dark:text-white">{wordQuery ? "Arama sonuçları" : `${selectedLetter} harfi`}</h3>
+                <p className="text-xs text-slate-500">{filteredWords.length} madde · Bu bölüm tek harfi gösterir</p>
+              </div>
+              <span className="text-xs font-semibold text-slate-500">{Math.min(visibleCount,filteredWords.length)} / {filteredWords.length}</span>
             </div>
-          ) : (
+
+            {filteredWords.length ? (
+              <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                {visibleWords.map((entry)=>(
+                  <li key={entry.correct} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-bold text-slate-900 dark:text-slate-100">{entry.correct}</p>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        {entry.priority && <span className="rounded bg-violet-50 px-1.5 py-0.5 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">Ortak listelerde</span>}
+                        <span className="text-[10px] text-slate-400">{entry.sources.join(" · ")}</span>
+                      </div>
+                    </div>
+                    <a
+                      href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(entry.correct)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`TDK sözlükte ${entry.correct} ara`}
+                      className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-2 text-[11px] font-bold text-violet-700 hover:border-violet-300 dark:border-slate-700 dark:text-violet-300"
+                    >TDK'de ara</a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="p-8 text-center text-sm text-slate-500">
+                <p>Bu aramayla eşleşen madde bulunamadı.</p>
+                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
+              </div>
+            )}
+
+            {visibleCount < filteredWords.length && (
+              <div className="border-t border-slate-100 p-3 text-center dark:border-slate-800">
+                <button type="button" onClick={()=>setVisibleCount((count)=>count+24)} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-violet-700 hover:border-violet-300 dark:border-slate-700 dark:text-violet-300">
+                  Daha fazla göster <ChevronDown className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
               <p>Bu ifade 300 maddelik listede bulunamadı.</p>
               <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
