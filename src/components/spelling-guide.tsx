@@ -4163,13 +4163,6 @@ export function SpellingGuide() {
           </div>
         </section>
       ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
-              <p>Bu ifade 300 maddelik listede bulunamadı.</p>
-              <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
-            </div>
-          )}
-        </section>
-      ) : (
         <section className="space-y-4" aria-label="Yazım kuralları">
           <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
             <label htmlFor="spelling-rule-search" className="mb-2 block text-xs font-black uppercase tracking-[.14em] text-slate-500">Kural ara</label>
