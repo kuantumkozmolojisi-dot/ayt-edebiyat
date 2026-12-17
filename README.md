@@ -15,7 +15,9 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 ## Özellikler
 
 - Dönem, konu, yazar, eser, edebî akım ve sözlük arşivi
-- 144 kelimelik doğru yazım sözlüğü ve TDK 2026 kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- 300 maddelik kaynaklı doğru yazım sözlüğü ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- Kelime havuzu MEB 2026 Türkçe MEBİ materyali, 2020 tarihli eğitim derlemesi ve TDK'nin “Sıkça Karıştırılan Sözler” kaynağından derlenir; yanlış biçim uydurulup gösterilmez
+- Sözlükte iki eğitim listesinde de geçen 37 madde için “Öne çıkanlar” filtresi ve derleme sayısı için otomatik build doğrulaması
 - Kronolojik dönem zaman çizelgesi
 - Konu içinde Özet / Detay / Sınav Notu sekmeleri
 - Yazar-eser çapraz bağlantıları
