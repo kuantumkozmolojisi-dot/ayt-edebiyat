@@ -15,6 +15,7 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 ## Özellikler
 
 - Dönem, konu, yazar, eser, edebî akım ve sözlük arşivi
+- 144 kelimelik doğru yazım sözlüğü ve TDK 2026 kılavuzu temelinde 34 başlıklı yazım kuralları alanı
 - Kronolojik dönem zaman çizelgesi
 - Konu içinde Özet / Detay / Sınav Notu sekmeleri
 - Yazar-eser çapraz bağlantıları
