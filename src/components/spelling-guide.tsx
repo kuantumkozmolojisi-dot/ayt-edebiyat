@@ -5,7 +5,6 @@ import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks } from "
 
 type WordEntry = {
   correct: string;
-  category: "Tek sözcük" | "Bitişik / ayrı" | "Özel ad / ifade" | "Anlam ayrımı";
   sources: string[];
   priority: boolean;
 };
@@ -22,15 +21,27 @@ type ViewMode = "words" | "rules";
 const wordEntries: WordEntry[] = [
   {
     "correct": "21 Mart Cumartesi",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "absürt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acente",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aciz",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -38,15 +49,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "âciz",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "açık hava",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açık sözlü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "açıkgöz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -54,15 +77,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "açıortay",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "adamakıllı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aerobik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aferin",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -71,7 +106,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "affedersiniz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -79,7 +113,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "affetmek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -87,7 +120,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "aforoz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -95,15 +127,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ağır aksak",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "ağız dolusu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ağustos böceği",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -111,23 +148,48 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "aidat",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "akaryakıt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aklı sıra",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "aklıselim",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "akort etmek",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aksesuar",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "akşamüstü",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -136,15 +198,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "alabalık",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "alaca karanlık",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alçak basınç",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alelacele",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "alem",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -152,31 +233,76 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "âlem",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "alın yazısı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Ali amca",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alt alta",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alt yazı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "altmış",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "altüst olmak",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "ambar",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "ana düşünce",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ana yol",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "anaokulu",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -184,15 +310,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "anekdot",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "ankastre",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "anneanne",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -200,7 +331,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Antep fıstığı",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -208,7 +338,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "antlaşma",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -216,7 +345,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "antrenman",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -225,7 +353,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "apaçık",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -233,15 +360,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "apandisit",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "apartman",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aperatif",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ara sıra",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ara söz",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -249,7 +395,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "arabesk",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -257,7 +402,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "araz",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -265,15 +409,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "âraz",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "arkeolog",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "art arda",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -281,16 +430,49 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "art niyet",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "asfalt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aslan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "aşçıbaşı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "atardamar",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ateş böceği",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ateşkes",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -298,7 +480,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ayaküstü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -306,7 +487,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ayırt etmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -314,7 +494,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Ayşegül Hanım",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -322,47 +501,125 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Azerbaycan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babayiğit",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağ bozumu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bakımevi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "barışsever",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "basmakalıp",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "baş başa",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "baş tacı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "başçavuş",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "başhekim",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "başıbozuk",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "başöğretmen",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "başsağlığı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "baştan başa",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "başvurmak",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "başyapıt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bazen",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bekar",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -370,15 +627,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bekâr",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "benmerkezcilik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "berat",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -386,7 +648,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "beyefendi",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -394,15 +655,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "beyzbol",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "bijuteri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bilinçaltı",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -411,7 +677,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "binbir",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -419,15 +684,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bir an",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "bir şey",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bir takım",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -435,7 +705,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "biraz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -443,7 +712,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "birbiri",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -451,7 +719,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "birçok",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -460,15 +727,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "birdenbire",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "bire bir",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "birkaç",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -477,7 +749,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "birtakım",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -486,7 +757,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bisküvi",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -494,31 +764,48 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bitirivermek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "biyografi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bordro",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "boşboğaz",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bozayı",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "broşür",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "brüt",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -526,7 +813,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bugün",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -535,23 +821,62 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "bülbülyuvası",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "büyükbaba",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "büyükelçi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "cambaz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "camekân",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "can yoldaşı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "canıgönülden",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cansiparane",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "cefakâr",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -559,55 +884,104 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "cefakeş",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "cephane",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ceviz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cırcır",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "cüzzam",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağ dışı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çalı kuşu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "Çanakkale Boğazı",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çekçek",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "çember",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "çepeçevre",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çevrim içi",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "çıkagelmek",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çıt kırıldım",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çiğ",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -615,7 +989,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "çikolata",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -623,7 +996,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "çiy",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -631,7 +1003,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "çok",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -639,15 +1010,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "çöpçatan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "dağ başı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dağ evi",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -655,15 +1031,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "darağacı",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "darmaduman",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "defetmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -671,7 +1052,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "değnek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -679,15 +1059,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "dekorasyon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "deli dolu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "demek ki",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "deniz feneri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "depremzede",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -695,7 +1094,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "dershane",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -704,31 +1102,69 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "dev aynası",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "deve dikeni",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dışa dönük",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dikkafalı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "dil bilimi",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dinozor",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "distribütör",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "diş eti",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dizüstü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Doğu Anadolu",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -736,7 +1172,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "doğumevi",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -744,7 +1179,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Doktor Mehmet Bey",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -752,7 +1186,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "doküman",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -761,7 +1194,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "doyulmayan",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -769,7 +1201,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "doyumsuz",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -777,15 +1208,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "dövmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "ebeveyn",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "eczane",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -793,7 +1229,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "egzoz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -801,16 +1236,56 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "ek eylem",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "el birliği",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "el ele",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "el yazısı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eli kulağında",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "emretmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "enstantane",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "enstitü",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -818,7 +1293,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "entelektüel",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -827,15 +1301,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "erozyon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "espri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eş anlamlı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "eşofman",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -843,7 +1329,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "etken",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -851,15 +1336,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "etkin",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "etüt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ezkaza",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fantastik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "fark etmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -867,24 +1371,56 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "fasulye",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fermuar",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "filtre",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "fizikötesi",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "floresan",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "flüt",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "fritöz",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gardırop",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -892,8 +1428,14 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "gayrimenkul",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gecekondu",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -901,15 +1443,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "gelişigüzel",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "gerçeküstü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "giderayak",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gitgide",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -917,39 +1471,69 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "gökyüzü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "göz önü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "gözaltı",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gözyaşı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "grev",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "grup",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güler yüz",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "günaydın",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "günbegün",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "güneydoğu",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -957,7 +1541,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "güngörmüş",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -965,7 +1548,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "güpegündüz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -973,15 +1555,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "güvenoyu",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "hafriyat",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hafta içi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hafta sonu",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -989,7 +1583,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hak",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -997,7 +1590,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hâk",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1005,7 +1597,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hak etmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1013,15 +1604,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "halüsinasyon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "ham madde",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hamdolsun",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Hanefilik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hanımefendi",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1029,7 +1639,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hapşırmak",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1037,15 +1646,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hastane",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "hava yolu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hayrola",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hemşehri",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1053,7 +1674,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "her bir",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1062,15 +1682,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "her biri",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "her gün",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "her ne kadar",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1078,7 +1703,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "her şey",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -1086,15 +1710,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "her yer",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "herhâlde",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "herhangi bir",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1103,7 +1732,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "herkes",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1111,8 +1739,21 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "heykeltıraş",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hiç kimse",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hiçbir",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1120,7 +1761,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hiçbir şey",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1128,8 +1768,21 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "hijyen",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hizmetkâr",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hoparlör",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1137,7 +1790,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hoşgörü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1145,7 +1797,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hoşsohbet",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1153,15 +1804,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Hristiyan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "hukukun",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "huzurevi",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1170,7 +1826,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "hülya",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1178,23 +1833,55 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ıstırap",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ızdırap",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iç içe",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içe kapanık",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "içgüdü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "içten içe",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ikametgâh",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ikide bir",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1202,7 +1889,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ilgili",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1210,15 +1896,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ilişkin",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "ilk yardım",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ilkokul",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ilköğretim",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "illüzyon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1226,7 +1931,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "inisiyatif",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1235,15 +1939,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "insanoğlu",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "insülin",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "iskonto",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1251,31 +1960,62 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ispat",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iş adamı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iş yeri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iz düşüm",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "jeneratör",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "kabakulak",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kalemtıraş",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "kalemtraş",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kalorifer",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1283,7 +2023,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kampüs",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1291,7 +2030,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kamuflaj",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1299,7 +2037,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kanepe",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1307,7 +2044,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kangren",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1315,7 +2051,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kanun",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1323,7 +2058,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kânun",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1331,7 +2065,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kapitülasyon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1339,7 +2072,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kar topu",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1347,7 +2079,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kara yolu",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -1355,7 +2086,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karakter",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1363,7 +2093,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karasinek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1371,7 +2100,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karmakarışık",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1379,7 +2107,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karnabahar",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1387,7 +2114,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karşılık",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1395,15 +2121,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "karşın",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "katalitik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "katsayı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kavanoz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1411,7 +2149,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kaybolmak",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1419,7 +2156,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kayısı",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1427,7 +2163,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kıkırdak",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1435,7 +2170,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kılavuz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1443,8 +2177,21 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "kıraathane",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kırkikindi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kibrit",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1453,7 +2200,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kirpik",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1462,15 +2208,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kitabevi",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "kolesterol",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kolonya",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1478,23 +2229,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "komiser",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "konargöçer",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "kontör",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "kontrplak",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "konuksever",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1502,7 +2264,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Konya Ovası",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1510,7 +2271,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kooperatif",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1518,7 +2278,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "köpek balığı",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
@@ -1526,7 +2285,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kral",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1534,15 +2292,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kravat",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "kriko",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kupür",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kurdele",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1550,23 +2320,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "kuru yemiş",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kuşburnu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "Kuzey Avrupa",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "kuzeybatı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "laboratuvar",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1575,7 +2356,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "lakırtı",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1583,7 +2363,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "lam",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1591,7 +2370,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "lâm",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1599,7 +2377,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "laubali",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1607,15 +2384,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "maalesef",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "mademki",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "makine",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1624,7 +2406,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "matbaa",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1632,7 +2413,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "materyal",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1641,15 +2421,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "maydanoz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "menemen",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "menfaat",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1657,7 +2442,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "menü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1665,7 +2449,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "mesai",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1673,7 +2456,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "meşruiyet",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1681,7 +2463,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "meşrutiyet",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1689,7 +2470,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "metot",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1697,7 +2477,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "meyve",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1705,7 +2484,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "mirasyedi",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1713,15 +2491,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "misafirperver",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "monolog",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Musevilik",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "muzdarip",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "mülteci",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1729,7 +2526,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "müracaat",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1737,23 +2533,48 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "mürteci",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "müsevvede",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "müteakip",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "not etmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "nükleer",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "okaliptus",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "okuryazar",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1761,15 +2582,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "olağanüstü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "oldubitti",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "oldukça",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1777,7 +2603,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "oratoryo",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1785,7 +2610,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "orijinal",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1793,16 +2617,42 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "orta oyunu",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ortaöğretim",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "otuz beş",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "oysaki",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öğe",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "öğleyin",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1810,7 +2660,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "öğrenim",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -1818,39 +2667,83 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "öğretim",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
     "priority": false
   },
   {
+    "correct": "ön yargı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "öngörmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "önsezi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öteden beri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "övmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öz eleştiri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öz yaşam öyküsü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "özveri",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "pantolon",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "paragöz",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "paragraf",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1858,7 +2751,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "parantez",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1866,7 +2758,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "pardösü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1874,7 +2765,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "pastane",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1882,16 +2772,21 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "pek çok",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
     ],
     "priority": true
+  },
+  {
+    "correct": "perakende",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
   },
   {
     "correct": "perhiz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -1899,8 +2794,14 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "peş peşe",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "peşi sıra",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1908,7 +2809,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "peyzaj",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1916,7 +2816,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "pijama",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1924,15 +2823,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "plaj",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "platform",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "poğaça",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1940,7 +2844,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "polisevi",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -1948,23 +2851,48 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "potansiyel",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "profesör",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "program",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "propaganda",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Protestanlık",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "psikoloji",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "psikolojik",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1972,7 +2900,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "rast gelmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1980,7 +2907,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "rastgele",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1988,7 +2914,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "rastlamak",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -1996,23 +2921,55 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "reddetmek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "referandum",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "restoran",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rüzgârgülü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "sabretmek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "saçma sapan",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "salep",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sanatsever",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2020,7 +2977,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "sandviç",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2028,7 +2984,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "sapsarı",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2036,15 +2991,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "sarımsak",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "senli benli",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sezaryen",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2052,8 +3012,14 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "sıra dışı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sırılsıklam",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2061,23 +3027,34 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "sivrisinek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "slayt",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sömestir",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "söz gelimi",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "stajyer",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2085,8 +3062,14 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "stres",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "suçiçeği",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2094,7 +3077,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "suçüstü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2102,15 +3084,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "sus pus",
-    "category": "Bitişik / ayrı",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "süregelmek",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sürpriz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2118,23 +3105,48 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "şampuan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şefkat",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "şoför",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "şuuraltı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabii ki",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tahterevalli",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "takdir",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2142,7 +3154,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tasfiye",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -2150,7 +3161,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tavsiye",
-    "category": "Anlam ayrımı",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
     ],
@@ -2158,7 +3168,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tavşankanı",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2166,15 +3175,27 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tazyik",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "tekdüze",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tembih",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "terk etmek",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2182,8 +3203,14 @@ const wordEntries: WordEntry[] = [
     "priority": true
   },
   {
+    "correct": "ters yüz",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "tespih",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2191,7 +3218,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tıraş",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2200,7 +3226,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tişört",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2208,7 +3233,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "travma",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2216,7 +3240,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tutkal",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2224,7 +3247,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Tuz Gölü",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2232,7 +3254,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "tümevarım",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2240,7 +3261,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Türkçenin",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2248,7 +3268,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "Türkiye’nin batısı",
-    "category": "Özel ad / ifade",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2256,7 +3275,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "uluslararası",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2264,23 +3282,41 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "unvan",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ustabaşı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "üniforma",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "üslup",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "üstünkörü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "vadetmek",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2288,15 +3324,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "varsayım",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "vatansever",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "vazgeçmek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2305,7 +3346,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "vejetaryen",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2314,15 +3354,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "veya",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "viyadük",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "vurdumduymaz",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2330,15 +3375,20 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "ya da",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "yadsımak",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yalıçapkını",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2346,7 +3396,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "yalnız",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
@@ -2355,7 +3404,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "yanlış",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2363,47 +3411,76 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "yapboz",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yapım eki",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "yarımada",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yaşam öyküsü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   },
   {
     "correct": "yemekhane",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "yepyeni",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yer altı",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "yerküre",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yeryüzü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "yıl dönümü",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yılbaşı",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2411,7 +3488,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "yumuşak",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2419,23 +3495,41 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "yurt içi",
-    "category": "Bitişik / ayrı",
     "sources": [
       "MEB 2026"
     ],
     "priority": false
   },
   {
+    "correct": "yükseköğrenim",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yüz yüze",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yüzüstü",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
     "priority": false
   },
   {
+    "correct": "yüzyıl",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
     "correct": "zannetmek",
-    "category": "Tek sözcük",
     "sources": [
       "MEB 2026"
     ],
@@ -2443,7 +3537,6 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "zarafet",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
     ],
@@ -2451,9 +3544,15 @@ const wordEntries: WordEntry[] = [
   },
   {
     "correct": "zatürre",
-    "category": "Tek sözcük",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zeytinyağı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
     ],
     "priority": false
   }
@@ -2894,6 +3993,11 @@ const wordCategories = ["Öne çıkanlar", "Tüm 300", "Bitişik / ayrı", "Öze
 function normalize(value: string) {
   return value.toLocaleLowerCase("tr-TR").normalize("NFC");
 }
+function letterOf(value: string) {
+  const first = normalize(value)[0] ?? "";
+  const letter = first.replace("â", "a").replace("î", "i").replace("û", "u");
+  return /[0-9]/.test(letter) ? "0-9" : letter.toLocaleUpperCase("tr-TR");
+}
 
 export function SpellingGuide() {
   const [view, setView] = useState<ViewMode>("words");
@@ -3032,12 +4136,13 @@ export function SpellingGuide() {
 
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white"><Sparkles className="h-4 w-4 text-violet-600" /> Resmî kaynaklar</div>
-        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">300 maddelik liste; MEB 2026 Türkçe MEBİ konu özetindeki yazımı karıştırılan sözcükler, MEB okul sitesinde yayımlanan 2020 tarihli eğitim derlemesi ve TDK'nin Sıkça Karıştırılan Sözler kaynağından derlenmiştir. Yanlış yazım alternatifi gösterilmez. Bu liste, ÖSYM'nin yayımladığı istatistiksel bir kelime sıralaması değildir.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">500 madde; MEB 2026 Türkçe MEBİ konu özeti, MEB okul sitelerinde yayımlanan 2020 ve 2017 tarihli yazımı karıştırılan sözcükler derlemeleri ve TDK'nin Sıkça Karıştırılan Sözler sayfasından tekilleştirilerek derlenmiştir. Yanlış yazım alternatifi gösterilmez. Bu liste, ÖSYM'nin yayımladığı istatistiksel bir kelime sıralaması değildir. Resmî bir sıklık sıralaması bulunmadığı için maddeler eğitim kaynaklarında yazımı karıştırılan olarak sunulan listelerden seçilmiştir.</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://yazim.tdk.gov.tr/content" target="_blank" rel="noreferrer">TDK 2026 Yazım Kılavuzu <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/tdk/uygulamalar/sikca-karistirilan-sozler/" target="_blank" rel="noreferrer">TDK Sıkça Karıştırılan Sözler <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://ataturk80.meb.k12.tr/meb_iys_dosyalar/80/01/745861/dosyalar/2026_05/6a0311b529337831376641_T%C3%9CRK%C3%87E_MEB%C4%B0_KONU_%C3%96ZETLER%C4%B0.pdf" target="_blank" rel="noreferrer">MEB 2026 Türkçe MEBİ listesi <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://hacihuriyetincortaokulu.meb.k12.tr/meb_iys_dosyalar/16/16/715492/dosyalar/2020_04/10172832_yazimi-karistirilan-sozcukler.pdf" target="_blank" rel="noreferrer">2020 eğitim derlemesi <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://gordesfatihoo.meb.k12.tr/meb_iys_dosyalar/45/07/725216/dosyalar/2017_12/13143713_YazYmY_KarYYtYrYlan_SYzcYkler_Tablosu.pdf" target="_blank" rel="noreferrer">2017 alfabetik derleme <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://sozluk.gov.tr/" target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/" target="_blank" rel="noreferrer">Bağlaç olan de/da <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-kinin-yazilisi/" target="_blank" rel="noreferrer">Bağlaç olan ki <ExternalLink className="h-3 w-3" /></a>
