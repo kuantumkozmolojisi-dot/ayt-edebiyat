@@ -1,14 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, Check, X, BookOpen, Sparkles, ExternalLink, BookText, ListChecks } from "lucide-react";
+import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks } from "lucide-react";
 
 type WordEntry = {
-  commonWrong: string;
   correct: string;
-  category: "Sık karıştırılan" | "Bitişik / ayrı" | "Anlam ayrımı";
-  explanation: string;
-  example: string;
+  category: "Tek sözcük" | "Bitişik / ayrı" | "Özel ad / ifade" | "Anlam ayrımı";
+  sources: string[];
+  priority: boolean;
 };
 type RuleEntry = {
   id: string;
@@ -22,1012 +21,2441 @@ type ViewMode = "words" | "rules";
 
 const wordEntries: WordEntry[] = [
   {
-    "commonWrong": "Acenta",
-    "correct": "Acente",
-    "category": "Sık karıştırılan",
-    "explanation": "Aracılık veya temsil işi yapan işletme için doğru biçim acentedir.",
-    "example": "Bir seyahat acentesiyle görüştük."
+    "correct": "21 Mart Cumartesi",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Aferim",
-    "correct": "Aferin",
-    "category": "Sık karıştırılan",
-    "explanation": "Övgü bildiren ünlem n ile yazılır.",
-    "example": "Aferin, soruyu doğru çözdün."
+    "correct": "aciz",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Ahçı",
-    "correct": "Aşçı",
-    "category": "Sık karıştırılan",
-    "explanation": "Yemek pişirmeyi meslek edinen kişi aşçı biçiminde yazılır.",
-    "example": "Aşçı yeni menüyü hazırladı."
+    "correct": "âciz",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Akapunktur",
-    "correct": "Akupunktur",
-    "category": "Sık karıştırılan",
-    "explanation": "Tedavi yönteminin adı akupunkturdur.",
-    "example": "Akupunktur hakkında bilgi aldı."
+    "correct": "açıkgöz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Aliminyum",
-    "correct": "Alüminyum",
-    "category": "Sık karıştırılan",
-    "explanation": "Element adı alüminyum biçimindedir.",
-    "example": "Alüminyum hafif bir metaldir."
+    "correct": "açıortay",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Allerji",
-    "correct": "Alerji",
-    "category": "Sık karıştırılan",
-    "explanation": "Türkçedeki standart yazım alerjidir.",
-    "example": "Bahar aylarında alerjisi artıyor."
+    "correct": "aferin",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Antreman",
-    "correct": "Antrenman",
-    "category": "Sık karıştırılan",
-    "explanation": "Spor çalışması anlamındaki kelime antrenmandır.",
-    "example": "Takım antrenmana erken başladı."
+    "correct": "affedersiniz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Apandist",
-    "correct": "Apandisit",
-    "category": "Sık karıştırılan",
-    "explanation": "Organ ve hastalık adı apandisittir.",
-    "example": "Apandisit belirtilerini araştırdı."
+    "correct": "affetmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Aptes",
-    "correct": "Abdest",
-    "category": "Sık karıştırılan",
-    "explanation": "Dinî temizlik için kullanılan kelime abdesttir.",
-    "example": "Abdest aldıktan sonra derse geçti."
+    "correct": "aforoz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Arasıra",
-    "correct": "Ara sıra",
+    "correct": "ağır aksak",
     "category": "Bitişik / ayrı",
-    "explanation": "Bu zarf ayrı yazılır.",
-    "example": "Ara sıra kitapçıya uğrarım."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Asvalt",
-    "correct": "Asfalt",
-    "category": "Sık karıştırılan",
-    "explanation": "Yol kaplamasının adı asfalt biçimindedir.",
-    "example": "Yol yeni asfaltlandı."
+    "correct": "ağustos böceği",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Atmış",
-    "correct": "Altmış",
-    "category": "Sık karıştırılan",
-    "explanation": "60 sayısı altmış biçiminde yazılır.",
-    "example": "Altmış soruyu tamamladı."
+    "correct": "aidat",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Azerbeycan",
+    "correct": "aklı sıra",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "akşamüstü",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "alabalık",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alem",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "âlem",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Ali amca",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ambar",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anaokulu",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anekdot",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anneanne",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Antep fıstığı",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "antlaşma",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "antrenman",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "apaçık",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "apandisit",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ara söz",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "arabesk",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "araz",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "âraz",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "art arda",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "aslan",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ateşkes",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ayaküstü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ayırt etmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Ayşegül Hanım",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Azerbaycan",
-    "category": "Sık karıştırılan",
-    "explanation": "Ülke adı Azerbaycan biçimindedir.",
-    "example": "Azerbaycan'a seyahat etti."
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Baya",
-    "correct": "Bayağı",
-    "category": "Sık karıştırılan",
-    "explanation": "“Oldukça, epey” anlamında bayağı kullanılır.",
-    "example": "Bugün bayağı yoruldum."
-  },
-  {
-    "commonWrong": "Beyenmek",
-    "correct": "Beğenmek",
-    "category": "Sık karıştırılan",
-    "explanation": "Fiil ğ ile yazılır.",
-    "example": "Bu kitabı çok beğendim."
-  },
-  {
-    "commonWrong": "Bir çok",
-    "correct": "Birçok",
+    "correct": "baş başa",
     "category": "Bitişik / ayrı",
-    "explanation": "Belirsizlik bildiren birçok bitişik yazılır.",
-    "example": "Birçok öğrenci denemeye katıldı."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Bir kaç",
-    "correct": "Birkaç",
-    "category": "Bitişik / ayrı",
-    "explanation": "Belirsizlik bildiren birkaç bitişik yazılır.",
-    "example": "Birkaç gün sonra görüşürüz."
+    "correct": "başhekim",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Birşey",
-    "correct": "Bir şey",
-    "category": "Bitişik / ayrı",
-    "explanation": "Şey sözcüğü bu kullanımda ayrı yazılır.",
-    "example": "Sana bir şey soracağım."
+    "correct": "başöğretmen",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Bu gün",
-    "correct": "Bugün",
-    "category": "Bitişik / ayrı",
-    "explanation": "Zaman bildiren bugün bitişik yazılır.",
-    "example": "Bugün Türkçe çalışacağım."
+    "correct": "başvurmak",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Burda",
-    "correct": "Burada",
-    "category": "Sık karıştırılan",
-    "explanation": "Standart yazım burada biçimindedir.",
-    "example": "Burada seni bekleyeceğim."
-  },
-  {
-    "commonWrong": "Çukulata",
-    "correct": "Çikolata",
-    "category": "Sık karıştırılan",
-    "explanation": "Yiyecek adı çikolata biçimindedir.",
-    "example": "Bir parça çikolata yedi."
-  },
-  {
-    "commonWrong": "Çünki",
-    "correct": "Çünkü",
-    "category": "Sık karıştırılan",
-    "explanation": "Bağlaç çünkü ü ile yazılır.",
-    "example": "Gelmedim çünkü hastaydım."
-  },
-  {
-    "commonWrong": "Dakka",
-    "correct": "Dakika",
-    "category": "Sık karıştırılan",
-    "explanation": "Zaman birimi dakika biçimindedir.",
-    "example": "Beş dakika bekledi."
-  },
-  {
-    "commonWrong": "Diil",
-    "correct": "Değil",
-    "category": "Sık karıştırılan",
-    "explanation": "Olumsuzluk bildiren kelime değil biçimindedir.",
-    "example": "Bu cevap doğru değil."
-  },
-  {
-    "commonWrong": "Dinazor",
-    "correct": "Dinozor",
-    "category": "Sık karıştırılan",
-    "explanation": "Hayvan adı dinozor biçimindedir.",
-    "example": "Dinozor fosillerini inceledi."
-  },
-  {
-    "commonWrong": "Dolayısıyle",
-    "correct": "Dolayısıyla",
-    "category": "Sık karıştırılan",
-    "explanation": "Bağlayıcı zarf dolayısıyla biçimindedir.",
-    "example": "Dolayısıyla yeniden denemeliyiz."
-  },
-  {
-    "commonWrong": "Döküman",
-    "correct": "Doküman",
-    "category": "Sık karıştırılan",
-    "explanation": "Belge anlamındaki kelimenin ilk ünlüsü o'dur.",
-    "example": "Dokümanı bilgisayara kaydetti."
-  },
-  {
-    "commonWrong": "Dövüz",
-    "correct": "Döviz",
-    "category": "Sık karıştırılan",
-    "explanation": "Yabancı ülke parası veya kambiyo anlamındaki kelime dövizdir.",
-    "example": "Döviz kurunu kontrol etti."
-  },
-  {
-    "commonWrong": "Düblaj",
-    "correct": "Dublaj",
-    "category": "Sık karıştırılan",
-    "explanation": "Seslendirme işleminin adı dublajdır.",
-    "example": "Filmin dublajı başarılıydı."
-  },
-  {
-    "commonWrong": "Eksoz",
-    "correct": "Egzoz",
-    "category": "Sık karıştırılan",
-    "explanation": "Motor gazlarının atıldığı bölüm egzozdur.",
-    "example": "Aracın egzozu kontrol edildi."
-  },
-  {
-    "commonWrong": "Ehemniyet",
-    "correct": "Ehemmiyet",
-    "category": "Sık karıştırılan",
-    "explanation": "Önem anlamındaki kelimede çift m bulunur.",
-    "example": "Bu konuya büyük ehemmiyet veriyor."
-  },
-  {
-    "commonWrong": "Enstantene",
-    "correct": "Enstantane",
-    "category": "Sık karıştırılan",
-    "explanation": "Fotoğrafçılıkta anlık görüntü enstantane olarak adlandırılır.",
-    "example": "Fotoğrafın enstantanesi değiştirildi."
-  },
-  {
-    "commonWrong": "Erezyon",
-    "correct": "Erozyon",
-    "category": "Sık karıştırılan",
-    "explanation": "Toprağın aşınması erozyon biçiminde yazılır.",
-    "example": "Erozyon tarım alanlarını etkiliyor."
-  },
-  {
-    "commonWrong": "Espiri",
-    "correct": "Espri",
-    "category": "Sık karıştırılan",
-    "explanation": "Nükte anlamındaki kelime espridir.",
-    "example": "Yerinde bir espri yaptı."
-  },
-  {
-    "commonWrong": "Eşortman",
-    "correct": "Eşofman",
-    "category": "Sık karıştırılan",
-    "explanation": "Spor giysisinin doğru yazımı eşofmandır.",
-    "example": "Eşofmanını giyip yürüyüşe çıktı."
-  },
-  {
-    "commonWrong": "Ezzane",
-    "correct": "Eczane",
-    "category": "Sık karıştırılan",
-    "explanation": "İlaç satılan yer eczane biçiminde yazılır.",
-    "example": "Nöbetçi eczaneyi buldu."
-  },
-  {
-    "commonWrong": "Filim",
-    "correct": "Film",
-    "category": "Sık karıştırılan",
-    "explanation": "Sinema yapıtı film biçiminde yazılır.",
-    "example": "Akşam bir film izledik."
-  },
-  {
-    "commonWrong": "Florasan",
-    "correct": "Floresan",
-    "category": "Sık karıştırılan",
-    "explanation": "Aydınlatma türünün adı floresandır.",
-    "example": "Floresan lamba değiştirildi."
-  },
-  {
-    "commonWrong": "Fortmanto",
-    "correct": "Portmanto",
-    "category": "Sık karıştırılan",
-    "explanation": "Giysi ve eşya asılan mobilya portmantodur.",
-    "example": "Montunu portmantoya astı."
-  },
-  {
-    "commonWrong": "Gardolap",
-    "correct": "Gardırop",
-    "category": "Sık karıştırılan",
-    "explanation": "Giysi dolabı gardırop biçiminde yazılır.",
-    "example": "Gardırobunu düzenledi."
-  },
-  {
-    "commonWrong": "Genede",
-    "correct": "Gene de",
-    "category": "Bitişik / ayrı",
-    "explanation": "“Buna rağmen” anlamındaki gene de ayrı yazılır.",
-    "example": "Yoruldu gene de çalıştı."
-  },
-  {
-    "commonWrong": "Göz yaşı",
-    "correct": "Gözyaşı",
-    "category": "Bitişik / ayrı",
-    "explanation": "Anlamca kalıplaşmış bu birleşik kelime bitişik yazılır.",
-    "example": "Gözyaşlarını sildi."
-  },
-  {
-    "commonWrong": "Grayder",
-    "correct": "Greyder",
-    "category": "Sık karıştırılan",
-    "explanation": "Yol yapım makinesinin adı greyderdir.",
-    "example": "Greyder yolu düzeltti."
-  },
-  {
-    "commonWrong": "Halısinasyon",
-    "correct": "Halüsinasyon",
-    "category": "Sık karıştırılan",
-    "explanation": "Gerçekte olmayan algı halüsinasyon biçiminde yazılır.",
-    "example": "İlaçların yan etkileri arasında halüsinasyon olabilir."
-  },
-  {
-    "commonWrong": "Haparlör",
-    "correct": "Hoparlör",
-    "category": "Sık karıştırılan",
-    "explanation": "Ses yükseltme aygıtının adı hoparlördür.",
-    "example": "Hoparlörün sesini kıstı."
-  },
-  {
-    "commonWrong": "Hergün",
-    "correct": "Her gün",
-    "category": "Bitişik / ayrı",
-    "explanation": "Her sözcüğü gün ile ayrı yazılır.",
-    "example": "Her gün paragraf çözüyorum."
-  },
-  {
-    "commonWrong": "Herkez",
-    "correct": "Herkes",
-    "category": "Sık karıştırılan",
-    "explanation": "Bütün kişiler anlamındaki kelime s ile biter.",
-    "example": "Herkes toplantıya katıldı."
-  },
-  {
-    "commonWrong": "Herşey",
-    "correct": "Her şey",
-    "category": "Bitişik / ayrı",
-    "explanation": "Her ve şey ayrı yazılır.",
-    "example": "Her şey zamanla düzelecek."
-  },
-  {
-    "commonWrong": "Herhangibir",
-    "correct": "Herhangi bir",
-    "category": "Bitişik / ayrı",
-    "explanation": "Herhangi bitişik, bir ayrı yazılır.",
-    "example": "Herhangi bir kitabı seçebilirsin."
-  },
-  {
-    "commonWrong": "İddaa",
-    "correct": "İddia",
-    "category": "Sık karıştırılan",
-    "explanation": "Sav veya ileri sürülen düşünce iddia biçiminde yazılır.",
-    "example": "Bu iddia kanıtlanmadı."
-  },
-  {
-    "commonWrong": "İllizyon",
-    "correct": "İllüzyon",
-    "category": "Sık karıştırılan",
-    "explanation": "Göz yanıltma veya yanılsama anlamındaki kelime illüzyondur.",
-    "example": "Sahnedeki illüzyon şaşırtıcıydı."
-  },
-  {
-    "commonWrong": "İmtahan",
-    "correct": "İmtihan",
-    "category": "Sık karıştırılan",
-    "explanation": "Sınav anlamındaki kelime imtihandır.",
-    "example": "İmtihan için tekrar yaptı."
-  },
-  {
-    "commonWrong": "İnsiyatif",
-    "correct": "İnisiyatif",
-    "category": "Sık karıştırılan",
-    "explanation": "Ön alma veya karar verme yetkisi inisiyatif biçiminde yazılır.",
-    "example": "İnisiyatif kullanması gerekti."
-  },
-  {
-    "commonWrong": "Kalörüfer",
-    "correct": "Kalorifer",
-    "category": "Sık karıştırılan",
-    "explanation": "Isıtma sistemi kalorifer biçiminde yazılır.",
-    "example": "Kalorifer bu kış erken yandı."
-  },
-  {
-    "commonWrong": "Karnıbahar",
-    "correct": "Karnabahar",
-    "category": "Sık karıştırılan",
-    "explanation": "Sebze adı karnabahar biçiminde yazılır.",
-    "example": "Karnabahar yemeği hazırladı."
-  },
-  {
-    "commonWrong": "Kitapevi",
-    "correct": "Kitabevi",
-    "category": "Sık karıştırılan",
-    "explanation": "Kitap satılan yer kitabevi biçiminde yazılır.",
-    "example": "Yeni açılan kitabevine uğradı."
-  },
-  {
-    "commonWrong": "Komidin",
-    "correct": "Komodin",
-    "category": "Sık karıştırılan",
-    "explanation": "Yatak yanı küçük dolap komodin biçiminde yazılır.",
-    "example": "Lambayı komodinin üzerine koydu."
-  },
-  {
-    "commonWrong": "Kontür",
-    "correct": "Kontör",
-    "category": "Sık karıştırılan",
-    "explanation": "Telefon kredisi anlamındaki kelime kontördür.",
-    "example": "Telefonuna kontör yükledi."
-  },
-  {
-    "commonWrong": "Kurdale",
-    "correct": "Kurdele",
-    "category": "Sık karıştırılan",
-    "explanation": "Süsleme şeridi kurdele biçiminde yazılır.",
-    "example": "Hediyeyi kurdeleyle bağladı."
-  },
-  {
-    "commonWrong": "Labaratuvar",
-    "correct": "Laboratuvar",
-    "category": "Sık karıştırılan",
-    "explanation": "Bilimsel deney yapılan yer laboratuvar biçiminde yazılır.",
-    "example": "Laboratuvarda deney yaptı."
-  },
-  {
-    "commonWrong": "Lavoba",
-    "correct": "Lavabo",
-    "category": "Sık karıştırılan",
-    "explanation": "El yıkama yeri lavabo biçiminde yazılır.",
-    "example": "Lavaboyu temizledi."
-  },
-  {
-    "commonWrong": "Laylon",
-    "correct": "Naylon",
-    "category": "Sık karıştırılan",
-    "explanation": "Sentetik malzemenin adı naylondur.",
-    "example": "Naylon poşet kullanmadı."
-  },
-  {
-    "commonWrong": "Mahçup",
-    "correct": "Mahcup",
-    "category": "Sık karıştırılan",
-    "explanation": "Utanmış veya sıkılmış anlamındaki kelime mahcuptur.",
-    "example": "Övgüler karşısında mahcup oldu."
-  },
-  {
-    "commonWrong": "Mahfolmak",
-    "correct": "Mahvolmak",
-    "category": "Sık karıştırılan",
-    "explanation": "Yok olmak, kötü duruma düşmek anlamındaki fiil mahvolmaktır.",
-    "example": "Planları bir anda mahvoldu."
-  },
-  {
-    "commonWrong": "Malesef",
-    "correct": "Maalesef",
-    "category": "Sık karıştırılan",
-    "explanation": "Üzüntü bildiren kelime iki a ile yazılır.",
-    "example": "Maalesef bugün gelemiyorum."
-  },
-  {
-    "commonWrong": "Maydonoz",
-    "correct": "Maydanoz",
-    "category": "Sık karıştırılan",
-    "explanation": "Bitkinin adı maydanoz biçimindedir.",
-    "example": "Salataya maydanoz ekledi."
-  },
-  {
-    "commonWrong": "Melemen",
-    "correct": "Menemen",
-    "category": "Sık karıştırılan",
-    "explanation": "Yemek adı menemen biçiminde yazılır.",
-    "example": "Kahvaltıda menemen yaptı."
-  },
-  {
-    "commonWrong": "Melhem",
-    "correct": "Merhem",
-    "category": "Sık karıştırılan",
-    "explanation": "Cilde sürülen ilaç türü merhemdir.",
-    "example": "Yaraya merhem sürdü."
-  },
-  {
-    "commonWrong": "Menejer",
-    "correct": "Menajer",
-    "category": "Sık karıştırılan",
-    "explanation": "Sanatçı veya sporcu temsilcisi menajer biçiminde yazılır.",
-    "example": "Menajeriyle görüştü."
-  },
-  {
-    "commonWrong": "Meteroloji",
-    "correct": "Meteoroloji",
-    "category": "Sık karıştırılan",
-    "explanation": "Hava olaylarını inceleyen bilim meteorolojidir.",
-    "example": "Meteoroloji yağış uyarısı yayımladı."
-  },
-  {
-    "commonWrong": "Mobilye",
-    "correct": "Mobilya",
-    "category": "Sık karıştırılan",
-    "explanation": "Ev eşyaları genel adı mobilyadır.",
-    "example": "Yeni mobilya aldı."
-  },
-  {
-    "commonWrong": "Muhattap",
-    "correct": "Muhatap",
-    "category": "Sık karıştırılan",
-    "explanation": "Kendisine söz yöneltilen kişi muhatap biçiminde yazılır.",
-    "example": "Bu konuda doğru muhatap sensin."
-  },
-  {
-    "commonWrong": "Müsade",
-    "correct": "Müsaade",
-    "category": "Sık karıştırılan",
-    "explanation": "İzin anlamındaki kelime müsaadedir.",
-    "example": "Biraz müsaade eder misiniz?"
-  },
-  {
-    "commonWrong": "Müstehak",
-    "correct": "Müstahak",
-    "category": "Sık karıştırılan",
-    "explanation": "Bir şeyi hak etmiş olma anlamındaki kelime müstahaktır.",
-    "example": "Bu sonucu hak etti, müstahak oldu."
-  },
-  {
-    "commonWrong": "Mütevazi",
-    "correct": "Mütevazı",
-    "category": "Sık karıştırılan",
-    "explanation": "Alçak gönüllü anlamındaki kelime son hecede noktasız ı ile yazılır.",
-    "example": "Mütevazı bir insandır."
-  },
-  {
-    "commonWrong": "Nacizane",
-    "correct": "Naçizane",
-    "category": "Sık karıştırılan",
-    "explanation": "“Bendenizce, küçük bir katkı olarak” anlamındaki kelime ç ile yazılır.",
-    "example": "Naçizane fikrimi paylaşayım."
-  },
-  {
-    "commonWrong": "Nufus",
-    "correct": "Nüfus",
-    "category": "Sık karıştırılan",
-    "explanation": "Bir yerde yaşayan insan sayısı nüfus biçiminde yazılır.",
-    "example": "Şehrin nüfusu arttı."
-  },
-  {
-    "commonWrong": "Nüfus (etki anlamında)",
-    "correct": "Nüfuz",
+    "correct": "bekar",
     "category": "Anlam ayrımı",
-    "explanation": "Etki, söz geçirme veya içine işleme anlamındaki kelime z ile yazılır.",
-    "example": "Bu konuda büyük nüfuzu var."
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Orjinal",
-    "correct": "Orijinal",
-    "category": "Sık karıştırılan",
-    "explanation": "Özgün veya aslına uygun anlamındaki kelimede i harfi korunur.",
-    "example": "Orijinal belgeyi sakladı."
-  },
-  {
-    "commonWrong": "Orjin",
-    "correct": "Orijin",
-    "category": "Sık karıştırılan",
-    "explanation": "Başlangıç veya köken anlamındaki kelime orijin biçimindedir.",
-    "example": "Grafiğin orijini gösterildi."
-  },
-  {
-    "commonWrong": "Palyanço",
-    "correct": "Palyaço",
-    "category": "Sık karıştırılan",
-    "explanation": "Güldürücü gösteri yapan sanatçı palyaço biçiminde yazılır.",
-    "example": "Palyaço çocukları güldürdü."
-  },
-  {
-    "commonWrong": "Panaroma",
-    "correct": "Panorama",
-    "category": "Sık karıştırılan",
-    "explanation": "Geniş çevre görünüşü panorama biçiminde yazılır.",
-    "example": "Tepeden güzel bir panorama görünüyordu."
-  },
-  {
-    "commonWrong": "Parantes",
-    "correct": "Parantez",
-    "category": "Sık karıştırılan",
-    "explanation": "Ayraç anlamındaki kelime parantez biçiminde yazılır.",
-    "example": "Açıklamayı parantez içinde verdi."
-  },
-  {
-    "commonWrong": "Patatez",
-    "correct": "Patates",
-    "category": "Sık karıştırılan",
-    "explanation": "Sebze adı patates biçiminde yazılır.",
-    "example": "Patatesleri fırına verdi."
-  },
-  {
-    "commonWrong": "Poaça",
-    "correct": "Poğaça",
-    "category": "Sık karıştırılan",
-    "explanation": "Hamur işi adı poğaça biçiminde yazılır.",
-    "example": "Fırından poğaça aldı."
-  },
-  {
-    "commonWrong": "Rakkam",
-    "correct": "Rakam",
-    "category": "Sık karıştırılan",
-    "explanation": "Sayıları yazmaya yarayan işaret rakamdır.",
-    "example": "Rakamları dikkatle kontrol etti."
-  },
-  {
-    "commonWrong": "Randevü",
-    "correct": "Randevu",
-    "category": "Sık karıştırılan",
-    "explanation": "Görüşmek için belirlenen zaman randevu biçiminde yazılır.",
-    "example": "Doktordan randevu aldı."
-  },
-  {
-    "commonWrong": "Rütuş",
-    "correct": "Rötuş",
-    "category": "Sık karıştırılan",
-    "explanation": "Düzeltme veya son dokunuş anlamındaki kelime rötuştur.",
-    "example": "Fotoğrafa küçük bir rötuş yaptı."
-  },
-  {
-    "commonWrong": "Sezeryan",
-    "correct": "Sezaryen",
-    "category": "Sık karıştırılan",
-    "explanation": "Doğum yöntemi adı sezaryen biçiminde yazılır.",
-    "example": "Sezaryen hakkında bilgi aldı."
-  },
-  {
-    "commonWrong": "Slagon",
-    "correct": "Slogan",
-    "category": "Sık karıştırılan",
-    "explanation": "Kısa ve çarpıcı söz slogan biçiminde yazılır.",
-    "example": "Takım yeni sloganını açıkladı."
-  },
-  {
-    "commonWrong": "Sohpet",
-    "correct": "Sohbet",
-    "category": "Sık karıştırılan",
-    "explanation": "Karşılıklı konuşma sohbet biçiminde yazılır.",
-    "example": "Akşam uzun bir sohbet ettik."
-  },
-  {
-    "commonWrong": "Süpriz",
-    "correct": "Sürpriz",
-    "category": "Sık karıştırılan",
-    "explanation": "Beklenmedik olay anlamındaki kelimede iki r bulunur.",
-    "example": "Sana küçük bir sürprizim var."
-  },
-  {
-    "commonWrong": "Şarter",
-    "correct": "Şalter",
-    "category": "Sık karıştırılan",
-    "explanation": "Elektrik devresini açıp kapayan aygıt şalterdir.",
-    "example": "Şalteri indirdi."
-  },
-  {
-    "commonWrong": "Şarz",
-    "correct": "Şarj",
-    "category": "Sık karıştırılan",
-    "explanation": "Bataryaya enerji yükleme işlemi şarj biçiminde yazılır.",
-    "example": "Telefonun şarjı bitti."
-  },
-  {
-    "commonWrong": "Şemşiye",
-    "correct": "Şemsiye",
-    "category": "Sık karıştırılan",
-    "explanation": "Yağmurdan korunma aracı şemsiye biçiminde yazılır.",
-    "example": "Şemsiyeni yanına al."
-  },
-  {
-    "commonWrong": "Şevkat",
-    "correct": "Şefkat",
-    "category": "Sık karıştırılan",
-    "explanation": "Sevgi ve acıma duygusu şefkat biçiminde yazılır.",
-    "example": "Çocuğa şefkat gösterdi."
-  },
-  {
-    "commonWrong": "Şöför",
-    "correct": "Şoför",
-    "category": "Sık karıştırılan",
-    "explanation": "Motorlu taşıt kullanan kişi şoför biçiminde yazılır.",
-    "example": "Şoför aracı dikkatle kullandı."
-  },
-  {
-    "commonWrong": "Şuan",
-    "correct": "Şu an",
-    "category": "Bitişik / ayrı",
-    "explanation": "Zaman bildiren şu an ayrı yazılır.",
-    "example": "Şu an müsait değilim."
-  },
-  {
-    "commonWrong": "Taktir (değer verme anlamında)",
-    "correct": "Takdir",
+    "correct": "bekâr",
     "category": "Anlam ayrımı",
-    "explanation": "Beğenme ve değer verme anlamındaki kelime takdirdir.",
-    "example": "Çabasını takdir etti."
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Tastik",
-    "correct": "Tasdik",
-    "category": "Sık karıştırılan",
-    "explanation": "Onaylama anlamındaki kelime tasdik biçiminde yazılır.",
-    "example": "Belge tasdik edildi."
+    "correct": "berat",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Tatanoz",
-    "correct": "Tetanos",
-    "category": "Sık karıştırılan",
-    "explanation": "Hastalık adı tetanos biçiminde yazılır.",
-    "example": "Tetanos aşısını yaptırdı."
+    "correct": "beyefendi",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Tenefüs",
-    "correct": "Teneffüs",
-    "category": "Sık karıştırılan",
-    "explanation": "Ders arası anlamındaki kelime çift f ile yazılır.",
-    "example": "Teneffüste bahçeye çıktı."
+    "correct": "beyzbol",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Tiskinmek",
-    "correct": "Tiksinmek",
-    "category": "Sık karıştırılan",
-    "explanation": "İğrenme duymak anlamındaki fiil tiksinmektir.",
-    "example": "Bu kokudan tiksindi."
+    "correct": "bilinçaltı",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Traş",
-    "correct": "Tıraş",
-    "category": "Sık karıştırılan",
-    "explanation": "Saç veya sakal kesme işlemi tıraş biçiminde yazılır.",
-    "example": "Tıraş oldu."
+    "correct": "binbir",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Tualet",
-    "correct": "Tuvalet",
-    "category": "Sık karıştırılan",
-    "explanation": "Kelimenin doğru yazımı tuvalettir.",
-    "example": "Tuvalet nerede?"
-  },
-  {
-    "commonWrong": "Ünvan",
-    "correct": "Unvan",
-    "category": "Sık karıştırılan",
-    "explanation": "Meslek veya görev adı unvan biçiminde yazılır.",
-    "example": "Yeni unvanını duyurdu."
-  },
-  {
-    "commonWrong": "Vejeteryan",
-    "correct": "Vejetaryen",
-    "category": "Sık karıştırılan",
-    "explanation": "Et yemeyen kişi için kullanılan kelime vejetaryendir.",
-    "example": "Vejetaryen menüyü seçti."
-  },
-  {
-    "commonWrong": "Veleybol",
-    "correct": "Voleybol",
-    "category": "Sık karıştırılan",
-    "explanation": "Spor dalının adı voleybol biçiminde yazılır.",
-    "example": "Voleybol maçını izledik."
-  },
-  {
-    "commonWrong": "Yalnış",
-    "correct": "Yanlış",
-    "category": "Sık karıştırılan",
-    "explanation": "Doğru olmayan anlamındaki kelime yanlış biçimindedir.",
-    "example": "Yanlış cevabı yeniden inceledi."
-  },
-  {
-    "commonWrong": "Yanyana",
-    "correct": "Yan yana",
+    "correct": "bir an",
     "category": "Bitişik / ayrı",
-    "explanation": "İkileme ayrı yazılır.",
-    "example": "Yan yana oturdular."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Yinede",
-    "correct": "Yine de",
+    "correct": "bir takım",
     "category": "Bitişik / ayrı",
-    "explanation": "Bağlaç olan de ayrı yazılır.",
-    "example": "Yine de denemeye katıldı."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Zerafet",
-    "correct": "Zarafet",
-    "category": "Sık karıştırılan",
-    "explanation": "İncelik ve naziklik anlamındaki kelime zarafet biçiminde yazılır.",
-    "example": "Zarafetiyle dikkat çekti."
+    "correct": "biraz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Klavuz",
-    "correct": "Kılavuz",
-    "category": "Sık karıştırılan",
-    "explanation": "Yol gösteren kaynak veya kişi kılavuz biçiminde yazılır.",
-    "example": "Kılavuzu dikkatle okudu."
+    "correct": "birbiri",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Kiprik",
-    "correct": "Kirpik",
-    "category": "Sık karıştırılan",
-    "explanation": "Göz kapağındaki kılların adı kirpiktir.",
-    "example": "Gözüne kirpik kaçtı."
+    "correct": "birçok",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Makina",
-    "correct": "Makine",
-    "category": "Sık karıştırılan",
-    "explanation": "Standart yazım makinedir.",
-    "example": "Makine düzenli çalışıyor."
+    "correct": "birdenbire",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Meyva",
-    "correct": "Meyve",
-    "category": "Sık karıştırılan",
-    "explanation": "Yenilen bitki ürünü meyve biçiminde yazılır.",
-    "example": "Günde bir meyve yiyor."
+    "correct": "birkaç",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Pantalon",
-    "correct": "Pantolon",
-    "category": "Sık karıştırılan",
-    "explanation": "Giysi adı pantolon biçiminde yazılır.",
-    "example": "Pantolonunu ütüledi."
+    "correct": "birtakım",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Sandoviç",
-    "correct": "Sandviç",
-    "category": "Sık karıştırılan",
-    "explanation": "Ekmek arasına hazırlanan yiyecek sandviçtir.",
-    "example": "Öğle yemeğinde sandviç yedi."
+    "correct": "bisküvi",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Kıravat",
-    "correct": "Kravat",
-    "category": "Sık karıştırılan",
-    "explanation": "Boyna takılan giysi aksesuarı kravat biçiminde yazılır.",
-    "example": "Kravatını düzeltti."
+    "correct": "bitirivermek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Entellektüel",
-    "correct": "Entelektüel",
-    "category": "Sık karıştırılan",
-    "explanation": "Düşünsel birikimi olan kişi entelektüel biçiminde yazılır.",
-    "example": "Entelektüel tartışmaya katıldı."
+    "correct": "bordro",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Restorant",
-    "correct": "Restoran",
-    "category": "Sık karıştırılan",
-    "explanation": "Yemek yenen işletme restoran biçiminde yazılır.",
-    "example": "Yeni restoran açıldı."
+    "correct": "bozayı",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Kordinasyon",
-    "correct": "Koordinasyon",
-    "category": "Sık karıştırılan",
-    "explanation": "Eşgüdüm anlamındaki kelime koordinasyondur.",
-    "example": "Ekipler arası koordinasyon sağlandı."
+    "correct": "brüt",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Profösör",
-    "correct": "Profesör",
-    "category": "Sık karıştırılan",
-    "explanation": "Akademik unvan profesör biçiminde yazılır.",
-    "example": "Profesör konferans verdi."
+    "correct": "bugün",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
   },
   {
-    "commonWrong": "Hastahane",
-    "correct": "Hastane",
-    "category": "Sık karıştırılan",
-    "explanation": "Sağlık kurumu hastane biçiminde yazılır.",
-    "example": "Hastane bugün çok yoğundu."
+    "correct": "bülbülyuvası",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Aparatif",
-    "correct": "Aperitif",
-    "category": "Sık karıştırılan",
-    "explanation": "Yemekten önce sunulan küçük yiyecek veya içecek aperitif biçiminde yazılır.",
-    "example": "Aperitif ikram edildi."
+    "correct": "cambaz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Anaktar",
-    "correct": "Anahtar",
-    "category": "Sık karıştırılan",
-    "explanation": "Kilit açmaya yarayan araç anahtar biçiminde yazılır.",
-    "example": "Anahtarı masaya bıraktı."
+    "correct": "cefakâr",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Kıral",
-    "correct": "Kral",
-    "category": "Sık karıştırılan",
-    "explanation": "Hükümdar anlamındaki kelime kral biçiminde yazılır.",
-    "example": "Kral tahta çıktı."
+    "correct": "cefakeş",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Kaparo",
-    "correct": "Kapora",
-    "category": "Sık karıştırılan",
-    "explanation": "Önceden verilen para veya güvence bedeli anlamındaki kelime kapora biçiminde yazılır.",
-    "example": "Rezervasyon için kapora bıraktı."
+    "correct": "ceviz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Antiparantez",
-    "correct": "Antrparantez",
-    "category": "Sık karıştırılan",
-    "explanation": "Parantez arasında anlamındaki kelime antrparantez biçiminde yazılır.",
-    "example": "Antrparantez bir not düşeyim."
+    "correct": "cüzzam",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Bilader",
-    "correct": "Birader",
-    "category": "Sık karıştırılan",
-    "explanation": "Erkek kardeş veya yakın arkadaş anlamındaki kelime birader biçiminde yazılır.",
-    "example": "Birader, buraya gelir misin?"
+    "correct": "Çanakkale Boğazı",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Çinekop",
-    "correct": "Çinakop",
-    "category": "Sık karıştırılan",
-    "explanation": "Balık adı çinakop biçiminde yazılır.",
-    "example": "Balıkçıdan çinakop aldı."
+    "correct": "çember",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Eşki",
-    "correct": "Ekşi",
-    "category": "Sık karıştırılan",
-    "explanation": "Ekşi tat bildiren kelime k ile yazılır.",
-    "example": "Limon ekşi bir meyvedir."
-  },
-  {
-    "commonWrong": "Kırem",
-    "correct": "Krem",
-    "category": "Sık karıştırılan",
-    "explanation": "Kozmetik veya ilaç türü krem biçiminde yazılır.",
-    "example": "El kremi kullandı."
-  },
-  {
-    "commonWrong": "Menapoz",
-    "correct": "Menopoz",
-    "category": "Sık karıştırılan",
-    "explanation": "Kadınlarda üreme döneminin sona ermesiyle ilgili terim menopoz biçiminde yazılır.",
-    "example": "Menopoz konusunda bilgi aldı."
-  },
-  {
-    "commonWrong": "Meshep",
-    "correct": "Mezhep",
-    "category": "Sık karıştırılan",
-    "explanation": "Dinî yorum ve ekol anlamındaki kelime mezhep biçiminde yazılır.",
-    "example": "Mezhep tarihi üzerine okudu."
-  },
-  {
-    "commonWrong": "Mundar",
-    "correct": "Murdar",
-    "category": "Sık karıştırılan",
-    "explanation": "Kirli veya pis anlamındaki kelime murdar biçiminde yazılır.",
-    "example": "Murdar bir su birikintisi oluşmuştu."
-  },
-  {
-    "commonWrong": "Orda",
-    "correct": "Orada",
-    "category": "Sık karıştırılan",
-    "explanation": "Yer bildiren kelimenin standart biçimi oradadır.",
-    "example": "Orada buluşalım."
-  },
-  {
-    "commonWrong": "Saol",
-    "correct": "Sağ ol",
+    "correct": "çevrim içi",
     "category": "Bitişik / ayrı",
-    "explanation": "Teşekkür ifadesi sağ ol biçiminde ayrı yazılır.",
-    "example": "Yardımın için sağ ol."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Ünüversite",
-    "correct": "Üniversite",
-    "category": "Sık karıştırılan",
-    "explanation": "Yükseköğretim kurumu üniversite biçiminde yazılır.",
-    "example": "Üniversite tercihlerini araştırıyor."
+    "correct": "çiğ",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Yanısıra",
-    "correct": "Yanı sıra",
+    "correct": "çikolata",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çiy",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çok",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çöpçatan",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağ evi",
     "category": "Bitişik / ayrı",
-    "explanation": "“Bunun yanında” anlamındaki yanı sıra ayrı yazılır.",
-    "example": "Derslerinin yanı sıra spor da yapıyor."
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Zebze",
-    "correct": "Sebze",
-    "category": "Sık karıştırılan",
-    "explanation": "Bitkilerin yenilebilen kısımları için sebze yazılır.",
-    "example": "Sebze tüketimini artırdı."
+    "correct": "darağacı",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Hiç bir",
-    "correct": "Hiçbir",
+    "correct": "defetmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "değnek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dekorasyon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "depremzede",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dershane",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "dev aynası",
     "category": "Bitişik / ayrı",
-    "explanation": "Belirsizlik zamiri hiçbir bitişik yazılır.",
-    "example": "Hiçbir soruyu boş bırakmadı."
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Komünükasyon",
-    "correct": "Komünikasyon",
-    "category": "Sık karıştırılan",
-    "explanation": "İletişim anlamındaki kelime komünikasyon biçiminde yazılır.",
-    "example": "Komünikasyon teknolojileri hızla gelişiyor."
+    "correct": "dil bilimi",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   },
   {
-    "commonWrong": "Muzur",
-    "correct": "Muzır",
-    "category": "Sık karıştırılan",
-    "explanation": "Zararlı, yaramaz veya kötü etkili anlamındaki kelime muzır biçiminde yazılır.",
-    "example": "Muzır bir çocuk gibi davranıyordu."
+    "correct": "distribütör",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Doğu Anadolu",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "doğumevi",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Doktor Mehmet Bey",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "doküman",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "doyulmayan",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "doyumsuz",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dövmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eczane",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "egzoz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "emretmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "enstitü",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "entelektüel",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "erozyon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eşofman",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "etken",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "etkin",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fark etmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "fizikötesi",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "flüt",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gardırop",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "gecekondu",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gelişigüzel",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gitgide",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gökyüzü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gözaltı",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "grup",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "günaydın",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güneydoğu",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güngörmüş",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güpegündüz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güvenoyu",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hafta sonu",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hak",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hâk",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hak etmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "halüsinasyon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hanımefendi",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hapşırmak",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hastane",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hemşehri",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "her bir",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "her biri",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "her ne kadar",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "her şey",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "her yer",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "herhangi bir",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "herkes",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "hiçbir",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hiçbir şey",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "hoparlör",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hoşgörü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hoşsohbet",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Hristiyan",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "huzurevi",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "hülya",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ıstırap",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içgüdü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ikide bir",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ilgili",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ilişkin",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "illüzyon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "inisiyatif",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "insanoğlu",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iskonto",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ispat",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "jeneratör",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kalemtıraş",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kalorifer",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kampüs",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kamuflaj",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kanepe",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kangren",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kanun",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kânun",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kapitülasyon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kar topu",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kara yolu",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karakter",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karasinek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karmakarışık",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karnabahar",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karşılık",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "karşın",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kavanoz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaybolmak",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kayısı",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kıkırdak",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kılavuz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "kibrit",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "kirpik",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "kitabevi",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kolonya",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "komiser",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kontör",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "konuksever",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Konya Ovası",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kooperatif",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "köpek balığı",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kral",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kravat",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kurdele",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kuru yemiş",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Kuzey Avrupa",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "laboratuvar",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "lakırtı",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "lam",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "lâm",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "laubali",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maalesef",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "makine",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "matbaa",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "materyal",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "maydanoz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "menfaat",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "menü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mesai",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "meşruiyet",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "meşrutiyet",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "metot",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "meyve",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mirasyedi",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "misafirperver",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mülteci",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "müracaat",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mürteci",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "not etmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "okuryazar",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "olağanüstü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "oldukça",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "oratoryo",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "orijinal",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "otuz beş",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öğleyin",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öğrenim",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öğretim",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öngörmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "övmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pantolon",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paragraf",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "parantez",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pardösü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pastane",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pek çok",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "perhiz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "peşi sıra",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "peyzaj",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pijama",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "plaj",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "poğaça",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "polisevi",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "potansiyel",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "program",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "psikolojik",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rast gelmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rastgele",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rastlamak",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "reddetmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabretmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sanatsever",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sandviç",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sapsarı",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sarımsak",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sezaryen",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "sırılsıklam",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sivrisinek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sömestir",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "stajyer",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "suçiçeği",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "suçüstü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sus pus",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sürpriz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şampuan",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şoför",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "takdir",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tasfiye",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tavsiye",
+    "category": "Anlam ayrımı",
+    "sources": [
+      "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tavşankanı",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tazyik",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "terk etmek",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "tespih",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tıraş",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "tişört",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "travma",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tutkal",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Tuz Gölü",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tümevarım",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Türkçenin",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "Türkiye’nin batısı",
+    "category": "Özel ad / ifade",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uluslararası",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "unvan",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "üslup",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vadetmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "varsayım",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vazgeçmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "vejetaryen",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "veya",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vurdumduymaz",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ya da",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yalıçapkını",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yalnız",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026",
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": true
+  },
+  {
+    "correct": "yanlış",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yapboz",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yarımada",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yemekhane",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yer altı",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yeryüzü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yılbaşı",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yumuşak",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yurt içi",
+    "category": "Bitişik / ayrı",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yüzüstü",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zannetmek",
+    "category": "Tek sözcük",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zarafet",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zatürre",
+    "category": "Tek sözcük",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
   }
 ];
 const ruleEntries: RuleEntry[] = [
@@ -1461,7 +2889,7 @@ const ruleEntries: RuleEntry[] = [
     "note": "Kısaltmanın kendisi noktalı veya noktasız olabilir; TDK Kısaltmalar Dizini'nden biçimini kontrol et."
   }
 ];
-const wordCategories = ["Tümü","Sık karıştırılan","Bitişik / ayrı","Anlam ayrımı"];
+const wordCategories = ["Öne çıkanlar", "Tüm 300", "Bitişik / ayrı", "Özel ad / ifade", "Anlam ayrımı"];
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("tr-TR").normalize("NFC");
@@ -1470,17 +2898,19 @@ function normalize(value: string) {
 export function SpellingGuide() {
   const [view, setView] = useState<ViewMode>("words");
   const [wordQuery, setWordQuery] = useState("");
-  const [wordCategory, setWordCategory] = useState("Tümü");
+  const [wordCategory, setWordCategory] = useState("Öne çıkanlar");
   const [ruleQuery, setRuleQuery] = useState("");
   const [ruleCategory, setRuleCategory] = useState("Tüm kurallar");
 
   const filteredWords = useMemo(() => {
     const q = normalize(wordQuery.trim());
     return wordEntries.filter((entry) => {
-      const categoryMatch = wordCategory === "Tümü" || entry.category === wordCategory;
-      const searchText = normalize([entry.correct, entry.commonWrong, entry.explanation, entry.example].join(" "));
-      return categoryMatch && (!q || searchText.includes(q));
-    }).sort((a,b)=>a.correct.localeCompare(b.correct,"tr"));
+      const categoryMatch =
+        wordCategory === "Tüm 300" ||
+        (wordCategory === "Öne çıkanlar" && entry.priority) ||
+        entry.category === wordCategory;
+      return categoryMatch && (!q || normalize(entry.correct).includes(q));
+    }).sort((a, b) => normalize(a.correct).localeCompare(normalize(b.correct), "tr"));
   }, [wordQuery, wordCategory]);
 
   const ruleCategories = useMemo(() => ["Tüm kurallar", ...Array.from(new Set(ruleEntries.map((rule)=>rule.category)))], []);
@@ -1500,7 +2930,7 @@ export function SpellingGuide() {
           <div className="max-w-2xl">
             <p className="text-xs font-black uppercase tracking-[.16em] text-violet-700 dark:text-violet-300">Türkçe yazım merkezi</p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">Doğru yazımı bul, kuralı öğren.</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Önce kelimenin doğru yazılışını ara. Ardından yazım kuralını, kısa açıklamasını ve örneklerini incele.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Kaynaklarda yer alan doğru yazımı ara. Yanlış biçim tahmin etmiyoruz; her maddeyi TDK sözlüğünde ayrıca kontrol edebilirsin.</p>
           </div>
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300">
             <BookOpen className="h-6 w-6" />
@@ -1510,12 +2940,12 @@ export function SpellingGuide() {
           <div className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/80">
             <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Doğru yazım arşivi</p>
             <p className="mt-1 text-3xl font-black text-violet-700 dark:text-violet-300">{wordEntries.length}</p>
-            <p className="text-xs text-slate-500">Yanlış yazılan biçim ve doğru karşılığı</p>
+            <p className="text-xs text-slate-500">Kaynaklarda listelenen doğru yazımlar</p>
           </div>
           <div className="rounded-2xl border border-white/80 bg-white/90 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/80">
             <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Kural başlıkları</p>
             <p className="mt-1 text-3xl font-black text-violet-700 dark:text-violet-300">{ruleEntries.length}</p>
-            <p className="text-xs text-slate-500">TDK kılavuzunun ana konularına göre</p>
+            <p className="text-xs text-slate-500">TDK'nin sıkça karıştırılan sözler listesi dâhil</p>
           </div>
         </div>
       </section>
@@ -1532,46 +2962,43 @@ export function SpellingGuide() {
       {view === "words" ? (
         <section className="space-y-4" aria-label="Kelimelerin doğru yazımı">
           <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
-            <label htmlFor="spelling-word-search" className="mb-2 block text-xs font-black uppercase tracking-[.14em] text-slate-500">Kelime ara</label>
+            <label htmlFor="spelling-word-search" className="mb-2 block text-sm font-bold text-slate-800 dark:text-slate-100">Bir kelime veya ifade ara</label>
             <div className="flex h-12 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 focus-within:border-violet-400 focus-within:ring-4 focus-within:ring-violet-500/10 dark:border-slate-700 dark:bg-slate-950">
               <Search className="h-5 w-5 shrink-0 text-violet-500" aria-hidden="true" />
-              <input id="spelling-word-search" value={wordQuery} onChange={(e)=>setWordQuery(e.target.value)} placeholder="Örn. doküman, şoför, maalesef, sürpriz..." className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" />
+              <input id="spelling-word-search" value={wordQuery} onChange={(e)=>setWordQuery(e.target.value)} placeholder="Örn. antrenman, her şey, art arda..." className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400" />
               {wordQuery && <button type="button" onClick={()=>setWordQuery("")} className="rounded-lg px-2 py-1 text-xs font-bold text-violet-700 hover:bg-violet-50 dark:text-violet-300">Temizle</button>}
             </div>
-            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Kelime kategorisi">
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Kelime filtresi">
               {wordCategories.map((item)=><button key={item} type="button" onClick={()=>setWordCategory(item)} aria-pressed={wordCategory===item} className={wordCategory===item ? "rounded-full bg-violet-600 px-3.5 py-2 text-xs font-bold text-white" : "rounded-full border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:border-violet-300 dark:border-slate-700 dark:text-slate-300"}>{item}</button>)}
             </div>
-            <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800"><strong className="text-slate-900 dark:text-white">{filteredWords.length}</strong> / {wordEntries.length} kelime gösteriliyor · Yanlış yazımı veya doğru biçimi arayabilirsin.</p>
+            <p className="mt-3 text-xs leading-5 text-slate-500 dark:text-slate-400">
+              <strong className="text-slate-900 dark:text-white">{filteredWords.length}</strong> / 300 madde gösteriliyor.
+              “Öne çıkanlar”, iki ayrı eğitim listesinin ikisinde de bulunan maddelerdir.
+            </p>
           </div>
 
           {filteredWords.length ? (
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {filteredWords.map((entry)=>(
-                <article key={entry.correct + entry.category} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+                <article key={entry.correct} className="flex min-h-24 flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className="text-base font-extrabold tracking-tight text-slate-950 dark:text-white">{entry.correct}</h3>
+                    {entry.priority && <span className="rounded-full bg-violet-50 px-2 py-1 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">İki listede ortak</span>}
+                  </div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{entry.category}</span>
-                    <a href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(entry.correct)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">TDK'de kontrol et <ExternalLink className="h-3 w-3" /></a>
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{entry.category}</span>
+                    <a href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(entry.correct)}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">TDK'de ara <ExternalLink className="h-3 w-3" /></a>
                   </div>
-                  <div className="mt-4 flex items-start gap-3">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"><Check className="h-4 w-4" /></span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Doğru yazılışı</p>
-                      <p className="mt-1 text-lg font-extrabold tracking-tight text-slate-950 dark:text-white">{entry.correct}</p>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-start gap-3">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-700 dark:bg-rose-400/10 dark:text-rose-300"><X className="h-4 w-4" /></span>
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">Sık yapılan yanlış</p>
-                      <p className="mt-1 text-sm font-semibold text-slate-500 line-through dark:text-slate-400">{entry.commonWrong}</p>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">{entry.explanation}</p>
-                  <p className="mt-3 rounded-xl bg-violet-50 p-3 text-xs leading-5 text-violet-950 dark:bg-violet-400/10 dark:text-violet-100"><strong>Örnek:</strong> {entry.example}</p>
+                  <p className="border-t border-slate-100 pt-2 text-[10px] leading-4 text-slate-400 dark:border-slate-800 dark:text-slate-500">Kaynak: {entry.sources.join(" · ")}</p>
                 </article>
               ))}
             </div>
-          ) : <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500 dark:border-slate-700">Bu kelimeyi listede bulamadım. TDK Güncel Türkçe Sözlük'te de arayabilirsin.</div>}
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+              <p>Bu ifade 300 maddelik listede bulunamadı.</p>
+              <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
+            </div>
+          )}
         </section>
       ) : (
         <section className="space-y-4" aria-label="Yazım kuralları">
@@ -1605,9 +3032,12 @@ export function SpellingGuide() {
 
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white"><Sparkles className="h-4 w-4 text-violet-600" /> Resmî kaynaklar</div>
-        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">Rehber, TDK Yazım Kılavuzu'nun 2026 baskısındaki ana başlıklar temel alınarak hazırlanmış bir çalışma özetidir. Özel ad, istisna ve bağlama göre değişen kullanımlarda resmî kaynağı kontrol et.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">300 maddelik liste; MEB 2026 Türkçe MEBİ konu özetindeki yazımı karıştırılan sözcükler, MEB okul sitesinde yayımlanan 2020 tarihli eğitim derlemesi ve TDK'nin Sıkça Karıştırılan Sözler kaynağından derlenmiştir. Yanlış yazım alternatifi gösterilmez. Bu liste, ÖSYM'nin yayımladığı istatistiksel bir kelime sıralaması değildir.</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://yazim.tdk.gov.tr/content" target="_blank" rel="noreferrer">TDK 2026 Yazım Kılavuzu <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/tdk/uygulamalar/sikca-karistirilan-sozler/" target="_blank" rel="noreferrer">TDK Sıkça Karıştırılan Sözler <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://ataturk80.meb.k12.tr/meb_iys_dosyalar/80/01/745861/dosyalar/2026_05/6a0311b529337831376641_T%C3%9CRK%C3%87E_MEB%C4%B0_KONU_%C3%96ZETLER%C4%B0.pdf" target="_blank" rel="noreferrer">MEB 2026 Türkçe MEBİ listesi <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://hacihuriyetincortaokulu.meb.k12.tr/meb_iys_dosyalar/16/16/715492/dosyalar/2020_04/10172832_yazimi-karistirilan-sozcukler.pdf" target="_blank" rel="noreferrer">2020 eğitim derlemesi <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://sozluk.gov.tr/" target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/" target="_blank" rel="noreferrer">Bağlaç olan de/da <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-kinin-yazilisi/" target="_blank" rel="noreferrer">Bağlaç olan ki <ExternalLink className="h-3 w-3" /></a>
