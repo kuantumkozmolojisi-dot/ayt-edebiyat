@@ -13,9 +13,9 @@ export default function SpellingGuidePage() {
       <PageHeading
         eyebrow="TYT TÜRKÇE · YAZIM"
         title="Kelimelerin Doğru Yazımı"
-        description="Aradığın kelimenin doğru yazılışını bul; ardından ekleri, birleşik kelimeleri, büyük harfleri, sayıları ve noktalama kurallarını örneklerle incele."
+        description="Harf dizininden kelime seç veya 500 maddede ara. Yazım kurallarını ayrı bölümde incele."
         icon={<BookText />}
-        meta="300 kaynaklı madde · 34 kural başlığı · MEB ve TDK kaynakları"
+        meta="500 kaynaklı madde · A–Z harf dizini · 34 kural başlığı"
       />
       <SpellingGuide />
     </div>
