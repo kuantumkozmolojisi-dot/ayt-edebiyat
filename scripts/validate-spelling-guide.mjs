@@ -25,10 +25,10 @@ const tdkExpected = [
 const tdkActual = new Set(entries.filter((entry) => entry.sources.includes("TDK – Sıkça Karıştırılan Sözler")).map((entry) => normalize(entry.correct)));
 if (tdkExpected.some((word) => !tdkActual.has(word))) throw new Error("One or more of the 20 TDK list terms are missing.");
 
-for (const obsolete of ["müsevvede", "kalemtraş", "ıstırap", "unvan"]) {
+for (const obsolete of ["müsevvede", "kalemtraş", "ıstırap", "unvan", "acımtrak"]) {
   if (uniqueWords.has(normalize(obsolete))) throw new Error("Outdated spelling remains in the main list: " + obsolete);
 }
-for (const corrected of ["müsvedde", "kalemtıraş", "ızdırap", "ünvan"]) {
+for (const corrected of ["müsvedde", "kalemtıraş", "ızdırap", "ünvan", "acımtırak"]) {
   if (!uniqueWords.has(normalize(corrected))) throw new Error("Current spelling is missing: " + corrected);
 }
 
