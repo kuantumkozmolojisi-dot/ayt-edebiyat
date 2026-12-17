@@ -4,7 +4,7 @@ import { SpellingGuide } from "@/components/spelling-guide";
 
 export const metadata = {
   title: "Doğru Yazım Sözlüğü ve Yazım Kuralları",
-  description: "MEB ve TDK kaynaklarından derlenmiş 300 kelime ve ifadenin doğru yazımı ile 34 başlıkta Türkçe yazım kuralları."
+  description: "MEB ve TDK kaynaklarından derlenmiş 500 kelime ve ifadenin doğru yazımı, A–Z harf dizini ve 34 başlıkta Türkçe yazım kuralları."
 };
 
 export default function SpellingGuidePage() {
