@@ -644,8 +644,8 @@ export function SpellingGuide() {
             onKeyDown={(e)=>{
               if(e.key==="Enter"){
                 if(globalSearchResults.words[0]) openGlobalWordResult(globalSearchResults.words[0].correct);
-                else if(globalSearchResults.confusions.length) openGlobalConfusionResult();
-                else if(globalSearchResults.rules.length) openGlobalRuleResult();
+                else if(globalSearchResults.confusions[0]) openGlobalConfusionResult(globalSearchResults.confusions[0]);
+                else if(globalSearchResults.rules[0]) openGlobalRuleResult(globalSearchResults.rules[0].title);
               }
             }}
             placeholder="Örn. laboratuvar, herşey, Atatürk, de/da..."
