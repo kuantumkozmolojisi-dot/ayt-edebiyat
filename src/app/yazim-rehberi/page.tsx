@@ -4,20 +4,20 @@ import { SpellingGuide } from "@/components/spelling-guide";
 
 export const metadata = {
   title: "Doğru Yazım Sözlüğü ve Yazım Kuralları",
-  description: "800 kaynaklı kelime ve ifadeyi, karıştırılan yazımları ve yazım kurallarını tek aramayla bul. Türkçe kelime veya kişi adını TDK sözlüklerinde de ara."
+  description: "1.500 kelimelik doğru yazım arşivini, TDK anlamlarını, karıştırılan yazımları ve yazım kurallarını tek aramayla bul."
 };
 
-export default function SpellingGuidePage() {
+export default function SpellingGuidePage({ searchParams }: { searchParams?: { ara?: string; bolum?: string } }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeading
         eyebrow="TYT TÜRKÇE · YAZIM"
         title="Kelimelerin Doğru Yazımı"
-        description="Kelime, kişi adı veya yazım kuralını tek arama alanında bul; eşleşme yoksa TDK sözlüklerinde ara."
+        description="1.500 kelimelik arşivde ara; TDK Güncel Türkçe Sözlük anlamlarını ve yakın yazım eşleşmelerini de gör."
         icon={<BookText />}
-        meta="800 kaynaklı madde · 156 karıştırılan kayıt · 34 kural başlığı"
+        meta="1.500 kelime · TDK anlam servisi · 156 karıştırılan kayıt · 34 kural başlığı"
       />
-      <SpellingGuide />
+      <SpellingGuide initialQuery={searchParams?.ara ?? ""} initialView={searchParams?.bolum === "confusions" ? "confusions" : "words"} />
     </div>
   );
 }
