@@ -2,6 +2,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  BookText,
+  ExternalLink,
   CheckCircle2,
   ClipboardList,
   Flame,
@@ -34,8 +36,9 @@ const studentTiles: Tile[] = [
 ];
 
 const extraTiles: Tile[] = [
-  { href: "/sozluk", title: "Kavramlar", description: "Edebiyat terimlerini keşfet", eyebrow: "KEŞFET", art: "💡", icon: Lightbulb, tone: "green" },
-  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "indigo" }
+  { href: "/sozluk", title: "Edebiyat Sözlüğü", description: "Edebiyat terimlerini ve kavramları keşfet", eyebrow: "KAVRAMLAR", art: "📖", icon: BookText, tone: "green" },
+  { href: "/yazim-rehberi", title: "Doğru Yazım", description: "1.500 kelime, TDK anlamları ve karıştırılanlar", eyebrow: "SÖZ VARLIĞI", art: "🔤", icon: BookOpen, tone: "indigo" },
+  { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "blue" }
 ];
 
 function turkeyDate(date: Date) {
@@ -216,6 +219,29 @@ function LearningHub({
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {extraTiles.map((tile) => <CompactTile key={tile.href} tile={tile} />)}
         </div>
+      </section>
+
+      <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5" aria-label="Türk Dil Kurumu sözlükleri">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300">RESMÎ DİL KAYNAKLARI</p>
+            <h2 className="mt-1 text-base font-black tracking-tight">TDK sözlükleri</h2>
+            <p className="mt-1 max-w-2xl text-xs leading-5 text-slate-500 dark:text-slate-400">Güncel Türkçe Sözlük yanında atasözleri, deyimler, ağız söz varlığı, tarihî söz varlığı ve terim kaynaklarına da ulaş.</p>
+          </div>
+          <a href="https://sozluk.gov.tr/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-700 hover:underline dark:text-violet-300">Tüm sözlükleri aç <ExternalLink className="h-3 w-3" /></a>
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <a href="https://sozluk.gov.tr/" target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-violet-300 hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-violet-950/30">
+            <span><span className="block">Güncel Türkçe Sözlük</span><span className="mt-1 block text-[10px] font-normal text-slate-500">Kelime ve anlam arama</span></span><ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </a>
+          <a href="https://sozluk.gov.tr/atas%C3%B6zleri" target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-violet-300 hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-violet-950/30">
+            <span><span className="block">Atasözleri ve Deyimler</span><span className="mt-1 block text-[10px] font-normal text-slate-500">Kalıplaşmış söz varlığı</span></span><ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </a>
+          <a href="https://turkterm.tdk.gov.tr/" target="_blank" rel="noreferrer" className="flex min-h-14 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 transition hover:border-violet-300 hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-violet-950/30">
+            <span><span className="block">Türk Dilleri Terim Bankası</span><span className="mt-1 block text-[10px] font-normal text-slate-500">Terim ve kavram arama</span></span><ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        </div>
+        <p className="mt-2 text-[10px] leading-4 text-slate-500 dark:text-slate-400">Tarama, Derleme, Köken Bilgisi ve Bilim-Sanat Terimleri gibi diğer TDK sözlükleri için ana TDK portalındaki sözlük seçimini kullanabilirsin.</p>
       </section>
 
       {signedIn ? (
