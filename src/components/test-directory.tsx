@@ -15,16 +15,16 @@ type Quiz = {
   quiz_questions?: { count?: number }[] | null;
 };
 
-type Filter = "all" | "edebiyat" | "tarih" | "fizik";
+type Filter = "all" | "edebiyat" | "tarih" | "fizik" | "turkce";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "Tüm testler" },
   { id: "edebiyat", label: "Edebiyat" },
   { id: "tarih", label: "Tarih" },
-  { id: "fizik", label: "Fizik" }
+  { id: "fizik", label: "Fizik" },\n  { id: "turkce", label: "TYT Türkçe" }
 ];
 
-const draftSubjects = [
+const draftSubjects = [\n  {\n    id: "turkce" as const,\n    title: "TYT Türkçe Dil Bilgisi",\n    count: 20,\n    duration: 25,\n    description: "Sözcükte yapı, sözcük türleri, fiiller, fiilimsiler, ses bilgisi, cümlenin ögeleri, cümle türleri ve anlatım bozuklukları.",\n    note: "20 soruluk ilk paket hazır. Kaynak ve ikinci editoryal inceleme bekliyor.",\n    Icon: BookOpen\n  },
   {
     id: "tarih" as const,
     title: "Tarih",
@@ -50,7 +50,7 @@ function subjectOf(quiz: Quiz): Filter {
   const topicValue = Array.isArray(quiz.topics) ? quiz.topics[0]?.title : quiz.topics?.title;
   const topic = String(topicValue ?? "").toLocaleLowerCase("tr-TR");
   if (title.includes("tarih") || topic.includes("tarih")) return "tarih";
-  if (title.includes("fizik") || topic.includes("fizik")) return "fizik";
+  if (title.includes("fizik") || topic.includes("fizik")) return "fizik";\n  if (title.includes("türkçe") || title.includes("turkce") || topic.includes("türkçe") || topic.includes("turkce")) return "turkce";
   return "edebiyat";
 }
 
@@ -74,7 +74,7 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
     all: quizzes.length,
     edebiyat: quizzes.filter((quiz) => subjectOf(quiz) === "edebiyat").length,
     tarih: quizzes.filter((quiz) => subjectOf(quiz) === "tarih").length,
-    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length
+    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,\n    turkce: quizzes.filter((quiz) => subjectOf(quiz) === "turkce").length
   }), [quizzes]);
 
   const visibleDrafts = draftSubjects.filter((item) => filter === "all" || filter === item.id);
@@ -163,7 +163,7 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
                   <h3 className="mt-4 text-lg font-extrabold leading-snug text-slate-900 dark:text-white">{quiz.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{quiz.description}</p>
                   <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-xs font-semibold text-slate-500 dark:border-slate-800">
-                    <span>{subject === "edebiyat" ? "Edebiyat" : subject === "tarih" ? "Tarih" : "Fizik"}</span>
+                    <span>{subject === "edebiyat" ? "Edebiyat" : subject === "tarih" ? "Tarih" : subject === "fizik" ? "Fizik" : "TYT Türkçe"}</span>
                     <span>{questionCount} soru</span>
                     <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" />{quiz.duration_minutes} dk</span>
                     <span>{quiz.kind === "deneme" ? "Deneme" : "Konu testi"}</span>
