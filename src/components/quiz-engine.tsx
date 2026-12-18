@@ -543,9 +543,18 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <span className="text-xs font-semibold text-slate-400">Bir doğru cevap seç</span>
           </div>
 
-          <h1 key={currentQuestion.id} aria-live="polite" className="text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
-            {currentQuestion.body}
-          </h1>
+          <div className="relative isolate overflow-hidden rounded-2xl">
+            <div aria-hidden="true" className="pointer-events-none absolute right-1 top-1 z-0 rotate-[-12deg] select-none opacity-[0.075] dark:opacity-[0.11]">
+              <div className="flex items-center gap-1.5 rounded-lg border-2 border-violet-700 px-2 py-1 text-violet-800 dark:border-violet-300 dark:text-violet-200">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[9px] font-black">N</span>
+                <span className="text-[10px] font-black tracking-[0.22em]">NETROTA</span>
+                <span className="text-[8px] font-bold tracking-[0.12em]">ÖZGÜN İÇERİK</span>
+              </div>
+            </div>
+            <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
+              {currentQuestion.body}
+            </h1>
+          </div>
 
           <div className="mt-7 space-y-3">
             {options(currentQuestion).map((option) => {
