@@ -548,6 +548,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
   const [view, setView] = useState<ViewMode>(initialView);
   const [globalSearch, setGlobalSearch] = useState("");
   const [tdkLookup, setTdkLookup] = useState<TdkLookupState>({ query: "", status: "idle", results: [] });
+  const [lookupSequence, setLookupSequence] = useState(0);
   const [wordQuery, setWordQuery] = useState("");
   const [selectedLetter, setSelectedLetter] = useState("A");
   const [visibleCount, setVisibleCount] = useState(24);
@@ -700,7 +701,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [globalSearch]);
+  }, [globalSearch, lookupSequence]);
 
   const tdkLookupIsCurrent = tdkLookup.query === globalSearch.trim();
   const tdkStatus = tdkLookupIsCurrent ? tdkLookup.status : (globalSearch.trim().length >= 2 ? "loading" : "idle");
@@ -760,30 +761,39 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <label htmlFor="spelling-global-search" className="block text-sm font-extrabold text-slate-950 dark:text-white">Aradığın kelimeyi yaz</label>
-            <p className="mt-1 text-xs text-slate-500">1.500 maddelik arşiv, yazım kuralları ve TDK anlamları birlikte taranır. Türkçe karakterleri eksik yazsan da yakın eşleşmeleri bulur.</p>
+            <p className="mt-1 text-xs text-slate-500">Önce kendi yazım arşivimizde ara; TDK’de bulunan anlamı da aynı sayfada görüntüle.</p>
           </div>
-          <span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">Tek arama</span>
+          <span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">Yazım + anlam</span>
         </div>
-        <div className="mt-3 flex min-h-14 items-center gap-3 rounded-2xl border-2 border-violet-200 bg-violet-50/60 px-3 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/10 dark:border-violet-900 dark:bg-slate-950">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            const query = globalSearch.trim();
+            if (query.length < 2) return;
+            setTdkLookup({ query, status: "loading", results: [] });
+            setLookupSequence((sequence) => sequence + 1);
+          }}
+          className="mt-3 flex min-h-14 items-center gap-2 rounded-2xl border-2 border-violet-200 bg-violet-50/60 px-3 focus-within:border-violet-500 focus-within:ring-4 focus-within:ring-violet-500/10 dark:border-violet-900 dark:bg-slate-950"
+        >
           <Search className="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-300" aria-hidden="true" />
           <input
             id="spelling-global-search"
             type="search"
             value={globalSearch}
             onChange={(e)=>setGlobalSearch(e.target.value)}
-            onKeyDown={(e)=>{
-              if(e.key==="Enter"){
-                if(globalSearchResults.words[0]) openGlobalWordResult(globalSearchResults.words[0].correct);
-                else if(globalSearchResults.confusions[0]) openGlobalConfusionResult(globalSearchResults.confusions[0]);
-                else if(globalSearchResults.rules[0]) openGlobalRuleResult(globalSearchResults.rules[0].title);
-              }
-            }}
             placeholder="Örn. furya, müphem, hegemonya, laboratuvar..."
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-slate-950 outline-none placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
           />
-          {globalSearch && <button type="button" onClick={()=>setGlobalSearch("")} className="rounded-lg px-3 py-2 text-xs font-bold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-950">Temizle</button>}
-        </div>
+          {globalSearch && <button type="button" onClick={()=>setGlobalSearch("")} className="shrink-0 rounded-lg px-2 py-2 text-xs font-bold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-950">Temizle</button>}
+          <button
+            type="submit"
+            disabled={globalSearch.trim().length < 2}
+            className="shrink-0 rounded-xl bg-violet-700 px-3 py-3 text-xs font-bold text-white transition hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-45 sm:px-4"
+          >
+            {tdkStatus === "loading" ? "Aranıyor…" : "TDK anlamını getir"}
+          </button>
+        </form>
 
         {globalSearch.trim().length > 0 && globalSearch.trim().length < 2 && (
           <p className="mt-3 text-xs text-slate-500">Arama için en az iki harf yaz.</p>
@@ -892,29 +902,28 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>
             )}
 
-            {globalSearchResults.total === 0 && tdkStatus === "ready" && tdkResults.length === 0 && (
+            {tdkStatus === "ready" && tdkResults.length === 0 && (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Yerel listede veya TDK Güncel Türkçe Sözlük’te eşleşme bulunamadı.</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">Yazımı kontrol ederek tekrar ara; özel adlar ve kişi adları TDK Güncel Türkçe Sözlük’te bulunmayabilir.</p>
-                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">TDK’de bu yazılışla bir madde bulunamadı.</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Kendi yazım arşivimizde eşleşme varsa yukarıda görürsün. Farklı bir yazılış deneyebilir veya TDK sözlük sayfasını açabilirsin.</p>
+                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
               </div>
             )}
 
             {tdkStatus === "error" && (
-              <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
-                TDK anlam servisine şu anda ulaşılamadı. Yerel sözlük sonuçları kullanılabilir; doğrudan <a className="font-bold underline" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK’de ara</a>.
-              </p>
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
+                <p>TDK anlamı şu anda alınamadı. Kendi yazım arşivimizdeki sonuçlar kullanılmaya devam eder.</p>
+                <a className="mt-2 inline-flex font-bold underline" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">Kelimeyi TDK sözlüğünde aç</a>
+              </div>
             )}
 
-            {globalSearchResults.total > 0 && (
-              <a className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük sayfasında da ara <ExternalLink className="h-3 w-3" /></a>
-            )}
+
           </div>
         )}
       </section>
@@ -992,7 +1001,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                       </div>
                     </div>
                     <a
-                      href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(entry.correct)}`}
+                      href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(entry.correct)}`}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`TDK sözlükte ${entry.correct} ara`}
@@ -1004,7 +1013,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
             ) : (
               <div className="p-8 text-center text-sm text-slate-500">
                 <p>Bu aramayla eşleşen madde bulunamadı.</p>
-                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
+                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
               </div>
             )}
 
