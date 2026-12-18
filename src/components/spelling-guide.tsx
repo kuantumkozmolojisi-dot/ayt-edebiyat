@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks, ChevronDown } from "lucide-react";
 import { spellingEntries } from "./spelling-data";
 import { confusionEntries } from "./spelling-confusions";
@@ -547,6 +547,9 @@ function letterOf(value: string) {
 export function SpellingGuide({ initialQuery = "", initialView = "words" }: { initialQuery?: string; initialView?: ViewMode }) {
   const [view, setView] = useState<ViewMode>(initialView);
   const [globalSearch, setGlobalSearch] = useState("");
+  // Keep the mobile text field DOM-owned while the user types. This avoids
+  // Android IME composition/cursor resets caused by a controlled value.
+  const globalSearchInputRef = useRef<HTMLInputElement>(null);
   const [tdkLookup, setTdkLookup] = useState<TdkLookupState>({ query: "", status: "idle", results: [] });
   const [lookupSequence, setLookupSequence] = useState(0);
   const [wordQuery, setWordQuery] = useState("");
@@ -560,6 +563,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
   useEffect(() => {
     const query = initialQuery.trim();
     if (!query) return;
+    if (globalSearchInputRef.current) globalSearchInputRef.current.value = query;
     setGlobalSearch(query);
     setView(initialView);
     if (initialView === "confusions") setConfusionQuery(query);
@@ -778,14 +782,21 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
           <Search className="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-300" aria-hidden="true" />
           <input
             id="spelling-global-search"
-            type="search"
-            value={globalSearch}
-            onChange={(e)=>setGlobalSearch(e.target.value)}
+            ref={globalSearchInputRef}
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
+            dir="ltr"
+            defaultValue={globalSearch}
+            onChange={(event) => setGlobalSearch(event.currentTarget.value)}
             placeholder="Örn. furya, müphem, hegemonya, laboratuvar..."
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-slate-950 outline-none placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent py-3 text-left text-base font-medium text-slate-950 outline-none placeholder:text-left placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
           />
-          {globalSearch && <button type="button" onClick={()=>setGlobalSearch("")} className="shrink-0 rounded-lg px-2 py-2 text-xs font-bold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-950">Temizle</button>}
+          {globalSearch && <button type="button" onClick={()=>{ if (globalSearchInputRef.current) globalSearchInputRef.current.value = ""; setGlobalSearch(""); globalSearchInputRef.current?.focus(); }} className="shrink-0 rounded-lg px-2 py-2 text-xs font-bold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-950">Temizle</button>}
           <button
             type="submit"
             disabled={globalSearch.trim().length < 2}
@@ -915,7 +926,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>

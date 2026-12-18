@@ -61,7 +61,7 @@ if (!component.includes('type ViewMode = "words" | "confusions" | "rules";')) th
 if (component.includes("commonWrong")) throw new Error("Fabricated incorrect spelling variants must not be included.");
 if (!component.includes('id="spelling-global-search"')) throw new Error("The unified cross-section search input is missing.");
 if (!component.includes("normalizeSearch") || !component.includes("globalSearchResults")) throw new Error("The unified search index or Turkish search normalization is missing.");
-if (!component.includes("https://sozluk.gov.tr/?ara=") || !component.includes("https://sozluk.gov.tr/kelime/") || component.includes("https://sozluk.gov.tr/gts?ara=")) throw new Error("The TDK search page and current word-detail deep-link must both be present.");
+if (!component.includes("https://sozluk.gov.tr/?ara=") || component.includes("https://sozluk.gov.tr/kelime/") || component.includes("https://sozluk.gov.tr/gts?ara=")) throw new Error("TDK cards must use the working search URL, not obsolete word-detail routes.");
 if (!component.includes("/api/spelling-lookup")) throw new Error("Live TDK meaning lookup is missing.");
 if (!component.includes("Kelime anlamları · TDK") || !component.includes("searchScore")) throw new Error("Meaning display or relevance ranking is missing.");
 const lookupRoute = read("src/app/api/spelling-lookup/route.ts");
