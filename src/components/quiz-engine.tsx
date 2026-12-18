@@ -74,6 +74,54 @@ function formatTime(totalSeconds: number) {
   return minutes + ":" + String(seconds).padStart(2, "0");
 }
 
+function QuizPublisherStamp() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 512 512"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-auto w-[76%] max-w-[23rem] text-violet-800 opacity-[0.045] dark:text-violet-100 dark:opacity-[0.065]"
+    >
+      <defs>
+        <path id="quiz-publisher-seal-top" d="M 82 256 A 174 174 0 0 1 430 256" />
+        <path id="quiz-publisher-seal-bottom" d="M 82 256 A 174 174 0 0 0 430 256" />
+      </defs>
+
+      <circle cx="256" cy="256" r="226" stroke="currentColor" strokeWidth="3" />
+      <circle cx="256" cy="256" r="211" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="256" cy="256" r="188" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
+
+      <text fill="currentColor" fontFamily="Georgia, serif" fontSize="18" fontWeight="700" letterSpacing="4">
+        <textPath href="#quiz-publisher-seal-top" startOffset="50%" textAnchor="middle">
+          KUANTUM KOZMOLOJİSİ
+        </textPath>
+      </text>
+      <text fill="currentColor" fontFamily="Georgia, serif" fontSize="15" fontWeight="700" letterSpacing="3.5">
+        <textPath href="#quiz-publisher-seal-bottom" startOffset="50%" textAnchor="middle">
+          AYT EDEBİYAT • ÖZGÜN SORU
+        </textPath>
+      </text>
+
+      <circle cx="82" cy="256" r="5" fill="currentColor" />
+      <circle cx="430" cy="256" r="5" fill="currentColor" />
+      <path d="M256 166L263 185L282 192L263 199L256 218L249 199L230 192L249 185L256 166Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <ellipse cx="256" cy="192" rx="47" ry="17" transform="rotate(-24 256 192)" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="297" cy="173" r="4" fill="currentColor" />
+
+      <path
+        d="M256 279C226 256 185 250 149 263V345C187 333 226 340 256 363C286 340 325 333 363 345V263C327 250 286 256 256 279Z"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M256 279V363M169 282C195 276 221 282 240 295M343 282C317 276 291 282 272 295M169 306C195 300 221 307 240 320M343 306C317 300 291 307 272 320" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M256 246V263M247 254H265" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function QuizEngine({ quiz }: { quiz: any }) {
   const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -537,7 +585,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           )}
         </div>
 
-        <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_50px_-35px_rgba(15,23,42,.28)] dark:border-slate-800 dark:bg-slate-900 sm:mt-7 sm:p-8">
+        <section className="relative isolate mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_50px_-35px_rgba(15,23,42,.28)] dark:border-slate-800 dark:bg-slate-900 sm:mt-7 sm:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden">
+            <QuizPublisherStamp />
+          </div>
+          <div className="relative z-10">
           <div className="mb-5 flex items-center justify-between gap-3">
             <span className="rounded-full bg-violet-100 px-3 py-1.5 text-xs font-black text-violet-800 dark:bg-violet-400/15 dark:text-violet-200">SORU {currentIndex + 1}</span>
             <span className="text-xs font-semibold text-slate-400">Bir doğru cevap seç</span>
@@ -579,6 +631,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
               <CheckCircle2 className="h-4 w-4" /> Cevabın kaydedildi. İstersen değiştirebilirsin.
             </p>
           )}
+          </div>
         </section>
 
         {error && (
