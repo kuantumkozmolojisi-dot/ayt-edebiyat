@@ -61,12 +61,15 @@ if (!component.includes('type ViewMode = "words" | "confusions" | "rules";')) th
 if (component.includes("commonWrong")) throw new Error("Fabricated incorrect spelling variants must not be included.");
 if (!component.includes('id="spelling-global-search"')) throw new Error("The unified cross-section search input is missing.");
 if (!component.includes("normalizeSearch") || !component.includes("globalSearchResults")) throw new Error("The unified search index or Turkish search normalization is missing.");
-if (!component.includes("https://sozluk.gov.tr/?ara=") || component.includes("https://sozluk.gov.tr/kelime/")) throw new Error("The current TDK search deep-link is missing or an obsolete route remains.");
+if (!component.includes("https://sozluk.gov.tr/?ara=") || !component.includes("https://sozluk.gov.tr/kelime/") || component.includes("https://sozluk.gov.tr/gts?ara=")) throw new Error("The TDK search page and current word-detail deep-link must both be present.");
 if (!component.includes("/api/spelling-lookup")) throw new Error("Live TDK meaning lookup is missing.");
 if (!component.includes("Kelime anlamları · TDK") || !component.includes("searchScore")) throw new Error("Meaning display or relevance ranking is missing.");
 const lookupRoute = read("src/app/api/spelling-lookup/route.ts");
-if (!lookupRoute.includes("https://sozluk.gov.tr/gts?ara=") || !lookupRoute.includes("anlamlarListe")) {
+if (!lookupRoute.includes('new URL("https://sozluk.gov.tr/gts")') || !lookupRoute.includes('tdkUrl.searchParams.set("ara", query)') || !lookupRoute.includes("anlamlarListe")) {
   throw new Error("The TDK Güncel Türkçe Sözlük meaning API route is incomplete.");
+}
+if (!component.includes("TDK anlamını getir") || !component.includes("setLookupSequence")) {
+  throw new Error("The manual TDK lookup and retry control are missing.");
 }
 if (entries.filter((entry) => entry.sources.includes("TDK Güncel Türkçe Sözlük")).length < 200) {
   throw new Error("The 200-word TDK sourced expansion is incomplete.");
