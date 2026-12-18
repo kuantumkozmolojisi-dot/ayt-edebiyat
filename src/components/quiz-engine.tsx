@@ -81,7 +81,7 @@ function QuizPublisherStamp() {
       viewBox="0 0 512 512"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="h-auto w-[76%] max-w-[23rem] text-violet-800 opacity-[0.045] dark:text-violet-100 dark:opacity-[0.065]"
+      className="h-auto w-[76%] max-w-[23rem] text-violet-800 opacity-[0.055] dark:text-violet-100 dark:opacity-[0.075]"
     >
       <defs>
         <path id="quiz-publisher-seal-top" d="M 82 256 A 174 174 0 0 1 430 256" />
@@ -586,7 +586,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
         </div>
 
         <section className="relative isolate mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_50px_-35px_rgba(15,23,42,.28)] dark:border-slate-800 dark:bg-slate-900 sm:mt-7 sm:p-8">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center overflow-hidden">
             <QuizPublisherStamp />
           </div>
           <div className="relative z-10">
