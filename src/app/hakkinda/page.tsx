@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
   title: "Hakkında",
-  description: "AYT Edebiyat platformunun amacı, çalışma yöntemleri, oyunları ve içerik yaklaşımı."
+  description: "NetRota'nın TYT ve AYT çalışma alanları, içerikleri ve araçları hakkında bilgi."
 };
 
 const principles = [
@@ -37,9 +37,9 @@ export default function AboutPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-violet-200/60 shadow-[0_0_0_20px_rgba(139,92,246,.035),0_0_0_42px_rgba(139,92,246,.025)] dark:border-violet-300/10" />
         <div className="relative">
           <div className="flex size-14 items-center justify-center rounded-2xl bg-violet-100 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"><GraduationCap className="size-7" /></div>
-          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">AYT Edebiyat çalışma platformu</p>
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">NetRota · TYT ve AYT</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">Edebiyatı ezberlemekten öte, bağlantılarıyla öğren.</h1>
-          <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">Bu platform, AYT Türk Dili ve Edebiyatı hazırlığında konuları sistemli biçimde çalışmak, edebî dönemleri ve sanatçıları birbirine bağlamak, yazar-eser bilgisini pekiştirmek ve öğrendiklerini tekrar etmek için hazırlanmış bağımsız bir çalışma alanıdır.</p>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">NetRota, TYT ve AYT hazırlığında ders içeriklerini, testleri, sözlük ve tekrar araçlarını tek yerde bir araya getirir. Konu çalışmak, öğrendiklerini kontrol etmek ve eksiklerine yeniden dönmek için sade bir çalışma alanı sunar.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/konular" className="inline-flex h-11 items-center justify-center rounded-xl bg-violet-700 px-5 text-sm font-bold text-white hover:bg-violet-800">Konu anlatımlarına başla</Link>
             <Link href="/oyunlar" className="inline-flex h-11 items-center justify-center rounded-xl border bg-white/80 px-5 text-sm font-bold text-slate-800 hover:bg-white dark:bg-slate-900/70 dark:text-white">Oyun alanını keşfet</Link>
