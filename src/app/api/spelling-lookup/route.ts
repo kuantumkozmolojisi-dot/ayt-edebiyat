@@ -17,28 +17,36 @@ type TdkEntry = {
 };
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const query = (searchParams.get("q") ?? "").trim().replace(/\s+/g, " ");
 
   if (query.length < 2 || query.length > 80) {
-    return NextResponse.json({ results: [], source: "TDK Güncel Türkçe Sözlük" }, { status: 200 });
+    return NextResponse.json(
+      { results: [], source: "TDK Güncel Türkçe Sözlük" },
+      { status: 200, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
+  const tdkUrl = new URL("https://sozluk.gov.tr/gts");
+  tdkUrl.searchParams.set("ara", query);
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
   try {
-    const response = await fetch(
-      `https://sozluk.gov.tr/gts?ara=${encodeURIComponent(query)}`,
-      {
-        headers: { Accept: "application/json" },
-        next: { revalidate: 3600 },
-      }
-    );
+    const response = await fetch(tdkUrl, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: controller.signal,
+    });
 
     if (!response.ok) {
       return NextResponse.json(
-        { error: "TDK sözlüğüne şu anda ulaşılamıyor.", results: [] },
-        { status: 502 }
+        { error: "TDK sözlüğü şu anda yanıt vermiyor.", results: [], source: "TDK Güncel Türkçe Sözlük" },
+        { status: 502, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -69,12 +77,21 @@ export async function GET(request: Request) {
 
     return NextResponse.json(
       { results, source: "TDK Güncel Türkçe Sözlük" },
-      { status: 200 }
+      { status: 200, headers: { "Cache-Control": "no-store" } }
     );
-  } catch {
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === "AbortError";
     return NextResponse.json(
-      { error: "TDK sözlüğünden anlam alınamadı.", results: [] },
-      { status: 502 }
+      {
+        error: timedOut
+          ? "TDK yanıt vermedi. Biraz sonra yeniden deneyebilirsin."
+          : "TDK sözlüğüne ulaşılamadı. Bağlantını kontrol edip yeniden dene.",
+        results: [],
+        source: "TDK Güncel Türkçe Sözlük",
+      },
+      { status: 502, headers: { "Cache-Control": "no-store" } }
     );
+  } finally {
+    clearTimeout(timeout);
   }
 }

@@ -12,8 +12,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://ayt-edebiyat.vercel.app"),
-  applicationName: "AYT Edebiyat",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://netrota.vercel.app"),
+  applicationName: "NetRota",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }]
   },
-  appleWebApp: { capable: true, title: "AYT Edebiyat", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "NetRota", statusBarStyle: "black-translucent" },
   title: {
-    default: "AYT Edebiyat | Konular, Yazarlar, Eserler ve Testler",
-    template: "%s | AYT Edebiyat"
+    default: "NetRota | TYT ve AYT için ders ve çalışma araçları",
+    template: "%s | NetRota"
   },
-  description: "AYT Türk Dili ve Edebiyatı için dönemler, konular, yazarlar, eserler, edebi akımlar, sözlük ve çözümlü testler.",
-  keywords: ["AYT", "Türk Dili ve Edebiyatı", "AYT Edebiyat", "edebiyat testleri", "YKS"],
+  description: "TYT ve AYT hazırlığı için ders içerikleri, konu anlatımları, testler, tekrar araçları ve kişisel çalışma alanı.",
+  keywords: ["YKS", "TYT", "AYT", "ders içerikleri", "konu anlatımı", "testler", "çalışma araçları", "NetRota"],
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    title: "AYT Edebiyat",
-    description: "AYT Türk Dili ve Edebiyatı için konu anlatımı, yazar-eser arşivi ve çözümlü testler."
+    title: "NetRota",
+    description: "TYT ve AYT için ders içerikleri, testler ve çalışma araçları."
   }
 };
 

@@ -165,7 +165,7 @@ export function GlobalSearch() {
             <div className="border-b border-slate-100 p-4 sm:p-5 dark:border-slate-800">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-black tracking-[.18em] text-violet-600 dark:text-violet-300">AYT EDEBİYAT · GENEL ARAMA</p>
+                  <p className="text-[10px] font-black tracking-[.18em] text-violet-600 dark:text-violet-300">NETROTA · GENEL ARAMA</p>
                   <h2 id="global-search-title" className="mt-1 text-lg font-black tracking-tight text-slate-950 dark:text-white">Aradığın içeriği bul</h2>
                 </div>
                 <button type="button" onClick={closeSearch} aria-label="Aramayı kapat" className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
@@ -180,7 +180,7 @@ export function GlobalSearch() {
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder="Yazar, eser, kavram, kelime, yazım veya test ara..."
-                  aria-label="AYT Edebiyat genel arama"
+                  aria-label="NetRota genel arama"
                   aria-controls="global-search-results"
                   aria-activedescendant={results[activeIndex] ? "global-search-result-" + activeIndex : undefined}
                   className="h-full min-w-0 flex-1 bg-transparent py-3 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"

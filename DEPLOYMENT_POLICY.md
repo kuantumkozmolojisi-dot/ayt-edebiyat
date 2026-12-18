@@ -1,31 +1,28 @@
 # Deployment policy
 
-## Primary host: Netlify
+## Primary production host: Vercel
 
-Netlify is the production host until a deliberate Vercel migration is completed.
+NetRota is published from the Vercel project `netrota`.
 
-### Netlify build gate
+- Primary production URL: `https://netrota.vercel.app`.
+- The legacy `ayt-edebiyat.vercel.app` hostname may remain as an alternate alias while links are transitioned.
+- Preview deployments stay protected. The production URL is public.
+- Netlify configuration is retained as a standby/legacy setup; do not publish an independent Netlify production release unless a rollback is deliberately chosen.
 
-The repository uses `scripts/netlify-ignore-build.cjs` as Netlify's build ignore command. It is intentionally fail-closed:
+## Release gate
 
-- Ordinary commits and branch pushes do not run a Netlify build.
-- Pull request previews run only when the head commit message contains `[netlify-preview]`.
-- Production builds run only when a commit reaches `main` with `[netlify-release]` in its commit message.
-- If Netlify cannot read the commit metadata, it skips the build rather than unexpectedly publishing.
+1. Keep changes on a dedicated branch until checks pass.
+2. Run the spelling-data validator, question-bank validators, TypeScript, lint and Next.js production build.
+3. Wait for the Vercel deployment to reach `READY`.
+4. Smoke-test the homepage, key student routes, TDK lookup API, and direct TDK links.
+5. Assign the public production alias only to the reviewed deployment.
+6. Record the deployed commit and preserve the same code tree when later merging release work into `main`.
 
-To request a review preview, put `[netlify-preview]` in the latest PR head commit message. To publish a verified release, merge/squash to `main` with `[netlify-release]` in the resulting commit message.
+Do not publish intermediate edits. Group related changes into one reviewed deployment.
 
-Netlify's `ignore` command uses exit code 0 to skip a build and exit code 1 to continue. Deploy hooks bypass this gate, so do not create or use a deploy hook unless intentionally releasing.
+## Data and account safety
 
-## Secondary host: Vercel
-
-Automatic Git deployments are disabled in `vercel.json` with `git.deploymentEnabled: false`. The Vercel project is retained for a later migration, but is not a production host now.
-
-Before migrating:
-1. Confirm Netlify is still healthy and a rollback plan exists.
-2. Review Vercel project domains and environment variables.
-3. Restore Vercel Git deployments intentionally and create one production deployment.
-4. Verify auth redirects, server-side routes, assets and Supabase connectivity on Vercel.
-5. Only then change the public production domain.
-
-Never deploy every intermediate edit. Group related changes, preview once when ready, then publish one reviewed release.
+- Keep Supabase environment variables in the Vercel project; never place values in Git, logs or public responses.
+- Do not change Supabase Auth, RLS, student records or migrations as part of a UI/content release.
+- Registration must continue to create a session without mandatory email confirmation.
+- Use the public anon key only in supported client configuration; never expose service-role credentials.

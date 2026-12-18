@@ -170,12 +170,12 @@ function LearningHub({
             {signedIn ? initial : <LibraryBig className="h-8 w-8" />}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">AYT EDEBİYAT ÇALIŞMA MERKEZİ</p>
+            <p className="text-[9px] font-black tracking-[.16em] text-violet-700 dark:text-violet-300 sm:text-[10px]">NETROTA · ÇALIŞMA ALANI</p>
             <h1 className="mt-1.5 text-xl font-black tracking-tight text-slate-950 dark:text-white sm:text-2xl">
               {signedIn ? "Hoş geldin, " + firstName + "!" : "Bugün ne çalışmak istersin?"}
             </h1>
             <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300 sm:text-sm">
-              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Derslere, testlere ve edebiyat oyunlarına tek dokunuşla ulaş."}
+              {signedIn ? "Çalışma alanların ve ilerlemen burada." : "Ders içeriklerine, testlere ve çalışma araçlarına buradan ulaş."}
             </p>
           </div>
           {signedIn ? (
@@ -330,7 +330,7 @@ function LearningHub({
       )}
 
       <footer className="pb-2 text-center text-[10px] font-medium text-slate-400">
-        AYT Edebiyat · Öğren · Tekrar et · Başar
+        NetRota · TYT ve AYT için ders ve çalışma araçları
       </footer>
     </div>
   );

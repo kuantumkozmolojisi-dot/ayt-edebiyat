@@ -46,7 +46,8 @@
 
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+  body { max-width: 100%; overflow-x: clip; }
   body {
     @apply min-h-screen bg-background text-foreground antialiased;
     background-image: radial-gradient(ellipse at 8% 0%, rgba(124,58,237,.055), transparent 28rem), radial-gradient(ellipse at 96% 18%, rgba(14,165,233,.045), transparent 30rem);
