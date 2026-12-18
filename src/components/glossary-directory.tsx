@@ -10,7 +10,7 @@ function normalize(value: string) {
     .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
     .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
     .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
-    .replace(/\\s+/g, " ").trim();
+    .replace(/\s+/g, " ").trim();
 }
 
 export function GlossaryDirectory({ terms, initialQuery = "" }: { terms: Term[]; initialQuery?: string }) {
