@@ -11,7 +11,7 @@ const entries = JSON.parse(wordsMatch[1]);
 const uniqueWords = new Set(entries.map((entry) => normalize(entry.correct)));
 
 if (entries.length !== 1000) throw new Error("Expected exactly 1000 spelling entries; found " + entries.length + ".");
-if (uniqueWords.size !== 800) throw new Error("Duplicate spelling entries were found.");
+if (uniqueWords.size !== 1000) throw new Error("Duplicate spelling entries were found.");
 if (entries.some((entry) => !entry.correct || !Array.isArray(entry.sources) || entry.sources.length === 0)) {
   throw new Error("Every spelling entry must have a correct form and at least one source.");
 }
