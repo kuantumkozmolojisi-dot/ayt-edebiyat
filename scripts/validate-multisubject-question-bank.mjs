@@ -1,9 +1,14 @@
 import { readFileSync } from "node:fs";
 
 const files = [
-  { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2" },
-  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3" }
+  { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4 },
+  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4 },
+  { subject: "Tarih", path: "docs/question-batches/tarih-ek-10-ozgun-soru-2026-12-19.json", prefix: "f2", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
+  { subject: "Biyoloji", path: "docs/question-batches/biyoloji-10-ozgun-soru-2026-12-19.json", prefix: "f7", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
+  { subject: "Fizik", path: "docs/question-batches/fizik-ek-10-ozgun-soru-2026-12-19.json", prefix: "f3", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
+  { subject: "Edebiyat", path: "docs/question-batches/edebiyat-10-ozgun-soru-2026-12-19.json", prefix: "f8", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 }
 ];
+
 const allowedTypes = new Set(["bilgi", "kavram", "yazar_eser", "metin_yorumlama", "siir_cozumleme", "karsilastirma", "cikarim"]);
 const letters = ["A", "B", "C", "D", "E"];
 const ids = new Set();
@@ -13,20 +18,29 @@ const errors = [];
 for (const file of files) {
   const pack = JSON.parse(readFileSync(file.path, "utf8"));
   const questions = pack.questions ?? [];
-  if (pack.subject !== file.subject) errors.push(file.subject + ": paket başlığı uyuşmuyor.");
-  if (questions.length !== 20) errors.push(file.subject + ": 20 soru bekleniyordu; bulunan " + questions.length + ".");
-  const difficulty = Object.fromEntries(["easy", "medium", "hard"].map((d) => [d, questions.filter((q) => q.difficulty === d).length]));
-  if (difficulty.easy !== 4 || difficulty.medium !== 12 || difficulty.hard !== 4) {
-    errors.push(file.subject + ": zorluk dağılımı 4/12/4 değil: " + JSON.stringify(difficulty));
+
+  if (pack.subject !== file.subject) errors.push(file.subject + ": paket başlığı uyuşmuyor (" + file.path + ").");
+  if (pack.count !== file.count || questions.length !== file.count) {
+    errors.push(file.subject + ": " + file.count + " soru bekleniyordu; bulunan " + questions.length + ".");
   }
 
-  const answerDistribution = Object.fromEntries(["A", "B", "C", "D", "E"].map((letter) => [letter, questions.filter((q) => q.correct_option === letter).length]));
-  if (Object.values(answerDistribution).some((count) => count !== 4)) errors.push(file.subject + ": cevap anahtarı A-E için dörder kez dengelenmemiş: " + JSON.stringify(answerDistribution));
+  const difficulty = Object.fromEntries(["easy", "medium", "hard"].map((d) => [d, questions.filter((q) => q.difficulty === d).length]));
+  if (difficulty.easy !== file.easy || difficulty.medium !== file.medium || difficulty.hard !== file.hard) {
+    errors.push(file.subject + ": zorluk dağılımı beklenen " + file.easy + "/" + file.medium + "/" + file.hard + " değil: " + JSON.stringify(difficulty));
+  }
+
+  const answerDistribution = Object.fromEntries(letters.map((letter) => [letter, questions.filter((q) => q.correct_option === letter).length]));
+  if (Object.values(answerDistribution).some((count) => count !== file.answerCount)) {
+    errors.push(file.subject + ": cevap anahtarı A-E dengesi hatalı: " + JSON.stringify(answerDistribution));
+  }
 
   for (const [index, q] of questions.entries()) {
     const label = file.subject + " soru " + (index + 1) + " (" + (q.id ?? "ID yok") + ")";
-    if (!String(q.id ?? "").startsWith(file.prefix + "e00000-0000-4000-8000-") || ids.has(q.id)) errors.push(label + ": UUID biçimi hatalı veya tekrar ediyor.");
+    if (!String(q.id ?? "").startsWith(file.prefix + "e00000-0000-4000-8000-") || ids.has(q.id)) {
+      errors.push(label + ": UUID biçimi hatalı veya tekrar ediyor.");
+    }
     ids.add(q.id);
+
     if (q.subject !== file.subject) errors.push(label + ": ders bilgisi yanlış.");
     const body = String(q.body ?? "").trim();
     if (body.length < 35) errors.push(label + ": soru kökü çok kısa.");
@@ -42,11 +56,15 @@ for (const file of files) {
     if (!allowedTypes.has(q.question_type)) errors.push(label + ": soru türü standartta tanımlı değil.");
     if (!String(q.learning_objective ?? "").trim()) errors.push(label + ": ölçülen kazanım eksik.");
     if (!["easy", "medium", "hard"].includes(q.difficulty)) errors.push(label + ": zorluk seviyesi geçersiz.");
-    if (!String(q.source_url ?? "").startsWith("https://") || !String(q.source_title ?? "").trim()) errors.push(label + ": kaynak başlığı veya HTTPS adresi eksik.");
+    if (!String(q.source_url ?? "").startsWith("https://") || !String(q.source_title ?? "").trim()) {
+      errors.push(label + ": kaynak başlığı veya HTTPS adresi eksik.");
+    }
+
     const explanations = q.option_explanations ?? {};
     if (letters.some((l) => !String(explanations[l] ?? "").trim())) errors.push(label + ": A-E seçenek açıklamaları eksik.");
     const marked = letters.filter((l) => String(explanations[l] ?? "").trim().startsWith("Doğru:"));
     if (marked.length !== 1 || marked[0] !== q.correct_option) errors.push(label + ": Doğru: açıklaması cevap anahtarıyla uyuşmuyor.");
+
     if (q.source_verified !== false || q.published !== false || q.needs_review !== true || q.reviewed_at !== null) {
       errors.push(label + ": yeni soru kaynak ve ikinci editoryal kontrol tamamlanana kadar taslak kalmalı.");
     }
@@ -54,8 +72,9 @@ for (const file of files) {
 }
 
 if (errors.length) {
-  console.error("Tarih/Fizik soru bankası doğrulaması başarısız: " + errors.length + " hata.");
+  console.error("Çok dersli soru bankası doğrulaması başarısız: " + errors.length + " hata.");
   for (const error of errors) console.error("- " + error);
   process.exit(1);
 }
-console.log("Tarih/Fizik soru bankası doğrulaması başarılı: 40 soru; ders başına 4 kolay, 12 orta, 4 zor.");
+
+console.log("Çok dersli soru bankası doğrulaması başarılı: 80 soru kaydı; dört derste 40 yeni soru ve mevcut 40 tarih/fizik sorusu kontrol edildi.");

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Atom, BookOpen, Clock3, Landmark, Search, ShieldCheck } from "lucide-react";
+import { Atom, BookOpen, Clock3, Landmark, Leaf, Search, ShieldCheck } from "lucide-react";
 
 type Quiz = {
   id: string;
@@ -15,33 +15,56 @@ type Quiz = {
   quiz_questions?: { count?: number }[] | null;
 };
 
-type Filter = "all" | "edebiyat" | "tarih" | "fizik";
+type Filter = "all" | "edebiyat" | "tarih" | "fizik" | "biyoloji";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "Tüm testler" },
   { id: "edebiyat", label: "Edebiyat" },
   { id: "tarih", label: "Tarih" },
-  { id: "fizik", label: "Fizik" }
+  { id: "fizik", label: "Fizik" },
+  { id: "biyoloji", label: "Biyoloji" }
 ];
 
 const draftSubjects = [
   {
     id: "tarih" as const,
     title: "Tarih",
-    count: 20,
-    duration: 25,
-    description: "Tarihsel kaynak, İlk Türk devletleri, Türk-İslam tarihi, Osmanlı yenileşmesi ve yakın dönem konularından özgün sorular.",
-    note: "Soru paketi hazır. Kaynak ve ikinci editoryal inceleme bekliyor.",
+    count: 30,
+    newCount: 10,
+    duration: 15,
+    description: "İlk Türk devletleri, Osmanlı yenileşmesi, Millî Mücadele ve Cumhuriyet'e geçiş konularından yeni sorular eklendi.",
+    note: "Önceki 20 soruya 10 yeni özgün soru eklendi. Toplam 30 soru bağımsız kaynak ve editoryal inceleme bekliyor.",
     Icon: Landmark
   },
   {
     id: "fizik" as const,
     title: "Fizik",
-    count: 20,
-    duration: 30,
-    description: "Hareket, kuvvet, enerji, momentum, elektrik, manyetizma, dalgalar, optik ve modern fizik başlıklarından özgün sorular.",
-    note: "Soru paketi hazır. Kaynak ve ikinci editoryal inceleme bekliyor.",
+    count: 30,
+    newCount: 10,
+    duration: 15,
+    description: "Enerji, elektrik, dalgalar, optik, itme-momentum ve sıvı basıncı konularından yeni sorular eklendi.",
+    note: "Önceki 20 soruya 10 yeni özgün soru eklendi. Toplam 30 soru bağımsız kaynak ve editoryal inceleme bekliyor.",
     Icon: Atom
+  },
+  {
+    id: "biyoloji" as const,
+    title: "Biyoloji",
+    count: 10,
+    newCount: 10,
+    duration: 15,
+    description: "Hücre bölünmeleri, kalıtım, enzimler, fotosentez ve ekosistem ekolojisi konularından 10 özgün soru.",
+    note: "10 soruluk yeni paket kaynak ve ikinci editoryal inceleme bekliyor.",
+    Icon: Leaf
+  },
+  {
+    id: "edebiyat" as const,
+    title: "Edebiyat",
+    count: 10,
+    newCount: 10,
+    duration: 15,
+    description: "Geçiş Dönemi eserleri, Tanzimat, Servet-i Fünun, Fecr-i Âti, Millî Edebiyat ve halk şiirinden 10 özgün soru.",
+    note: "10 soruluk yeni paket kaynak ve ikinci editoryal inceleme bekliyor.",
+    Icon: BookOpen
   }
 ];
 
@@ -51,6 +74,7 @@ function subjectOf(quiz: Quiz): Filter {
   const topic = String(topicValue ?? "").toLocaleLowerCase("tr-TR");
   if (title.includes("tarih") || topic.includes("tarih")) return "tarih";
   if (title.includes("fizik") || topic.includes("fizik")) return "fizik";
+  if (title.includes("biyoloji") || topic.includes("biyoloji")) return "biyoloji";
   return "edebiyat";
 }
 
@@ -74,7 +98,8 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
     all: quizzes.length,
     edebiyat: quizzes.filter((quiz) => subjectOf(quiz) === "edebiyat").length,
     tarih: quizzes.filter((quiz) => subjectOf(quiz) === "tarih").length,
-    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length
+    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,
+    biyoloji: quizzes.filter((quiz) => subjectOf(quiz) === "biyoloji").length
   }), [quizzes]);
 
   const visibleDrafts = draftSubjects.filter((item) => filter === "all" || filter === item.id);
@@ -119,10 +144,10 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            <h2 className="text-sm font-bold uppercase tracking-[.12em] text-slate-600 dark:text-slate-300">Yeni dersler · inceleme aşamasında</h2>
+            <h2 className="text-sm font-bold uppercase tracking-[.12em] text-slate-600 dark:text-slate-300">Yeni ve genişletilen ders paketleri · inceleme aşamasında</h2>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
-            {visibleDrafts.map(({ id, title, count, duration, description, note, Icon }) => (
+            {visibleDrafts.map(({ id, title, count, newCount, duration, description, note, Icon }) => (
               <article key={id} className="rounded-3xl border border-dashed border-amber-300 bg-amber-50/70 p-5 dark:border-amber-900 dark:bg-amber-950/20">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-amber-700 shadow-sm dark:bg-slate-900 dark:text-amber-300">
@@ -133,7 +158,8 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
                 <h3 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">{title} Soru Paketi</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  <span>{count} özgün taslak soru</span>
+                  <span>{newCount} yeni soru</span>
+                  <span>{count} toplam taslak soru</span>
                   <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {duration} dk hedef süre</span>
                 </div>
                 <p className="mt-4 border-t border-amber-200 pt-3 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:text-amber-200">{note} Bu sorular editoryal onay tamamlanmadan test motorunda açılmaz.</p>
@@ -153,7 +179,7 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
             {visibleQuizzes.map((quiz) => {
               const subject = subjectOf(quiz);
               const questionCount = quiz.quiz_questions?.[0]?.count ?? 0;
-              const Icon = subject === "tarih" ? Landmark : subject === "fizik" ? Atom : BookOpen;
+              const Icon = subject === "tarih" ? Landmark : subject === "fizik" ? Atom : subject === "biyoloji" ? Leaf : BookOpen;
               return (
                 <article key={quiz.id} className="group flex min-h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex items-start justify-between gap-3">
@@ -163,7 +189,7 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
                   <h3 className="mt-4 text-lg font-extrabold leading-snug text-slate-900 dark:text-white">{quiz.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{quiz.description}</p>
                   <div className="mt-4 flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-xs font-semibold text-slate-500 dark:border-slate-800">
-                    <span>{subject === "edebiyat" ? "Edebiyat" : subject === "tarih" ? "Tarih" : "Fizik"}</span>
+                    <span>{subject === "edebiyat" ? "Edebiyat" : subject === "tarih" ? "Tarih" : subject === "fizik" ? "Fizik" : "Biyoloji"}</span>
                     <span>{questionCount} soru</span>
                     <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" />{quiz.duration_minutes} dk</span>
                     <span>{quiz.kind === "deneme" ? "Deneme" : "Konu testi"}</span>
