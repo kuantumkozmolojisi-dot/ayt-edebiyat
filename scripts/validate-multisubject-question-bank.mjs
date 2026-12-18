@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 const files = [
   { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2" },
-  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3" }
+  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3" },\n  { subject: "TYT Türkçe", path: "docs/question-batches/tyt-turkce-dil-bilgisi-2026-12-18.json", prefix: "f6" }
 ];
 const allowedTypes = new Set(["bilgi", "kavram", "yazar_eser", "metin_yorumlama", "siir_cozumleme", "karsilastirma", "cikarim"]);
 const letters = ["A", "B", "C", "D", "E"];
@@ -54,8 +54,8 @@ for (const file of files) {
 }
 
 if (errors.length) {
-  console.error("Tarih/Fizik soru bankası doğrulaması başarısız: " + errors.length + " hata.");
+  console.error("Çok dersli soru bankası doğrulaması başarısız: " + errors.length + " hata.");
   for (const error of errors) console.error("- " + error);
   process.exit(1);
 }
-console.log("Tarih/Fizik soru bankası doğrulaması başarılı: 40 soru; ders başına 4 kolay, 12 orta, 4 zor.");
+console.log("Çok dersli soru bankası doğrulaması başarılı: tüm derslerde 20 soru; ders başına 4 kolay, 12 orta, 4 zor.");
