@@ -7,13 +7,13 @@ type TdkExample = {
 
 type TdkMeaning = {
   anlam?: string;
+  ozelliklerListe?: Array<{ tam_adi?: string; kisa_adi?: string }>;
   orneklerListe?: TdkExample[];
 };
 
 type TdkEntry = {
   madde?: string;
   anlamlarListe?: TdkMeaning[];
-  ozelliklerListe?: Array<{ tam_adi?: string; kisa_adi?: string }>;
 };
 
 export const runtime = "nodejs";
@@ -49,9 +49,12 @@ export async function GET(request: Request) {
       .slice(0, 6)
       .map((entry) => ({
         word: entry.madde!.trim(),
-        partOfSpeech: (entry.ozelliklerListe ?? [])
-          .map((item) => item.kisa_adi || item.tam_adi)
-          .filter(Boolean)
+        partOfSpeech: Array.from(new Set(
+          (entry.anlamlarListe ?? [])
+            .flatMap((meaning) => meaning.ozelliklerListe ?? [])
+            .map((item) => item.kisa_adi || item.tam_adi)
+            .filter((item): item is string => Boolean(item))
+        ))
           .slice(0, 3)
           .join(", "),
         meanings: (entry.anlamlarListe ?? [])
