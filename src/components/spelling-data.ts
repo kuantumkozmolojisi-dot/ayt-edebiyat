@@ -10542,5 +10542,5076 @@ export const spellingEntries = [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
     ],
     "priority": false
+  },
+  {
+    "correct": "abandone",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Boks sporunda dövüşemeyecek duruma gelen boksörün karşılaşmayı yarıda bırakması",
+      "Herhangi bir olay karşısında çaresiz duruma düşme"
+    ]
+  },
+  {
+    "correct": "abartı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyi, bir olayı olduğundan büyük veya çok gösterme, mübalağa"
+    ]
+  },
+  {
+    "correct": "abıkevser",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cennette bulunduğuna inanılan ırmak, havuz veya çeşmenin suyu"
+    ]
+  },
+  {
+    "correct": "aborda",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir deniz teknesinin başka bir tekneye, bir iskeleye veya bir rıhtıma yanını vererek yanaşması"
+    ]
+  },
+  {
+    "correct": "abrakadabra",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eski çağlarda bazı hastalıklara iyi geldiğine inanılan büyülü söz",
+      "Sihirbazların sıkça kullandığı büyü sözü"
+    ]
+  },
+  {
+    "correct": "abullabut",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kaba saba ve anlayışsız (kimse)",
+      "Biçimsiz ve kötü giyinen, giyimine özen göstermeyen (kimse)"
+    ]
+  },
+  {
+    "correct": "abuzambak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Garip sözler söyleyen, tuhaf hareketlerde bulunan (kimse)"
+    ]
+  },
+  {
+    "correct": "acemaşiran",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Klasik Türk müziğinde kullanılan şet makamlarından biri"
+    ]
+  },
+  {
+    "correct": "acemborusu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Canlı kırmızı renkli çiçek açan, uzun boylu bir tür süs bitkisi (Bignonia radicams)"
+    ]
+  },
+  {
+    "correct": "acemkürdi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Klasik Türk müziğinde birleşik bir makam"
+    ]
+  },
+  {
+    "correct": "açıkça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gizli bir yönü kalmaksızın, kolay anlaşılır bir biçimde, alenen, aşikâre"
+    ]
+  },
+  {
+    "correct": "açıkçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Borsada fiyat dalgalanmalarından yararlanarak açıktan para kazanan kimse"
+    ]
+  },
+  {
+    "correct": "açıklanan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Açıklamalar sonunda ortaya çıkması beklenen kavram, açıklayan"
+    ]
+  },
+  {
+    "correct": "açıklıkölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir mikroskobun açıklığını ölçmeye yarayan alet"
+    ]
+  },
+  {
+    "correct": "adacyo",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yavaş, ağır bir biçimde çalınan beste"
+    ]
+  },
+  {
+    "correct": "adamcağız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendisine sevgi veya acıma duyulan erkek"
+    ]
+  },
+  {
+    "correct": "adamcıl",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnsandan ürkmeyen, insana alışmış olan, insana sokulan, sıcakkanlı, munis"
+    ]
+  },
+  {
+    "correct": "adayavrusu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İki veya üç çifte kürekli küçük balıkçı teknesi"
+    ]
+  },
+  {
+    "correct": "adımbaşı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birbirine yakın yerlerde, sık aralıklarla"
+    ]
+  },
+  {
+    "correct": "adımsayar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yürüme sırasında gerçek sonuçlara varabilmek için geçilen yerin uzunluğunu anlayabilmek amacıyla ayağa veya bele takılan alet, pedometre"
+    ]
+  },
+  {
+    "correct": "adliye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hukuk ve adalet işlerini gören devlet kuruluşları",
+      "Hukuk ve adalet işlerinin görüldüğü resmî yapı"
+    ]
+  },
+  {
+    "correct": "affetmişsin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`hiç de öyle değil, yanılıyorsun` anlamında kullanılan bir söz"
+    ]
+  },
+  {
+    "correct": "affettuoso",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir parça yumuşak ve duygulu bir biçimde çalınarak"
+    ]
+  },
+  {
+    "correct": "afiyet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hasta olmama durumu, sağlık, esenlik"
+    ]
+  },
+  {
+    "correct": "afyonkeş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Keyif için afyon yutan veya çeken, afyon tiryakisi olan kimse"
+    ]
+  },
+  {
+    "correct": "agaragar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Deniz yosunlarından çıkarılan, beslenme endüstrisinde, hekimlikte ve bakteriyolojide kullanılan bir jelatin türü, jeloz"
+    ]
+  },
+  {
+    "correct": "agitato",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Canlı ve coşkulu bir biçimde (çalınmak)"
+    ]
+  },
+  {
+    "correct": "aglütinin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Serumda meydana gelen ve pıhtılaşmaya sebep olan antikor"
+    ]
+  },
+  {
+    "correct": "agronomi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çiftçilikle ilgili bilgilerin araştırıldığı bilim dalı"
+    ]
+  },
+  {
+    "correct": "agucuk",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Süt çocuğunu sevmek için söylenen bir söz"
+    ]
+  },
+  {
+    "correct": "ağabey",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Büyük erkek kardeş, ağa, aka, ede, efe",
+      "Saygı ve sevgi göstermek üzere yaşça büyük olan erkeklere söylenen bir seslenme sözü"
+    ]
+  },
+  {
+    "correct": "ağacık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ağalara sevgiyle yaklaşıldığında söylenen bir söz"
+    ]
+  },
+  {
+    "correct": "ağaççık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Taflan gibi dalları dibinden başlayarak çatallanan küçük ağaç"
+    ]
+  },
+  {
+    "correct": "ağaçkesen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Zar kanatlılardan, kurtçukları en çok gül fidanları üzerinde yaşayarak yapraklara zarar veren, kara renkli bir böcek (Hylotoma)"
+    ]
+  },
+  {
+    "correct": "ağaçsı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ağacı andıran, ağaca benzeyen, ağaç gibi, ağacımsı"
+    ]
+  },
+  {
+    "correct": "babafingo",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yelkenli gemilerde direklerin ve gabyanın üstünde bulunan en yüksek bölüm"
+    ]
+  },
+  {
+    "correct": "badana",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Duvarları boyamak için kullanılan sulandırılmış kireç veya boya"
+    ]
+  },
+  {
+    "correct": "badire",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birdenbire ortaya çıkan tehlikeli durum"
+    ]
+  },
+  {
+    "correct": "bağdaş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sağ ayağı sol uyluğun, sol ayağı sağ uyluğun altına alarak oturma biçimi"
+    ]
+  },
+  {
+    "correct": "bağdaşık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birbirlerine benzer karakterlere veya yapıya sahip parça veya birimlerden oluşan (bütün veya topluluk), mütecanis, homojen"
+    ]
+  },
+  {
+    "correct": "bağırgan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bağırıp çağıran, tepkisini hemen ve sert bir biçimde dışa vuran"
+    ]
+  },
+  {
+    "correct": "bağırsak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sindirim organının mideden anüse kadar olan, ince bağırsak ve kalın bağırsaktan oluşan bölümü"
+    ]
+  },
+  {
+    "correct": "bağırtlak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Orta büyüklükte, eti sevilen bir cins göçebe ördek, bozkır tavuğu (Querquedula)"
+    ]
+  },
+  {
+    "correct": "bağlaç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eş görevli kelimeleri veya önermeleri birbirine bağlayan kelime türü, rabıt, rabıt edatı: Ve, ya, veya, ya da birer bağlaçtır"
+    ]
+  },
+  {
+    "correct": "bağlılaşık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Biri ötekine bağlı olarak var olan, biri olmadan öteki düşünülemeyen iki şeyin bu ilişki yönünden durumu"
+    ]
+  },
+  {
+    "correct": "bağrıkara",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir tür iskete kuşu (Saxicola torquata)"
+    ]
+  },
+  {
+    "correct": "bahane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyin gerçek sebebi gizlenerek ileri sürülen uydurma sebep"
+    ]
+  },
+  {
+    "correct": "baharatçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Baharat alım satımıyla uğraşan kimse, baharcı"
+    ]
+  },
+  {
+    "correct": "bahariye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Divan edebiyatında, bahar tasviri ile başlayan kaside"
+    ]
+  },
+  {
+    "correct": "bahçıvan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir bahçenin düzenlenmesi ve bakımıyla görevli kimse",
+      "Geçimini bahçe ürünlerini yetiştirip satmakla sağlayan kimse"
+    ]
+  },
+  {
+    "correct": "bahriye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir devletin deniz güçlerinin ve kuruluşlarının bütünü"
+    ]
+  },
+  {
+    "correct": "bahşiş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yapılan bir hizmete ödenen ücretten ayrı olarak fazladan verilen para, kahve parası"
+    ]
+  },
+  {
+    "correct": "bakalit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Formaldehit ile bir fenolün yoğunlaşması sonucu elde edilen yapay reçine"
+    ]
+  },
+  {
+    "correct": "bakalorya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üniversitelere girebilmek için lise öğreniminden sonra verilen olgunluk sınavı"
+    ]
+  },
+  {
+    "correct": "bakanak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Geviş getiren hayvanların ayaklarının arkasındaki körelmiş tırnak, kemik çıkıntısı"
+    ]
+  },
+  {
+    "correct": "bakara",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İskambil kâğıdı ile oynanan bir kumar"
+    ]
+  },
+  {
+    "correct": "bakarsın",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`belli olmaz` anlamında kullanılan bir söz"
+    ]
+  },
+  {
+    "correct": "bakındı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Bak hele, olacak şey mi?` anlamlarında şaşma bildiren bir söz"
+    ]
+  },
+  {
+    "correct": "bakırsı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bakırı andıran, bakıra benzeyen, bakır gibi, bakırımsı"
+    ]
+  },
+  {
+    "correct": "bakkal",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yiyecek, içecek vb. maddeleri perakende olarak satan kimse",
+      "Bu maddelerin satıldığı dükkân"
+    ]
+  },
+  {
+    "correct": "baklan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Anguda benzeyen kırmızı renkli bir tür yaban kazı (Otis tarda)"
+    ]
+  },
+  {
+    "correct": "bakraç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çoğunlukla bakırdan yapılan küçük kova",
+      "Bu kovanın alabildiği miktarda olan"
+    ]
+  },
+  {
+    "correct": "bakteridi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şarbon hücresi gibi hareketsiz bakteri"
+    ]
+  },
+  {
+    "correct": "bakterikıran",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Canlıların vücudunda veya laboratuvar deneylerinde bakterileri fiziksel, kimyasal etkiyle öldüren (etken), bakterisit"
+    ]
+  },
+  {
+    "correct": "bakteriyolog",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bakteriyoloji alanında çalışan kimse"
+    ]
+  },
+  {
+    "correct": "balalayka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üç köşeli, üç teli olan Rus çalgısı"
+    ]
+  },
+  {
+    "correct": "balayı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Evlilik hayatının ilk ayı veya ilk günleri"
+    ]
+  },
+  {
+    "correct": "baldır",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bacağın dizden ayak bileğine kadar olan bölümü, incik",
+      "Bu bölümün yumuşak ve şişkin olan arka tarafı"
+    ]
+  },
+  {
+    "correct": "baldırak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Don, pantolon vb. giysilerin dizden aşağı olan bölümü",
+      "Kılıç kayışının aşağı uzanan parçası"
+    ]
+  },
+  {
+    "correct": "baldırıkara",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Nemli yerlerde yetişen birçok eğrelti otu türünün ortak adı, karabaldır"
+    ]
+  },
+  {
+    "correct": "balgam",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Solunum organlarının salgıladığı, ağızdan dışarı atılan sümüksü madde"
+    ]
+  },
+  {
+    "correct": "balhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bal süzme ve paketleme işlemlerinin yapıldığı yer"
+    ]
+  },
+  {
+    "correct": "balıkçıllar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çoğunlukla uzun bacaklı, uzun gagalı balıkçıl cinsinden kuşlar alt takımı"
+    ]
+  },
+  {
+    "correct": "balıkçın",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Perde ayaklılardan, uzunca gagalı, uzun ve çatal kuyruklu, deniz kıyılarında yaşayan bir kuş cinsi, deniz kırlangıcı (Sterna hirundo)"
+    ]
+  },
+  {
+    "correct": "balıketinde",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kilosu ortalamanın biraz üstünde olan (kadın), balıketi, dolgun"
+    ]
+  },
+  {
+    "correct": "balıkgözü",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ayakkabıların bağ geçirilen deliklerine ve kemer deliklerine takılan maden, kemik vb.nden yapılmış halka"
+    ]
+  },
+  {
+    "correct": "balıkhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Balıkların toptan satışa çıkarıldığı, soğuk hava deposu olan yer"
+    ]
+  },
+  {
+    "correct": "balıklava",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Deniz, göl ve ırmaklarda balık yatağı olan yer"
+    ]
+  },
+  {
+    "correct": "balıknefesi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Balinagillerin başından çıkarılan ve kozmetik maddeler ve süslü mumlar yapımında kullanılan bir yağ"
+    ]
+  },
+  {
+    "correct": "cambazhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cambazların oyunlarını gösterdikleri yer"
+    ]
+  },
+  {
+    "correct": "cancağız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Kendiliğinden isterse, içinden gelirse` anlamındaki cancağızı isterse sözünde geçer"
+    ]
+  },
+  {
+    "correct": "candan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İçten, yürekten, gönülden, samimi",
+      "İçtenlikle, istekle, ilgiyle"
+    ]
+  },
+  {
+    "correct": "canevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kalbin altındaki bölge",
+      "En duyarlı yer, yürek, kalpgâh"
+    ]
+  },
+  {
+    "correct": "canlandırım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ortada kalan kalıntılarına göre bir eserin ana tasarısına uygun olarak yeniden çizimi"
+    ]
+  },
+  {
+    "correct": "cartadak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birdenbire ve gürültü ile, cartadan"
+    ]
+  },
+  {
+    "correct": "cayırtı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şiddetli yanma, yırtılma sırasında çıkan sesin adı"
+    ]
+  },
+  {
+    "correct": "cazırtı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cazırdama sırasında çıkan sesin adı"
+    ]
+  },
+  {
+    "correct": "çaçaça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Meksika'dan yayılmış, hareketli, modern bir dans"
+    ]
+  },
+  {
+    "correct": "çağdaş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Aynı çağda yaşayan, çağcıl, asri, muasır",
+      "Bulunulan çağın anlayışına, şartlarına uygun olan, çağcıl, uygarca, asri, modern"
+    ]
+  },
+  {
+    "correct": "çağırtkan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ötüşüyle kendi türünden olan kuşların çevresine toplanması için avcıların yararlandığı kuş, çığırtkan"
+    ]
+  },
+  {
+    "correct": "çağlayan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Küçük bir akarsuyun, çok yüksek olmayan bir yerden dökülüp aktığı yer, küçük şelale, çağlar"
+    ]
+  },
+  {
+    "correct": "çağlayık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yerden ses çıkararak, gürültüyle kaynayarak çıkan genellikle sıcak su, kaynak"
+    ]
+  },
+  {
+    "correct": "çağrım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yüksek bir sesin yetişebileceği kadar uzaklık"
+    ]
+  },
+  {
+    "correct": "çakıltı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çakıl taşı vb. kımıldatıldığında çıkan ses"
+    ]
+  },
+  {
+    "correct": "çakıntı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şimşek çakması, parlaması",
+      "Ani buluş, düşünce, beklenmeyen söz veya davranış"
+    ]
+  },
+  {
+    "correct": "çakırdoğan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yırtıcı kuşlardan bir tür doğan, tuğrul (Accipiter gentilis)"
+    ]
+  },
+  {
+    "correct": "çakırkanat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kanatları mavi hareli bir tür ördek (Anas crecca)"
+    ]
+  },
+  {
+    "correct": "çakmakçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çakmak yapan veya satan kimse",
+      "Tüfek ve tabanca çakmaklarını yapan ve onaran kimse"
+    ]
+  },
+  {
+    "correct": "çakşır",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Paça bölümü diz üstünde veya diz altında kalan bir tür erkek şalvarı",
+      "Kuşların ayağında bulunan ve süs gibi görünen tüy"
+    ]
+  },
+  {
+    "correct": "çalapaça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Zorla yürüterek, sürükleye sürükleye"
+    ]
+  },
+  {
+    "correct": "çalçene",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Durup dinlenmeden konuşan, çenesi düşük (kimse), geveze"
+    ]
+  },
+  {
+    "correct": "çalgıhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Müzik evi, çalgılı lokanta veya eğlence yeri"
+    ]
+  },
+  {
+    "correct": "çalkar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tahıl tanesini yabancı nesnelerden seçmeye veya tohumlukta kullanılacak tahılı ayırmaya yarayan döner kalburlu araç, çalkağı, çalkak"
+    ]
+  },
+  {
+    "correct": "çamuka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gümüş balığına benzer bir balık (Atherina hepsetus)"
+    ]
+  },
+  {
+    "correct": "çamurcun",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Anadolu ve Kuzey Afrika'da yaşayan bir tür ördek"
+    ]
+  },
+  {
+    "correct": "dağcıl",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dağ şartlarına ve iklimine göre yetiştirilen (bitki)"
+    ]
+  },
+  {
+    "correct": "dağlıç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kıvırcık koç ile Karaman koyununun birleşmesinden doğan melez koyun"
+    ]
+  },
+  {
+    "correct": "daktilograf",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yazı makinesi ile yazı yazan kimse, daktilo"
+    ]
+  },
+  {
+    "correct": "daktiloskopi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Parmak izine dayanarak kimlik belirleme yöntemi"
+    ]
+  },
+  {
+    "correct": "daktilotekni",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Suçlunun parmak izlerini belirlemeye, kimliğini araştırıp bulmaya yarayan yöntemlerin bütünü"
+    ]
+  },
+  {
+    "correct": "dalavere",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yalan dolanla gizlice görülen kötü iş, gizli oyun"
+    ]
+  },
+  {
+    "correct": "dalcık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ana dalın kollarından her biri, küçük dal"
+    ]
+  },
+  {
+    "correct": "daldırma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cam veya seramikten yapılmış bir tür kulplu kap"
+    ]
+  },
+  {
+    "correct": "dalgaölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Oluşan dalgaların yüksekliğini ve derinliğini ölçen alet"
+    ]
+  },
+  {
+    "correct": "dalkavukça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dalkavuk gibi, yaltakça",
+      "(dalkavu'kça) Dalkavuğa yakışır bir biçimde, yaltakça"
+    ]
+  },
+  {
+    "correct": "dalkılıç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kılıcını çekmiş olarak, yalın kılıç"
+    ]
+  },
+  {
+    "correct": "dalkurutan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kabuk altındaki odun katında oyuklar açarak dişbudak sürgünlerini ve zeytin dallarını kurutan kın kanatlı böcek (Hylesinus oleiperda)"
+    ]
+  },
+  {
+    "correct": "dalyan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Deniz, göl ve ırmakların kıyılara yakın yerlerinde ağ ve kazıklarla oluşturulan, büyük balık avlama yeri"
+    ]
+  },
+  {
+    "correct": "dalyarak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Budalalığı yüzünden her zaman densizlik, küstahlık eden (kimse)"
+    ]
+  },
+  {
+    "correct": "dalyasan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sarıkların omuz üzerine dökülen ucu"
+    ]
+  },
+  {
+    "correct": "damacana",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Su vb. sıvıları taşımaya yarayan, dar ağızlı, şişkin karınlı, genellikle hasır veya plastik sepet içinde korunan büyük şişe"
+    ]
+  },
+  {
+    "correct": "damaksı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Boğumlanma noktası damakta bulunan (ses)"
+    ]
+  },
+  {
+    "correct": "damarlanma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir organın, bir bölgenin damarlarının belirginleşmesi durumu"
+    ]
+  },
+  {
+    "correct": "damasko",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çoğunlukla döşemelik olarak kullanılan, keten ve ipek karışımı bir kumaş türü"
+    ]
+  },
+  {
+    "correct": "damıtık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Damıtma yoluyla, damıtılarak elde edilmiş olan"
+    ]
+  },
+  {
+    "correct": "damper",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şasinin üzerine takılmış, inip kalkan kasası olan, kendinden hareketli, yükü boşaltan düzen"
+    ]
+  },
+  {
+    "correct": "dandini",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "(da'ndini) Düzensiz, karışık, darmadağınık",
+      "Bebekleri uyuturken, oyalarken söylenen tekerlemelerde geçen bir söz"
+    ]
+  },
+  {
+    "correct": "danışık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Olmayan bir durumu varmış gibi göstermek veya olduğundan başka anlatmak için önceden yapılan anlaşma, muvazaa"
+    ]
+  },
+  {
+    "correct": "danışman",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bilgi ve düşüncesi alınmak için kendisine danışılan görevli kimse, müşavir"
+    ]
+  },
+  {
+    "correct": "dantel",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Her türlü iplikle örülen veya bir kumaşın kenarına işlenen türlü biçimde ince ve ağ görünümünde örgü, tentene"
+    ]
+  },
+  {
+    "correct": "darbuka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Toprak veya madenden yapılan, bir yanı açık, vurmalı çalgı"
+    ]
+  },
+  {
+    "correct": "davetiye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir toplantıya, bir yere çağırmak üzere düzenlenen davet yazısı, çağrılık"
+    ]
+  },
+  {
+    "correct": "davetname",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yasal bir iş için gönderilen davetiye"
+    ]
+  },
+  {
+    "correct": "davgana",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnce, dar boyunlu küçük testi, toprak sürahi"
+    ]
+  },
+  {
+    "correct": "davlumbaz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dumanı ve kokuları toplayıp bacaya vermeye yarayan çıkıntı",
+      "Yandan çarklı vapurların çarklarını örten yarım daire biçimindeki kapak"
+    ]
+  },
+  {
+    "correct": "dayanılmaz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Karşı konulamaz veya karşı çıkılamaz (kimse veya şey), tahammülfersa",
+      "Tahammül edilemez, katlanılamaz"
+    ]
+  },
+  {
+    "correct": "dayanım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir varlığın dış etkilere karşı direnme özelliği, direnç"
+    ]
+  },
+  {
+    "correct": "dayanışık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üyeleri arasında dayanışma bulunan (millet, topluluk, sınıf vb.), mütesanit"
+    ]
+  },
+  {
+    "correct": "ebonit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yüz kısım kauçuğun otuz iki kısım kükürtle işlenmesinden elde edilen plastik madde"
+    ]
+  },
+  {
+    "correct": "edevat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir iş için gerekli olan malzemelerin, parçaların tümü"
+    ]
+  },
+  {
+    "correct": "efendibaba",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bazı ailelerde çocukların babaları, gelinlerin kayınpederleri için kullandıkları saygı sözü"
+    ]
+  },
+  {
+    "correct": "efendicik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Efendi sözünün sevgiyle dolu söylenen biçimi",
+      "Davranışları efendiliğe yakışmayan kimse"
+    ]
+  },
+  {
+    "correct": "eflatunumsu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Rengi eflatunu andıran, eflatuna benzeyen, eflatunsu"
+    ]
+  },
+  {
+    "correct": "efsanevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Efsanelerde geçen, kendisi için efsaneler düzülen veya efsaneyi andırır nitelikte olan (kimse, hayvan, yer), menkıbevi"
+    ]
+  },
+  {
+    "correct": "eğimölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir yüzey, düzlem, yol veya cihazın yatay düzleme oranla eğimini ölçen araç, klinometre"
+    ]
+  },
+  {
+    "correct": "eğinti",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eğelenen bir şeyden dökülen ince toz"
+    ]
+  },
+  {
+    "correct": "eğlendiri",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gazino, bar vb. yerlerde müşterileri oyalamak, eğlendirmek amacıyla yapılan ilgi çekici gösteri, atraksiyon"
+    ]
+  },
+  {
+    "correct": "eğlenti",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Neşeli ve hoşça vakit geçirilen toplantı"
+    ]
+  },
+  {
+    "correct": "ehlibeyit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hz. Muhammed'in kızı, damadı ve torunlarından oluşan ailesi"
+    ]
+  },
+  {
+    "correct": "ehlikeyif",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Rahatına düşkün kimse, keyif sahibi"
+    ]
+  },
+  {
+    "correct": "ehlisalip",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "XI. ve XII. yüzyıllarda Batılı Hristiyanlarca kutsal yerleri Müslümanların elinden almayı amaçlayan seferlere katılan kimse"
+    ]
+  },
+  {
+    "correct": "ejderha",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Türlü biçimlerde tasarlanan korkunç bir masal canavarı, ejder, dragon"
+    ]
+  },
+  {
+    "correct": "ekinokok",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Etoburların gelişmiş dönemlerinde bağırsaklarında yaşayan bir tür tenya"
+    ]
+  },
+  {
+    "correct": "fabrikasyon",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Fabrikada yapılarak tüketime hazır duruma getirilen (madde)"
+    ]
+  },
+  {
+    "correct": "façeta",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Elmasın yontulmuş yüzlerinden her biri"
+    ]
+  },
+  {
+    "correct": "façuna",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Halatın örselenecek yerine tel veya sicimle yapılan sargı"
+    ]
+  },
+  {
+    "correct": "fağfur",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çin imparatorlarına verilen unvan",
+      "Çin'de yapılmış kâse, tabak, vazo vb. porselen eşya"
+    ]
+  },
+  {
+    "correct": "fakfon",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bakır, nikel ve çinkodan oluşan gümüş görünümünde bir alaşım"
+    ]
+  },
+  {
+    "correct": "fakülte",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir üniversitenin, öğrenim alanı veya uzmanlık konusu bakımından ayrılmış kollarından her biri"
+    ]
+  },
+  {
+    "correct": "falanj",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eski Yunanlarda, özellikle Makedonya yayalarının çekirdeğini oluşturan mızraklı alay",
+      "Bazı ülkelerde yarı askerî, siyasi kuruluş"
+    ]
+  },
+  {
+    "correct": "falname",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Fala bakmanın inceliklerini ve yorumlama özelliklerini anlatan kitap"
+    ]
+  },
+  {
+    "correct": "fanfan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Konuşması çok iyi anlaşılmayan (kimse)"
+    ]
+  },
+  {
+    "correct": "fanfar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bakır üflemeli çalgılardan oluşan orkestra",
+      "Bu orkestranın çaldığı tartımlı ve canlı parça"
+    ]
+  },
+  {
+    "correct": "fanila",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle ince pamuk ipliğinden dokunmuş, ten üzerine giyilen iç çamaşırı",
+      "Yumuşak yünden örülmüş veya dokunmuş, hafif ve gevşek (kumaş)"
+    ]
+  },
+  {
+    "correct": "gaddar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Acıması olmayan, başkalarına haksızlık eden, merhametsiz, katı yürekli, insafsız davranan, kıyıcı (I)"
+    ]
+  },
+  {
+    "correct": "gadolinyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 64, atom ağırlığı 156,9 olan, yüksek ısıda eriyen, birtakım tuzları bilinen, parlak gri renkte katı element (simgesi Gd)"
+    ]
+  },
+  {
+    "correct": "gaffar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kullarının günahlarını affeden, bağışlayan (Tanrı)"
+    ]
+  },
+  {
+    "correct": "gafilane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dikkatsizlikle, gaflet içinde bulunan kimseye yakışan bir biçimde"
+    ]
+  },
+  {
+    "correct": "gagaburun",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Baş bodoslaması gagayı andırır biçimde yapılmış ticaret yelkenlisi, gagalı"
+    ]
+  },
+  {
+    "correct": "galatımeşhur",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yaygınlaştığı için yanlışlığına önem verilmeden kullanılagelen söz, deyim, terim, yaygın yanlış"
+    ]
+  },
+  {
+    "correct": "galiba",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Görünüşe göre, sanılır ki, anlaşıldığı gibi"
+    ]
+  },
+  {
+    "correct": "galvanize",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Paslanmaktan korumak için erimiş çinkoya batırılarak kaplanmış"
+    ]
+  },
+  {
+    "correct": "galvanizm",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Canlı organizmalarda doğru akımın etkisi olayı"
+    ]
+  },
+  {
+    "correct": "galvanometre",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Mıknatıslı iğnede oluşan sapmaları gözlemek yoluyla elektrik akımının şiddetini ölçmeye yarayan cihaz"
+    ]
+  },
+  {
+    "correct": "galvanoskop",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Manyetik bir ibre yardımıyla elektrik akımının varlığını veya yönünü gösteren cihaz"
+    ]
+  },
+  {
+    "correct": "galvanotip",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Galvanoplasti yoluyla hazırlanan ve tipo baskıda kullanılan kabartma klişe"
+    ]
+  },
+  {
+    "correct": "galyot",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Başı ve kıçı çok yuvarlak, gulet tipinde, altı düz bir gemi"
+    ]
+  },
+  {
+    "correct": "gamaglobülin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kan, lenf, safra vb.nde bulunan bir protein türü"
+    ]
+  },
+  {
+    "correct": "gamsele",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kauçuktan yapılmış, su geçirmeyen yağmurluk"
+    ]
+  },
+  {
+    "correct": "gangster",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yasa dışı işler yapan çete üyesi",
+      "Herhangi bir çıkar için her türlü kötülüğü yapan kimse"
+    ]
+  },
+  {
+    "correct": "ganyan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "At yarışlarında birinciliği kazanan (at)",
+      "Bu at için alınan bilet"
+    ]
+  },
+  {
+    "correct": "garabet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yadırganacak yönü olma, gariplik, tuhaflık"
+    ]
+  },
+  {
+    "correct": "garami",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Düşünceden çok, canlı duygulara ve aşka dayanan (sanat eseri)"
+    ]
+  },
+  {
+    "correct": "gardenparti",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir bahçede veya parkta yapılan yemekli şölen"
+    ]
+  },
+  {
+    "correct": "gardıfren",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Trenlerde vagon frenlerini işleten kimse"
+    ]
+  },
+  {
+    "correct": "haddehane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Büyük yassı levhaların eritildiği, merdanelerden geçirildiği yer"
+    ]
+  },
+  {
+    "correct": "hafazanallah",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kötü bir durumdan uzak bulunmayı dilemek için `Allah bizi korusun` anlamında kullanılan bir söz"
+    ]
+  },
+  {
+    "correct": "hafifmeşrep",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Davranışları, içinde bulunduğu toplumun ahlak anlayışına uymayan (kadın), hafif yollu"
+    ]
+  },
+  {
+    "correct": "hafiften",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hafifçe, belli belirsiz, yavaş yavaş"
+    ]
+  },
+  {
+    "correct": "hafniyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 72, atom ağırlığı 178,6 olan, az rastlanır bir element (simgesi Hf)"
+    ]
+  },
+  {
+    "correct": "haftalıkçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ücretini haftadan haftaya alan kimse"
+    ]
+  },
+  {
+    "correct": "hahambaşı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir ülkedeki Yahudi topluluğunun dinî başkanı"
+    ]
+  },
+  {
+    "correct": "hahniyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 105 olan, kaliforniyum atomlarının, azot çekirdekleriyle bombardımanından elde edilmiş yapay element (simgesi Ha)"
+    ]
+  },
+  {
+    "correct": "hakaret",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Onur kırma, onura dokunma",
+      "Küçültücü söz veya davranış"
+    ]
+  },
+  {
+    "correct": "hakkaniyet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hak ve adalete uygunluk, doğruluk, nasfet"
+    ]
+  },
+  {
+    "correct": "haksever",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Doğru bildiği şeyden ayrılmayan (kimse), hakperest"
+    ]
+  },
+  {
+    "correct": "haktanır",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Herkesin hakkını gözeten (kimse), hakşinas"
+    ]
+  },
+  {
+    "correct": "halaza",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ekinler biçilirken tarlaya dökülen tanelerden ertesi yıl kendiliğinden yetişen ekin"
+    ]
+  },
+  {
+    "correct": "halebi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle kumaş ölçmekte kullanılan, uzunluğu 50-70 santimetre arasında olan bir ölçü birimi"
+    ]
+  },
+  {
+    "correct": "halhal",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kadınların ayak bileklerine taktıkları bilezik"
+    ]
+  },
+  {
+    "correct": "halkalılar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sülüklerle solucanları içine alan sınıf"
+    ]
+  },
+  {
+    "correct": "halkçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Halkın yararı için uğraşan kimse, popülist"
+    ]
+  },
+  {
+    "correct": "halkevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Halkı eğitip millî birliğe ve ülküye yöneltmek amacıyla açılan kuruluş",
+      "Bu kuruluşun görev yaptığı yapı"
+    ]
+  },
+  {
+    "correct": "halojen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Madenlerle birleştiğinde tuz verebilen flor, klor, brom ve iyot elementleri"
+    ]
+  },
+  {
+    "correct": "ılıkçıl",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ortalama 15 °C sıcaklıkta yaşayan bitki, mezoterm"
+    ]
+  },
+  {
+    "correct": "ılıman",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sıcaklığı çok yüksek veya çok düşük olmayan (yer, iklim), mutedil"
+    ]
+  },
+  {
+    "correct": "ıncalız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Turşusu yapılan bir tür küçük yaban soğanı"
+    ]
+  },
+  {
+    "correct": "iadeiziyaret",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Daha önce yapılan ziyarete ziyaretle karşılık verme"
+    ]
+  },
+  {
+    "correct": "ibadet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir dinin buyruklarını yerine getirme"
+    ]
+  },
+  {
+    "correct": "ibiksi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İbiği andıran, ibiğe benzeyen, ibik gibi"
+    ]
+  },
+  {
+    "correct": "ibriktar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sarayın leğen, ibrik vb. eşyalarından sorumlu olan görevli"
+    ]
+  },
+  {
+    "correct": "icapçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Nöbeti hastane yerine evde tutan ve her an hastaneden çağrılmayı bekleyen doktor"
+    ]
+  },
+  {
+    "correct": "icatçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İcat eden, bulan kimse, kâşif, bulucu"
+    ]
+  },
+  {
+    "correct": "icraat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yapılan işler, çalışmalar, uygulamalar"
+    ]
+  },
+  {
+    "correct": "içgörü",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendi duygularını, kendi kendini anlayabilme yeteneği"
+    ]
+  },
+  {
+    "correct": "içirik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yatak doldurmaya yarayan yün, pamuk, kıtık vb. şeyler"
+    ]
+  },
+  {
+    "correct": "içtenlikle",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Her türlü çıkar düşüncesinden uzak olarak, temiz yürekle, içten bir biçimde, açık açık, samimiyetle, halisane"
+    ]
+  },
+  {
+    "correct": "içyağı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Geviş getiren hayvanların karın boşluğunda iç organlarını saran kalın yağ, şahım"
+    ]
+  },
+  {
+    "correct": "iddianame",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Savcılığın soruşturma sonunda elde ettiği kanıtları ve iddialarını içinde topladığı, mahkemede okunan yazı, savca"
+    ]
+  },
+  {
+    "correct": "ifrazat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Vücuttan çıkan kan, irin, ter vb. şeyler, salgılar"
+    ]
+  },
+  {
+    "correct": "ifşaat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gizli bir şeyi ortaya çıkarmak için yapılan açıklamalar"
+    ]
+  },
+  {
+    "correct": "iftariye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İftar için hazırlanmış çerez ve yiyecek"
+    ]
+  },
+  {
+    "correct": "iftira",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir kimseye kasıtlı ve asılsız suç yükleme, kara çalma, bühtan"
+    ]
+  },
+  {
+    "correct": "iğdemir",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Marangozlukta ağaç delmek için kullanılan çelik araç"
+    ]
+  },
+  {
+    "correct": "jaketatay",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Resmî ziyaret ve davetlerde erkeklerin giydikleri, arkası yırtmaçlı, etekleri uzun ve ön köşeleri yuvarlak kesilmiş ceket"
+    ]
+  },
+  {
+    "correct": "kabana",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle otelin ana binasının dışında, plaj veya havuz kıyısında bir oda"
+    ]
+  },
+  {
+    "correct": "kabataslak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyin ayrıntılarına girmeden ana çizgilerini belirten"
+    ]
+  },
+  {
+    "correct": "kabzımal",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Meyve ve sebze üreticileri ile satıcılar arasında aracılık eden kimse, sebze meyve toptancısı, komisyoncu"
+    ]
+  },
+  {
+    "correct": "kaçgöç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dinî bir anlayışla Müslüman kadınların erkeklere görünmemeleri, bir arada oturup konuşmaktan kaçınmaları"
+    ]
+  },
+  {
+    "correct": "kaçımsar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kaçamak yolu arayan, kaçamağa sapan"
+    ]
+  },
+  {
+    "correct": "kaçıngan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Geri duran, girişken olmayan, insan içine girmek istemeyen, insanlardan kaçan, çekingen"
+    ]
+  },
+  {
+    "correct": "kaçkın",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir yerden veya bir işten kaçmış kimse",
+      "İnsanlardan uzak duran, insan içine çıkmak istemeyen kimse"
+    ]
+  },
+  {
+    "correct": "kadehçik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Meşe, fındık, gürgen vb. ağaçlarda, meyve sapının genişlemesiyle oluşan ve meyveyi ortasına kadar içine alan küçük kadeh biçimindeki oluşum"
+    ]
+  },
+  {
+    "correct": "kademe",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Aşama, basamak, derece",
+      "Motorlu araçların bakım ve onarım işlerinin yapıldığı birim, bakımevi"
+    ]
+  },
+  {
+    "correct": "kaderiye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kader anlayışını inkâr ederek insanların irade ve hareket özgürlüklerinin bulunduğunu ileri süren İslam felsefesi"
+    ]
+  },
+  {
+    "correct": "kadınana",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Deneyimli, yaşlı, saygı gösterilen kadın"
+    ]
+  },
+  {
+    "correct": "kadınbudu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yumurtaya bulanarak yağda kızartılan bir tür pirinçli veya bulgurlu köfte"
+    ]
+  },
+  {
+    "correct": "kadıncağız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendisine şefkat ve acıma duyulan kadın"
+    ]
+  },
+  {
+    "correct": "kadıncık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kadınlara sevgiyle yaklaşıldığını belirten bir söz"
+    ]
+  },
+  {
+    "correct": "kadındüğmesi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Süs bitkisi olarak yetiştirilen, düğme biçiminde çiçek açan otsu bir bitki"
+    ]
+  },
+  {
+    "correct": "kadınevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yoksul, mağdur veya başka bir özelliği dolayısıyla muhtaç durumda kalan kadınların geçici olarak barındıkları yer"
+    ]
+  },
+  {
+    "correct": "kadıngöbeği",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kızartılarak yapılan, ortası çukurca, bir tür yumurtalı hamur tatlısı"
+    ]
+  },
+  {
+    "correct": "kadife",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yüzeyi belirli uzunlukta bırakılmış ham madde lifleriyle kaplı, parlak, yumuşak kumaş, velur",
+      "Bu kumaştan yapılmış, bu kumaşla kaplanmış"
+    ]
+  },
+  {
+    "correct": "kadraj",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sinema ve fotoğrafçılıkta görüntüyü çerçeve içine alma"
+    ]
+  },
+  {
+    "correct": "kafatasçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kafatasçılıktan yana olan (kimse, görüş)"
+    ]
+  },
+  {
+    "correct": "kafatası",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnsanda ve omurgalılarda içinde beyin bulunan, başın kemik bölümü"
+    ]
+  },
+  {
+    "correct": "kafein",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kahve ve çayda bulunan, hekimlikte kullanılan, kasları, sinirleri uyarıcı, mide salgısını ve metabolik hızı artırıcı etki yapan bir madde"
+    ]
+  },
+  {
+    "correct": "kafeterya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Müşterilerin kendi kendilerine servis yaptıkları lokanta",
+      "Çay, kahve vb. içeceklerle bazı yiyeceklerin satıldığı yer"
+    ]
+  },
+  {
+    "correct": "kağşak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eskimiş, gevşemiş, dağılmaya yüz tutmuş (eşya, yapı)"
+    ]
+  },
+  {
+    "correct": "kahrolası",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yok olası, perişan olası (kimse, şey, durum)"
+    ]
+  },
+  {
+    "correct": "kahrolsun",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Yok olsun, mahvolsun` anlamlarında bir ilenme sözü, yaşasın karşıtı"
+    ]
+  },
+  {
+    "correct": "kahvaltı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle sabahları yenilen hafif yemek",
+      "Bu biçimde düzenlenmiş yemek"
+    ]
+  },
+  {
+    "correct": "kakalak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Daha çok gemilerde görülen bir tür hamam böceği"
+    ]
+  },
+  {
+    "correct": "kakavan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendini beğenmiş, sevimsiz, düşüncesiz, bilgisiz, budala"
+    ]
+  },
+  {
+    "correct": "kakıntı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sözü dinlenmeyen, rezil, itilip kakılan kimse"
+    ]
+  },
+  {
+    "correct": "kakırdak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kuyruk yağının eritildikten sonra kalan gevrek posası, kıkırdak"
+    ]
+  },
+  {
+    "correct": "kakırtı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kuru şeylerin birbirine sürtünmesinden veya kırılmasından çıkan sesin adı"
+    ]
+  },
+  {
+    "correct": "kalafatçılar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tersane halkını oluşturan bölüklerden her biri"
+    ]
+  },
+  {
+    "correct": "kalamar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir tür mürekkep balığı (Loligo vulgaris)"
+    ]
+  },
+  {
+    "correct": "kalamazo",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Banka, ticarethane vb. yerlerde kullanılan ve cilt kapakları özel bir düzen ve anahtarla gevşetilip sıkıştırılabilen defter"
+    ]
+  },
+  {
+    "correct": "kalamin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Doğada az bulunan, güç işlenen, hidratlı çinko silikat",
+      "Havada, yüksek ısıda işlenen metal parçaların yüzeyinde oluşan oksit katmanı"
+    ]
+  },
+  {
+    "correct": "kalastra",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gemilerde cankurtaran filikalarını oturtmak için güvertelere konulan sehpa"
+    ]
+  },
+  {
+    "correct": "kalayhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kalaycının çalıştığı yer",
+      "Kalay işlerinin yapıldığı yer"
+    ]
+  },
+  {
+    "correct": "kalaysı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kalayı andıran, kalaya benzeyen, kalay gibi"
+    ]
+  },
+  {
+    "correct": "kalbur",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tahıl ve başka iri taneli maddeleri elemek için kullanılan büyük delikli veya seyrek telli elek"
+    ]
+  },
+  {
+    "correct": "kalçın",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üstüne başka bir şey giyilmek için abadan veya meşinden yapılan çizme biçiminde ayak giysisi"
+    ]
+  },
+  {
+    "correct": "kaldıraç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Az bir kuvvet ile büyük bir yükü kaldırmaya yarayan, bir dayanma noktası üzerinde hareket edebilen, inip kalkabilen sert çubuk, manivela"
+    ]
+  },
+  {
+    "correct": "kaldıran",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bazı organları yukarıya doğru hareket ettiren kas"
+    ]
+  },
+  {
+    "correct": "kalebent",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kale dışına çıkmamaya hüküm giyen suçlu"
+    ]
+  },
+  {
+    "correct": "kaleska",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dört tekerlekli, hafif, bir tür gezinti arabası"
+    ]
+  },
+  {
+    "correct": "kalıplaşmış",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Durumunu sürdüren, belli bir durumun dışına çıkmayan"
+    ]
+  },
+  {
+    "correct": "kalıtçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir kalıttan yasalar gereğince yararlanan kimse, mirasçı, vâris"
+    ]
+  },
+  {
+    "correct": "kaliborit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hidratlı doğal sodyum ve magnezyum boratı"
+    ]
+  },
+  {
+    "correct": "kaliforniyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 98, atom ağırlığı 244 olan, aktinit grubundan yapay bir radyoaktif element (simgesi Cf)"
+    ]
+  },
+  {
+    "correct": "kaliko",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Pamuk iplikleriyle yapılan ilk cilt bezi"
+    ]
+  },
+  {
+    "correct": "kaliptra",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kökün büyüme bölgesinin üzerini örten yüksük biçiminde koruyucu doku"
+    ]
+  },
+  {
+    "correct": "kalkojen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Periyodik dizgede, altıncı gruptaki oksijen, kükürt, selenyum, tellür, polonyum elementlerinin genel adı"
+    ]
+  },
+  {
+    "correct": "kalkolitik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bakırın kullanılmaya başlamasıyla nitelenen (tarih öncesi dönem)"
+    ]
+  },
+  {
+    "correct": "kaloma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Demir atmış bir geminin zincirinin su içindeki bölümü"
+    ]
+  },
+  {
+    "correct": "kalpak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kesik koni biçiminde deri, kürk veya kumaştan yapılmış başlık"
+    ]
+  },
+  {
+    "correct": "kalpazan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sahte para basan veya piyasaya süren kimse",
+      "Yalan ve hile ile iş gören kimse"
+    ]
+  },
+  {
+    "correct": "kalsit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Billurlaşmış doğal kalsiyum karbonatı"
+    ]
+  },
+  {
+    "correct": "kalyon",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yelkenle ve kürekle yol alan savaş gemilerinin en büyüğü"
+    ]
+  },
+  {
+    "correct": "kamanço",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yükleme, aktarma, elden ele geçirme"
+    ]
+  },
+  {
+    "correct": "kamarilla",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir büyük güç sahibini perde arkasından yöneten kimse"
+    ]
+  },
+  {
+    "correct": "labirent",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çıkış yeri kolay bulunamayacak kadar karışık koridorları olan yapı",
+      "İçinden çıkılması güç veya imkânsız durum, sorun"
+    ]
+  },
+  {
+    "correct": "laborant",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Araştırmalarda, laboratuvar deneylerinde yardımcı olarak çalıştırılan kimse"
+    ]
+  },
+  {
+    "correct": "laciverttaş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İçinde düzgün bir biçimde dağılmış kükürt bulunan sodyumla alüminyum silikatın oluşturduğu değerli, lacivert renkli taş"
+    ]
+  },
+  {
+    "correct": "lahavle",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sabrın tükendiğini belirtmek için söylenen bir söz"
+    ]
+  },
+  {
+    "correct": "lahuraki",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Lahor'da yapılan (bir tür şal kumaşı), lahuri"
+    ]
+  },
+  {
+    "correct": "lakerda",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Palamut, torik vb. balıklardan dilim dilim kesilerek yapılan salamura"
+    ]
+  },
+  {
+    "correct": "laklak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Leyleğin gagasıyla çıkardığı ses",
+      "Ara vermeden söylenilen saçma sapan söz dizisi, gevezelik"
+    ]
+  },
+  {
+    "correct": "maarifçi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Öğretim ve eğitim kurum veya kuruluşlarında çalışan kimse"
+    ]
+  },
+  {
+    "correct": "maazallah",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Tanrı korusun, Tanrı esirgesin` anlamlarında bir söz"
+    ]
+  },
+  {
+    "correct": "macera",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Baştan geçen ilginç olay veya olaylar zinciri, serüven, sergüzeşt, avantür",
+      "Olmayacakmış gibi görünen iş"
+    ]
+  },
+  {
+    "correct": "maçuna",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İslimle çalışan ağırlık kaldırma makası"
+    ]
+  },
+  {
+    "correct": "madalyon",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Boyna zincirle takılan, genellikle değerli metalden yapılmış, içine küçük resim gibi şeyler konulan, türlü biçimde süs eşyası"
+    ]
+  },
+  {
+    "correct": "madenkırmız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Antimon birleşimlerinden kırmızı renkte bir madde, kırmız madeni"
+    ]
+  },
+  {
+    "correct": "madreporlar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Mercanlar sınıfının kalkerli hayvanları içine alan bir takımı"
+    ]
+  },
+  {
+    "correct": "magnezyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 12, atom ağırlığı 24,30, yoğunluğu 1,7 olan, gümüş renginde, parlak bir alevle yanan, çok hafif bir element (simgesi Mg)"
+    ]
+  },
+  {
+    "correct": "mağrur",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kurumlu(II), gururlu, kibirli, kendini beğenmiş"
+    ]
+  },
+  {
+    "correct": "mahfuz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Saklanmış, korunmuş, korunan, saklı"
+    ]
+  },
+  {
+    "correct": "mahmudiye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bugün süs altını gibi kullanılan, II. Mahmut zamanında basılmış, ince altın sikke"
+    ]
+  },
+  {
+    "correct": "mahsuben",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hesaba geçirilerek, alacağa sayılarak, hesabına sayılmak üzere"
+    ]
+  },
+  {
+    "correct": "maiyet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üst görevlinin yanında bulunan kimseler, alt kademedekiler"
+    ]
+  },
+  {
+    "correct": "majesteleri",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "devlet başkanlarına yönelik kullanılan bir seslenme sözü"
+    ]
+  },
+  {
+    "correct": "makadam",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yolların kaplanması için genellikle 4-7 santimetre arasında parçalara bölünmüş taş",
+      "Kırılmış taş döşenip silindir geçirilerek yapılan yol"
+    ]
+  },
+  {
+    "correct": "makale",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bilim, fen konularıyla siyasal, ekonomik ve toplumsal konuları açıklayıcı veya yorumlayıcı niteliği olan gazete veya dergi yazısı"
+    ]
+  },
+  {
+    "correct": "makarena",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "El kol hareketleri ile birlikte yapılan bir tür hızlı dans"
+    ]
+  },
+  {
+    "correct": "makastar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kumaş biçen, prova yapan, parçaları patrona göre ayarlayan, iş dağıtımını yapan usta, makasçı"
+    ]
+  },
+  {
+    "correct": "makferlan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Omuzdan yarı bele kadar inen pelerini olan palto"
+    ]
+  },
+  {
+    "correct": "makosen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kuzey Amerika Kızılderililerinin giydiği deriden yapılmış, tek parça ayakkabı",
+      "Kısa ökçeli, bağsız ayakkabı"
+    ]
+  },
+  {
+    "correct": "makromolekül",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İçinde genellikle pek çok kere tekrarlanan atom gruplarından meydana gelmiş bir veya birçok yapısal motif bulunan molekül"
+    ]
+  },
+  {
+    "correct": "makrosefal",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Başı anormal derecede büyük olan (kimse)"
+    ]
+  },
+  {
+    "correct": "maksure",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Camilerde, parmaklıklarla çevrilmiş yer",
+      "Bir evin yabancıların girmesine izin verilmeyen bölümü"
+    ]
+  },
+  {
+    "correct": "maksut",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İstenen, niyet edilen, güdülen, amaçlanan"
+    ]
+  },
+  {
+    "correct": "malafa",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Önceden delinmiş parçaları tornalamaya özgü torna tezgâhı bağlama aleti"
+    ]
+  },
+  {
+    "correct": "malaga",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İspanya'nın Malanga yöresinde yapılan bir şarap türü",
+      "İri taneli misket üzümü"
+    ]
+  },
+  {
+    "correct": "malakit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yeşil renkli, yontulup parlatılabilen, doğal bakırlı, hidratlı karbonat, bakır taşı"
+    ]
+  },
+  {
+    "correct": "malgama",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cıvanın herhangi bir madenle birleşerek yaptığı alaşım, amalgam"
+    ]
+  },
+  {
+    "correct": "maliyet",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üretimde bir mal elde edilinceye değin harcanan değerlerin toplamı"
+    ]
+  },
+  {
+    "correct": "malkoç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Osmanlılarda akıncılar ocağının komutanı"
+    ]
+  },
+  {
+    "correct": "maltoz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Nişastası tam olmayan, hidroliz sırasında ortaya çıkan şeker (C12H12O11)"
+    ]
+  },
+  {
+    "correct": "malulen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sakat, hasta bir biçimde",
+      "Hastalık, sakatlık sebebiyle"
+    ]
+  },
+  {
+    "correct": "nadide",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Az görülür, görülmedik, seyrek görülen"
+    ]
+  },
+  {
+    "correct": "nafaka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Geçinmek için gerekli olan şeylerin bütünü, geçimlik",
+      "Birinin geçindirmekle yükümlü bulunduğu kimselere, mahkeme kararıyla bağlanan aylık"
+    ]
+  },
+  {
+    "correct": "nakavt",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Boks maçında yumruk etkisiyle yere düşen ve on saniye içinde kalkıp devam edemeyen oyuncunun yenilmesi durumu"
+    ]
+  },
+  {
+    "correct": "nakkare",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Mehterhanede yer alan, birbirine bağlı iki yarım küre benzeri ve iki değnekle vurularak çalınan bir davul türü"
+    ]
+  },
+  {
+    "correct": "nakliyatçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Taşıma işleri yapan kimse, taşımacı"
+    ]
+  },
+  {
+    "correct": "nalbant",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hayvanların ayağına nal çakan kimse"
+    ]
+  },
+  {
+    "correct": "namertçe",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Korkakça, mert olmayan, alçakça",
+      "(name'rtçe) Korkakça, mert olmayan bir biçimde"
+    ]
+  },
+  {
+    "correct": "ocakeşeği",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ocakta odunları dayayarak çatmaya yarayan üç ayaklı demir araç"
+    ]
+  },
+  {
+    "correct": "oğlancık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Oğullara sevgiyle yaklaşıldığını belirten bir söz"
+    ]
+  },
+  {
+    "correct": "oğlanevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Evlenme sürecinde erkek tarafı, erkekevi"
+    ]
+  },
+  {
+    "correct": "oklava",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hamur açmakta kullanılan, silindir biçiminde, uzunca, ince değnek"
+    ]
+  },
+  {
+    "correct": "oksalat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Billurları idrarda bulunabilen ve idrar yolunda taş yapan kalsiyum oksalatın kısa biçimi"
+    ]
+  },
+  {
+    "correct": "oksilit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Suyla birleştiğinde oksijen açığa çıkaran, birleşiminde nikel ve bakır tozları bulunan sodyum ve potasyum peroksit"
+    ]
+  },
+  {
+    "correct": "oksimoron",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Zıt anlamlı iki kelimenin bir arada kullanılması"
+    ]
+  },
+  {
+    "correct": "okumuş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Okuyarak bilgisini genişletmiş, öğrenim görmüş (kimse)"
+    ]
+  },
+  {
+    "correct": "okuntu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Küçük armağanlarla yapılan düğün çağrısı"
+    ]
+  },
+  {
+    "correct": "oküler",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Optik aletlerinde objektiften aldığı ışınları göze veren mercek sistemi"
+    ]
+  },
+  {
+    "correct": "ödyometre",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kimyasal tepkimelerde gazların hacim değişmelerini ölçmeye yarayan araç"
+    ]
+  },
+  {
+    "correct": "öglena",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tatlı sularda yaşayan, kamçı biçimindeki uzantısı ile hareket eden mekik biçimindeki bir hücreli"
+    ]
+  },
+  {
+    "correct": "öksüzdoyuran",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çok büyük bardak, çanak ve bunların içindeki yiyecek ve içecek"
+    ]
+  },
+  {
+    "correct": "öküzgözü",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kaliteli, kendine özgü kokusu olan, şarap üretilen, orta kalın kabuklu, siyah renkli bir tür üzüm"
+    ]
+  },
+  {
+    "correct": "ölçülen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir ölçme işlemine imkân sağlayan fiziksel büyüklük"
+    ]
+  },
+  {
+    "correct": "ölüdoğa",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Konusu, cansız varlıklar veya nesneler olan resim, natürmort"
+    ]
+  },
+  {
+    "correct": "ölüevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir ferdi veya yakını ölmüş olan aile"
+    ]
+  },
+  {
+    "correct": "pagoda",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çin, Japonya vb. Uzak Doğu ülkelerinde kule biçiminde yapılmış tapınak"
+    ]
+  },
+  {
+    "correct": "paldım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yük ve binek hayvanının, semer veya eyerinin ileri kaymasını önlemek için arka ayaklarının kaba etleri üzerinden geçirilen kayış"
+    ]
+  },
+  {
+    "correct": "palmitik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Doymuş bir yağ asidi CH3-(CH2)14-CO2H ve bu asitten türeyen birleşikler"
+    ]
+  },
+  {
+    "correct": "palmitil",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Palmitik asitten türeyen C15H31-CO formülündeki tek değerli kök"
+    ]
+  },
+  {
+    "correct": "palyaço",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendisini seyredenleri güldüren ve eğlendiren, acayip kılıklı, yüzü aşırı ve komik biçimde boyalı oyuncu"
+    ]
+  },
+  {
+    "correct": "pamukaki",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Beyaz iş işlemekte kullanılan bir tür parlak pamuk ipliği"
+    ]
+  },
+  {
+    "correct": "pamukçu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Pamuk yetiştiren kimse",
+      "Pamuk alıp satan kimse"
+    ]
+  },
+  {
+    "correct": "pamukçuk",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle bebeklerde ağızda, sıklıkla yanak içinde veya dilde görülen bir çeşit mantar hastalığı, beyaz yara"
+    ]
+  },
+  {
+    "correct": "panama",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Orta Amerika'da yetişen bir bitkinin yapraklarından örülmüş yumuşak hasır şapka",
+      "Özel olarak dokunmuş bir kumaş türü"
+    ]
+  },
+  {
+    "correct": "panayır",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Belli zamanlarda ve genellikle küçük yerleşim birimlerinde kurulan, sergi niteliğini de taşıyan büyük pazar"
+    ]
+  },
+  {
+    "correct": "pandantif",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnce bir zincirle boyna takılan değerli takı"
+    ]
+  },
+  {
+    "correct": "pandispanya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yumurta katılarak yapılan şekerli, kabarık, yumuşak bir pasta türü"
+    ]
+  },
+  {
+    "correct": "panikatak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Aşırı korku, heyecan dolayısıyla saldırgan, telaşlı davranışta bulunma veya içine kapanma"
+    ]
+  },
+  {
+    "correct": "pankart",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Toplantı ve gösterilerde taşınan, üzerinde benimsenen amacın birkaç sözle gösterildiği karton veya bezden levha"
+    ]
+  },
+  {
+    "correct": "pankras",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Güreşle boksu birleştiren spor karşılaşması"
+    ]
+  },
+  {
+    "correct": "pankreas",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Midenin arkasında bulunan, boşaltıcı kanallarıyla onikiparmak bağırsağına bağlı, iç ve dış salgıları olan iri bir organ"
+    ]
+  },
+  {
+    "correct": "panzehir",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Zehrin etkisini ortadan kaldırabilme özelliği olan madde, antidot"
+    ]
+  },
+  {
+    "correct": "papazkarası",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kırmızı şarap yapımında kullanılan bir tür üzüm",
+      "Bu üzümden yapılan kırmızı şarap"
+    ]
+  },
+  {
+    "correct": "papyon",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kelebek biçiminde, bir çengelle veya lastik bağla yakaya tutturulan kravat, papyon kravat"
+    ]
+  },
+  {
+    "correct": "radyoevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Radyo yayınlarının gerçekleştirildiği yapı"
+    ]
+  },
+  {
+    "correct": "radyofizik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Radyoelektriğe ilişkin olayları inceleyen bilim dalı"
+    ]
+  },
+  {
+    "correct": "radyofoni",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Elektromanyetik dalgaların özelliklerinden yararlanarak sesleri ileten sistem"
+    ]
+  },
+  {
+    "correct": "radyofonik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Radyo ile ilgili, radyo ile yayımlanan"
+    ]
+  },
+  {
+    "correct": "radyofoto",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Fotoğraf, yazı vb. görüntülerin radyo dalgalarıyla uzaktan iletilmesini sağlayan sistem",
+      "Bu sistemle alınan fotoğraf"
+    ]
+  },
+  {
+    "correct": "radyografi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir organ veya cismin biçimini X ışınlarından yararlanarak görüntüleme",
+      "Bu teknikle alınan fotoğraf"
+    ]
+  },
+  {
+    "correct": "radyogram",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Telsiz telgrafla verilen haber ve bunun yazılı olduğu kâğıt"
+    ]
+  },
+  {
+    "correct": "saadethane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yüksek rütbeli kimselerin evi",
+      "Mutlu ve huzur içinde yaşanılan yer"
+    ]
+  },
+  {
+    "correct": "saadetle",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Güle güle` anlamında kullanılan bir esenleme sözü"
+    ]
+  },
+  {
+    "correct": "saatçi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Saat yapan, onaran veya satan kimse"
+    ]
+  },
+  {
+    "correct": "saatinde",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Önceden belirlenen, düşünülen vakitte"
+    ]
+  },
+  {
+    "correct": "sabahleyin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Günün başlangıcı, günün ilk saatleri, sabah, sabah vakti, horoz vakti"
+    ]
+  },
+  {
+    "correct": "sabahyıldızı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Afrika'da yetişen sert ve kaba dokulu, turuncu sarı renkli ağaç (Nauclea didemichii)"
+    ]
+  },
+  {
+    "correct": "sabıka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Geçmiş bulunan şey, geçmiş bulunan olay",
+      "Geçmişte işlenmiş, mahkemece ispatlanıp cezalandırılmış olan suç"
+    ]
+  },
+  {
+    "correct": "sabuklanma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bazı hastalıklarda görülen abuk sabuk konuşma, anlamsız davranışlarda bulunma vb. belirtiler gösteren ruh bozukluğu, hezeyan"
+    ]
+  },
+  {
+    "correct": "sabunlaşma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bitkisel veya hayvansal yağların sabun durumuna dönüşmesi"
+    ]
+  },
+  {
+    "correct": "saçula",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dökümcülerin kullandığı ağaçtan yapılmış kalıp"
+    ]
+  },
+  {
+    "correct": "sadaka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dilenciye verilen para",
+      "Yardım amacıyla karşılıksız verilen şey"
+    ]
+  },
+  {
+    "correct": "sadıkça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sadığa yaraşır bir biçimde, sadıkane"
+    ]
+  },
+  {
+    "correct": "sadrazam",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Osmanlı Devleti'nde başbakan, veziriazam, sadır"
+    ]
+  },
+  {
+    "correct": "safiha",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnce, yassı ve geniş metal nesne, levha"
+    ]
+  },
+  {
+    "correct": "safkan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Irkının katışıksız özelliklerini taşıyan (at)"
+    ]
+  },
+  {
+    "correct": "saftirik",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Saf, budala, acemi, saftaron, saftorik"
+    ]
+  },
+  {
+    "correct": "sağanlar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Omurgalı hayvanlardan kuşlar sınıfının, gökkuzgunumsular takımının bir alt takımı"
+    ]
+  },
+  {
+    "correct": "sağbeğeni",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Güzeli çirkinden ayırt edebilme yetisinin en yükseği"
+    ]
+  },
+  {
+    "correct": "sağdıç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Düğünde gelin veya damada kılavuzluk eden kimse"
+    ]
+  },
+  {
+    "correct": "sağlığınıza",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "içki içerken `sağlıklı olmanız dileğiyle içiyorum` anlamında söylenen söz"
+    ]
+  },
+  {
+    "correct": "sahabe",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hz. Muhammed'i görmüş ve onun sohbetinde bulunmuş Müslümanlar, ashap",
+      "Sahipler, sahip çıkanlar"
+    ]
+  },
+  {
+    "correct": "sahibe",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Herhangi bir şey üzerinde mülkiyeti olan kadın"
+    ]
+  },
+  {
+    "correct": "sahtiyan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tabaklanarak boyanmış ve cilalanmış genellikle keçi derisi"
+    ]
+  },
+  {
+    "correct": "sakağı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Özellikle atlarda görülen ve insanlara da bulaşan ölümcül bir hayvan hastalığı, ruam"
+    ]
+  },
+  {
+    "correct": "sakarimetre",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir sıvıda çözelti durumunda bulunan şeker miktarını belirlemeye yarayan alet"
+    ]
+  },
+  {
+    "correct": "sakarimetri",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şekerli çözeltilerin dozunu belirleme yöntemi"
+    ]
+  },
+  {
+    "correct": "sakatat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kesilmiş hayvanın yürek, karaciğer, böbrek, işkembe, beyin, vb. iç organlarıyla baş ve ayakları"
+    ]
+  },
+  {
+    "correct": "sakınım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Herhangi bir tehlikeye karşı alınan önlem, ihtiyat, tedbir"
+    ]
+  },
+  {
+    "correct": "sakıntı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sıkıntıya yol açabilecek durumlara karşı alınan önlem, ihtiyat"
+    ]
+  },
+  {
+    "correct": "sakkaroz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şeker kamışı veya şeker pancarından elde edilen bir şeker türü (C12H22O11)"
+    ]
+  },
+  {
+    "correct": "saklambaç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Oyunculardan birinin ebe olması ve saklanan arkadaşlarını bulması temeline dayanan bir çocuk oyunu"
+    ]
+  },
+  {
+    "correct": "saksonya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Almanya'da Saksonya bölgesinde yapılan, iyi nitelikli porselen tabak veya kap"
+    ]
+  },
+  {
+    "correct": "sakuleta",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Silindir biçiminde bir demirin içine çivi, cıvata vb. maddelerin doldurulması ile yapılan bir mermi türü"
+    ]
+  },
+  {
+    "correct": "salacak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üstünde ölü yıkanılan kerevet, teneşir"
+    ]
+  },
+  {
+    "correct": "salakça",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Salağa benzer, salak gibi",
+      "(sala'kça) Salağa benzer bir biçimde"
+    ]
+  },
+  {
+    "correct": "salangan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hint Okyanusu ve Çin Denizi kıyılarında yaşayan, uzun kanatlı, dört köşe kısa kuyruklu, esmer küçük kuş (Collocalia)"
+    ]
+  },
+  {
+    "correct": "salapurya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Ticaret eşyası taşımakta kullanılan, 10-15 tonluk, üçgen biçiminde yelkeni olan ticaret gemisi"
+    ]
+  },
+  {
+    "correct": "salata",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle bazı çiğ ot ve sebzelerle yapılan, yağ, limon vb. maddeler konulan, yemeklerle birlikte yenen yiyecek"
+    ]
+  },
+  {
+    "correct": "salatüselam",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hz. Peygambere ve onun soyundan gelenlere saygı bildirmek için okunan dua"
+    ]
+  },
+  {
+    "correct": "saldırgan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Başkasına saldıran, yapısında saldırma özelliği olan (devlet, kimse, hayvan), agresif, mütecaviz"
+    ]
+  },
+  {
+    "correct": "salıncakçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eğlence yerlerinde salıncak çalıştıran kimse"
+    ]
+  },
+  {
+    "correct": "şadırvan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle cami avlularında bulunan, çevresindeki musluklardan ve ortasındaki fıskiyeden su akan, üzeri kubbeli veya açık havuz"
+    ]
+  },
+  {
+    "correct": "şahincibaşı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Osmanlı döneminde şahincilerin başı olan kimse"
+    ]
+  },
+  {
+    "correct": "şahmeran",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Başı insan, gövdesi yılan biçiminde olduğuna inanılan efsanevi yaratık"
+    ]
+  },
+  {
+    "correct": "şahnişin",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eski Türk mimarisinde odanın karşı ön cephesinde yer alan üç yanı pencereli çıkma, şahniş"
+    ]
+  },
+  {
+    "correct": "şahsen",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kendi (kendim, kendin ...), bizzat",
+      "Tanışmadan, dış görünüşü ile, uzaktan"
+    ]
+  },
+  {
+    "correct": "şakırtı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şakırdayan bir şeyin çıkardığı sesin adı"
+    ]
+  },
+  {
+    "correct": "şaklaban",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Basit şakalar yaparak herkesi güldüren, şakacı kimse"
+    ]
+  },
+  {
+    "correct": "şakrak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Şen, neşeli, hayat dolu",
+      "Şen, neşeli, hayat dolu bir biçimde"
+    ]
+  },
+  {
+    "correct": "tabaka",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Cepte taşınan tütün veya sigara kutusu"
+    ]
+  },
+  {
+    "correct": "tabakalanma",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Tabakaların birbiri üstüne veya birbiri ardınca sıralanışı"
+    ]
+  },
+  {
+    "correct": "tabakhane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hayvan postunu kullanılacak duruma getirme işleminin yapıldığı yer, sepi yeri"
+    ]
+  },
+  {
+    "correct": "tabure",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sırt ve kol dayayacak yeri olmayan iskemle"
+    ]
+  },
+  {
+    "correct": "taçsızlar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çiçeklerinde taç bulunmayan bitki familyaları ve bitkiler"
+    ]
+  },
+  {
+    "correct": "tafsil",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyi ayrıntılarıyla anlatma, açıklama"
+    ]
+  },
+  {
+    "correct": "tağşiş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyin içine başka bir madde karıştırma, katıştırma"
+    ]
+  },
+  {
+    "correct": "tahammül",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Nesnenin, güçlü, zorlayıcı dış etkenlere karşı koyabilmesi, dayanması",
+      "İnsanın kötü, güç durumlara karşı koyabilme gücü, kaldırma, katlanma"
+    ]
+  },
+  {
+    "correct": "tahassun",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Korunmak için bir yere çekilme, sığınma"
+    ]
+  },
+  {
+    "correct": "tahavvül",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir durumdan başka bir duruma geçme, değişme, değişkenlik, dönüşme, dönüşüm"
+    ]
+  },
+  {
+    "correct": "tahdit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sınırlama, çevreleme, çevresini daraltma"
+    ]
+  },
+  {
+    "correct": "tahkim",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kuvvetlendirme, sağlamlaştırma",
+      "Anlaşmazlıkların hakem yoluyla çözülmesi yöntemi"
+    ]
+  },
+  {
+    "correct": "tahkir",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Aşağılama, onur kırma, onuruna dokunma"
+    ]
+  },
+  {
+    "correct": "tahmis",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Divan edebiyatında bir gazelin her beytinin başına üç dize katılması durumu, beşleme"
+    ]
+  },
+  {
+    "correct": "tahrif",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyin aslını bozma, kalem oynatma, değiştirme"
+    ]
+  },
+  {
+    "correct": "tahrirat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Resmî bir daire tarafından yazılan yazılar ve mektuplar"
+    ]
+  },
+  {
+    "correct": "tahsilat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Alacakların toplanması veya süresi içinde ödenmeyenlerin yasal yollarla alınması"
+    ]
+  },
+  {
+    "correct": "tahsildar",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir kimse veya bir kuruluş adına para toplamakla görevli kimse, alımcı",
+      "Vergi toplayan görevli, alımcı, vergici"
+    ]
+  },
+  {
+    "correct": "tahsis",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyi bir kimseye veya bir yere ayırma"
+    ]
+  },
+  {
+    "correct": "tahsisat",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir kimseye, bir kuruluş veya topluluğa ayrılmış para, ödenek"
+    ]
+  },
+  {
+    "correct": "takılgan",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnsanı, şaka yollu üzecek veya uğraştıracak davranışlarda bulunmayı huy edinmiş olan, muzip"
+    ]
+  },
+  {
+    "correct": "takımada",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birbirine yakın büyüklü küçüklü birkaç adanın tümü"
+    ]
+  },
+  {
+    "correct": "takımyıldız",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gök küresinin ayrıldığı seksen sekiz parselden her biri"
+    ]
+  },
+  {
+    "correct": "takırtı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeyin çıkardığı kuru ve sert ses"
+    ]
+  },
+  {
+    "correct": "takimetre",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hareket durumundaki bir cismin hızını ölçmeye yarayan alet"
+    ]
+  },
+  {
+    "correct": "takriz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Övme, övüş, bir eserin başına konulan yetkili bir kimsenin yazdığı, övücü tanıtma yazısı, beğence"
+    ]
+  },
+  {
+    "correct": "taksimetre",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Taksilerde ödenecek ücreti gösteren sayaç"
+    ]
+  },
+  {
+    "correct": "taksit",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir borcun belli zamanlarda ödenmesi gerekli olan parçalarından her biri"
+    ]
+  },
+  {
+    "correct": "taksonomi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sınıflandırılma ve bu sınıflandırmada kullanılan kurallar bütünü"
+    ]
+  },
+  {
+    "correct": "taktikçi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Taktik uygulamasında becrikli olan kimse"
+    ]
+  },
+  {
+    "correct": "takunya",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle hamam vb. ıslak tabanlı yerlerde kullanılan, yüksek ökçeli, ağaçtan yapılmış bir tür ayak giysisi, nalın"
+    ]
+  },
+  {
+    "correct": "takviye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sağlamlaştırma, kuvvetlendirme, berkitme, pekiştirme",
+      "Yardımcı kuvvet, destek"
+    ]
+  },
+  {
+    "correct": "talakıselase",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Mecelle'ye göre, kocanın ayrı ayrı üç kez veya bir arada üç kez karısını boşadığını bildirmesiyle gerçekleşen boşanma"
+    ]
+  },
+  {
+    "correct": "talika",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Dört tekerlekli, üstü kapalı, yaylı bir tür at arabası"
+    ]
+  },
+  {
+    "correct": "uçankale",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Stratejik amaçlarla İkinci Dünya Savaşı'nda kullanılmış olan Amerikan ağır bombardıman uçağı"
+    ]
+  },
+  {
+    "correct": "uğraşı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Uğraşılan şey, meşgale",
+      "Görev ve meslek dışında severek yapılan, dinlendirici, oyalayıcı uğraş, düşkü, hobi"
+    ]
+  },
+  {
+    "correct": "uğultu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gürültülü, boğuk ve anlaşılmaz ses, uğuldama sesi",
+      "Zaman zaman duyulan rahatsız edici, boğuk ses"
+    ]
+  },
+  {
+    "correct": "uhrevi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Öbür dünya ile ilgili, ahiret ile ilgili, dünyevi karşıtı"
+    ]
+  },
+  {
+    "correct": "ultramodern",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Düşünce, eğilim, üslup için en üst sınırda olan, çok modern olan"
+    ]
+  },
+  {
+    "correct": "ulusötesi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Baskın ulusal kimliği olmayan, belirli devletlerin politikalarıyla kontrol edilemeyen, kurallarla kısıtlanamayan"
+    ]
+  },
+  {
+    "correct": "üfürük",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Üfürülerek verilen soluk",
+      "Üfürükçülerin hastaların üstüne okuyarak üfürdükleri soluk"
+    ]
+  },
+  {
+    "correct": "üfürükçü",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Okuyup üfleyerek hastalıkları iyileştirdiğine inanılan kimse"
+    ]
+  },
+  {
+    "correct": "üfürüm",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kalbin kanı damarlara pompalaması sırasında, zarında veya kapakçığında bulunan delik yüzünden ortaya çıkan normal dışı ses"
+    ]
+  },
+  {
+    "correct": "vaftiz",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Hristiyanlıkta doğduktan kısa bir süre sonra çocuğa ilk günahını silmek ve onu Hristiyanlaştırmak amacıyla yapılan kutsal işlem"
+    ]
+  },
+  {
+    "correct": "vakayiname",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Günü gününe yazılmış olayları içine alan eser, kronik"
+    ]
+  },
+  {
+    "correct": "vakfiye",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir vakfın şartlarını bildiren belge, vakıfname"
+    ]
+  },
+  {
+    "correct": "vaktinde",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Önceden belirlenen, düşünülen vakitte"
+    ]
+  },
+  {
+    "correct": "vallahi",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Tanrı'yı tanık tutarım, Tanrı hakkı için` anlamında kullanılan bir yemin sözü, billahi, tallahi, vallaha"
+    ]
+  },
+  {
+    "correct": "vanadyum",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Atom numarası 23, atom ağırlığı 50,942, yoğunluğu 6,11 olan ve 1710 °C'de eriyen beyaz bir element (simgesi V)"
+    ]
+  },
+  {
+    "correct": "yabancıl",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Uzak, yabancı ülkelerle ilgili, bu ülkelerden getirilmiş, egzotik"
+    ]
+  },
+  {
+    "correct": "yabantırak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sulak yerlerde yetişen bir tür dereotu (Anethum graveolens)"
+    ]
+  },
+  {
+    "correct": "yağışölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Belirli bir zamanda, belirli bir yere düşen yağış miktarını ölçmeye yarayan alet, yağmurölçer, plüviyometre"
+    ]
+  },
+  {
+    "correct": "yağlıkçı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Havlu, çevre, çamaşır vb. satan kimse",
+      "Gelinlik, tel, duvak vb.ni kiraya veren kimse"
+    ]
+  },
+  {
+    "correct": "yağölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sütteki yağlı madde miktarını ölçmeye yarayan alet"
+    ]
+  },
+  {
+    "correct": "yakacak",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Odun, kömür gibi ısı sağlamak amacıyla yakılan madde, mahrukat"
+    ]
+  },
+  {
+    "correct": "yakından",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yakın bir yerden, yakın olarak",
+      "Çok dikkatli, titiz bir biçimde"
+    ]
+  },
+  {
+    "correct": "yakmaç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sıvı yakıtı kolayca yanabilecek taneciklere ayırarak püskürten araç, brülör"
+    ]
+  },
+  {
+    "correct": "yakutumsu",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yakutu andıran, yakuta benzeyen, yakut gibi"
+    ]
+  },
+  {
+    "correct": "yalamuk",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Çam ağacının reçineli kabuğu, soymuk",
+      "Çam ağacının reçineli kabuğundan çıkan öz suyu"
+    ]
+  },
+  {
+    "correct": "yalınç",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birleşik olmayan, yalnız bir maddeden oluşan",
+      "Karışık olmayan, basit"
+    ]
+  },
+  {
+    "correct": "yallah",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "`Haydi, yürü, kalk, git` anlamlarında kullanılan bir söz"
+    ]
+  },
+  {
+    "correct": "yampiri",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Eğri büğrü, yan yan ve çarpık giden"
+    ]
+  },
+  {
+    "correct": "yanardağ",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Magmanın yer içinden yüzeye çıktığı veya geçmişte çıkmış olduğu, genellikle koni biçiminde, tepesinde bir püskürme ağzı bulunan dağ, volkan"
+    ]
+  },
+  {
+    "correct": "yancık",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Genellikle çobanların kullandığı azık torbası"
+    ]
+  },
+  {
+    "correct": "yandaş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Birinden yana olan veya bir düşünceye, bir isteğe katılan, onu destekleyen kimse, yanlı, taraflı, taraftar"
+    ]
+  },
+  {
+    "correct": "yanıltı",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sonucu bakımından çok önemli olmayan yanlışlık, sehiv"
+    ]
+  },
+  {
+    "correct": "yanında",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir şeye, bir kimseye göre, nispetle"
+    ]
+  },
+  {
+    "correct": "yanışölçer",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yanma verimini ve onu etkileyen etkenleri ölçmekte kullanılan cihaz"
+    ]
+  },
+  {
+    "correct": "yankıcıl",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yankıdan yararlanarak yönünü bulan (hayvan)"
+    ]
+  },
+  {
+    "correct": "yankılanım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Kapalı bir yerde seslerin dağılım biçimi, akustik"
+    ]
+  },
+  {
+    "correct": "yanlamasına",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Yan olarak, yana yatmış biçimde, yan yan"
+    ]
+  },
+  {
+    "correct": "yansılanım",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İnsan kulağının alamayacağı nitelikte olan yüksek frekanslı ses titreşimi, ultrason"
+    ]
+  },
+  {
+    "correct": "zahire",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Gerektiğinde kullanılmak için saklanan tahıl, aşlık"
+    ]
+  },
+  {
+    "correct": "zahter",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Bir çeşit kekik (Thymus longicaulis)"
+    ]
+  },
+  {
+    "correct": "zamandaş",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Aynı zamanda yapılanlardan veya gerçekleşenlerden her biri"
+    ]
+  },
+  {
+    "correct": "zamane",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "İçinde bulunulan zaman, dönem",
+      "Yakınma veya hafifseme yoluyla şimdiki zaman"
+    ]
+  },
+  {
+    "correct": "zampara",
+    "sources": [
+      "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)"
+    ],
+    "priority": false,
+    "meanings": [
+      "Sürekli kadın peşinde koşan, kadınlara düşkün (erkek), kadıncıl, keskin, zendost"
+    ]
   }
 ];
