@@ -21,10 +21,20 @@ const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "Tüm testler" },
   { id: "edebiyat", label: "Edebiyat" },
   { id: "tarih", label: "Tarih" },
-  { id: "fizik", label: "Fizik" },\n  { id: "turkce", label: "TYT Türkçe" }
+  { id: "fizik", label: "Fizik" },
+  { id: "turkce", label: "TYT Türkçe" }
 ];
 
-const draftSubjects = [\n  {\n    id: "turkce" as const,\n    title: "TYT Türkçe Dil Bilgisi",\n    count: 20,\n    duration: 25,\n    description: "Sözcükte yapı, sözcük türleri, fiiller, fiilimsiler, ses bilgisi, cümlenin ögeleri, cümle türleri ve anlatım bozuklukları.",\n    note: "20 soruluk ilk paket hazır. Kaynak ve ikinci editoryal inceleme bekliyor.",\n    Icon: BookOpen\n  },
+const draftSubjects = [
+  {
+    id: "turkce" as const,
+    title: "TYT Türkçe Dil Bilgisi",
+    count: 20,
+    duration: 25,
+    description: "Sözcükte yapı, sözcük türleri, fiiller, fiilimsiler, ses bilgisi, cümlenin ögeleri, cümle türleri ve anlatım bozuklukları.",
+    note: "20 soruluk ilk paket hazır. Kaynak ve ikinci editoryal inceleme bekliyor.",
+    Icon: BookOpen
+  },
   {
     id: "tarih" as const,
     title: "Tarih",
@@ -50,7 +60,8 @@ function subjectOf(quiz: Quiz): Filter {
   const topicValue = Array.isArray(quiz.topics) ? quiz.topics[0]?.title : quiz.topics?.title;
   const topic = String(topicValue ?? "").toLocaleLowerCase("tr-TR");
   if (title.includes("tarih") || topic.includes("tarih")) return "tarih";
-  if (title.includes("fizik") || topic.includes("fizik")) return "fizik";\n  if (title.includes("türkçe") || title.includes("turkce") || topic.includes("türkçe") || topic.includes("turkce")) return "turkce";
+  if (title.includes("fizik") || topic.includes("fizik")) return "fizik";
+  if (title.includes("türkçe") || title.includes("turkce") || topic.includes("türkçe") || topic.includes("turkce")) return "turkce";
   return "edebiyat";
 }
 
@@ -74,7 +85,8 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
     all: quizzes.length,
     edebiyat: quizzes.filter((quiz) => subjectOf(quiz) === "edebiyat").length,
     tarih: quizzes.filter((quiz) => subjectOf(quiz) === "tarih").length,
-    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,\n    turkce: quizzes.filter((quiz) => subjectOf(quiz) === "turkce").length
+    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,
+    turkce: quizzes.filter((quiz) => subjectOf(quiz) === "turkce").length
   }), [quizzes]);
 
   const visibleDrafts = draftSubjects.filter((item) => filter === "all" || filter === item.id);
