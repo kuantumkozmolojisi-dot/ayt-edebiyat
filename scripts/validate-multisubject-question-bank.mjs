@@ -36,6 +36,42 @@ const files = [
     expectedDifficulty: { easy: 2, medium: 6, hard: 2 },
     expectedAnswersPerLetter: 2,
     sourceVerified: true
+  },
+  {
+    subject: "Tarih",
+    path: "docs/question-batches/netrota-tarih-10-yeni-soru-2026-12-18.json",
+    prefix: "f8",
+    expectedCount: 10,
+    expectedDifficulty: { easy: 2, medium: 6, hard: 2 },
+    expectedAnswersPerLetter: 2,
+    sourceVerified: false
+  },
+  {
+    subject: "Fizik",
+    path: "docs/question-batches/netrota-fizik-10-yeni-soru-2026-12-18.json",
+    prefix: "f9",
+    expectedCount: 10,
+    expectedDifficulty: { easy: 2, medium: 6, hard: 2 },
+    expectedAnswersPerLetter: 2,
+    sourceVerified: false
+  },
+  {
+    subject: "Biyoloji",
+    path: "docs/question-batches/netrota-biyoloji-10-yeni-soru-2026-12-18.json",
+    prefix: "fa",
+    expectedCount: 10,
+    expectedDifficulty: { easy: 2, medium: 6, hard: 2 },
+    expectedAnswersPerLetter: 2,
+    sourceVerified: false
+  },
+  {
+    subject: "Edebiyat",
+    path: "docs/question-batches/netrota-edebiyat-10-yeni-soru-2026-12-18.json",
+    prefix: "fb",
+    expectedCount: 10,
+    expectedDifficulty: { easy: 2, medium: 6, hard: 2 },
+    expectedAnswersPerLetter: 2,
+    sourceVerified: false
   }
 ];
 
