@@ -10,7 +10,7 @@ if (!wordsMatch) throw new Error("Spelling entries data not found.");
 const entries = JSON.parse(wordsMatch[1]);
 const uniqueWords = new Set(entries.map((entry) => normalize(entry.correct)));
 
-if (entries.length !== 800) throw new Error("Expected exactly 800 spelling entries; found " + entries.length + ".");
+if (entries.length !== 1000) throw new Error("Expected exactly 1000 spelling entries; found " + entries.length + ".");
 if (uniqueWords.size !== 800) throw new Error("Duplicate spelling entries were found.");
 if (entries.some((entry) => !entry.correct || !Array.isArray(entry.sources) || entry.sources.length === 0)) {
   throw new Error("Every spelling entry must have a correct form and at least one source.");
@@ -28,7 +28,7 @@ if (tdkExpected.some((word) => !tdkActual.has(word))) throw new Error("One or mo
 for (const obsolete of ["müsevvede", "kalemtraş", "ıstırap", "unvan", "acımtrak"]) {
   if (uniqueWords.has(normalize(obsolete))) throw new Error("Outdated spelling remains in the main list: " + obsolete);
 }
-for (const corrected of ["müsvedde", "kalemtıraş", "ızdırap", "ünvan", "acımtırak"]) {
+for (const corrected of ["müsvedde", "kalemtıraş", "ızdırap", "ünvan", "acımtırak", "furya"]) {
   if (!uniqueWords.has(normalize(corrected))) throw new Error("Current spelling is missing: " + corrected);
 }
 
@@ -58,4 +58,13 @@ if (component.includes("commonWrong")) throw new Error("Fabricated incorrect spe
 if (!component.includes('id="spelling-global-search"')) throw new Error("The unified cross-section search input is missing.");
 if (!component.includes("normalizeSearch") || !component.includes("globalSearchResults")) throw new Error("The unified search index or Turkish search normalization is missing.");
 if (!component.includes("https://sozluk.gov.tr/?aranan=")) throw new Error("The TDK fallback search link is missing.");
-console.log("Spelling validation passed: 800 unique sourced entries, 156 cited confusion records, 8 sample-backed MEB research rows, and unified search across all three sections.");
+if (!component.includes("/api/spelling-lookup")) throw new Error("Live TDK meaning lookup is missing.");
+if (!component.includes("Kelime anlamları · TDK") || !component.includes("searchScore")) throw new Error("Meaning display or relevance ranking is missing.");
+const lookupRoute = read("src/app/api/spelling-lookup/route.ts");
+if (!lookupRoute.includes("https://sozluk.gov.tr/gts?ara=") || !lookupRoute.includes("anlamlarListe")) {
+  throw new Error("The TDK Güncel Türkçe Sözlük meaning API route is incomplete.");
+}
+if (entries.filter((entry) => entry.sources.includes("TDK Güncel Türkçe Sözlük")).length !== 200) {
+  throw new Error("The 200-word TDK sourced expansion is incomplete.");
+}
+console.log("Spelling validation passed: 1000 unique entries, 200 TDK vocabulary additions, 156 cited confusion records, 8 sample-backed MEB research rows, fuzzy ranking, and live TDK meanings.");
