@@ -10,7 +10,7 @@ values (
   'Sözcükte yapı, sözcük türleri, fiiller, fiilimsiler, ses bilgisi, cümlenin ögeleri, cümle türleri ve anlatım bozuklukları.',
   'TYT Türkçe dil bilgisi konu anlatımı uygulama içindeki ders notlarında yer alır. Soru paketi inceleme tamamlanana kadar gizlidir.',
   'Yeni sorular kaynak ve ikinci editoryal inceleme tamamlanmadan yayımlanmaz.',
-  false
+  true
 )
 on conflict do nothing;
 
