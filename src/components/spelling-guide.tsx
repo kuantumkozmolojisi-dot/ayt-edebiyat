@@ -778,12 +778,17 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
           <Search className="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-300" aria-hidden="true" />
           <input
             id="spelling-global-search"
-            type="search"
+            type="text"
+            inputMode="search"
+            dir="ltr"
             value={globalSearch}
-            onChange={(e)=>setGlobalSearch(e.target.value)}
+            onChange={(event) => setGlobalSearch(event.currentTarget.value)}
             placeholder="Örn. furya, müphem, hegemonya, laboratuvar..."
             autoComplete="off"
-            className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-slate-950 outline-none placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            className="min-w-0 flex-1 bg-transparent py-3 text-left text-base font-medium text-slate-950 outline-none placeholder:text-left placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
           />
           {globalSearch && <button type="button" onClick={()=>setGlobalSearch("")} className="shrink-0 rounded-lg px-2 py-2 text-xs font-bold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-950">Temizle</button>}
           <button
