@@ -28,7 +28,7 @@ const filters: { id: Filter; label: string }[] = [
 const draftSubjects = [
   {
     id: "turkce",
-    subject: "turkce" as const,
+    subject: "turkce" as Filter,
     title: "TYT Türkçe Dil Bilgisi",
     count: 20,
     duration: 25,
@@ -48,7 +48,7 @@ const draftSubjects = [
   },
   {
     id: "tarih",
-    subject: "tarih" as const,
+    subject: "tarih" as Filter,
     title: "Tarih",
     count: 20,
     duration: 25,
@@ -58,7 +58,7 @@ const draftSubjects = [
   },
   {
     id: "fizik",
-    subject: "fizik" as const,
+    subject: "fizik" as Filter,
     title: "Fizik",
     count: 20,
     duration: 30,
