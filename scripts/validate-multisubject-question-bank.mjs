@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 
 const files = [
-  { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4 },
-  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4 },
-  { subject: "Tarih", path: "docs/question-batches/tarih-ek-10-ozgun-soru-2026-12-19.json", prefix: "f2", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
-  { subject: "Biyoloji", path: "docs/question-batches/biyoloji-10-ozgun-soru-2026-12-19.json", prefix: "f7", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
-  { subject: "Fizik", path: "docs/question-batches/fizik-ek-10-ozgun-soru-2026-12-19.json", prefix: "f3", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 },
-  { subject: "Edebiyat", path: "docs/question-batches/edebiyat-10-ozgun-soru-2026-12-19.json", prefix: "f8", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2 }
+  { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4, sourceVerified: false, published: false, needsReview: true, reviewed: false },
+  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3", count: 20, easy: 4, medium: 12, hard: 4, answerCount: 4, sourceVerified: false, published: false, needsReview: true, reviewed: false },
+  { subject: "Tarih", path: "docs/question-batches/tarih-ek-10-ozgun-soru-2026-12-19.json", prefix: "f2", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2, sourceVerified: true, published: true, needsReview: false, reviewed: true },
+  { subject: "Biyoloji", path: "docs/question-batches/biyoloji-10-ozgun-soru-2026-12-19.json", prefix: "f7", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2, sourceVerified: true, published: true, needsReview: false, reviewed: true },
+  { subject: "Fizik", path: "docs/question-batches/fizik-ek-10-ozgun-soru-2026-12-19.json", prefix: "f3", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2, sourceVerified: true, published: true, needsReview: false, reviewed: true },
+  { subject: "Edebiyat", path: "docs/question-batches/edebiyat-10-ozgun-soru-2026-12-19.json", prefix: "f8", count: 10, easy: 2, medium: 6, hard: 2, answerCount: 2, sourceVerified: true, published: true, needsReview: false, reviewed: true }
 ];
 
 const allowedTypes = new Set(["bilgi", "kavram", "yazar_eser", "metin_yorumlama", "siir_cozumleme", "karsilastirma", "cikarim"]);
@@ -65,9 +65,13 @@ for (const file of files) {
     const marked = letters.filter((l) => String(explanations[l] ?? "").trim().startsWith("Doğru:"));
     if (marked.length !== 1 || marked[0] !== q.correct_option) errors.push(label + ": Doğru: açıklaması cevap anahtarıyla uyuşmuyor.");
 
-    if (q.source_verified !== false || q.published !== false || q.needs_review !== true || q.reviewed_at !== null) {
-      errors.push(label + ": yeni soru kaynak ve ikinci editoryal kontrol tamamlanana kadar taslak kalmalı.");
+    if (q.source_verified !== file.sourceVerified || q.published !== file.published || q.needs_review !== file.needsReview) {
+      errors.push(label + ": kaynak/yayın inceleme durumları beklenen durumla uyuşmuyor.");
     }
+    if (file.reviewed && (!q.reviewed_at || Number.isNaN(Date.parse(q.reviewed_at)))) {
+      errors.push(label + ": yayımlanmış soru için geçerli reviewed_at eksik.");
+    }
+    if (!file.reviewed && q.reviewed_at !== null) errors.push(label + ": taslak soruda reviewed_at boş olmalı.");
   }
 }
 
@@ -77,4 +81,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("Çok dersli soru bankası doğrulaması başarılı: 80 soru kaydı; dört derste 40 yeni soru ve mevcut 40 tarih/fizik sorusu kontrol edildi.");
+console.log("Çok dersli soru bankası doğrulaması başarılı: 80 kayıt denetlendi. Dört dersteki 40 yeni soru kaynak doğrulaması ve ikinci içerik kontrolünden sonra yayıma hazır; önceki 40 soru taslak durumunu koruyor.");

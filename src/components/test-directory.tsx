@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Atom, BookOpen, Clock3, Landmark, Leaf, Search, ShieldCheck } from "lucide-react";
+import { Atom, BookOpen, Clock3, Landmark, Leaf, Search } from "lucide-react";
 
 type Quiz = {
   id: string;
@@ -23,49 +23,6 @@ const filters: { id: Filter; label: string }[] = [
   { id: "tarih", label: "Tarih" },
   { id: "fizik", label: "Fizik" },
   { id: "biyoloji", label: "Biyoloji" }
-];
-
-const draftSubjects = [
-  {
-    id: "tarih" as const,
-    title: "Tarih",
-    count: 30,
-    newCount: 10,
-    duration: 15,
-    description: "İlk Türk devletleri, Osmanlı yenileşmesi, Millî Mücadele ve Cumhuriyet'e geçiş konularından yeni sorular eklendi.",
-    note: "Önceki 20 soruya 10 yeni özgün soru eklendi. Toplam 30 soru bağımsız kaynak ve editoryal inceleme bekliyor.",
-    Icon: Landmark
-  },
-  {
-    id: "fizik" as const,
-    title: "Fizik",
-    count: 30,
-    newCount: 10,
-    duration: 15,
-    description: "Enerji, elektrik, dalgalar, optik, itme-momentum ve sıvı basıncı konularından yeni sorular eklendi.",
-    note: "Önceki 20 soruya 10 yeni özgün soru eklendi. Toplam 30 soru bağımsız kaynak ve editoryal inceleme bekliyor.",
-    Icon: Atom
-  },
-  {
-    id: "biyoloji" as const,
-    title: "Biyoloji",
-    count: 10,
-    newCount: 10,
-    duration: 15,
-    description: "Hücre bölünmeleri, kalıtım, enzimler, fotosentez ve ekosistem ekolojisi konularından 10 özgün soru.",
-    note: "10 soruluk yeni paket kaynak ve ikinci editoryal inceleme bekliyor.",
-    Icon: Leaf
-  },
-  {
-    id: "edebiyat" as const,
-    title: "Edebiyat",
-    count: 10,
-    newCount: 10,
-    duration: 15,
-    description: "Geçiş Dönemi eserleri, Tanzimat, Servet-i Fünun, Fecr-i Âti, Millî Edebiyat ve halk şiirinden 10 özgün soru.",
-    note: "10 soruluk yeni paket kaynak ve ikinci editoryal inceleme bekliyor.",
-    Icon: BookOpen
-  }
 ];
 
 function subjectOf(quiz: Quiz): Filter {
@@ -101,8 +58,6 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
     fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,
     biyoloji: quizzes.filter((quiz) => subjectOf(quiz) === "biyoloji").length
   }), [quizzes]);
-
-  const visibleDrafts = draftSubjects.filter((item) => filter === "all" || filter === item.id);
 
   return (
     <section className="space-y-5">
@@ -140,34 +95,7 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
         </div>
       </div>
 
-      {visibleDrafts.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
-            <h2 className="text-sm font-bold uppercase tracking-[.12em] text-slate-600 dark:text-slate-300">Yeni ve genişletilen ders paketleri · inceleme aşamasında</h2>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {visibleDrafts.map(({ id, title, count, newCount, duration, description, note, Icon }) => (
-              <article key={id} className="rounded-3xl border border-dashed border-amber-300 bg-amber-50/70 p-5 dark:border-amber-900 dark:bg-amber-950/20">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-amber-700 shadow-sm dark:bg-slate-900 dark:text-amber-300">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">İnceleme bekliyor</span>
-                </div>
-                <h3 className="mt-4 text-xl font-extrabold text-slate-900 dark:text-white">{title} Soru Paketi</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  <span>{newCount} yeni soru</span>
-                  <span>{count} toplam taslak soru</span>
-                  <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" /> {duration} dk hedef süre</span>
-                </div>
-                <p className="mt-4 border-t border-amber-200 pt-3 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:text-amber-200">{note} Bu sorular editoryal onay tamamlanmadan test motorunda açılmaz.</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
+
 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
