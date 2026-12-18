@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, BookOpen, Sparkles, ExternalLink, BookText, ListChecks, ChevronDown } from "lucide-react";
 import { spellingEntries } from "./spelling-data";
 import { confusionEntries } from "./spelling-confusions";
@@ -9,6 +9,16 @@ type WordEntry = {
   correct: string;
   sources: string[];
   priority: boolean;
+};
+type TdkLookupResult = {
+  word: string;
+  partOfSpeech: string;
+  meanings: Array<{ meaning: string; example: string; exampleAuthor: string }>;
+};
+type TdkLookupState = {
+  query: string;
+  status: "idle" | "loading" | "ready" | "error";
+  results: TdkLookupResult[];
 };
 type RuleEntry = {
   id: string;
@@ -473,11 +483,53 @@ function normalize(value: string) {
 }
 function normalizeSearch(value: string) {
   return normalize(value)
-    .replace(/â/g, "a")
+    .replace(/[âá]/g, "a")
     .replace(/î/g, "i")
     .replace(/û/g, "u")
+    .replace(/ç/g, "c")
+    .replace(/ğ/g, "g")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ş/g, "s")
+    .replace(/ü/g, "u")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function isOneEditAway(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length > b.length) i += 1;
+    else if (b.length > a.length) j += 1;
+    else { i += 1; j += 1; }
+  }
+  if (i < a.length || j < b.length) edits += 1;
+  return edits <= 1;
+}
+
+function searchScore(source: string, query: string) {
+  const value = normalizeSearch(source);
+  if (!value || !query) return Number.POSITIVE_INFINITY;
+  if (value === query) return 0;
+  const tokens = value.split(" ");
+  if (tokens.includes(query)) return 1;
+  if (value.startsWith(query)) return 2;
+  if (tokens.some((token) => token.startsWith(query))) return 3;
+  if (value.includes(query)) return 4;
+  const queryTokens = query.split(" ").filter(Boolean);
+  if (queryTokens.length > 1 && queryTokens.every((token) => value.includes(token))) return 5;
+  if (query.length >= 4 && tokens.some((token) => isOneEditAway(token, query))) return 6;
+  return Number.POSITIVE_INFINITY;
 }
 function letterOf(value: string) {
   const first = normalize(value)[0] ?? "";
@@ -488,6 +540,7 @@ function letterOf(value: string) {
 export function SpellingGuide() {
   const [view, setView] = useState<ViewMode>("words");
   const [globalSearch, setGlobalSearch] = useState("");
+  const [tdkLookup, setTdkLookup] = useState<TdkLookupState>({ query: "", status: "idle", results: [] });
   const [wordQuery, setWordQuery] = useState("");
   const [selectedLetter, setSelectedLetter] = useState("A");
   const [visibleCount, setVisibleCount] = useState(24);
@@ -552,29 +605,79 @@ export function SpellingGuide() {
     if (q.length < 2) return { words: [], confusions: [], rules: [], total: 0 };
 
     const words = wordEntries
-      .filter((entry) => normalizeSearch(entry.correct).includes(q))
-      .sort((a, b) => {
-        const aExact = normalizeSearch(a.correct) === q ? 0 : 1;
-        const bExact = normalizeSearch(b.correct) === q ? 0 : 1;
-        return aExact - bExact || normalizeSearch(a.correct).localeCompare(normalizeSearch(b.correct), "tr");
-      });
+      .map((entry) => ({ entry, score: searchScore(entry.correct, q) }))
+      .filter((item) => Number.isFinite(item.score))
+      .sort((a, b) =>
+        a.score - b.score ||
+        Number(b.entry.priority) - Number(a.entry.priority) ||
+        normalizeSearch(a.entry.correct).localeCompare(normalizeSearch(b.entry.correct), "tr")
+      )
+      .map((item) => item.entry);
 
-    const confusions = verifiedConfusions.filter((entry) =>
-      normalizeSearch([
-        ...(entry.wrongForms ?? []),
-        entry.correctForm ?? "",
-        ...(entry.relatedTerms ?? []),
-        entry.sourceTitle,
-        entry.note ?? ""
-      ].join(" ")).includes(q)
-    );
+    const confusions = verifiedConfusions
+      .map((entry) => ({
+        entry,
+        score: searchScore([
+          ...(entry.wrongForms ?? []),
+          entry.correctForm ?? "",
+          ...(entry.relatedTerms ?? []),
+          entry.sourceTitle,
+          entry.note ?? ""
+        ].join(" "), q)
+      }))
+      .filter((item) => Number.isFinite(item.score))
+      .sort((a, b) => a.score - b.score)
+      .map((item) => item.entry);
 
-    const rules = ruleEntries.filter((rule) =>
-      normalizeSearch([rule.category, rule.title, rule.summary, rule.note, ...rule.examples].join(" ")).includes(q)
-    );
+    const rules = ruleEntries
+      .map((rule) => ({
+        rule,
+        score: searchScore([rule.category, rule.title, rule.summary, rule.note, ...rule.examples].join(" "), q)
+      }))
+      .filter((item) => Number.isFinite(item.score))
+      .sort((a, b) => a.score - b.score)
+      .map((item) => item.rule);
 
     return { words, confusions, rules, total: words.length + confusions.length + rules.length };
   }, [globalSearch]);
+
+  useEffect(() => {
+    const query = globalSearch.trim();
+    if (query.length < 2) {
+      setTdkLookup({ query, status: "idle", results: [] });
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setTdkLookup({ query, status: "loading", results: [] });
+      try {
+        const response = await fetch(`/api/spelling-lookup?q=${encodeURIComponent(query)}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" }
+        });
+        if (!response.ok) throw new Error("TDK lookup failed");
+        const payload = await response.json() as { results?: TdkLookupResult[] };
+        setTdkLookup({
+          query,
+          status: "ready",
+          results: Array.isArray(payload.results) ? payload.results : []
+        });
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setTdkLookup({ query, status: "error", results: [] });
+      }
+    }, 320);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [globalSearch]);
+
+  const tdkLookupIsCurrent = tdkLookup.query === globalSearch.trim();
+  const tdkStatus = tdkLookupIsCurrent ? tdkLookup.status : (globalSearch.trim().length >= 2 ? "loading" : "idle");
+  const tdkResults = tdkLookupIsCurrent ? tdkLookup.results : [];
 
   const openGlobalWordResult = (word: string) => {
     setView("words");
@@ -601,7 +704,7 @@ export function SpellingGuide() {
           <div className="max-w-2xl">
             <p className="text-xs font-black uppercase tracking-[.16em] text-violet-700 dark:text-violet-300">Türkçe yazım merkezi</p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">Doğru yazımı bul, kuralı öğren.</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Harf dizininden bir harf seç veya 800 kaynaklı kelime ve ifadede ara. Çok karıştırılanları ayrı bölümde çalış; yazım kurallarını ayrıca incele.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Harf dizininden bir harf seç veya 1.000 kelime ve ifadede ara. Aradığın kelimenin TDK anlamını da aynı ekranda gör; yazım hatalarında yakın eşleşmelerden yararlan.</p>
           </div>
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300">
             <BookOpen className="h-6 w-6" />
@@ -629,8 +732,8 @@ export function SpellingGuide() {
       <section className="rounded-3xl border border-violet-200 bg-white p-4 shadow-sm dark:border-violet-900 dark:bg-slate-900 sm:p-5" aria-label="Genel yazım araması">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <label htmlFor="spelling-global-search" className="block text-sm font-extrabold text-slate-950 dark:text-white">Aradığın kelimeyi veya ismi yaz</label>
-            <p className="mt-1 text-xs text-slate-500">Sözlük, karıştırılan yazımlar ve yazım kuralları aynı anda taranır.</p>
+            <label htmlFor="spelling-global-search" className="block text-sm font-extrabold text-slate-950 dark:text-white">Aradığın kelimeyi yaz</label>
+            <p className="mt-1 text-xs text-slate-500">1.000 maddelik arşiv, yazım kuralları ve TDK anlamları birlikte taranır. Türkçe karakterleri eksik yazsan da yakın eşleşmeleri bulur.</p>
           </div>
           <span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">Tek arama</span>
         </div>
@@ -648,7 +751,7 @@ export function SpellingGuide() {
                 else if(globalSearchResults.rules[0]) openGlobalRuleResult(globalSearchResults.rules[0].title);
               }
             }}
-            placeholder="Örn. laboratuvar, herşey, Atatürk, de/da..."
+            placeholder="Örn. furya, müphem, hegemonya, laboratuvar..."
             autoComplete="off"
             className="min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-slate-950 outline-none placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
           />
@@ -661,9 +764,9 @@ export function SpellingGuide() {
 
         {globalSearch.trim().length >= 2 && (
           <div className="mt-4 space-y-4" aria-live="polite">
-            {globalSearchResults.total > 0 ? (
+            {globalSearchResults.total > 0 && (
               <>
-                <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{globalSearchResults.total} eşleşme bulundu. Bir sonuca dokunarak ilgili bölümü aç.</p>
+                <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{globalSearchResults.total} yerel eşleşme bulundu. Sonuçlar en yakın eşleşme önce gelecek şekilde sıralandı.</p>
 
                 {globalSearchResults.words.length > 0 && (
                   <div>
@@ -725,15 +828,58 @@ export function SpellingGuide() {
                   </div>
                 )}
               </>
-            ) : (
+            )}
+
+            {tdkStatus === "loading" && (
+              <p className="rounded-xl bg-slate-50 px-3 py-3 text-xs text-slate-500 dark:bg-slate-950">TDK Güncel Türkçe Sözlük’te anlam ve madde bilgisi aranıyor…</p>
+            )}
+
+            {tdkStatus === "ready" && tdkResults.length > 0 && (
+              <section className="space-y-2" aria-label="TDK anlam sonuçları">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-black uppercase tracking-wide text-emerald-700 dark:text-emerald-300">Kelime anlamları · TDK</h3>
+                  <span className="text-[10px] text-slate-500">Resmî sözlük sonucu</span>
+                </div>
+                {tdkResults.map((result, index) => (
+                  <article key={`${result.word}-${index}`} className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <h4 className="text-sm font-extrabold text-slate-950 dark:text-white">{result.word}</h4>
+                      {result.partOfSpeech && <span className="text-[10px] font-semibold text-slate-500">{result.partOfSpeech}</span>}
+                    </div>
+                    {result.meanings.length > 0 ? (
+                      <ol className="mt-2 space-y-1.5 text-xs leading-5 text-slate-700 dark:text-slate-300">
+                        {result.meanings.map((meaning, meaningIndex) => (
+                          <li key={meaningIndex} className="flex gap-2">
+                            <span className="font-bold text-emerald-700 dark:text-emerald-300">{meaningIndex + 1}.</span>
+                            <span>{meaning.meaning}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
+                    )}
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                  </article>
+                ))}
+              </section>
+            )}
+
+            {globalSearchResults.total === 0 && tdkStatus === "ready" && tdkResults.length === 0 && (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950">
-                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Bu sayfanın kayıtlarında eşleşme bulunamadı.</p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">Aradığın kelime veya kişi adı 800 maddelik listede olmayabilir. TDK'nin güncel sözlük ve diğer sözlüklerinde de arayabilirsin.</p>
-                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlüklerinde ara <ExternalLink className="h-3.5 w-3.5" /></a>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Yerel listede veya TDK Güncel Türkçe Sözlük’te eşleşme bulunamadı.</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">Yazımı kontrol ederek tekrar ara; özel adlar ve kişi adları TDK Güncel Türkçe Sözlük’te bulunmayabilir.</p>
+                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
               </div>
             )}
+
+            {tdkStatus === "error" && (
+              <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
+                TDK anlam servisine şu anda ulaşılamadı. Yerel sözlük sonuçları kullanılabilir; doğrudan <a className="font-bold underline" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK’de ara</a>.
+              </p>
+            )}
+
             {globalSearchResults.total > 0 && (
-              <a className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlüklerinde de ara <ExternalLink className="h-3 w-3" /></a>
+              <a className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük sayfasında da ara <ExternalLink className="h-3 w-3" /></a>
             )}
           </div>
         )}
