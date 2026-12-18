@@ -15,7 +15,8 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 ## Özellikler
 
 - Dönem, konu, yazar, eser, edebî akım ve sözlük arşivi
-- 800 maddelik kaynaklı doğru yazım sözlüğü ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- 800 maddelik kaynaklı doğru yazım sözlüğü, 156 karıştırılan yazım/anlam örneği ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- Tek arama alanı; doğru yazım sözlüğü, karıştırılan biçimler ve kural örneklerini aynı anda tarar; sonuç yoksa TDK sözlükleri arama bağlantısı verir
 - Kelime havuzu MEB 2017/2020/2026 listeleri, Cumhurbaşkanlığı 2022 resmî yazışma kılavuzu ve TDK kaynaklarından derlenir; güncel TDK yazımı esas alınır ve yanlış biçim ana sözlüğe alınmaz
 - Ayrı “Çok Karıştırılanlar” alanında resmî yanlış→doğru örnekleri, TDK anlam çiftleri ve 48 kişilik MEB araştırmasının örneklem sonuçları kaynaklarıyla gösterilir; araştırma sayıları Türkiye geneli sıklık verisi olarak sunulmaz
 - Sözlükte çoklu kaynaktan doğrulanan maddeler için kaynak etiketi ve 800 kayıt / tekrar / kaynak doğrulaması için otomatik build kontrolü

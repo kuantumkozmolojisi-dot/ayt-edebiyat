@@ -55,4 +55,7 @@ const component = read("src/components/spelling-guide.tsx");
 if (!component.includes("alphabetOrder") || !component.includes("visibleCount")) throw new Error("Alphabet navigation or word pagination is missing.");
 if (!component.includes('type ViewMode = "words" | "confusions" | "rules";')) throw new Error("The three-section view is missing.");
 if (component.includes("commonWrong")) throw new Error("Fabricated incorrect spelling variants must not be included.");
-console.log("Spelling validation passed: 800 unique sourced entries, 156 cited confusion records, and 8 sample-backed MEB research rows.");
+if (!component.includes('id="spelling-global-search"')) throw new Error("The unified cross-section search input is missing.");
+if (!component.includes("normalizeSearch") || !component.includes("globalSearchResults")) throw new Error("The unified search index or Turkish search normalization is missing.");
+if (!component.includes("https://sozluk.gov.tr/?aranan=")) throw new Error("The TDK fallback search link is missing.");
+console.log("Spelling validation passed: 800 unique sourced entries, 156 cited confusion records, 8 sample-backed MEB research rows, and unified search across all three sections.");
