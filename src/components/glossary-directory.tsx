@@ -5,13 +5,17 @@ import { Search, X, ExternalLink } from "lucide-react";
 
 type Term = { id: string; term: string; definition: string; example: string | null };
 
+function normalize(value: string) {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFC")
+    .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/\\s+/g, " ").trim();
+}
+
 export function GlossaryDirectory({ terms, initialQuery = "" }: { terms: Term[]; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [letter, setLetter] = useState("all");
-  const normalize = (value: string) => value.toLocaleLowerCase("tr-TR").normalize("NFC")
-    .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
-    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
-    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u").replace(/\\s+/g, " ").trim();
   const filtered = useMemo(() => {
     const q = normalize(query);
     return terms.map((item) => {
