@@ -902,7 +902,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>
@@ -912,14 +912,14 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950">
                 <p className="text-sm font-bold text-slate-800 dark:text-slate-100">TDK’de bu yazılışla bir madde bulunamadı.</p>
                 <p className="mt-1 text-xs leading-5 text-slate-500">Kendi yazım arşivimizde eşleşme varsa yukarıda görürsün. Farklı bir yazılış deneyebilir veya TDK sözlük sayfasını açabilirsin.</p>
-                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
+                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
               </div>
             )}
 
             {tdkStatus === "error" && (
               <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
                 <p>TDK anlamı şu anda alınamadı. Kendi yazım arşivimizdeki sonuçlar kullanılmaya devam eder.</p>
-                <a className="mt-2 inline-flex font-bold underline" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">Kelimeyi TDK sözlüğünde aç</a>
+                <a className="mt-2 inline-flex font-bold underline" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">Kelimeyi TDK sözlüğünde aç</a>
               </div>
             )}
 
@@ -1001,7 +1001,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                       </div>
                     </div>
                     <a
-                      href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(entry.correct)}`}
+                      href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(entry.correct)}`}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`TDK sözlükte ${entry.correct} ara`}
@@ -1013,7 +1013,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
             ) : (
               <div className="p-8 text-center text-sm text-slate-500">
                 <p>Bu aramayla eşleşen madde bulunamadı.</p>
-                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
+                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
               </div>
             )}
 
