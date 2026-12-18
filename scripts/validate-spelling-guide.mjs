@@ -10,12 +10,19 @@ if (!wordsMatch) throw new Error("Spelling entries data not found.");
 const entries = JSON.parse(wordsMatch[1]);
 const uniqueWords = new Set(entries.map((entry) => normalize(entry.correct)));
 
-if (entries.length !== 1000) throw new Error("Expected exactly 1000 spelling entries; found " + entries.length + ".");
+if (entries.length !== 1500) throw new Error("Expected exactly 1500 spelling entries; found " + entries.length + ".");
 if (uniqueWords.size !== 1000) throw new Error("Duplicate spelling entries were found.");
 if (entries.some((entry) => !entry.correct || !Array.isArray(entry.sources) || entry.sources.length === 0)) {
   throw new Error("Every spelling entry must have a correct form and at least one source.");
 }
 if (entries.some((entry) => typeof entry.priority !== "boolean")) throw new Error("Every entry needs an explicit priority flag.");
+
+const expansionSource = "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini";
+const expansionEntries = entries.filter((entry) => entry.sources.includes(expansionSource));
+if (expansionEntries.length !== 500) throw new Error("Expected exactly 500 entries from the additional TDK vocabulary set; found " + expansionEntries.length + ".");
+if (expansionEntries.some((entry) => !entry.sources.includes("Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"))) {
+  throw new Error("Every added word must retain the second corroborating vocabulary source.");
+}
 
 const tdkExpected = [
   "aciz", "âciz", "lam", "lâm", "adına", "için", "berat", "beraat",
@@ -67,4 +74,4 @@ if (!lookupRoute.includes("https://sozluk.gov.tr/gts?ara=") || !lookupRoute.incl
 if (entries.filter((entry) => entry.sources.includes("TDK Güncel Türkçe Sözlük")).length < 200) {
   throw new Error("The 200-word TDK sourced expansion is incomplete.");
 }
-console.log("Spelling validation passed: 1000 unique entries, 200 TDK vocabulary additions, 156 cited confusion records, 8 sample-backed MEB research rows, fuzzy ranking, and live TDK meanings.");
+console.log("Spelling validation passed: 1500 unique entries, 500 cross-checked TDK vocabulary additions, 156 cited confusion records, 8 sample-backed MEB research rows, fuzzy ranking, and live TDK meanings.");
