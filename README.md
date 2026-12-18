@@ -15,6 +15,13 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 ## Özellikler
 
 - Dönem, konu, yazar, eser, edebî akım ve sözlük arşivi
+- 1.500 maddelik doğru yazım ve söz varlığı arşivi; 500 ek madde TDK Güncel Türkçe Sözlük'ün resmî otomatik tamamlama dizininden alınmıştır. Bu havuz ÖSYM'nin çıkmış soru/frekans listesi değildir.
+- Ana sayfadan Edebiyat Sözlüğü, Doğru Yazım, TDK Güncel Türkçe Sözlük, Atasözleri ve Deyimler ile Türk Dilleri Terim Bankası bağlantılarına hızlı erişim.
+- 1.500 maddelik kaynaklı doğru yazım sözlüğü, 156 karıştırılan yazım/anlam örneği ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- Tek arama alanı; 1.500 yerel madde, karıştırılan biçimler ve kural örneklerini tarar. TDK Güncel Türkçe Sözlük API’sinden kelime anlamlarını getirir; yakın yazım eşleşmelerini Türkçe karakter farklarını ve tek harf hatalarını dikkate alarak sıralar.
+- Kelime havuzu MEB 2017/2020/2026 listeleri, Cumhurbaşkanlığı 2022 resmî yazışma kılavuzu ve TDK kaynaklarından derlenir; güncel TDK yazımı esas alınır ve yanlış biçim ana sözlüğe alınmaz
+- Ayrı “Çok Karıştırılanlar” alanında resmî yanlış→doğru örnekleri, TDK anlam çiftleri ve 48 kişilik MEB araştırmasının örneklem sonuçları kaynaklarıyla gösterilir; araştırma sayıları Türkiye geneli sıklık verisi olarak sunulmaz
+- Sözlükte çoklu kaynaktan doğrulanan maddeler için kaynak etiketi ve 1.500 benzersiz kayıt / tekrar / kaynak doğrulaması için otomatik build kontrolü
 - Kronolojik dönem zaman çizelgesi
 - Konu içinde Özet / Detay / Sınav Notu sekmeleri
 - Yazar-eser çapraz bağlantıları
@@ -61,6 +68,12 @@ Veritabanında ayrıca inceleme/yayın dışı durumdaki soru kayıtları vardı
 - Paket 11 kolay, 28 orta, 11 zor sorudan oluşur; yedi beceri türü içerir.
 - Soru cevap anahtarı, seçenek açıklamaları, kaynak ve metadata kontrollerinden geçirilmiştir.
 
+## Yeni ders soru paketleri
+
+- Tarih için 20, Fizik için 20 özgün soru ayrı soru paketi olarak hazırlanmıştır. Her derste 4 kolay, 12 orta ve 4 zor soru bulunur.
+- Soru kayıtları kaynak ve ikinci editoryal inceleme tamamlanana kadar `published=false`, `source_verified=false`, `needs_review=true` durumunda tutulur; test motorunda aktif değildir.
+- Eklemeli migration mevcut soru, deneme, kullanıcı ve kişisel çalışma kayıtlarını silmez veya güncellemez.
+
 ## Kayıt ve test davranışı
 
 - Kayıt: ad-soyad, e-posta ve şifre.
@@ -82,6 +95,7 @@ Veritabanında ayrıca inceleme/yayın dışı durumdaki soru kayıtları vardı
 | /eserler | Eser arşivi |
 | /akimlar | Edebî akımlar |
 | /sozluk | Edebiyat sözlüğü |
+| /yazim-rehberi | Yazım kuralları ve sık karıştırılan kelimeler |
 | /testler | Test ve denemeler |
 | /testler/[slug] | Test motoru |
 | /kayit, /giris | Kayıt ve oturum |

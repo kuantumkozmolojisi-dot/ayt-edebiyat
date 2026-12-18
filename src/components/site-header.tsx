@@ -23,6 +23,7 @@ const studyLinks = [
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
   { href: "/sozluk", label: "Edebiyat sözlüğü" },
+  { href: "/yazim-rehberi", label: "Doğru Yazım" },
   { href: "/oyunlar", label: "Tüm oyunlar" },
   { href: "/oyunlar/yazar-eser", label: "Yazar–eser eşleştirme" },
   { href: "/oyunlar/eser-dedektifi", label: "Eser Dedektifi" },
@@ -67,6 +68,7 @@ export function SiteHeader() {
         { href: "/eserler", label: "Eserler" },
         { href: "/akimlar", label: "Edebî Akımlar" },
         { href: "/sozluk", label: "Kavramlar" },
+        { href: "/yazim-rehberi", label: "Doğru Yazım" },
         { href: "/yanlislarim", label: "Hatalarım" },
         { href: "/notlarim", label: "Notlarım" }
       ]

@@ -1,0 +1,23 @@
+import { BookText } from "lucide-react";
+import { PageHeading } from "@/components/page-heading";
+import { SpellingGuide } from "@/components/spelling-guide";
+
+export const metadata = {
+  title: "Doğru Yazım Sözlüğü ve Yazım Kuralları",
+  description: "1.500 kelimelik doğru yazım arşivini, TDK anlamlarını, karıştırılan yazımları ve yazım kurallarını tek aramayla bul."
+};
+
+export default function SpellingGuidePage({ searchParams }: { searchParams?: { ara?: string; bolum?: string } }) {
+  return (
+    <div className="mx-auto max-w-6xl space-y-6">
+      <PageHeading
+        eyebrow="TYT TÜRKÇE · YAZIM"
+        title="Kelimelerin Doğru Yazımı"
+        description="1.500 kelimelik arşivde ara; TDK Güncel Türkçe Sözlük anlamlarını ve yakın yazım eşleşmelerini de gör."
+        icon={<BookText />}
+        meta="1.500 kelime · TDK anlam servisi · 156 karıştırılan kayıt · 34 kural başlığı"
+      />
+      <SpellingGuide initialQuery={searchParams?.ara ?? ""} initialView={searchParams?.bolum === "confusions" ? "confusions" : "words"} />
+    </div>
+  );
+}
