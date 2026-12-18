@@ -496,25 +496,30 @@ function normalizeSearch(value: string) {
     .trim();
 }
 
-function isOneEditAway(a: string, b: string) {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  let j = 0;
-  let edits = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      i += 1;
-      j += 1;
-      continue;
+function editDistanceAtMost(a: string, b: string, maximum = 2) {
+  if (Math.abs(a.length - b.length) > maximum) return maximum + 1;
+  let previousPrevious: number[] | null = null;
+  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    let rowMinimum = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      let distance = Math.min(
+        previous[j] + 1,
+        current[j - 1] + 1,
+        previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] && previousPrevious) {
+        distance = Math.min(distance, previousPrevious[j - 2] + 1);
+      }
+      current[j] = distance;
+      rowMinimum = Math.min(rowMinimum, distance);
     }
-    edits += 1;
-    if (edits > 1) return false;
-    if (a.length > b.length) i += 1;
-    else if (b.length > a.length) j += 1;
-    else { i += 1; j += 1; }
+    if (rowMinimum > maximum) return maximum + 1;
+    previousPrevious = previous;
+    previous = current;
   }
-  if (i < a.length || j < b.length) edits += 1;
-  return edits <= 1;
+  return previous[b.length];
 }
 
 function searchScore(source: string, query: string) {
@@ -528,7 +533,9 @@ function searchScore(source: string, query: string) {
   if (value.includes(query)) return 4;
   const queryTokens = query.split(" ").filter(Boolean);
   if (queryTokens.length > 1 && queryTokens.every((token) => value.includes(token))) return 5;
-  if (query.length >= 4 && tokens.some((token) => isOneEditAway(token, query))) return 6;
+  const distances = tokens.map((token) => editDistanceAtMost(token, query, 2));
+  if (query.length >= 4 && distances.some((distance) => distance === 1)) return 6;
+  if (query.length >= 6 && distances.some((distance) => distance === 2)) return 7;
   return Number.POSITIVE_INFINITY;
 }
 function letterOf(value: string) {
@@ -537,7 +544,7 @@ function letterOf(value: string) {
   return /[0-9]/.test(letter) ? "0-9" : letter.toLocaleUpperCase("tr-TR");
 }
 
-export function SpellingGuide() {
+export function SpellingGuide({ initialQuery = "", initialView = "words" }: { initialQuery?: string; initialView?: ViewMode }) {
   const [view, setView] = useState<ViewMode>("words");
   const [globalSearch, setGlobalSearch] = useState("");
   const [tdkLookup, setTdkLookup] = useState<TdkLookupState>({ query: "", status: "idle", results: [] });
@@ -549,6 +556,18 @@ export function SpellingGuide() {
   const [confusionVisibleCount, setConfusionVisibleCount] = useState(18);
   const [ruleQuery, setRuleQuery] = useState("");
   const [ruleCategory, setRuleCategory] = useState("Tüm kurallar");
+  useEffect(() => {
+    const query = initialQuery.trim();
+    if (!query) return;
+    setGlobalSearch(query);
+    setView(initialView);
+    if (initialView === "confusions") setConfusionQuery(query);
+    else {
+      setWordQuery(query);
+      setSelectedLetter(letterOf(query));
+    }
+    setVisibleCount(24);
+  }, [initialQuery, initialView]);
 
   const availableLetters = useMemo(
     () => alphabetOrder.filter((letter) => wordEntries.some((entry) => letterOf(entry.correct) === letter)),
@@ -563,13 +582,21 @@ export function SpellingGuide() {
     return counts;
   }, []);
   const filteredWords = useMemo(() => {
-    const q = normalize(wordQuery.trim());
+    const q = normalizeSearch(wordQuery.trim());
+    if (!q) {
+      return wordEntries
+        .filter((entry) => letterOf(entry.correct) === selectedLetter)
+        .sort((a, b) => normalize(a.correct).localeCompare(normalize(b.correct), "tr"));
+    }
     return wordEntries
-      .filter((entry) => q
-        ? normalize(entry.correct).includes(q)
-        : letterOf(entry.correct) === selectedLetter
+      .map((entry) => ({ entry, score: searchScore(entry.correct, q) }))
+      .filter((item) => Number.isFinite(item.score))
+      .sort((a, b) =>
+        a.score - b.score ||
+        Number(b.entry.priority) - Number(a.entry.priority) ||
+        normalizeSearch(a.entry.correct).localeCompare(normalizeSearch(b.entry.correct), "tr")
       )
-      .sort((a, b) => normalize(a.correct).localeCompare(normalize(b.correct), "tr"));
+      .map((item) => item.entry);
   }, [wordQuery, selectedLetter]);
   const visibleWords = filteredWords.slice(0, visibleCount);
 
@@ -704,7 +731,7 @@ export function SpellingGuide() {
           <div className="max-w-2xl">
             <p className="text-xs font-black uppercase tracking-[.16em] text-violet-700 dark:text-violet-300">Türkçe yazım merkezi</p>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 dark:text-white sm:text-3xl">Doğru yazımı bul, kuralı öğren.</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Harf dizininden bir harf seç veya 1.000 kelime ve ifadede ara. Aradığın kelimenin TDK anlamını da aynı ekranda gör; yazım hatalarında yakın eşleşmelerden yararlan.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">Harf dizininden bir harf seç veya 1.500 kelime ve ifadede ara. Aradığın kelimenin TDK anlamını da aynı ekranda gör; yazım hatalarında yakın eşleşmelerden yararlan.</p>
           </div>
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-violet-700 shadow-sm dark:bg-slate-800 dark:text-violet-300">
             <BookOpen className="h-6 w-6" />
@@ -733,7 +760,7 @@ export function SpellingGuide() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <label htmlFor="spelling-global-search" className="block text-sm font-extrabold text-slate-950 dark:text-white">Aradığın kelimeyi yaz</label>
-            <p className="mt-1 text-xs text-slate-500">1.000 maddelik arşiv, yazım kuralları ve TDK anlamları birlikte taranır. Türkçe karakterleri eksik yazsan da yakın eşleşmeleri bulur.</p>
+            <p className="mt-1 text-xs text-slate-500">1.500 maddelik arşiv, yazım kuralları ve TDK anlamları birlikte taranır. Türkçe karakterleri eksik yazsan da yakın eşleşmeleri bulur.</p>
           </div>
           <span className="rounded-full bg-violet-50 px-3 py-1.5 text-[10px] font-bold text-violet-700 dark:bg-violet-400/10 dark:text-violet-300">Tek arama</span>
         </div>
@@ -865,7 +892,7 @@ export function SpellingGuide() {
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/gts?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>
@@ -875,18 +902,18 @@ export function SpellingGuide() {
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-950">
                 <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Yerel listede veya TDK Güncel Türkçe Sözlük’te eşleşme bulunamadı.</p>
                 <p className="mt-1 text-xs leading-5 text-slate-500">Yazımı kontrol ederek tekrar ara; özel adlar ve kişi adları TDK Güncel Türkçe Sözlük’te bulunmayabilir.</p>
-                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
+                <a className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-700" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük ana sayfasında aç <ExternalLink className="h-3.5 w-3.5" /></a>
               </div>
             )}
 
             {tdkStatus === "error" && (
               <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-200">
-                TDK anlam servisine şu anda ulaşılamadı. Yerel sözlük sonuçları kullanılabilir; doğrudan <a className="font-bold underline" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK’de ara</a>.
+                TDK anlam servisine şu anda ulaşılamadı. Yerel sözlük sonuçları kullanılabilir; doğrudan <a className="font-bold underline" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK’de ara</a>.
               </p>
             )}
 
             {globalSearchResults.total > 0 && (
-              <a className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük sayfasında da ara <ExternalLink className="h-3 w-3" /></a>
+              <a className="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`} target="_blank" rel="noreferrer">TDK sözlük sayfasında da ara <ExternalLink className="h-3 w-3" /></a>
             )}
           </div>
         )}
@@ -965,7 +992,7 @@ export function SpellingGuide() {
                       </div>
                     </div>
                     <a
-                      href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(entry.correct)}`}
+                      href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(entry.correct)}`}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`TDK sözlükte ${entry.correct} ara`}
@@ -977,7 +1004,7 @@ export function SpellingGuide() {
             ) : (
               <div className="p-8 text-center text-sm text-slate-500">
                 <p>Bu aramayla eşleşen madde bulunamadı.</p>
-                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?aranan=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
+                <a className="mt-2 inline-flex items-center gap-1 font-bold text-violet-700 hover:underline dark:text-violet-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(wordQuery)}`} target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük'te ara <ExternalLink className="h-3 w-3" /></a>
               </div>
             )}
 
@@ -1095,7 +1122,7 @@ export function SpellingGuide() {
 
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white"><Sparkles className="h-4 w-4 text-violet-600" /> Resmî kaynaklar</div>
-        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">1.000 madde; ilk 800 kayıt MEB 2017/2020/2026 derlemeleri, Cumhurbaşkanlığı resmî yazışma kılavuzu ve TDK kaynaklarından tekilleştirilmiştir. 200 yeni söz varlığı maddesi TDK Güncel Türkçe Sözlük temel alınarak eklenmiştir. Arama sırasında kelimenin anlamı TDK sözlük servisinden alınır. Bu liste ÖSYM'nin yayımladığı istatistiksel bir kelime sıralaması değildir; yazım ve söz varlığı çalışması için hazırlanmış bir derlemedir.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">1.500 madde; ilk 1.000 kayıt MEB 2017/2020/2026 derlemeleri, Cumhurbaşkanlığı resmî yazışma kılavuzu ve TDK kaynaklarından tekilleştirilmiştir. 500 ek madde, TDK Güncel Türkçe Sözlük otomatik tamamlama dizininde bulunan ve yaygın Türkçe kelime derlemesinde de yer alan sözcüklerden seçilmiştir. Arama sırasında kelime anlamları TDK sözlük servisinden alınır. Bu liste ÖSYM'nin yayımladığı bir kelime sıralaması veya çıkmış soru istatistiği değildir.</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://yazim.tdk.gov.tr/content" target="_blank" rel="noreferrer">TDK 2026 Yazım Kılavuzu <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/tdk/uygulamalar/sikca-karistirilan-sozler/" target="_blank" rel="noreferrer">TDK Sıkça Karıştırılan Sözler <ExternalLink className="h-3 w-3" /></a>
@@ -1103,6 +1130,8 @@ export function SpellingGuide() {
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://hacihuriyetincortaokulu.meb.k12.tr/meb_iys_dosyalar/16/16/715492/dosyalar/2020_04/10172832_yazimi-karistirilan-sozcukler.pdf" target="_blank" rel="noreferrer">2020 eğitim derlemesi <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://gordesfatihoo.meb.k12.tr/meb_iys_dosyalar/45/07/725216/dosyalar/2017_12/13143713_YazYmY_KarYYtYrYlan_SYzcYkler_Tablosu.pdf" target="_blank" rel="noreferrer">2017 alfabetik derleme <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://sozluk.gov.tr/" target="_blank" rel="noreferrer">TDK Güncel Türkçe Sözlük <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://sozluk.gov.tr/autocomplete.json" target="_blank" rel="noreferrer">TDK otomatik tamamlama dizini <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://github.com/Esat-Karakaya/Turkish_common_words" target="_blank" rel="noreferrer">Yaygın Türkçe kelime derlemesi <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://menderes.meb.gov.tr/meb_iys_dosyalar/2024_10/17162208_resmiyazismakurallari.pdf" target="_blank" rel="noreferrer">Cumhurbaşkanlığı 2022 kılavuzu <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://dhgm.meb.gov.tr/yayimlar/dergiler/Milli_Egitim_Dergisi/ozel_sayi_1.pdf#page=459" target="_blank" rel="noreferrer">MEB 2018 araştırması <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/icerik/yazim-kurallari/baglac-olan-da-denin-yazilisi/" target="_blank" rel="noreferrer">Bağlaç olan de/da <ExternalLink className="h-3 w-3" /></a>
