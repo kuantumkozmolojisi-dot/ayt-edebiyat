@@ -9,6 +9,7 @@ type WordEntry = {
   correct: string;
   sources: string[];
   priority: boolean;
+  meanings?: string[];
 };
 type TdkLookupResult = {
   word: string;
@@ -710,6 +711,8 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
   const tdkLookupIsCurrent = tdkLookup.query === globalSearch.trim();
   const tdkStatus = tdkLookupIsCurrent ? tdkLookup.status : (globalSearch.trim().length >= 2 ? "loading" : "idle");
   const tdkResults = tdkLookupIsCurrent ? tdkLookup.results : [];
+  const localMeaningEntry = wordEntries.find((entry) => normalize(entry.correct) === normalize(globalSearch.trim()));
+  const showArchivedMeaning = Boolean(localMeaningEntry?.meanings?.length) && !tdkResults.some((result) => normalize(result.word) === normalize(localMeaningEntry?.correct ?? ""));
 
   const openGlobalWordResult = (word: string) => {
     setView("words");
@@ -889,6 +892,21 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                   </div>
                 )}
               </>
+            )}
+
+            {showArchivedMeaning && localMeaningEntry && (
+              <section className="space-y-2 rounded-xl border border-sky-200 bg-sky-50/70 p-3 dark:border-sky-900 dark:bg-sky-950/20" aria-label="Sözlük arşivi anlamı">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-black uppercase tracking-wide text-sky-800 dark:text-sky-300">Kelime anlamı · TDK arşivi</h3>
+                  <span className="text-[10px] text-slate-500">Arşiv kaydı · canlı TDK sonucu önceliklidir</span>
+                </div>
+                <ol className="space-y-1.5 text-xs leading-5 text-slate-700 dark:text-slate-300">
+                  {localMeaningEntry.meanings?.map((meaning, index) => (
+                    <li key={index} className="flex gap-2"><span className="font-bold text-sky-700 dark:text-sky-300">{index + 1}.</span><span>{meaning}</span></li>
+                  ))}
+                </ol>
+                <a className="inline-flex items-center gap-1 text-[10px] font-bold text-sky-800 underline dark:text-sky-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(localMeaningEntry.correct)}`} target="_blank" rel="noreferrer">Güncel TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+              </section>
             )}
 
             {tdkStatus === "loading" && (
