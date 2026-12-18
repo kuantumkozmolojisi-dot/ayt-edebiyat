@@ -32,10 +32,10 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Çekim eki yeni sözcük türetmez; yapım eki almayan sözcük basit kabul edilir.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yapım ve çekim eklerini ayırt etme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yapım ve çekim eklerini ayırt etme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yapım ve çekim eklerini ayırt etme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yapım ve çekim eklerini ayırt etme."
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme."
       }
     },
     {
@@ -60,10 +60,10 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Göz + -lük yapım eki + -çü yapım eki + -ler + -den çekim ekleri biçiminde çözümlenir.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bir sözcükteki yapım ve çekim eklerini çözümleme."
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme."
       }
     },
     {
@@ -88,10 +88,10 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Şu sözcüğü defter adını belirttiği için işaret sıfatıdır.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ile zamiri cümledeki görevine göre ayırt etme."
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme."
       }
     },
     {
@@ -116,10 +116,10 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Güzel sözcüğü konuştu fiilini nitelediği için durum zarfıdır.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ve zarf ayrımını bağlamda yapma.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ve zarf ayrımını bağlamda yapma.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ve zarf ayrımını bağlamda yapma.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Sıfat ve zarf ayrımını bağlamda yapma."
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma."
       }
     },
     {
@@ -143,11 +143,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim çekim eklerinin görevini belirleme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
         "B": "Doğru: Koymak fiili neyi sorusuna cevap veren kitapları sözcüğü belirtme hâl eki almıştır.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim çekim eklerinin görevini belirleme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim çekim eklerinin görevini belirleme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim çekim eklerinin görevini belirleme."
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme."
       }
     },
     {
@@ -171,11 +171,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zamir türlerini örnek üzerinde tanıma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
         "B": "Doğru: Herkes belgisiz zamirdir ve kişi adının yerini tutar.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zamir türlerini örnek üzerinde tanıma.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zamir türlerini örnek üzerinde tanıma.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zamir türlerini örnek üzerinde tanıma."
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma."
       }
     },
     {
@@ -199,11 +199,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarfın anlamına göre türünü belirleme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
         "B": "Doğru: Dikkatlice sözcüğü çözme eyleminin nasıl yapıldığını bildirir.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarfın anlamına göre türünü belirleme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarfın anlamına göre türünü belirleme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarfın anlamına göre türünü belirleme."
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme."
       }
     },
     {
@@ -227,11 +227,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
         "B": "Doğru: Ben de ifadesindeki de ayrı yazılır ve cümleye katılma anlamı katar.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Bağlaç olan de ile bulunma hâli ekini ayırt etme."
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme."
       }
     },
     {
@@ -255,11 +255,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Haber ve dilek kiplerini sınıflandırma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Haber ve dilek kiplerini sınıflandırma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
         "C": "Doğru: Gereklilik kipi dilek kipidir; haber kipleri zaman bildirir.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Haber ve dilek kiplerini sınıflandırma.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Haber ve dilek kiplerini sınıflandırma."
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma."
       }
     },
     {
@@ -268,10 +268,10 @@
       "body": "“O sırada yağmur yağıyordu.” cümlesindeki fiilin birleşik zamanı hangisidir?",
       "option_a": "Geniş zamanın rivayeti",
       "option_b": "Gelecek zamanın hikâyesi",
-      "option_c": "Öğrenilen geçmiş zaman",
-      "option_d": "Şimdiki zamanın hikâyesi",
+      "option_c": "Şimdiki zamanın hikâyesi",
+      "option_d": "Öğrenilen geçmiş zaman",
       "option_e": "Görülen geçmiş zamanın şartı",
-      "correct_option": "D",
+      "correct_option": "C",
       "explanation": "Yağıyor- biçimindeki şimdiki zaman eki -yor üzerine ek fiilin hikâye biçimi -du gelmiştir: yağıyor-du.",
       "difficulty": "medium",
       "question_type": "bilgi",
@@ -283,11 +283,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Geniş zamanın rivayeti -r-miş biçimiyle kurulur; cümlede -yor ve -du vardır.",
-        "B": "Gelecek zamanın hikâyesinde -ecek/-acak ve -ti biçimi beklenir.",
-        "C": "Yağıyordu biçiminde öğrenilen geçmiş zaman eki -miş bulunmaz.",
-        "D": "Doğru: Şimdiki zaman eki -yor, ek fiilin hikâye biçimi -du ile birleşmiştir.",
-        "E": "Şart anlamı veren -sa/-se eki cümlede yoktur."
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
+        "C": "Doğru: Yağıyor- biçimindeki şimdiki zaman eki -yor üzerine ek fiilin hikâye biçimi -du gelmiştir: yağıyor-du.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme."
       }
     },
     {
@@ -311,11 +311,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
         "C": "Doğru: Serindi sözcüğü sıfat soylu serin sözcüğünün ek fiilin görülen geçmiş biçimiyle yüklemleşmesidir.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma."
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma."
       }
     },
     {
@@ -339,11 +339,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
         "C": "Doğru: Açıldı fiilinde işi yapan belirtilmemiş, edilgen çatı kurulmuştur.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilde çatı türlerini özne ilişkisine göre ayırt etme."
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme."
       }
     },
     {
@@ -367,11 +367,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
         "D": "Doğru: Yüzmek sözcüğü -mek ekiyle türemiş ve cümlede özne görevinde kullanılan isim-fiildir.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. İsim-fiili diğer fiilimsi türlerinden ayırt etme."
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme."
       }
     },
     {
@@ -395,11 +395,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarf-fiil eklerini cümlede tanıma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarf-fiil eklerini cümlede tanıma.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarf-fiil eklerini cümlede tanıma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
         "D": "Doğru: Bitince sözcüğü -ince zarf-fiil ekiyle zaman anlamı kurar.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Zarf-fiil eklerini cümlede tanıma."
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma."
       }
     },
     {
@@ -423,11 +423,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ünlü düşmesini örnek üzerinden belirleme.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ünlü düşmesini örnek üzerinden belirleme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ünlü düşmesini örnek üzerinden belirleme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
         "D": "Doğru: Ağız sözcüğü ünlüyle başlayan ek aldığında ikinci hecedeki dar ünlü düşer: ağız-ı → ağzı.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Ünlü düşmesini örnek üzerinden belirleme."
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme."
       }
     },
     {
@@ -451,11 +451,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Gizli özneyi yüklem kişi ekinden bulma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Gizli özneyi yüklem kişi ekinden bulma.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Gizli özneyi yüklem kişi ekinden bulma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
         "D": "Doğru: Gittim yüklemindeki birinci tekil kişi eki özneyi bildirir; özne ben söylenmeden anlaşılır.",
-        "E": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Gizli özneyi yüklem kişi ekinden bulma."
+        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma."
       }
     },
     {
@@ -479,10 +479,10 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Cümlenin ögelerini yükleme sorular yönelterek bulma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
         "E": "Doğru: Anlattı yüklemine neyi sorusu yöneltilince konuyu cevabı alınır; belirtme hâl eki taşır."
       }
     },
@@ -507,10 +507,10 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yüklemin türüne göre cümleleri sınıflandırma.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yüklemin türüne göre cümleleri sınıflandırma.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yüklemin türüne göre cümleleri sınıflandırma.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Yüklemin türüne göre cümleleri sınıflandırma.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
         "E": "Doğru: Kolaydı isim soylu sıfatın ek fiille yüklemleşmiş biçimidir; yüklem isim soyludur."
       }
     },
@@ -519,11 +519,11 @@
       "subject": "TYT Türkçe",
       "body": "“Ben seni aradım ve mesaj bıraktı.” cümlesindeki anlatım bozukluğunun nedeni nedir?",
       "option_a": "Gereksiz sözcük kullanımı",
-      "option_b": "Özne-yüklem uyumsuzluğu",
-      "option_c": "Nesne eksikliği",
-      "option_d": "Yanlış sözcük seçimi",
-      "option_e": "Tamlama yanlışlığı",
-      "correct_option": "B",
+      "option_b": "Nesne eksikliği",
+      "option_c": "Yanlış sözcük seçimi",
+      "option_d": "Tamlama yanlışlığı",
+      "option_e": "Özne-yüklem uyumsuzluğu",
+      "correct_option": "E",
       "explanation": "İlk yüklemde gizli özne ben, ikinci yüklemde ise üçüncü tekil kişi eki vardır. Aynı özneyle bağlanan yüklemlerin kişi uyumu bozulmuştur.",
       "difficulty": "hard",
       "question_type": "cikarim",
@@ -535,11 +535,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Cümlede anlamı gereksiz yere yineleyen bir sözcük yoktur.",
-        "B": "Doğru: Ben öznesi aradım ile uyumludur; bıraktı yüklemi üçüncü tekil kişiye geçerek uyumu bozar.",
-        "C": "Nesne olan seni ilk yüklem için kullanılmıştır; temel sorun kişi uyumudur.",
-        "D": "Sözcükler anlamlarına uygun kullanılmıştır; sorun çekim uyumundadır.",
-        "E": "Cümlede isim tamlaması kuruluşuna ilişkin bir yanlışlık yoktur."
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
+        "E": "Doğru: İlk yüklemde gizli özne ben, ikinci yüklemde ise üçüncü tekil kişi eki vardır. Aynı özneyle bağlanan yüklemlerin kişi uyumu bozulmuştur."
       }
     },
     {
@@ -563,10 +563,10 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "B": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "C": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "D": "Bu seçenek, soruda ölçülen kazanımın gerektirdiği doğru tanım veya uygulamayla uyuşmaz. Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
+        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
+        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
+        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
+        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
         "E": "Doğru: Okuma ve alma fiil köklerinden -ma ekiyle türemiş isim-fiillerdir; cümlede seviyorum fiilinin nesnesi oldukları için belirtme hâli eki -yı/-yi alırlar."
       }
     }
