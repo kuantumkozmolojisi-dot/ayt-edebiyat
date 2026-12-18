@@ -1,22 +1,29 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X, ExternalLink } from "lucide-react";
 
 type Term = { id: string; term: string; definition: string; example: string | null };
 
 export function GlossaryDirectory({ terms, initialQuery = "" }: { terms: Term[]; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [letter, setLetter] = useState("all");
+  const normalize = (value: string) => value.toLocaleLowerCase("tr-TR").normalize("NFC")
+    .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u").replace(/\\s+/g, " ").trim();
   const filtered = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase("tr");
-    return terms.filter((item) => {
+    const q = normalize(query);
+    return terms.map((item) => {
+      const term = normalize(item.term);
+      const definition = normalize(item.definition);
+      const example = normalize(item.example ?? "");
       const starts = letter === "all" || item.term.trim().charAt(0).toLocaleUpperCase("tr") === letter;
-      const matches = !q || item.term.toLocaleLowerCase("tr").includes(q) ||
-        item.definition.toLocaleLowerCase("tr").includes(q) ||
-        (item.example ?? "").toLocaleLowerCase("tr").includes(q);
-      return starts && matches;
-    }).sort((a,b) => a.term.localeCompare(b.term,"tr"));
+      const score = !q ? 0 : term === q ? 0 : term.startsWith(q) ? 1 : term.includes(q) ? 2 : definition.includes(q) ? 3 : example.includes(q) ? 4 : Infinity;
+      return { item, starts, score };
+    }).filter(({starts,score}) => starts && Number.isFinite(score))
+      .sort((a,b) => a.score - b.score || a.item.term.localeCompare(b.item.term,"tr"))
+      .map(({item}) => item);
   }, [terms, query, letter]);
   const letters = Array.from(new Set(terms.map((item) => item.term.trim().charAt(0).toLocaleUpperCase("tr")))).sort((a,b)=>a.localeCompare(b,"tr"));
 
@@ -46,7 +53,10 @@ export function GlossaryDirectory({ terms, initialQuery = "" }: { terms: Term[];
             {item.example && <p className="mt-3 rounded-xl bg-violet-50/80 p-3 text-xs leading-5 text-violet-950 dark:bg-violet-400/10 dark:text-violet-100"><strong>Örnek:</strong> {item.example}</p>}
           </article>
         ))}
-      </div> : <div className="rounded-2xl border border-dashed p-10 text-center text-sm text-slate-500">Bu aramaya uygun kavram bulunamadı.</div>}
+      </div> : <div className="rounded-2xl border border-dashed p-8 text-center text-sm text-slate-500">
+        <p>“{query}” için sözlükte eşleşme bulunamadı.</p>
+        {query.trim().length >= 2 && <a href={"/yazim-rehberi?ara=" + encodeURIComponent(query.trim())} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-800">TDK ve doğru yazım arşivinde ara <ExternalLink className="h-3.5 w-3.5" /></a>}
+      </div>}
     </section>
   );
 }
