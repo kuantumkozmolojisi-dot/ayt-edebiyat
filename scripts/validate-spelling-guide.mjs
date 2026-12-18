@@ -10,8 +10,8 @@ if (!wordsMatch) throw new Error("Spelling entries data not found.");
 const entries = JSON.parse(wordsMatch[1]);
 const uniqueWords = new Set(entries.map((entry) => normalize(entry.correct)));
 
-if (entries.length !== 1500) throw new Error("Expected exactly 1500 spelling entries; found " + entries.length + ".");
-if (uniqueWords.size !== 1500) throw new Error("Duplicate spelling entries were found.");
+if (entries.length !== 2000) throw new Error("Expected exactly 2000 spelling entries; found " + entries.length + ".");
+if (uniqueWords.size !== 2000) throw new Error("Duplicate spelling entries were found.");
 if (entries.some((entry) => !entry.correct || !Array.isArray(entry.sources) || entry.sources.length === 0)) {
   throw new Error("Every spelling entry must have a correct form and at least one source.");
 }
@@ -20,6 +20,15 @@ if (entries.some((entry) => typeof entry.priority !== "boolean")) throw new Erro
 const expansionSource = "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini";
 const expansionEntries = entries.filter((entry) => entry.sources.includes(expansionSource));
 if (expansionEntries.length !== 500) throw new Error("Expected exactly 500 entries from the additional TDK vocabulary set; found " + expansionEntries.length + ".");
+const archiveSource = "TDK GTS kelime/anlam derlemesi (CC BY-SA 4.0; TDK kaynaklı)";
+const archiveEntries = entries.filter((entry) => entry.sources.includes(archiveSource));
+if (archiveEntries.length !== 500) throw new Error("Expected exactly 500 additional TDK archive entries; found " + archiveEntries.length + ".");
+if (archiveEntries.some((entry) => !Array.isArray(entry.meanings) || entry.meanings.length === 0 || entry.meanings.some((meaning) => !String(meaning).trim()))) {
+  throw new Error("Every additional TDK archive entry must include at least one real dictionary meaning.");
+}
+if (archiveEntries.some((entry) => !/^[a-zçğıöşüâîû]+$/u.test(entry.correct))) {
+  throw new Error("Additional TDK archive entries must be single lowercase Turkish headwords.");
+}
 const tdkExpected = [
   "aciz", "âciz", "lam", "lâm", "adına", "için", "berat", "beraat",
   "mütehassis", "mütehassıs", "muhabere", "muharebe", "kabil", "kabîl",
@@ -74,4 +83,4 @@ if (!component.includes("TDK anlamını getir") || !component.includes("setLooku
 if (entries.filter((entry) => entry.sources.includes("TDK Güncel Türkçe Sözlük")).length < 200) {
   throw new Error("The 200-word TDK sourced expansion is incomplete.");
 }
-console.log("Spelling validation passed: 1500 unique entries, 500 TDK autocomplete additions, 156 cited confusion records, 8 sample-backed MEB research rows, fuzzy ranking, and live TDK meanings.");
+console.log("Spelling validation passed: 2000 unique entries, 500 original TDK autocomplete entries, 500 additional TDK headwords with archived meanings, 156 cited confusion records, 8 sample-backed MEB research rows, fuzzy ranking, and live TDK meanings.");
