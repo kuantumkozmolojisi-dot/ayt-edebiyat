@@ -1,8 +1,50 @@
 export const spellingEntries = [
   {
-    "correct": "21 Mart Cumartesi",
+    "correct": "abanili",
     "sources": [
-      "Eğitim derlemesi 2020"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abanmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartılı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abazaca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -14,9 +56,100 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "aberant",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abeslik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abhazca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "abıhayat",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abidevi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablakça",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablatif",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablatya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablavut",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abonman",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aborjin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abramak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "absorbe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -28,9 +161,51 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "abuhava",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abukluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abusluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acarlık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "acayip",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2020)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aceleci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acemice",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -42,9 +217,44 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "acıkara",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acıkmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "acımtırak",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acınmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acıtmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acillik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -59,6 +269,13 @@ export const spellingEntries = [
     "correct": "âciz",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aculluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -98,9 +315,58 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "açıklık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açıktan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açılama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açılmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açınmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "açıortay",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açkısız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açmalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -143,6 +409,20 @@ export const spellingEntries = [
     "correct": "aerobik",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "afaki",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "afallamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -218,6 +498,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ahenk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ahenkli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aidat",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -232,9 +526,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "akabinde",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "akaryakıt",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "akıbet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "akış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -267,9 +582,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "aksaklık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aksesuar",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aksetmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -299,6 +628,20 @@ export const spellingEntries = [
     "correct": "alaca karanlık",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alaka",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alakadar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -345,6 +688,41 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "alengirli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aleni",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "algoritma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alıkoymak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alımlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "alın teri",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -355,6 +733,20 @@ export const spellingEntries = [
     "correct": "alın yazısı",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alıngan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "alıntı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -507,6 +899,27 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "anımsamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anımsatmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anıştırmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ankastre",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -514,9 +927,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "anlamdaş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anlık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "anneanne",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "anomali",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -550,6 +984,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "antropoloji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "apaçık",
     "sources": [
       "MEB 2026"
@@ -574,6 +1015,13 @@ export const spellingEntries = [
     "correct": "apartman",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "apayrı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -620,6 +1068,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "aracılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "arapsaçı",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -627,9 +1082,44 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ardışık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "arınmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aritmetik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "arkeolog",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "arkeoloji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "arketip",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -691,6 +1181,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "aşamalı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "aşçı",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)",
@@ -709,6 +1206,20 @@ export const spellingEntries = [
     "correct": "aşevi",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aşikâr",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aşinalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -741,9 +1252,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "atılgan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "atölye",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "avangart",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -769,6 +1294,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ayraç",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Ayrıca",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
@@ -783,9 +1315,107 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "azami",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Azerbaycan",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "azımsamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babacan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babacık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babacıl",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babaçko",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babadağ",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babaevi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babagân",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babaköş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babalar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babayan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -797,6 +1427,48 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "babıali",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "babilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bacaklı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bacanak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bacasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bacılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "badem ezmesi",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -804,9 +1476,177 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "bademci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bademli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bademsi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "baderna",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "badıçlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bagetli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bağ bozumu",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağdadi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağdama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağdaşmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağımlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağıntı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağırış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağırma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağırtı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağışçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağışık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağıtçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağıtlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağlam",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bağnaz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bahadır",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "baharat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "baharcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -832,6 +1672,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "bakiye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "banknot",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -849,6 +1696,13 @@ export const spellingEntries = [
     "correct": "basımevi",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "basiret",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -888,6 +1742,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "başat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "başçavuş",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -912,6 +1773,20 @@ export const spellingEntries = [
     "correct": "başıbozuk",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "başkalaşım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "başkaldırı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1007,6 +1882,27 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "belirgin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "belirsiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bellek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "belli başlı",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -1017,6 +1913,13 @@ export const spellingEntries = [
     "correct": "benmerkezcilik",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "benzeşim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1035,6 +1938,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "betim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "betimleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "beyefendi",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -1049,9 +1966,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "bezgin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "biçem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "biçerdöver",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "biçimsel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1063,9 +2001,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "bilakis",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bilge",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bilim adamı",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bilinç",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1076,6 +2035,20 @@ export const spellingEntries = [
       "Eğitim derlemesi 2020"
     ],
     "priority": true
+  },
+  {
+    "correct": "bilinçli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bilinçsiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
   },
   {
     "correct": "bilirkişi",
@@ -1163,6 +2136,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "birikim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "birikmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "birkaç",
     "sources": [
       "MEB 2026",
@@ -1182,6 +2169,13 @@ export const spellingEntries = [
     "correct": "bisküvi",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "biteviye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1221,9 +2215,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "boyut",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "bozayı",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bölüt",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1257,6 +2265,27 @@ export const spellingEntries = [
     "priority": true
   },
   {
+    "correct": "buhran",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bulgu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "buluş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Burada",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
@@ -1267,6 +2296,27 @@ export const spellingEntries = [
     "correct": "bülbülyuvası",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bütüncül",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bütünleşmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "bütünlük",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1299,6 +2349,41 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "cabadan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cadaloz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cadılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cahilce",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "cakasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "cambaz",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -1309,6 +2394,13 @@ export const spellingEntries = [
     "correct": "camekân",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "camlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -1334,9 +2426,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "canavar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "canciğer",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "canfeza",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -1365,6 +2471,13 @@ export const spellingEntries = [
     "correct": "cansiparane",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "caydırıcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1418,9 +2531,163 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "çaba",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çabasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çabucak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çabukça",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çaçalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çaçaron",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çadırcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çadırlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çağ dışı",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağanak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağanoz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağatay",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağıltı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağırım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağırış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağırma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağırtı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağrıcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çağrılı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çakaloz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çakarlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çakışmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1453,6 +2720,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "çarpıcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çarpıtmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çekçek",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1474,6 +2755,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "çelişki",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çelişkili",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çember",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -1488,9 +2783,51 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "çeper",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "çer çöp",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çerçeve",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çeşitleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çetrefil",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çevik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çevresel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1586,6 +2923,55 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "çözümleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "çözümlemek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dadaist",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dadaizm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dadanış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dadanma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dadılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dağ başı",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1600,6 +2986,97 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "dağarcık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağbaşı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağdağa",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağılım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağılış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağınık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağıntı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağıtık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağıtım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağıtış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağıtma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağlağı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dağlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dahi",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler (önceki panel)"
@@ -1610,6 +3087,118 @@ export const spellingEntries = [
     "correct": "dâhi",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler (önceki panel)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dâhilen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dâhilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "daimlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "daireli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dairevi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "daktilo",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalalet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalaman",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalancı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalanış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalanma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalaşma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalayış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalgacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dalgalı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -1642,6 +3231,27 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "dayanak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dayanışma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dayatmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dedektif",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -1656,9 +3266,37 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "değer",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "değerlendirmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Değinmek",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "değişim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "değişken",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1677,6 +3315,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "delalet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "deli dolu",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1691,6 +3336,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "demagoji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "demek ki",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1701,6 +3353,20 @@ export const spellingEntries = [
     "correct": "demir yolu",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "deneyim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "deneysel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1769,6 +3435,34 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "devingen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "devinim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "devrim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "devrimci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dışa dönük",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1779,6 +3473,13 @@ export const spellingEntries = [
     "correct": "Diaspora",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "didaktik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1811,6 +3512,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "dingin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dinozor",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1828,6 +3536,27 @@ export const spellingEntries = [
     "correct": "Direkt",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "direnç",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "direngen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "disiplin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1853,6 +3582,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "dizge",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "dizgesel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dizüstü",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1860,9 +3603,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "doğaçlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "doğaüstü",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "doğrultu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1895,12 +3652,26 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "doktrin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "doküman",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
     ],
     "priority": true
+  },
+  {
+    "correct": "dolayım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
   },
   {
     "correct": "dolma kalem",
@@ -1931,9 +3702,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "dönüşüm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "dövmek",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "düşlem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "düşünsel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1959,9 +3751,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ebeleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ebeveyn",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eceabat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -1973,9 +3779,135 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "edepsiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edibane",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edilgen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edilgin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edilmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edimsel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edimsiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edinmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edisyon",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "edremit",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "efekt",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "efektif",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "efemine",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "efendim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "efileme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "efkârlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eflatun",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "egemen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -1988,6 +3920,13 @@ export const spellingEntries = [
     "priority": true
   },
   {
+    "correct": "eğilim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ek eylem",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -1998,6 +3937,27 @@ export const spellingEntries = [
     "correct": "ek fiil",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eklektik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eksen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eksiltmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2051,6 +4011,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "eleştirel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "eli koynunda",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -2065,9 +4032,51 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "elzem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "emare",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "emretmek",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "emsal",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ender",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "endişe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "engin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2093,12 +4102,33 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "entegre",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "entelektüel",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
     ],
     "priority": true
+  },
+  {
+    "correct": "envanter",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "epistemoloji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
   },
   {
     "correct": "erozyon",
@@ -2150,6 +4180,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "eşgüdüm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "eşik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "eşofman",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -2160,6 +4204,20 @@ export const spellingEntries = [
     "correct": "etken",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "etkenlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "etkileşim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2185,6 +4243,34 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "evre",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "evrensel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "evrim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "evrimsel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "evvelki",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -2195,6 +4281,83 @@ export const spellingEntries = [
     "correct": "ezkaza",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "faallik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fabrika",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "facialı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fagosit",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fağfuri",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fahriye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "faiklik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "faillik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "faizsiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fakatlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fakirce",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -2249,6 +4412,55 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "felsefi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fenomen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fenomenoloji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "feragat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ferah",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "feraset",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ferdi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "fermuar",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -2263,9 +4475,37 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "fevri",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "feyiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "figür",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "film",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "filoloji",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2305,9 +4545,37 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "fonksiyon",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "formülasyon",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fosil",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "fotoğraf",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "fragman",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2319,12 +4587,173 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "furya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "füzyon",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gabavet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gabilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gabonlu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gabyacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gacırtı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gagamsı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gagavuz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gaileli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gaiplik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gaklama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galaksi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galalit",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galenit",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galerya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galeyan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galoşlu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galsame",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "galvano",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gametli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gamlıca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gardırop",
     "sources": [
       "MEB 2026",
       "Eğitim derlemesi 2020"
     ],
     "priority": true
+  },
+  {
+    "correct": "gaye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
   },
   {
     "correct": "gayrimenkul",
@@ -2348,6 +4777,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "geçerlilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "geleneksel",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gelgit",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -2362,9 +4805,44 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "genelleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "genlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gerçeklik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "gerçeküstü",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gerekçe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gereksinim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2418,6 +4896,41 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "görece",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "göreceli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "görgü",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gösterge",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "göstergebilim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "göz önü",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -2428,6 +4941,13 @@ export const spellingEntries = [
     "correct": "gözaltı",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "gözlem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2477,6 +4997,20 @@ export const spellingEntries = [
     "correct": "güç bela",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güdü",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "güdülemek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2537,6 +5071,139 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "habaset",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "haberci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "haberli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "habitat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "habitus",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacamat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacıağa",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacılar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacimce",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacimli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacivat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hacizli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "haçlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "haçvari",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "haddeci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hadisat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hafakan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hafifçe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hafriyat",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -2586,6 +5253,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "hâkim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hâkimiyet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "halbuki",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
@@ -2617,6 +5298,13 @@ export const spellingEntries = [
     "correct": "hamdolsun",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hamle",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2656,9 +5344,30 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "hararet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hasbelkader",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hasım",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hasret",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2677,6 +5386,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "haşin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hava yolu",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -2691,6 +5407,20 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "hayalî",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hayati",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hayrola",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -2701,6 +5431,34 @@ export const spellingEntries = [
     "correct": "hazırcevap",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hazin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hedef",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hedonizm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hegemonya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2863,9 +5621,23 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "hiyerarşi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "hizmetkâr",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "homojen",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -2934,6 +5706,41 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "hümanizm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "hüviyet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ığdırlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ıhlamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ıhlamur",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ızdırap",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi",
@@ -2942,9 +5749,65 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "iadesiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iblisçe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iblisçi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ibnelik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ibrikçi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ibriksi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ibrişim",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "iç içe",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içbükey",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -2963,9 +5826,44 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "içerlek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içermek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içgöreç",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "içgüdü",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içilmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içimlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -2977,9 +5875,51 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "içirmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içirtme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içkisiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içleniş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içlenme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "içli dışlı",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "içlilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -2994,6 +5934,20 @@ export const spellingEntries = [
     "correct": "iddia",
     "sources": [
       "MEB – Alfabetik Yazım Listesi devam maddeleri"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ideal",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "idealist",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -3019,9 +5973,37 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ikilem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ikincil",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ikiyüzlü",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "iktisat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ilerleme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -3078,6 +6060,13 @@ export const spellingEntries = [
     "correct": "illüzyon",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "imge",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük"
     ],
     "priority": false
   },
@@ -3209,6 +6198,13 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "jakarlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "jeneratör",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -3216,9 +6212,86 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "kabadüz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabahat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabakçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "kabakulak",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabalak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabarık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabarış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabarma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabartı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabaşiş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabataş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -3233,6 +6306,335 @@ export const spellingEntries = [
     "correct": "kabîl",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kablocu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kablolu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabotaj",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabuklu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kabuksu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaburga",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kâbuslu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçakaç",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçakçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçamak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçıkça",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçıncı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçınık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçınış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçınma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçıntı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçırış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçırma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaçışma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadavra",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadayıf",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kademli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kaderci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadıköy",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadınlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadınsı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadırga",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadirli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadrocu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kadrolu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafadan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafadar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafadaş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafakol",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafdağı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafesçi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kafesli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kâffesi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kâğıtçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kâğıtlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kâğıtsı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kağşama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kahırlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kahkaha",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "kahpece",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -3725,6 +7127,48 @@ export const spellingEntries = [
     "priority": true
   },
   {
+    "correct": "lacerem",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ladenli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ladesli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "lafazan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "laflama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "lağımcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Lağvetmek",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
@@ -3767,9 +7211,191 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "maaşsız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mabeyin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "macarca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "macuncu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maçoluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "madalya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maddeci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "mademki",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "madenci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "madensi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "madımak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "madikçi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maestro",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mafyacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maganda",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "magazin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mağribî",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahalle",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahallî",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "maharet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahbube",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahfaza",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahiyet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahkeme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahmude",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahrama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahruti",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -3781,9 +7407,44 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "mahşerî",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahunya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "mahyacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "mahzur",
     "sources": [
       "TDK – Sıkça Karıştırılan Sözler"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "majeste",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "makabil",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4043,6 +7704,62 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "nabekâr",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nadanca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nadaslı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nadirat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nadiren",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nagehan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nağmeli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "nahırcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "ne var ki",
     "sources": [
       "MEB – Alfabetik Yazım Listesi devam maddeleri"
@@ -4074,6 +7791,76 @@ export const spellingEntries = [
     "correct": "nükleer",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obabaşı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obelisk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obezite",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obezlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obruklu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obrumak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "obsesif",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "oburluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ocakayı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ocaklık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4194,6 +7981,55 @@ export const spellingEntries = [
     "correct": "oysaki",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "öçlenme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödemeli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödenmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödeşmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödetmek",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödevcil",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ödlekçe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4320,6 +8156,125 @@ export const spellingEntries = [
     "correct": "özveri",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pabuççu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pabuçlu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paçalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paçarız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paçasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paçavra",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "padalya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "padişah",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paftalı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "pahlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "paklama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palamar",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palamut",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palanga",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palanka",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "palaska",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4578,6 +8533,55 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "rabbani",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rabbena",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "radansa",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "radarcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "radikal",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "radyocu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "rafadan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Rakam",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
@@ -4662,9 +8666,100 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "saatine",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "saatlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabahçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabahki",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabırla",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabırlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabotaj",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sabretmek",
     "sources": [
       "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabuncu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sabunlu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sacayak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "saçaklı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "saçılış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "saçıntı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4676,9 +8771,205 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "saçmacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadakat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadaklı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadakor",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadaret",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadelik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sadeyağ",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "safahat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "safiyet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "safralı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "safsata",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağalma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağanak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "sağduyu",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağgörü",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağılış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağımlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sağtöre",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sahabet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sahavet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sahiden",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sahipli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sahteci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sakalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sakallı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sakamet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sakarca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "sakarin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4930,6 +9221,69 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "şaheser",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şahinci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şahitli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şahtere",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şaibeli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şairane",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şairlik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şakadan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "şakamsı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "şampuan",
     "sources": [
       "Eğitim derlemesi 2020"
@@ -4972,9 +9326,135 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "taaccüp",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taaddüt",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taaffün",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "Taahhüt",
     "sources": [
       "Cumhurbaşkanlığı – Resmî Yazışmalarda Yanlış Kullanılan Kelimeler (2022)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taalluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taammüm",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taammüt",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taannüt",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taarruz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taassup",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taaşşuk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taayyün",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taayyüş",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tababet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabakçı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabaklı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabanca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabanlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabetme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -4986,9 +9466,114 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "tabiiye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "tabildot",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabirci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tablacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tablalı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tabliye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taburcu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tacikçe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tadilat",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tafracı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tagaddi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taharet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "taharri",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tahinli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "tahkiye",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -5200,9 +9785,58 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "ucuzluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ucuzuna",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "uçaksavar",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uçaksız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uçarıca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uçkurlu",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uçlanma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "uçukluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -5224,6 +9858,27 @@ export const spellingEntries = [
     "correct": "uyurgezer",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ücretli",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "üçbudak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "üççatal",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -5291,9 +9946,51 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "vabeste",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vadesiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vadetme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "vadetmek",
     "sources": [
       "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vagonet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vahamet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vahilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -5384,6 +10081,48 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "yabancı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yabanıl",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yabansı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yadırgı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yadigâr",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yadsıma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yadsımak",
     "sources": [
       "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
@@ -5391,9 +10130,128 @@ export const spellingEntries = [
     "priority": false
   },
   {
+    "correct": "yağhane",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağılık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağıltı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağımsı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağışlı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağlama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
     "correct": "yağlı boya",
     "sources": [
       "MEB – Yazımı Karıştırılan Sözcükler (2017)"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yağmacı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yahyalı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakamoz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakarca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakarış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakarma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakasız",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakılış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakımcı",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "yakında",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
@@ -5609,4899 +10467,6 @@ export const spellingEntries = [
     "priority": false
   },
   {
-    "correct": "zannetmek",
-    "sources": [
-      "MEB 2026"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zarafet",
-    "sources": [
-      "Eğitim derlemesi 2020"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zatürre",
-    "sources": [
-      "Eğitim derlemesi 2020"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zeytinyağı",
-    "sources": [
-      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "züccaciye",
-    "sources": [
-      "MEB – Yazımı Karıştırılan Sözcükler (2017)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "afaki",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "afallamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ahenk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ahenkli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "furya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "akabinde",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "akıbet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "akış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aksaklık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aksetmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alaka",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alakadar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alengirli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aleni",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "algoritma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alıkoymak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alımlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alıntı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "alıngan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anlamdaş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anıştırmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anımsamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anımsatmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anlık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "anomali",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "antropoloji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "apayrı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aracılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ardışık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "arınmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aritmetik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "arkeoloji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "arketip",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aşamalı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aşikâr",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aşinalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "atılgan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "avangart",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ayraç",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "azami",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "azımsamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağdaşmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağlam",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağnaz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bakiye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "basiret",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "başat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "başkaldırı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "başkalaşım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "belirgin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "belirsiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bellek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "benzeşim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "betim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "betimleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bezgin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "biçem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bilakis",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bilge",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bilinç",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bilinçli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bilinçsiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "birikim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "birikmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "biteviye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "biçimsel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "boyut",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bölüt",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "buhran",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bulgu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "buluş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bütüncül",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bütünleşmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bütünlük",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "caydırıcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çaba",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çakışmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çarpıcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çarpıtmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çelişki",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çelişkili",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çeper",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çerçeve",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çeşitleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çetrefil",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çevik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çevresel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çözümleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çözümlemek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağarcık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dayanışma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dayanak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dayatmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "değer",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "değerlendirmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "değişken",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "değişim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "delalet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "demagoji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "deneyim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "deneysel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "devingen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "devinim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "devrim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "devrimci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "didaktik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dingin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "direnç",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "direngen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "disiplin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dizge",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dizgesel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "doğaçlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "doğrultu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "doktrin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dolayım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dönüşüm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "düşlem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "düşünsel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edilgen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "egemen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eğilim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eklektik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eksen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eksiltmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eleştirel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "elzem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "emare",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "emsal",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ender",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "endişe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "engin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "entegre",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "envanter",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "epistemoloji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eşgüdüm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eşik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "etkileşim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "etkenlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "evre",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "evrensel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "evrim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "evrimsel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fevri",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "figür",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "filoloji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "felsefi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fenomen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fenomenoloji",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "feraset",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "feragat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ferah",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ferdi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "feyiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fonksiyon",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "formülasyon",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fosil",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fragman",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "füzyon",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gaye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "geçerlilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "geleneksel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "genelleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "genlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gerekçe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gereksinim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gerçeklik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "görece",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "göreceli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "görgü",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gösterge",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "göstergebilim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gözlem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "güdü",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "güdülemek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hâkim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hâkimiyet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hamle",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hararet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hasım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hasret",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haşin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hayalî",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hayati",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hazin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hegemonya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hedonizm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hedef",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hiyerarşi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "homojen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hümanizm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hüviyet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ideal",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "idealist",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ikilem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ikincil",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "iktisat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ilerleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "imge",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abanili",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abanmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abartık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abartış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abartma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abazaca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aberant",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abeslik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abhazca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abidevi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ablakça",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ablalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ablatif",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ablatya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ablavut",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abonman",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aborjin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abramak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "absorbe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abuhava",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abukluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "abusluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acarlık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aceleci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acemice",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acıkara",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acıkmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acınmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acıtmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "acillik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "aculluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açıklık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açıktan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açılama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açılmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açınmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açkısız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "açmalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babacan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babacık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babacıl",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babaçko",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babadağ",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babaevi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babagân",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babaköş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babalar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babayan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babıali",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "babilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bacaklı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bacanak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bacasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bacılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bademci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bademli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bademsi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "baderna",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "badıçlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bagetli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağdadi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağdama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağımlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağıntı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağırış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağırma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağırtı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağışçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağışık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağıtçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağıtlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bağlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "bahadır",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "baharat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "baharcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "cabadan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "cadaloz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "cadılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "cahilce",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "cakasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "camlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "canavar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "canfeza",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çabasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çabucak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çabukça",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çaçalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çaçaron",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çadırcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çadırlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağanak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağanoz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağatay",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağıltı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağırım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağırış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağırma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağırtı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağrıcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çağrılı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çakaloz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "çakarlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dadaist",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dadaizm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dadanış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dadanma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dadılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağbaşı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağdağa",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağılım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağılış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağınık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağıntı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağıtık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağıtım",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağıtış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağıtma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağlağı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dağlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dâhilen",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dâhilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "daimlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "daireli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dairevi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "daktilo",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalalet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalaman",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalancı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalanış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalanma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalaşma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalayış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalgacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "dalgalı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ebeleme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eceabat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edepsiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edibane",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edilgin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edilmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edimsel",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edimsiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edinmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edisyon",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "edremit",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "efektif",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "efemine",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "efendim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "efileme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "efkârlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "eflatun",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "faallik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fabrika",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "facialı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fagosit",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fağfuri",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fahriye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "faiklik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "faillik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "faizsiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fakatlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "fakirce",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gabavet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gabilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gabonlu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gabyacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gacırtı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gagamsı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gagavuz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gaileli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gaiplik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gaklama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galaksi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galalit",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galenit",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galerya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galeyan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galoşlu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galsame",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "galvano",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gametli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gamlıca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "habaset",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haberci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haberli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "habitat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "habitus",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacamat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacıağa",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacılar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacimce",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacimli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacivat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hacizli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haçlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haçvari",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "haddeci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hadisat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hafakan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hafifçe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ığdırlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ıhlamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ıhlamur",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "iadesiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "iblisçe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "iblisçi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ibnelik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ibrikçi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ibriksi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ibrişim",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içbükey",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içerlek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içermek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içgöreç",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içilmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içimlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içirmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içirtme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içkisiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içleniş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içlenme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "içlilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "jakarlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabadüz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabahat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabakçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabalak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabarık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabarış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabarma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabartı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabaşiş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabataş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kablocu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kablolu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabotaj",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabuklu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kabuksu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaburga",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kâbuslu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçakaç",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçakçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçamak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçıkça",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçıncı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçınık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçınış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçınma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçıntı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçırış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçırma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaçışma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadavra",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadayıf",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kademli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kaderci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadıköy",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadınlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadınsı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadırga",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadirli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadrocu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kadrolu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafadan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafadar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafadaş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafakol",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafdağı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafesçi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kafesli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kâffesi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kâğıtçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kâğıtlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kâğıtsı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kağşama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kahırlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kahkaha",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "kahpece",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "lacerem",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ladenli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ladesli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "lafazan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "laflama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "lağımcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maaşsız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mabeyin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "macarca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "macuncu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maçoluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "madalya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maddeci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "madenci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "madensi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "madımak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "madikçi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maestro",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mafyacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maganda",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "magazin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mağribî",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahalle",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahallî",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "maharet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahbube",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahfaza",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahiyet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahkeme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahmude",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahrama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahruti",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahşerî",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahunya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "mahyacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "majeste",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "makabil",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nabekâr",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nadanca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nadaslı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nadirat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nadiren",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nagehan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nağmeli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "nahırcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obabaşı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obelisk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obezite",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obezlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obruklu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obrumak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "obsesif",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "oburluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ocakayı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ocaklık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "öçlenme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödemeli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödenmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödeşmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödetmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödevcil",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ödlekçe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "pabuççu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "pabuçlu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paçalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paçarız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paçasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paçavra",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "padalya",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "padişah",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paftalı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "pahlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "paklama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palamar",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palamut",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palanga",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palanka",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "palaska",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "rabbani",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "rabbena",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "radansa",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "radarcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "radikal",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "radyocu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "rafadan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saatine",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saatlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabahçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabahki",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabırla",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabırlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabotaj",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabuncu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sabunlu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sacayak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saçaklı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saçılış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saçıntı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "saçmacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadakat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadaklı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadakor",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadaret",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadelik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sadeyağ",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "safahat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "safiyet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "safralı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "safsata",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağalma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağanak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağgörü",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağılış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağımlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sağtöre",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sahabet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sahavet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sahiden",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sahipli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sahteci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sakalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sakallı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sakamet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sakarca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "sakarin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şaheser",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şahinci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şahitli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şahtere",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şaibeli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şairane",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şairlik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şakadan",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "şakamsı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taaccüp",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taaddüt",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taaffün",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taalluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taammüm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taammüt",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taannüt",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taarruz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taassup",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taaşşuk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taayyün",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taayyüş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tababet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabakçı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabaklı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabanca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabanlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabetme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabiiye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabirci",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tablacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tablalı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tabliye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taburcu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tacikçe",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tadilat",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tafracı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tagaddi",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taharet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "taharri",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tahinli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "tahkiye",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ucuzluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ucuzuna",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "uçaksız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "uçarıca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "uçkurlu",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "uçlanma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "uçukluk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ücretli",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "üçbudak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "üççatal",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vabeste",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vadesiz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vadetme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vagonet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vahamet",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "vahilik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yabancı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yabanıl",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yabansı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yadırgı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yadigâr",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yadsıma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağhane",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağılık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağıltı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağımsı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağışlı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağlama",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yağmacı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yahyalı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakalık",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakamoz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakarca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakarış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakarma",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakasız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakılış",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakımcı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yakında",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
-    ],
-    "priority": false
-  },
-  {
     "correct": "zabitan",
     "sources": [
       "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
@@ -10540,6 +10505,41 @@ export const spellingEntries = [
     "correct": "zağlama",
     "sources": [
       "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zannetmek",
+    "sources": [
+      "MEB 2026"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zarafet",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zatürre",
+    "sources": [
+      "Eğitim derlemesi 2020"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "zeytinyağı",
+    "sources": [
+      "MEB okul sitesinde yayımlanan 2017 yazımı karıştırılan sözcükler derlemesi"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "züccaciye",
+    "sources": [
+      "MEB – Yazımı Karıştırılan Sözcükler (2017)"
     ],
     "priority": false
   }

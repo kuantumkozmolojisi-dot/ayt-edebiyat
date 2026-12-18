@@ -29,6 +29,8 @@ type Tile = {
 };
 
 const studentTiles: Tile[] = [
+  { href: "/sozluk", title: "Edebiyat Sözlüğü", description: "Edebiyat terimlerini ve kavramları keşfet", eyebrow: "KAVRAMLAR", art: "📖", icon: BookText, tone: "green" },
+  { href: "/yazim-rehberi", title: "Doğru Yazım", description: "1.500 kelime, TDK anlamları ve karıştırılanlar", eyebrow: "SÖZ VARLIĞI", art: "🔤", icon: BookOpen, tone: "indigo" },
   { href: "/konular", title: "Dersler", description: "TYT ve AYT konu anlatımları", eyebrow: "ÖĞREN", art: "📚", icon: BookOpen, tone: "blue" },
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
@@ -36,8 +38,6 @@ const studentTiles: Tile[] = [
 ];
 
 const extraTiles: Tile[] = [
-  { href: "/sozluk", title: "Edebiyat Sözlüğü", description: "Edebiyat terimlerini ve kavramları keşfet", eyebrow: "KAVRAMLAR", art: "📖", icon: BookText, tone: "green" },
-  { href: "/yazim-rehberi", title: "Doğru Yazım", description: "1.500 kelime, TDK anlamları ve karıştırılanlar", eyebrow: "SÖZ VARLIĞI", art: "🔤", icon: BookOpen, tone: "indigo" },
   { href: "/oyunlar", title: "Oyunlar", description: "Eğlenerek tekrar et", eyebrow: "PEKİŞTİR", art: "🎮", icon: Gamepad2, tone: "blue" }
 ];
 

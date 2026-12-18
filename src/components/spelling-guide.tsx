@@ -545,7 +545,7 @@ function letterOf(value: string) {
 }
 
 export function SpellingGuide({ initialQuery = "", initialView = "words" }: { initialQuery?: string; initialView?: ViewMode }) {
-  const [view, setView] = useState<ViewMode>("words");
+  const [view, setView] = useState<ViewMode>(initialView);
   const [globalSearch, setGlobalSearch] = useState("");
   const [tdkLookup, setTdkLookup] = useState<TdkLookupState>({ query: "", status: "idle", results: [] });
   const [wordQuery, setWordQuery] = useState("");
@@ -892,7 +892,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>
@@ -992,7 +992,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                       </div>
                     </div>
                     <a
-                      href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(entry.correct)}`}
+                      href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(entry.correct)}`}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`TDK sözlükte ${entry.correct} ara`}
@@ -1122,7 +1122,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
 
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900 dark:text-white"><Sparkles className="h-4 w-4 text-violet-600" /> Resmî kaynaklar</div>
-        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">1.500 madde; ilk 1.000 kayıt MEB 2017/2020/2026 derlemeleri, Cumhurbaşkanlığı resmî yazışma kılavuzu ve TDK kaynaklarından tekilleştirilmiştir. 500 ek madde, TDK Güncel Türkçe Sözlük otomatik tamamlama dizininde bulunan ve yaygın Türkçe kelime derlemesinde de yer alan sözcüklerden seçilmiştir. Arama sırasında kelime anlamları TDK sözlük servisinden alınır. Bu liste ÖSYM'nin yayımladığı bir kelime sıralaması veya çıkmış soru istatistiği değildir.</p>
+        <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">1.500 madde; ilk 1.000 kayıt MEB 2017/2020/2026 derlemeleri, Cumhurbaşkanlığı resmî yazışma kılavuzu ve TDK kaynaklarından tekilleştirilmiştir. 500 ek madde, TDK Güncel Türkçe Sözlük'ün resmî otomatik tamamlama dizininden alınmıştır. Arama sırasında kelime anlamları TDK sözlük servisinden alınır. Bu liste ÖSYM'nin yayımladığı bir kelime sıralaması veya çıkmış soru istatistiği değildir.</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold">
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://yazim.tdk.gov.tr/content" target="_blank" rel="noreferrer">TDK 2026 Yazım Kılavuzu <ExternalLink className="h-3 w-3" /></a>
           <a className="inline-flex items-center gap-1 text-violet-700 hover:underline dark:text-violet-300" href="https://tdk.gov.tr/tdk/uygulamalar/sikca-karistirilan-sozler/" target="_blank" rel="noreferrer">TDK Sıkça Karıştırılan Sözler <ExternalLink className="h-3 w-3" /></a>

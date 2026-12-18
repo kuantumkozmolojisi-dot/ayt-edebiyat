@@ -13,7 +13,7 @@ export default function SpellingGuidePage({ searchParams }: { searchParams?: { a
       <PageHeading
         eyebrow="TYT TÜRKÇE · YAZIM"
         title="Kelimelerin Doğru Yazımı"
-        description="1.000 kelimelik arşivde ara; TDK Güncel Türkçe Sözlük anlamlarını ve yakın yazım eşleşmelerini de gör."
+        description="1.500 kelimelik arşivde ara; TDK Güncel Türkçe Sözlük anlamlarını ve yakın yazım eşleşmelerini de gör."
         icon={<BookText />}
         meta="1.500 kelime · TDK anlam servisi · 156 karıştırılan kayıt · 34 kural başlığı"
       />

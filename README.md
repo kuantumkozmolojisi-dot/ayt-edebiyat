@@ -15,13 +15,13 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 ## Özellikler
 
 - Dönem, konu, yazar, eser, edebî akım ve sözlük arşivi
-- 1.500 maddelik doğru yazım ve söz varlığı arşivi; 500 ek kelime TDK GTS dizini ile yaygın kelime derlemesinin kesişiminden seçilmiştir. Bu havuz ÖSYM'nin çıkmış soru/frekans listesi değildir.
+- 1.500 maddelik doğru yazım ve söz varlığı arşivi; 500 ek madde TDK Güncel Türkçe Sözlük'ün resmî otomatik tamamlama dizininden alınmıştır. Bu havuz ÖSYM'nin çıkmış soru/frekans listesi değildir.
 - Ana sayfadan Edebiyat Sözlüğü, Doğru Yazım, TDK Güncel Türkçe Sözlük, Atasözleri ve Deyimler ile Türk Dilleri Terim Bankası bağlantılarına hızlı erişim.
-- 1.000 maddelik kaynaklı doğru yazım sözlüğü, 156 karıştırılan yazım/anlam örneği ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
+- 1.500 maddelik kaynaklı doğru yazım sözlüğü, 156 karıştırılan yazım/anlam örneği ve TDK 2026 Yazım Kılavuzu temelinde 34 başlıklı yazım kuralları alanı
 - Tek arama alanı; 1.500 yerel madde, karıştırılan biçimler ve kural örneklerini tarar. TDK Güncel Türkçe Sözlük API’sinden kelime anlamlarını getirir; yakın yazım eşleşmelerini Türkçe karakter farklarını ve tek harf hatalarını dikkate alarak sıralar.
 - Kelime havuzu MEB 2017/2020/2026 listeleri, Cumhurbaşkanlığı 2022 resmî yazışma kılavuzu ve TDK kaynaklarından derlenir; güncel TDK yazımı esas alınır ve yanlış biçim ana sözlüğe alınmaz
 - Ayrı “Çok Karıştırılanlar” alanında resmî yanlış→doğru örnekleri, TDK anlam çiftleri ve 48 kişilik MEB araştırmasının örneklem sonuçları kaynaklarıyla gösterilir; araştırma sayıları Türkiye geneli sıklık verisi olarak sunulmaz
-- Sözlükte çoklu kaynaktan doğrulanan maddeler için kaynak etiketi ve 1.000 kayıt / tekrar / kaynak doğrulaması için otomatik build kontrolü
+- Sözlükte çoklu kaynaktan doğrulanan maddeler için kaynak etiketi ve 1.500 benzersiz kayıt / tekrar / kaynak doğrulaması için otomatik build kontrolü
 - Kronolojik dönem zaman çizelgesi
 - Konu içinde Özet / Detay / Sınav Notu sekmeleri
 - Yazar-eser çapraz bağlantıları
