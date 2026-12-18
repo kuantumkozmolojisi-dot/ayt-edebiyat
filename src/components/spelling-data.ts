@@ -7044,4002 +7044,3502 @@ export const spellingEntries = [
     "priority": false
   },
   {
-    "correct": "abla",
+    "correct": "abanili",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "acımak",
+    "correct": "abanmak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartış",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abartma",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abazaca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aberant",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abeslik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abhazca",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abidevi",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablakça",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablalık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablatif",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablatya",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "ablavut",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abonman",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aborjin",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abramak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "absorbe",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abuhava",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abukluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "abusluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acarlık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aceleci",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acemice",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acıkara",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acıkmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acınmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acıtmak",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "acillik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "aculluk",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açıklık",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açıktan",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "açılama",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
     "correct": "açılmak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "adam",
+    "correct": "açınmak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "adım",
+    "correct": "açkısız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "adres",
+    "correct": "açmalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ağır",
+    "correct": "babacan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ağlamak",
+    "correct": "babacık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ahşap",
+    "correct": "babacıl",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "akmak",
+    "correct": "babaçko",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "alan",
+    "correct": "babadağ",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "alınmak",
+    "correct": "babaevi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "almak",
+    "correct": "babagân",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "altın",
+    "correct": "babaköş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "anahtar",
+    "correct": "babalar",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "anlamak",
+    "correct": "babalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "anlatmak",
+    "correct": "babasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "araba",
+    "correct": "babayan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "aramak",
+    "correct": "babıali",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "arka",
+    "correct": "babilik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "armut",
+    "correct": "bacaklı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "artmak",
+    "correct": "bacanak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "asker",
+    "correct": "bacasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "asmak",
+    "correct": "bacılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "aşırı",
+    "correct": "bademci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ateş",
+    "correct": "bademli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "atkı",
+    "correct": "bademsi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "atlet",
+    "correct": "baderna",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "avlamak",
+    "correct": "badıçlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ayırmak",
+    "correct": "bagetli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "aynı",
+    "correct": "bağdadi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ayrılmak",
+    "correct": "bağdama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "baba",
+    "correct": "bağımlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bacak",
+    "correct": "bağıntı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bağlanmak",
+    "correct": "bağırış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bahçe",
+    "correct": "bağırma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bakış",
+    "correct": "bağırtı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bakmak",
+    "correct": "bağışçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "balina",
+    "correct": "bağışık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "banyo",
+    "correct": "bağıtçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "barış",
+    "correct": "bağıtlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "basketbol",
+    "correct": "bağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "basmak",
+    "correct": "bahadır",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "başarmak",
+    "correct": "baharat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "başlamak",
+    "correct": "baharcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "batı",
+    "correct": "cabadan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "battaniye",
+    "correct": "cadaloz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bayılmak",
+    "correct": "cadılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bazı",
+    "correct": "cahilce",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "beden",
+    "correct": "cakasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bekçi",
+    "correct": "camlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "belirlemek",
+    "correct": "canavar",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "belirli",
+    "correct": "canfeza",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "belli",
+    "correct": "çabasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "benzer",
+    "correct": "çabucak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "beslemek",
+    "correct": "çabukça",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "beyin",
+    "correct": "çaçalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bırakmak",
+    "correct": "çaçaron",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "biçim",
+    "correct": "çadırcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bilgisayar",
+    "correct": "çadırlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bilmece",
+    "correct": "çağanak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bindirmek",
+    "correct": "çağanoz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "birey",
+    "correct": "çağatay",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "birinci",
+    "correct": "çağıltı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "birleştirmek",
+    "correct": "çağırım",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bisiklet",
+    "correct": "çağırış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bitmek",
+    "correct": "çağırma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "boyacı",
+    "correct": "çağırtı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bozmak",
+    "correct": "çağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "böcek",
+    "correct": "çağrıcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bölüm",
+    "correct": "çağrılı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bulunmak",
+    "correct": "çakaloz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "bura",
+    "correct": "çakarlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "buzdolabı",
+    "correct": "dadaist",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "büyük",
+    "correct": "dadaizm",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "cami",
+    "correct": "dadanış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ceket",
+    "correct": "dadanma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ceza",
+    "correct": "dadılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "cilt",
+    "correct": "dağbaşı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "cümle",
+    "correct": "dağdağa",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çağırmak",
+    "correct": "dağılım",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çalışmak",
+    "correct": "dağılış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çamur",
+    "correct": "dağınık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çarpmak",
+    "correct": "dağıntı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çatı",
+    "correct": "dağıtık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çekiç",
+    "correct": "dağıtım",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çekmece",
+    "correct": "dağıtış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çeşit",
+    "correct": "dağıtma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çevirmek",
+    "correct": "dağlağı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çıkar",
+    "correct": "dağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çıkartmak",
+    "correct": "dâhilen",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çıkmak",
+    "correct": "dâhilik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çift",
+    "correct": "daimlik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çilek",
+    "correct": "daireli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çirkin",
+    "correct": "dairevi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çizmek",
+    "correct": "daktilo",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çocuk",
+    "correct": "dalalet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çorap",
+    "correct": "dalamak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "çözüm",
+    "correct": "dalaman",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dağılmak",
+    "correct": "dalancı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "daha",
+    "correct": "dalanış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dakika",
+    "correct": "dalanma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "damla",
+    "correct": "dalaşma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "davranmak",
+    "correct": "dalayış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dayı",
+    "correct": "dalgacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "defter",
+    "correct": "dalgalı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "değişik",
+    "correct": "ebeleme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "değiştirmek",
+    "correct": "eceabat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "delik",
+    "correct": "edepsiz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "denge",
+    "correct": "edibane",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "denmek",
+    "correct": "edilgin",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dere",
+    "correct": "edilmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "deri",
+    "correct": "edimsel",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ders",
+    "correct": "edimsiz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "detay",
+    "correct": "edinmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dışarı",
+    "correct": "edisyon",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dikdörtgen",
+    "correct": "edremit",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dikkatsiz",
+    "correct": "efektif",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dilek",
+    "correct": "efemine",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dinlenme",
+    "correct": "efendim",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dişçi",
+    "correct": "efileme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "doğal",
+    "correct": "efkârlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "doktor",
+    "correct": "eflatun",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dokuz",
+    "correct": "faallik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dolaşmak",
+    "correct": "fabrika",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dolu",
+    "correct": "facialı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "domuz",
+    "correct": "fagosit",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dost",
+    "correct": "fağfuri",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dökmek",
+    "correct": "fahriye",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dönmek",
+    "correct": "faiklik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "dört",
+    "correct": "faillik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "duraklatmak",
+    "correct": "faizsiz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "durum",
+    "correct": "fakatlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "duygu",
+    "correct": "fakirce",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düdük",
+    "correct": "gabavet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düğün",
+    "correct": "gabilik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düşmek",
+    "correct": "gabonlu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düşünmek",
+    "correct": "gabyacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düşürmek",
+    "correct": "gacırtı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düzenlemek",
+    "correct": "gagamsı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "düzey",
+    "correct": "gagavuz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "eğitim",
+    "correct": "gaileli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ekmek",
+    "correct": "gaiplik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "elbise",
+    "correct": "gaklama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "elma",
+    "correct": "galaksi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "emin",
+    "correct": "galalit",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "enerji",
+    "correct": "galenit",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "erik",
+    "correct": "galerya",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "erkek",
+    "correct": "galeyan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "eski",
+    "correct": "galoşlu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "esnemek",
+    "correct": "galsame",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "etek",
+    "correct": "galvano",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "etkilemek",
+    "correct": "gametli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "etraf",
+    "correct": "gamlıca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fakir",
+    "correct": "habaset",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fark",
+    "correct": "haberci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fıkra",
+    "correct": "haberli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fırça",
+    "correct": "habitat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fırıncı",
+    "correct": "habitus",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fırsat",
+    "correct": "hacamat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "fıstık",
+    "correct": "hacıağa",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "futbol",
+    "correct": "hacılar",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "garip",
+    "correct": "hacılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gecelik",
+    "correct": "hacimce",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "geçmek",
+    "correct": "hacimli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gelecek",
+    "correct": "hacivat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gelişme",
+    "correct": "hacizli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "geliştirmek",
+    "correct": "haçlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "genç",
+    "correct": "haçvari",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gerçek",
+    "correct": "haddeci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gerçekleştirmek",
+    "correct": "hadisat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "gerektirmek",
+    "correct": "hafakan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "getirilmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gezdirmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gıda",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "giriş",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gitmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "giymek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gölge",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "göndermek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "görme",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "görünmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "görünüm",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "göstermek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gözlemlemek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gülmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "gündüz",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "günlük",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "güven",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "güvenmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "güzellik",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
     "correct": "hafifçe",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hakim",
+    "correct": "ığdırlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "halk",
+    "correct": "ıhlamak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hanım",
+    "correct": "ıhlamur",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "harika",
+    "correct": "iadesiz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hastalık",
+    "correct": "iblisçe",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hatırlamak",
+    "correct": "iblisçi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "havlamak",
+    "correct": "ibnelik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "havuç",
+    "correct": "ibrikçi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hayat",
+    "correct": "ibriksi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hazır",
+    "correct": "ibrişim",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hediye",
+    "correct": "içbükey",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "hesap",
+    "correct": "içerlek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hırsız",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hissetmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hoca",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "hukuk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ısırmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "ıspanak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
     "correct": "içermek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "içmek",
+    "correct": "içgöreç",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ihtiyaç",
+    "correct": "içilmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ileri",
+    "correct": "içimlik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "iletişim",
+    "correct": "içirmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ilginç",
+    "correct": "içirtme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ilke",
+    "correct": "içkisiz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ince",
+    "correct": "içleniş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "indirmek",
+    "correct": "içlenme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "inmek",
+    "correct": "içlilik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "isim",
+    "correct": "jakarlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "istek",
+    "correct": "kabadüz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "işaret",
+    "correct": "kabahat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "işitmek",
+    "correct": "kabakçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "işlemek",
+    "correct": "kabalak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "iyileşmek",
+    "correct": "kabalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "izlemek",
+    "correct": "kabarık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaçınmak",
+    "correct": "kabarış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaçmak",
+    "correct": "kabarma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kafes",
+    "correct": "kabartı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kalabalık",
+    "correct": "kabaşiş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaldırmak",
+    "correct": "kabataş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kalite",
+    "correct": "kablocu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kalmak",
+    "correct": "kablolu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kamp",
+    "correct": "kabotaj",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kanamak",
+    "correct": "kabuklu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kandırmak",
+    "correct": "kabuksu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kapalı",
+    "correct": "kaburga",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kapatmak",
+    "correct": "kâbuslu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaplumbağa",
+    "correct": "kaçakaç",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "karar",
+    "correct": "kaçakçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kardeş",
+    "correct": "kaçamak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "karın",
+    "correct": "kaçıkça",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "karışmak",
+    "correct": "kaçıncı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "karşılamak",
+    "correct": "kaçınık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kartal",
+    "correct": "kaçınış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kasaba",
+    "correct": "kaçınma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "katılmak",
+    "correct": "kaçıntı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "katlamak",
+    "correct": "kaçırış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kavga",
+    "correct": "kaçırma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaya",
+    "correct": "kaçışma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaydırak",
+    "correct": "kadavra",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kaynak",
+    "correct": "kadayıf",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kazak",
+    "correct": "kademli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "keçi",
+    "correct": "kaderci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kelebek",
+    "correct": "kadıköy",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kemik",
+    "correct": "kadılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kere",
+    "correct": "kadınlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kesin",
+    "correct": "kadınsı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kılıç",
+    "correct": "kadırga",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kırılmak",
+    "correct": "kadirli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kısa",
+    "correct": "kadrocu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kızartma",
+    "correct": "kadrolu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kızdırmak",
+    "correct": "kafadan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kilitlemek",
+    "correct": "kafadar",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kimlik",
+    "correct": "kafadaş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kirli",
+    "correct": "kafakol",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kitap",
+    "correct": "kafasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kocaman",
+    "correct": "kafdağı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kolay",
+    "correct": "kafesçi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "komik",
+    "correct": "kafesli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kontrol",
+    "correct": "kâffesi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "konuşma",
+    "correct": "kâğıtçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "koparmak",
+    "correct": "kâğıtlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "korku",
+    "correct": "kâğıtsı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "korkutmak",
+    "correct": "kağşama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "koşturmak",
+    "correct": "kahırlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kova",
+    "correct": "kahkaha",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "koyun",
+    "correct": "kahpece",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "köpek",
+    "correct": "lacerem",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "köşe",
+    "correct": "ladenli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kukla",
+    "correct": "ladesli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kullanım",
+    "correct": "lafazan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kurbağa",
+    "correct": "laflama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kurtarmak",
+    "correct": "lağımcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kuru",
+    "correct": "maaşsız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kurum",
+    "correct": "mabeyin",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kutu",
+    "correct": "macarca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kuyruk",
+    "correct": "macuncu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kültür",
+    "correct": "maçoluk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "kürek",
+    "correct": "madalya",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "lahana",
+    "correct": "maddeci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "lamba",
+    "correct": "madenci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "leylek",
+    "correct": "madensi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "lunapark",
+    "correct": "madımak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mağaza",
+    "correct": "madikçi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "makas",
+    "correct": "maestro",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mama",
+    "correct": "mafyacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "marul",
+    "correct": "maganda",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "maske",
+    "correct": "magazin",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "maymun",
+    "correct": "mağribî",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mektup",
+    "correct": "mahalle",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "memur",
+    "correct": "mahallî",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "merkez",
+    "correct": "maharet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mesaj",
+    "correct": "mahbube",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "meşgul",
+    "correct": "mahfaza",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mevsim",
+    "correct": "mahiyet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mısır",
+    "correct": "mahkeme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "minik",
+    "correct": "mahmude",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "model",
+    "correct": "mahrama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "musluk",
+    "correct": "mahruti",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mücadele",
+    "correct": "mahşerî",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "mühendis",
+    "correct": "mahunya",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "müzik",
+    "correct": "mahyacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "nefes",
+    "correct": "majeste",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "nine",
+    "correct": "makabil",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "normal",
+    "correct": "nabekâr",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "odun",
+    "correct": "nadanca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "okşamak",
+    "correct": "nadaslı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "okuma",
+    "correct": "nadirat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "olağan",
+    "correct": "nadiren",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "olma",
+    "correct": "nagehan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "oluşmak",
+    "correct": "nağmeli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "onarmak",
+    "correct": "nahırcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "orası",
+    "correct": "obabaşı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "orta",
+    "correct": "obelisk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ortam",
+    "correct": "obezite",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "otomobil",
+    "correct": "obezlik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "oyun",
+    "correct": "obruklu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ödemek",
+    "correct": "obrumak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "öğle",
+    "correct": "obsesif",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "öğrenmek",
+    "correct": "oburluk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "öksürmek",
+    "correct": "ocakayı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ölmek",
+    "correct": "ocaklık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "önce",
+    "correct": "öçlenme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "önemsiz",
+    "correct": "ödemeli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "öpmek",
+    "correct": "ödenmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "örnek",
+    "correct": "ödeşmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "örümcek",
+    "correct": "ödetmek",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ötmek",
+    "correct": "ödevcil",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "özellik",
+    "correct": "ödlekçe",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "özlemek",
+    "correct": "pabuççu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "pamuk",
+    "correct": "pabuçlu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "parça",
+    "correct": "paçalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "parlamak",
+    "correct": "paçarız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "pasta",
+    "correct": "paçasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "patlamak",
+    "correct": "paçavra",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "pazar",
+    "correct": "padalya",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "perde",
+    "correct": "padişah",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "piknik",
+    "correct": "paftalı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "pişirmek",
+    "correct": "pahlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "piyano",
+    "correct": "paklama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "portakal",
+    "correct": "palalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "problem",
+    "correct": "palamar",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "rahat",
+    "correct": "palamut",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "reklam",
+    "correct": "palanga",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "resim",
+    "correct": "palanka",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "roman",
+    "correct": "palaska",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "saat",
+    "correct": "rabbani",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sağlamak",
+    "correct": "rabbena",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sağlıklı",
+    "correct": "radansa",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sahip",
+    "correct": "radarcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sakin",
+    "correct": "radikal",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "saklambaç",
+    "correct": "radyocu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "saldırı",
+    "correct": "rafadan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sallanmak",
+    "correct": "saatine",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sanat",
+    "correct": "saatlik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sanmak",
+    "correct": "sabahçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sarılmak",
+    "correct": "sabahki",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "satmak",
+    "correct": "sabırla",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "saye",
+    "correct": "sabırlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "saygı",
+    "correct": "sabotaj",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sayın",
+    "correct": "sabuncu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sebze",
+    "correct": "sabunlu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sekiz",
+    "correct": "sacayak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sermek",
+    "correct": "saçaklı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "servis",
+    "correct": "saçılış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sessiz",
+    "correct": "saçıntı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sevgi",
+    "correct": "saçmacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "seviye",
+    "correct": "sadakat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "seyirci",
+    "correct": "sadaklı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sıcaklık",
+    "correct": "sadakor",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sıkılmak",
+    "correct": "sadaret",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sıkmak",
+    "correct": "sadelik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sıra",
+    "correct": "sadeyağ",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sırt",
+    "correct": "safahat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "simit",
+    "correct": "safiyet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sinirlenmek",
+    "correct": "safralı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sistem",
+    "correct": "safsata",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "soğuk",
+    "correct": "sağalma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sokmak",
+    "correct": "sağanak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sonraki",
+    "correct": "sağgörü",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "soru",
+    "correct": "sağılış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sorun",
+    "correct": "sağımlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "söylemek",
+    "correct": "sağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sözcük",
+    "correct": "sağtöre",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sunmak",
+    "correct": "sahabet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "susmak",
+    "correct": "sahavet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "süpürmek",
+    "correct": "sahiden",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "süre",
+    "correct": "sahipli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sürekli",
+    "correct": "sahteci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "sürünmek",
+    "correct": "sakalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şans",
+    "correct": "sakallı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şarkı",
+    "correct": "sakamet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şaşırmak",
+    "correct": "sakarca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şeftali",
+    "correct": "sakarin",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şekil",
+    "correct": "şaheser",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şiir",
+    "correct": "şahinci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şişe",
+    "correct": "şahitli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "şüphe",
+    "correct": "şahtere",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tabak",
+    "correct": "şaibeli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tahta",
+    "correct": "şairane",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "takım",
+    "correct": "şairlik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tamirci",
+    "correct": "şakadan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tanışmak",
+    "correct": "şakamsı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tarak",
+    "correct": "taaccüp",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tartışmak",
+    "correct": "taaddüt",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "taşımak",
+    "correct": "taaffün",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tatil",
+    "correct": "taalluk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tava",
+    "correct": "taammüm",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tavşan",
+    "correct": "taammüt",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tedavi",
+    "correct": "taannüt",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tekerlek",
+    "correct": "taarruz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "teknoloji",
+    "correct": "taassup",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "televizyon",
+    "correct": "taaşşuk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "temiz",
+    "correct": "taayyün",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tepe",
+    "correct": "taayyüş",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tepsi",
+    "correct": "tababet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "terlik",
+    "correct": "tabakçı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tırmanmak",
+    "correct": "tabaklı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tilki",
+    "correct": "tabanca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "toka",
+    "correct": "tabanlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "toplamak",
+    "correct": "tabetme",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "toplum",
+    "correct": "tabiiye",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "toprak",
+    "correct": "tabilik",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tren",
+    "correct": "tabirci",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "tutulmak",
+    "correct": "tablacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uçak",
+    "correct": "tablalı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uçurtma",
+    "correct": "tabliye",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uğraşmak",
+    "correct": "taburcu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "umursamak",
+    "correct": "tacikçe",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uyandırmak",
+    "correct": "tadilat",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uyarmak",
+    "correct": "tafracı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uygulanmak",
+    "correct": "tagaddi",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uyku",
+    "correct": "taharet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uzak",
+    "correct": "taharri",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uzatmak",
+    "correct": "tahinli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "uzman",
+    "correct": "tahkiye",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ücret",
+    "correct": "ucuzluk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "üçüncü",
+    "correct": "ucuzuna",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "ünlü",
+    "correct": "uçaksız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "üretmek",
+    "correct": "uçarıca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "üzeri",
+    "correct": "uçkurlu",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "üzüm",
+    "correct": "uçlanma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "vakit",
+    "correct": "uçukluk",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "varmak",
+    "correct": "ücretli",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "vatandaş",
+    "correct": "üçbudak",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "vitamin",
+    "correct": "üççatal",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vabeste",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vadesiz",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vadetme",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vagonet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vahamet",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
+    ],
+    "priority": false
+  },
+  {
+    "correct": "vahilik",
+    "sources": [
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
     "correct": "yabancı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yağmur",
+    "correct": "yabanıl",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yakın",
+    "correct": "yabansı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaklaşmak",
+    "correct": "yadırgı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yanak",
+    "correct": "yadigâr",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yapabilmek",
+    "correct": "yadsıma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yapılmak",
+    "correct": "yağhane",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yapıştırmak",
+    "correct": "yağılık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaprak",
+    "correct": "yağıltı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaramaz",
+    "correct": "yağımsı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaratık",
+    "correct": "yağışlı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yardım",
+    "correct": "yağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yarım",
+    "correct": "yağmacı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yarış",
+    "correct": "yahyalı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yasaklamak",
+    "correct": "yakalık",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaşamak",
+    "correct": "yakamoz",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaşlı",
+    "correct": "yakarca",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yavaş",
+    "correct": "yakarış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yayılmak",
+    "correct": "yakarma",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yaymak",
+    "correct": "yakasız",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yazı",
+    "correct": "yakılış",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yedi",
+    "correct": "yakımcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yenilmek",
+    "correct": "yakında",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yerleşmek",
+    "correct": "zabitan",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yetenek",
+    "correct": "zadegân",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yetişmek",
+    "correct": "zafiyet",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yıkanmak",
+    "correct": "zağanos",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yılan",
+    "correct": "zağarcı",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   },
   {
-    "correct": "yırtmak",
+    "correct": "zağlama",
     "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yoğurt",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yolculuk",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yormak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yönetmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yukarı",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yutmak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yuvarlak",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yükselmek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yürümek",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "yüzük",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zayıf",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zemin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
-    ],
-    "priority": false
-  },
-  {
-    "correct": "zeytin",
-    "sources": [
-      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini",
-      "Yaygın Türkçe kelime derlemesi (isim, sıfat, fiil)"
+      "TDK Güncel Türkçe Sözlük – otomatik tamamlama dizini"
     ],
     "priority": false
   }
