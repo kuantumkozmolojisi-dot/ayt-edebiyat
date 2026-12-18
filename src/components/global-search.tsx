@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  BookMarked, BookOpen, Check, ChevronDown, ClipboardList, Command,
-  Feather, LibraryBig, Search, X
+  BookMarked, BookOpen, BookText, Check, ChevronDown, ClipboardList,
+  Feather, LibraryBig, ListChecks, Search, X
 } from "lucide-react";
 
 type SearchItem = {
@@ -21,7 +21,9 @@ const quickLinks = [
   { href: "/konular", label: "Konu anlatımları", icon: BookOpen },
   { href: "/yazarlar", label: "Yazar arşivi", icon: Feather },
   { href: "/eserler", label: "Eser arşivi", icon: LibraryBig },
-  { href: "/donemler", label: "Dönemler", icon: BookMarked }
+  { href: "/donemler", label: "Dönemler", icon: BookMarked },
+  { href: "/sozluk", label: "Edebiyat sözlüğü", icon: BookText },
+  { href: "/yazim-rehberi", label: "Doğru yazım", icon: ListChecks }
 ];
 
 function CategoryIcon({ category }: { category: string }) {
@@ -30,6 +32,8 @@ function CategoryIcon({ category }: { category: string }) {
   if (category === "Eser") return <LibraryBig className={className} />;
   if (category === "Dönem") return <BookMarked className={className} />;
   if (category === "Test") return <ClipboardList className={className} />;
+  if (category === "Doğru yazım") return <ListChecks className={className} />;
+  if (category === "Çok karıştırılan") return <BookText className={className} />;
   return <BookOpen className={className} />;
 }
 
@@ -175,7 +179,7 @@ export function GlobalSearch() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={handleInputKeyDown}
-                  placeholder="Yazar, eser, dönem, kavram veya test ara..."
+                  placeholder="Yazar, eser, kavram, kelime, yazım veya test ara..."
                   aria-label="AYT Edebiyat genel arama"
                   aria-controls="global-search-results"
                   aria-activedescendant={results[activeIndex] ? "global-search-result-" + activeIndex : undefined}
