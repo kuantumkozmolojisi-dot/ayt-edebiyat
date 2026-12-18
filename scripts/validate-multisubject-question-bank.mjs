@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 
 const files = [
   { subject: "Tarih", path: "docs/question-batches/tarih-ozgun-sorular-2026-12-17.json", prefix: "f2" },
-  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3" },\n  { subject: "TYT Türkçe", path: "docs/question-batches/tyt-turkce-dil-bilgisi-2026-12-18.json", prefix: "f6" }
+  { subject: "Fizik", path: "docs/question-batches/fizik-ozgun-sorular-2026-12-17.json", prefix: "f3" },
+  { subject: "TYT Türkçe", path: "docs/question-batches/tyt-turkce-dil-bilgisi-2026-12-18.json", prefix: "f6" }
 ];
 const allowedTypes = new Set(["bilgi", "kavram", "yazar_eser", "metin_yorumlama", "siir_cozumleme", "karsilastirma", "cikarim"]);
 const letters = ["A", "B", "C", "D", "E"];
