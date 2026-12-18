@@ -83,7 +83,25 @@ export async function GET(request: NextRequest) {
   const normalizedQuery = normalizeSearch(query);
   if (normalizedQuery.length < 2) return response([]);
 
-  const localResults: SearchResult[] = [
+  const learningTopicResults: SearchResult[] = [
+    {
+      id: "lesson:tyt-fiilimsiler",
+      title: "Fiilimsiler: İsim-fiil, sıfat-fiil ve zarf-fiil",
+      category: "Konu",
+      href: "/konular/tyt-turkce-dil-bilgisi",
+      description: "Fiilimsi ekleri, görevleri, çekimli fiil ayrımı ve kalıplaşmış sözcükler."
+    },
+    {
+      id: "lesson:tyt-turkish-grammar",
+      title: "TYT Türkçe Dil Bilgisi",
+      category: "Konu",
+      href: "/konular/tyt-turkce-dil-bilgisi",
+      description: "Sözcükte yapı, sözcük türleri, fiiller, fiilimsiler, ses bilgisi, cümle ögeleri ve anlatım bozuklukları."
+    }
+  ].map((item) => ({ ...item, score: searchScore([item.title, item.description].join(" "), normalizedQuery) }))
+    .filter((item) => Number.isFinite(item.score));
+
+const localResults: SearchResult[] = [
     ...(spellingEntries as Array<{ correct: string; sources: string[]; priority: boolean }>)
       .map((entry) => ({ entry, score: searchScore(entry.correct, normalizedQuery) }))
       .filter((item) => Number.isFinite(item.score))
@@ -121,6 +139,8 @@ export async function GET(request: NextRequest) {
         score: score + 0.25
       }))
   ];
+
+  localResults.push(...learningTopicResults);
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

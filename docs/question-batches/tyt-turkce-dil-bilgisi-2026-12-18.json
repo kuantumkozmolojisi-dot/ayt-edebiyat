@@ -32,23 +32,23 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Çekim eki yeni sözcük türetmez; yapım eki almayan sözcük basit kabul edilir.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yapım ve çekim eklerini ayırt etme."
+        "B": "Türemiş sözcükte yapım eki bulunur; yalnız çekim eki alındığı belirtilen sözcük bu nedenle türemiş sayılmaz.",
+        "C": "Birleşik sözcük birden fazla sözcüğün kalıplaşmasıyla oluşur; çekim eki almak birleşik yapı oluşturmaz.",
+        "D": "Kök hâlinde fiil, fiil kökünün ek almamış biçimidir; soruda sözcüğün çekim eki aldığı belirtilmiştir.",
+        "E": "Yansıma sözcükler ses taklidinden doğar; bu seçenek sözcüğün ek ve yapı durumunu açıklamaz."
       }
     },
     {
       "id": "f6e00000-0000-4000-8000-000000000002",
       "subject": "TYT Türkçe",
       "body": "“Gözlükçülerden” sözcüğünde kaç yapım eki vardır?",
-      "option_a": "Bir",
-      "option_b": "Sıfır",
-      "option_c": "İki",
+      "option_a": "İki",
+      "option_b": "Bir",
+      "option_c": "Sıfır",
       "option_d": "Üç",
       "option_e": "Dört",
       "correct_option": "A",
-      "explanation": "Göz + -lük yapım eki + -çü yapım eki + -ler + -den çekim ekleri biçiminde çözümlenir.",
+      "explanation": "Göz + -lük + -çü + -ler + -den biçiminde çözümlenir. -lük ve -çü iki yapım ekidir; -ler ve -den çekim ekidir.",
       "difficulty": "easy",
       "question_type": "bilgi",
       "learning_objective": "Bir sözcükteki yapım ve çekim eklerini çözümleme.",
@@ -59,11 +59,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Doğru: Göz + -lük yapım eki + -çü yapım eki + -ler + -den çekim ekleri biçiminde çözümlenir.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bir sözcükteki yapım ve çekim eklerini çözümleme."
+        "A": "Doğru: Göz + -lük + -çü + -ler + -den biçiminde çözümlenir. -lük ve -çü iki yapım ekidir; -ler ve -den çekim ekidir.",
+        "B": "Yalnız -lük sayılırsa -çü eki gözlük sözcüğünden gözlükçü sözcüğünü türettiği için gözden kaçırılmış olur.",
+        "C": "Göz köküne -lük ve -çü yapım ekleri geldiğinden yapım eki sayısı sıfır değildir.",
+        "D": "-ler çoğul, -den ayrılma hâl ekidir; ikisi de yapım eki olmadığı için üç sayısına katılmaz.",
+        "E": "-lük ve -çü dışındaki -ler ve -den eklerini de yapım eki saymak, çekim eki ile yapım ekini karıştırır."
       }
     },
     {
@@ -88,10 +88,10 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Şu sözcüğü defter adını belirttiği için işaret sıfatıdır.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ile zamiri cümledeki görevine göre ayırt etme."
+        "B": "Kişi zamirleri ben, sen, o, biz, siz ve onlar gibi adın yerini tutan sözcüklerdir; “şu” burada kişi bildirmez.",
+        "C": "Belgisiz sıfat birkaç, bazı ve kimi gibi belirsizlik bildiren sözcüklerle kurulur; “şu” belirli bir varlığı işaret eder.",
+        "D": "İşaret zamiri, ismin yerini tek başına tutar; “şu” sözcüğünden hemen sonra “defteri” adı geldiği için sıfattır.",
+        "E": "Soru sıfatı hangi, kaç ve nasıl gibi soru anlamı taşır; cümlede soru sorulmamaktadır."
       }
     },
     {
@@ -116,23 +116,23 @@
       "published": false,
       "option_explanations": {
         "A": "Doğru: Güzel sözcüğü konuştu fiilini nitelediği için durum zarfıdır.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Sıfat ve zarf ayrımını bağlamda yapma."
+        "B": "“Güzel bir resim” sözünde güzel, resim adını nitelediği için sıfattır; bir eylemi belirtmez.",
+        "C": "“Güzel günler” sözünde güzel, günler adının niteliğini bildirir; görev bakımından sıfattır.",
+        "D": "“Güzel bir davranış” sözünde güzel, davranış adını niteler; zarf görevi yoktur.",
+        "E": "“Güzel çiçekler” sözünde güzel, çiçekler adını belirttiği için niteleme sıfatıdır."
       }
     },
     {
       "id": "f6e00000-0000-4000-8000-000000000005",
       "subject": "TYT Türkçe",
-      "body": "“Kitapları çantasına koydu.” cümlesindeki “kitapları” sözcüğünün aldığı -ı eki hangi görevde kullanılmıştır?",
+      "body": "“Kapıyı kapattı.” cümlesindeki “kapıyı” sözcüğünde yer alan -yı eki hangi görevde kullanılmıştır?",
       "option_a": "İyelik eki",
       "option_b": "Belirtme hâl eki",
       "option_c": "Tamlayan eki",
       "option_d": "Çoğul eki",
       "option_e": "Eşitlik eki",
       "correct_option": "B",
-      "explanation": "Koymak fiili neyi sorusuna cevap veren kitapları sözcüğü belirtme hâl eki almıştır.",
+      "explanation": "Kapı sözcüğü ünlüyle bittiği için belirtme hâli eki, kaynaştırma ünsüzü y ile birlikte -yı biçiminde kullanılmıştır.",
       "difficulty": "medium",
       "question_type": "bilgi",
       "learning_objective": "İsim çekim eklerinin görevini belirleme.",
@@ -143,11 +143,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
-        "B": "Doğru: Koymak fiili neyi sorusuna cevap veren kitapları sözcüğü belirtme hâl eki almıştır.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim çekim eklerinin görevini belirleme."
+        "A": "İyelik eki sahiplik ilişkisi kurar; “Kapıyı kapattı.” cümlesinde kapı sözcüğünde bir sahiplik anlamı yoktur.",
+        "B": "Doğru: Kapı sözcüğü ünlüyle bittiği için belirtme hâli eki, kaynaştırma ünsüzü y ile birlikte -yı biçiminde kullanılmıştır.",
+        "C": "Tamlayan eki -ın/-in gibi biçimlerle ilgi kurar; kapıyı sözcüğündeki -yı belirtme hâli ekidir.",
+        "D": "Çoğul eki -lar/-ler biçimindedir; kapı sözcüğünde çoğul eki bulunmaz.",
+        "E": "Eşitlik eki -ca/-ce biçimindedir; -yı eki eşitlik anlamı kurmaz."
       }
     },
     {
@@ -171,11 +171,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
+        "A": "“Birkaç” sözcüğü öğrenci adını sayı bakımından belirttiği için belgisiz sayı sıfatıdır; adın yerini tutmaz.",
         "B": "Doğru: Herkes belgisiz zamirdir ve kişi adının yerini tutar.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zamir türlerini örnek üzerinde tanıma."
+        "C": "“Mavi” kalem adının rengini belirten niteleme sıfatıdır.",
+        "D": "“Üç” kitap adını sayı bakımından belirten sayı sıfatıdır; zamir değildir.",
+        "E": "“Eski” ev adını niteleyen sıfattır; bir adın yerine kullanılmamıştır."
       }
     },
     {
@@ -199,11 +199,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
+        "A": "Zaman zarfı eylemin ne zaman yapıldığını bildirir; dikkatlice sözcüğü eylemin nasıl yapıldığını açıklar.",
         "B": "Doğru: Dikkatlice sözcüğü çözme eyleminin nasıl yapıldığını bildirir.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarfın anlamına göre türünü belirleme."
+        "C": "Miktar zarfı eylemin veya niteliğin derecesini bildirir; dikkatlice miktar değil durum bildirir.",
+        "D": "Yer-yön zarfı eylemin yönünü belirtir; dikkatlice bir yön bildirmez.",
+        "E": "Soru zarfı soru anlamı kurar; dikkatlice sözcüğü cümlede soru sormaz."
       }
     },
     {
@@ -227,11 +227,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
+        "A": "“Bahçede” sözcüğündeki -de bitişik yazılan bulunma hâli ekidir; cümleden çıkarıldığında görevli bağlaç anlamı oluşmaz.",
         "B": "Doğru: Ben de ifadesindeki de ayrı yazılır ve cümleye katılma anlamı katar.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlaç olan de ile bulunma hâli ekini ayırt etme."
+        "C": "“Evde” sözcüğünde -de, bulunma hâl ekidir ve sözcüğe bitişik yazılır.",
+        "D": "“Masada” sözcüğündeki -da, yer bildiren bulunma hâl ekidir; bağlaç değildir.",
+        "E": "“Yolda” sözcüğündeki -da, bulunma hâl ekidir; “ben de” örneğindeki gibi ayrı yazılmaz."
       }
     },
     {
@@ -255,11 +255,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
+        "A": "Görülen geçmiş zaman ve öğrenilen geçmiş zaman haber kipidir; geçmişte gerçekleşen zamanı bildirir.",
+        "B": "Öğrenilen geçmiş zaman -mış/-miş biçimiyle kurulur ve haber kipleri arasında yer alır.",
         "C": "Doğru: Gereklilik kipi dilek kipidir; haber kipleri zaman bildirir.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Haber ve dilek kiplerini sınıflandırma."
+        "D": "Gelecek zaman -acak/-ecek ekiyle kurulur; haber kipidir.",
+        "E": "Geniş zaman -r veya ses uyumuna göre benzer biçimlerle kurulur; haber kipidir."
       }
     },
     {
@@ -283,11 +283,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
+        "A": "Geniş zamanın rivayeti “yağarmış” gibi kurulur; “yağıyordu” biçiminde -yor şimdiki zaman, -du hikâye eki vardır.",
+        "B": "Gelecek zamanın hikâyesi “yağacaktı” biçiminde olur; sözcükte gelecek zaman eki yoktur.",
         "C": "Doğru: Yağıyor- biçimindeki şimdiki zaman eki -yor üzerine ek fiilin hikâye biçimi -du gelmiştir: yağıyor-du.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Birleşik zamanlı fiilde temel kip ile ek fiil biçimini ayırt etme."
+        "D": "Öğrenilen geçmiş zamanın temel eki -mış/-miş'tir; “yağıyordu”da -yor ve hikâye eki bulunur.",
+        "E": "Görülen geçmiş zamanın şartı -dıysa gibi biçimlerle kurulur; burada şart eki yoktur."
       }
     },
     {
@@ -311,11 +311,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
+        "A": "“Koştu” çekimli fiildir; isim soylu sözcüğü ek fiille yüklem yapma örneği değildir.",
+        "B": "“Gelecek” burada gelecek zaman eki almış çekimli fiildir; isim soylu bir sözcük ek fiille yüklemleşmemiştir.",
         "C": "Doğru: Serindi sözcüğü sıfat soylu serin sözcüğünün ek fiilin görülen geçmiş biçimiyle yüklemleşmesidir.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ek fiilin isim soylu sözcükleri yüklem yapma işlevini tanıma."
+        "D": "“Bıraktı” çekimli fiildir; isim soylu sözcüğün ek fiille yüklem yapılmasına örnek değildir.",
+        "E": "“Konuşuyor” şimdiki zamanla çekimlenmiş fiildir; ek fiille kurulmuş isim cümlesi değildir."
       }
     },
     {
@@ -328,7 +328,7 @@
       "option_d": "İki arkadaş uzun uzun konuştu.",
       "option_e": "Usta çırağına işi yaptırdı.",
       "correct_option": "C",
-      "explanation": "Açıldı fiilinde işi yapan belirtilmemiş, edilgen çatı kurulmuştur.",
+      "explanation": "Kapı, eylemden etkilenen dil bilgisel öznedir; fiildeki -ıl edilgen çatıyı kurar. “Görevli tarafından” sözü işi yapanı ayrıca belirtir.",
       "difficulty": "medium",
       "question_type": "bilgi",
       "learning_objective": "Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
@@ -339,11 +339,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
-        "C": "Doğru: Açıldı fiilinde işi yapan belirtilmemiş, edilgen çatı kurulmuştur.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilde çatı türlerini özne ilişkisine göre ayırt etme."
+        "A": "“Temizledi” etken çatılıdır; işi yapan özne olan öğrenciler cümlede açıkça belirtilmiştir.",
+        "B": "“Kendini izledi” cümlesinde özne işi kendi üzerinde yapar; bu kullanım dönüşlü çatıyı gösterir, edilgenliği değil.",
+        "C": "Doğru: Kapı, eylemden etkilenen dil bilgisel öznedir; fiildeki -ıl edilgen çatıyı kurar. “Görevli tarafından” sözü işi yapanı ayrıca belirtir.",
+        "D": "“Konuştu” fiili iki kişinin karşılıklı eylemini anlattığından işteş çatılıdır.",
+        "E": "“Yaptırdı” fiilinde özne işi doğrudan yapmayıp başkasına yaptırır; bu ettirgen çatıdır."
       }
     },
     {
@@ -367,11 +367,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme.",
+        "A": "“Gülerek” -erek ekiyle kurulmuş zarf-fiildir; isim-fiil değildir.",
+        "B": "“Okunacak” sözcüğü kitapları nitelediği için -acak ekiyle kurulmuş sıfat-fiildir.",
+        "C": "“Koşan” sözcüğü çocuk adını nitelediği için -an ekiyle kurulmuş sıfat-fiildir.",
         "D": "Doğru: Yüzmek sözcüğü -mek ekiyle türemiş ve cümlede özne görevinde kullanılan isim-fiildir.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: İsim-fiili diğer fiilimsi türlerinden ayırt etme."
+        "E": "“Gelince” -ince ekiyle zaman anlamı kuran zarf-fiildir; isim-fiil değildir."
       }
     },
     {
@@ -395,11 +395,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma.",
+        "A": "“Gelen” konuk adını niteleyen sıfat-fiildir; -en eki burada zarf-fiil görevi oluşturmaz.",
+        "B": "“Okumayı” sözcüğü -ma ekiyle kurulmuş ve cümlede nesne görevinde kullanılmış isim-fiildir.",
+        "C": "“Çözülecek” sorular adını niteleyen gelecek anlamlı sıfat-fiildir.",
         "D": "Doğru: Bitince sözcüğü -ince zarf-fiil ekiyle zaman anlamı kurar.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Zarf-fiil eklerini cümlede tanıma."
+        "E": "“Bekleyen” yolcular adını niteleyen sıfat-fiildir; zarf-fiil değildir."
       }
     },
     {
@@ -423,11 +423,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme.",
+        "A": "Ünlü daralması, a/e ünlülerinin bazı ekler önünde ı/i/u/ü biçimine dönüşmesidir; ağız-ağzı örneğinde ünlü düşer.",
+        "B": "Ünsüz türemesi aynı ünsüzün çoğalmasıdır; “ağız” sözcüğünde bir ünsüz türemesi yoktur.",
+        "C": "Ünsüz benzeşmesi, sert ünsüzün ekin başındaki yumuşak ünsüzü sertleştirmesidir; burada böyle bir ekleşme yoktur.",
         "D": "Doğru: Ağız sözcüğü ünlüyle başlayan ek aldığında ikinci hecedeki dar ünlü düşer: ağız-ı → ağzı.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Ünlü düşmesini örnek üzerinden belirleme."
+        "E": "Ünsüz düşmesinde bir ünsüz kaybolur; “ağız” sözcüğündeki değişim ünlünün düşmesidir."
       }
     },
     {
@@ -451,11 +451,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma.",
+        "A": "“Kuşlar” sözcüğü açık özne olarak kullanılmıştır.",
+        "B": "“Kapı” cümlenin açık öznesidir; kapandı yüklemi bu özneye bağlanır.",
+        "C": "“Sınıfın ışıkları” söz grubu açık öznedir; yüklem çoğul özneyle ilişkilidir.",
         "D": "Doğru: Gittim yüklemindeki birinci tekil kişi eki özneyi bildirir; özne ben söylenmeden anlaşılır.",
-        "E": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Gizli özneyi yüklem kişi ekinden bulma."
+        "E": "“Yağmur” açık özne olarak cümlede yer alır; gizli özne yoktur."
       }
     },
     {
@@ -479,10 +479,10 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Cümlenin ögelerini yükleme sorular yönelterek bulma.",
+        "A": "“Öğretmen” işi yapan kişi olduğundan özne görevindedir.",
+        "B": "“Öğrencilerine” kime sorusuna cevap verir ve dolaylı tümleçtir.",
+        "C": "“Ayrıntılı biçimde” nasıl anlattı sorusuna cevap verir ve zarf tümlecidir.",
+        "D": "“Anlattı” cümlenin yargısını bildiren yüklemdir.",
         "E": "Doğru: Anlattı yüklemine neyi sorusu yöneltilince konuyu cevabı alınır; belirtme hâl eki taşır."
       }
     },
@@ -507,24 +507,24 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Yüklemin türüne göre cümleleri sınıflandırma.",
+        "A": "“Uyandım” sözcüğü kişi eki almış fiil yüklemidir; cümle isim cümlesi değildir.",
+        "B": "“Aradı” eylem bildiren çekimli fiildir; yüklemin türü bakımından fiil cümlesidir.",
+        "C": "“Oynuyor” şimdiki zamanla çekimlenmiş fiildir; isim soylu yüklem değildir.",
+        "D": "“Ziyaret edeceğiz” yardımcı fiille kurulmuş birleşik fiildir; yüklem fiil soyludur.",
         "E": "Doğru: Kolaydı isim soylu sıfatın ek fiille yüklemleşmiş biçimidir; yüklem isim soyludur."
       }
     },
     {
       "id": "f6e00000-0000-4000-8000-000000000019",
       "subject": "TYT Türkçe",
-      "body": "“Ben seni aradım ve mesaj bıraktı.” cümlesindeki anlatım bozukluğunun nedeni nedir?",
+      "body": "Bir anlatıcı, aşağıdaki cümlede arama ve mesaj bırakma işini aynı kişinin yaptığını söylemek istemektedir: “Ben seni aradım ve mesaj bıraktı.” Bu cümledeki anlatım bozukluğunun nedeni nedir?",
       "option_a": "Gereksiz sözcük kullanımı",
       "option_b": "Nesne eksikliği",
       "option_c": "Yanlış sözcük seçimi",
       "option_d": "Tamlama yanlışlığı",
       "option_e": "Özne-yüklem uyumsuzluğu",
       "correct_option": "E",
-      "explanation": "İlk yüklemde gizli özne ben, ikinci yüklemde ise üçüncü tekil kişi eki vardır. Aynı özneyle bağlanan yüklemlerin kişi uyumu bozulmuştur.",
+      "explanation": "Aynı özne iki eylemi de gerçekleştirdiği için ikinci yüklemin de birinci tekil kişiyle uyumlu olması gerekir: “Ben seni aradım ve mesaj bıraktım.”",
       "difficulty": "hard",
       "question_type": "cikarim",
       "learning_objective": "Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
@@ -535,11 +535,11 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Bağlı cümlelerde özne-yüklem kişi uyumsuzluğunu fark etme.",
-        "E": "Doğru: İlk yüklemde gizli özne ben, ikinci yüklemde ise üçüncü tekil kişi eki vardır. Aynı özneyle bağlanan yüklemlerin kişi uyumu bozulmuştur."
+        "A": "Gereksiz sözcük kullanımı olsaydı anlamı değiştirmeden çıkarılabilecek bir sözcük bulunurdu; burada sorun yüklem kişi uyumudur.",
+        "B": "“Mesaj” sözcüğü bırakmak fiilinin nesnesi olarak cümlede yer alır; nesne eksikliği yoktur.",
+        "C": "“Aramak” ve “mesaj bırakmak” sözcükleri amaçlanan anlamla uyumludur; sorun yanlış sözcük seçimi değildir.",
+        "D": "Bir isim tamlamasının tamlayan veya tamlanan eki eksik değildir; sorun yüklemlerin aynı özneyle kişi bakımından uyuşmamasıdır.",
+        "E": "Doğru: Aynı özne iki eylemi de gerçekleştirdiği için ikinci yüklemin de birinci tekil kişiyle uyumlu olması gerekir: “Ben seni aradım ve mesaj bıraktım.”"
       }
     },
     {
@@ -563,10 +563,10 @@
       "needs_review": true,
       "published": false,
       "option_explanations": {
-        "A": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "B": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "C": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
-        "D": "Bu seçenek doğru cevabın yerine geçmez. Ölçülen kazanım: Fiilimsi türünü ve üzerine gelen çekim ekini birlikte çözümleme.",
+        "A": "“Okumayı” ve “almayı” fiilden türemiş isim görevli sözcüklerdir; çekimli fiil gibi kip ve kişi eki almazlar.",
+        "B": "Sıfat-fiil bir ismi niteler; bu iki sözcük seviyorum fiilinin nesnesi olarak isim-fiil görevindedir.",
+        "C": "Zarf-fiil yüklemi zaman veya durum bakımından tamamlar; burada her iki sözcük de nesne görevindedir.",
+        "D": "Edilgen çatı çekimli fiillerde özne-nesne ilişkisiyle incelenir; burada fiilimsi ekiyle kurulmuş isim görevli sözcükler vardır.",
         "E": "Doğru: Okuma ve alma fiil köklerinden -ma ekiyle türemiş isim-fiillerdir; cümlede seviyorum fiilinin nesnesi oldukları için belirtme hâli eki -yı/-yi alırlar."
       }
     }

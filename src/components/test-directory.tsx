@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Atom, BookOpen, Clock3, Landmark, Search, ShieldCheck } from "lucide-react";
+import { Atom, BookOpen, Clock3, Landmark, Search, ShieldCheck, X } from "lucide-react";
 
 type Quiz = {
   id: string;
@@ -18,7 +18,7 @@ type Quiz = {
 type Filter = "all" | "edebiyat" | "tarih" | "fizik" | "turkce";
 
 const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "Tüm testler" },
+  { id: "all", label: "Tüm paketler" },
   { id: "edebiyat", label: "Edebiyat" },
   { id: "tarih", label: "Tarih" },
   { id: "fizik", label: "Fizik" },
@@ -27,7 +27,8 @@ const filters: { id: Filter; label: string }[] = [
 
 const draftSubjects = [
   {
-    id: "turkce" as const,
+    id: "turkce",
+    subject: "turkce" as const,
     title: "TYT Türkçe Dil Bilgisi",
     count: 20,
     duration: 25,
@@ -36,7 +37,18 @@ const draftSubjects = [
     Icon: BookOpen
   },
   {
-    id: "tarih" as const,
+    id: "fiilimsiler",
+    subject: "turkce" as const,
+    title: "Fiilimsiler",
+    count: 10,
+    duration: 15,
+    description: "İsim-fiil (-ma/-me, -mak/-mek, -ış/-iş/-uş/-üş), sıfat-fiil (-an/-en, -ası/-esi, -maz/-mez, -ar/-er, -dik, -ecek, -miş) ve zarf-fiil (-ıp/-ip, -arak/-erek, -ınca/-ince, -ken, -madan/-meden, -dıkça vb.) ayrımları.",
+    note: "MEB materyalindeki ek ve kullanım kurallarıyla kaynak kontrolü yapıldı; ikinci editoryal inceleme bekliyor.",
+    Icon: BookOpen
+  },
+  {
+    id: "tarih",
+    subject: "tarih" as const,
     title: "Tarih",
     count: 20,
     duration: 25,
@@ -45,7 +57,8 @@ const draftSubjects = [
     Icon: Landmark
   },
   {
-    id: "fizik" as const,
+    id: "fizik",
+    subject: "fizik" as const,
     title: "Fizik",
     count: 20,
     duration: 30,
@@ -55,41 +68,83 @@ const draftSubjects = [
   }
 ];
 
+function normalizeDirectorySearch(value: string) {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFC")
+    .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/\s+/g, " ").trim();
+}
+
+function matchesDirectorySearch(value: string, query: string) {
+  if (!query) return true;
+  const normalized = normalizeDirectorySearch(value);
+  if (normalized.includes(query)) return true;
+  const terms = query.split(" ").filter(Boolean);
+  return terms.length > 1 && terms.every((term) => normalized.includes(term));
+}
+
 function subjectOf(quiz: Quiz): Filter {
-  const title = quiz.title.toLocaleLowerCase("tr-TR");
-  const topicValue = Array.isArray(quiz.topics) ? quiz.topics[0]?.title : quiz.topics?.title;
-  const topic = String(topicValue ?? "").toLocaleLowerCase("tr-TR");
-  if (title.includes("tarih") || topic.includes("tarih")) return "tarih";
-  if (title.includes("fizik") || topic.includes("fizik")) return "fizik";
-  if (title.includes("türkçe") || title.includes("turkce") || topic.includes("türkçe") || topic.includes("turkce")) return "turkce";
+  const topicTitles = Array.isArray(quiz.topics)
+    ? quiz.topics.map((topic) => topic.title ?? "")
+    : [quiz.topics?.title ?? ""];
+  const haystack = normalizeDirectorySearch([quiz.title, ...topicTitles].join(" "));
+  if (haystack.includes("tarih")) return "tarih";
+  if (haystack.includes("fizik")) return "fizik";
+  if (haystack.includes("turkce")) return "turkce";
   return "edebiyat";
 }
 
 export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
+  const normalizedQuery = normalizeDirectorySearch(query);
 
-  const visibleQuizzes = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase("tr-TR");
-    return quizzes.filter((quiz) => {
-      const subject = subjectOf(quiz);
-      const matchesFilter = filter === "all" || filter === subject;
-      const matchesQuery = !normalized ||
-        quiz.title.toLocaleLowerCase("tr-TR").includes(normalized) ||
-        String(quiz.description ?? "").toLocaleLowerCase("tr-TR").includes(normalized);
-      return matchesFilter && matchesQuery;
-    });
-  }, [filter, query, quizzes]);
+  const visibleQuizzes = useMemo(() => quizzes.filter((quiz) => {
+    const subject = subjectOf(quiz);
+    const matchesFilter = filter === "all" || filter === subject;
+    const topicTitles = Array.isArray(quiz.topics)
+      ? quiz.topics.map((topic) => topic.title ?? "")
+      : [quiz.topics?.title ?? ""];
+    const matchesQuery = matchesDirectorySearch(
+      [quiz.title, quiz.slug, quiz.description ?? "", ...topicTitles].join(" "),
+      normalizedQuery
+    );
+    return matchesFilter && matchesQuery;
+  }), [filter, normalizedQuery, quizzes]);
 
-  const counts = useMemo(() => ({
-    all: quizzes.length,
-    edebiyat: quizzes.filter((quiz) => subjectOf(quiz) === "edebiyat").length,
-    tarih: quizzes.filter((quiz) => subjectOf(quiz) === "tarih").length,
-    fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,
-    turkce: quizzes.filter((quiz) => subjectOf(quiz) === "turkce").length
-  }), [quizzes]);
+  const visibleDrafts = useMemo(() => draftSubjects.filter((item) => {
+    const matchesFilter = filter === "all" || filter === item.subject;
+    const matchesQuery = matchesDirectorySearch(
+      [item.title, item.description, item.note].join(" "),
+      normalizedQuery
+    );
+    return matchesFilter && matchesQuery;
+  }), [filter, normalizedQuery]);
 
-  const visibleDrafts = draftSubjects.filter((item) => filter === "all" || filter === item.id);
+  const counts = useMemo(() => {
+    const published = {
+      all: quizzes.length,
+      edebiyat: quizzes.filter((quiz) => subjectOf(quiz) === "edebiyat").length,
+      tarih: quizzes.filter((quiz) => subjectOf(quiz) === "tarih").length,
+      fizik: quizzes.filter((quiz) => subjectOf(quiz) === "fizik").length,
+      turkce: quizzes.filter((quiz) => subjectOf(quiz) === "turkce").length
+    };
+    const drafts = {
+      all: draftSubjects.length,
+      edebiyat: draftSubjects.filter((item) => item.subject === "edebiyat").length,
+      tarih: draftSubjects.filter((item) => item.subject === "tarih").length,
+      fizik: draftSubjects.filter((item) => item.subject === "fizik").length,
+      turkce: draftSubjects.filter((item) => item.subject === "turkce").length
+    };
+    return {
+      all: published.all + drafts.all,
+      edebiyat: published.edebiyat + drafts.edebiyat,
+      tarih: published.tarih + drafts.tarih,
+      fizik: published.fizik + drafts.fizik,
+      turkce: published.turkce + drafts.turkce
+    };
+  }, [quizzes]);
 
   return (
     <section className="space-y-5">
@@ -101,9 +156,15 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
             id="quiz-search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Örn. Tanzimat, edebiyat, deneme..."
+            placeholder="Örn. Tanzimat, fiilimsiler, fizik..."
+            aria-label="Test, ders ve konu ara"
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400"
           />
+          {query && (
+            <button type="button" onClick={() => setQuery("")} aria-label="Aramayı temizle" className="rounded-lg p-1.5 text-slate-400 hover:bg-white hover:text-violet-700 dark:hover:bg-slate-800">
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Ders filtresi">
           {filters.map((item) => (
@@ -122,8 +183,8 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800">
-          <span>Yayındaki testler veritabanındaki kayıtlarla listelenir.</span>
-          <span>{visibleQuizzes.length} aktif test gösteriliyor</span>
+          <span>Sayılar yayındaki testleri ve incelemedeki taslak paketleri birlikte gösterir.</span>
+          <span>{visibleQuizzes.length} yayında · {visibleDrafts.length} incelemede</span>
         </div>
       </div>
 
