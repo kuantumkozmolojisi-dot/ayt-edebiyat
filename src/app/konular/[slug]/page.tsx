@@ -31,16 +31,16 @@ export default async function TopicPage({
       <PageHeading
         eyebrow="KONU ANLATIMI"
         title={topic.title}
-        description="Kısa özeti oku, ayrıntılı konu anlatımına geç veya AYT notlarıyla bilgini pekiştir."
+        description="Kısa özeti oku, ayrıntılı konu anlatımına geç veya sınav notlarıyla bilgini pekiştir."
         icon={<BookOpenText />}
-        meta={topic.periods?.name ?? "AYT Edebiyat"}
+        meta={params.slug.startsWith("tyt-") ? "TYT Türkçe" : topic.periods?.name ?? "AYT Edebiyat"}
       />
 
       <nav aria-label="Konu çalışma bölümleri" className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
         {[
           { id: "ozet", label: "Kısa Özet", caption: "Genel çerçeve" },
           { id: "detay", label: "Konu Anlatımı", caption: "Adım adım öğren" },
-          { id: "sinav", label: "AYT Notları", caption: "Sınav odağı" }
+          { id: "sinav", label: params.slug.startsWith("tyt-") ? "TYT Notları" : "AYT Notları", caption: "Sınav odağı" }
         ].map((item) => (
           <Link
             key={item.id}
@@ -95,7 +95,7 @@ export default async function TopicPage({
         <section className="space-y-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">Hızlı tekrar</p>
-            <h2 className="mt-1 text-xl font-extrabold">AYT’de karıştırmaman gerekenler</h2>
+            <h2 className="mt-1 text-xl font-extrabold">Sınavda karıştırmaman gerekenler</h2>
           </div>
           <TopicExamNotes content={topic.exam_note} />
         </section>
