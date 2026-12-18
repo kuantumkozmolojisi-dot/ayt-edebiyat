@@ -851,7 +851,14 @@ export function SpellingGuide() {
                         {result.meanings.map((meaning, meaningIndex) => (
                           <li key={meaningIndex} className="flex gap-2">
                             <span className="font-bold text-emerald-700 dark:text-emerald-300">{meaningIndex + 1}.</span>
-                            <span>{meaning.meaning}</span>
+                            <span className="min-w-0">
+                              <span className="block">{meaning.meaning}</span>
+                              {meaning.example && (
+                                <span className="mt-1 block text-[11px] italic text-slate-500 dark:text-slate-400">
+                                  Örnek: “{meaning.example}”{meaning.exampleAuthor ? ` — ${meaning.exampleAuthor}` : ""}
+                                </span>
+                              )}
+                            </span>
                           </li>
                         ))}
                       </ol>
