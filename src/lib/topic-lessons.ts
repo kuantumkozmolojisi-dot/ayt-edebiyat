@@ -705,6 +705,121 @@ Teşhis = kişileştirme; intak = konuşturma. İntak varsa teşhis de vardır.
 Hüsn-i talil = gerçek nedeni güzel/hayalî nedenle değiştirme; telmih = bilinen olaya/kişiye gönderme.
 Tenasüp = anlamca ilgili kelimeleri birlikte kullanma; irsalimesel = atasözü/özdeyiş aktarma.
 Mübalağa = abartma; tezat = karşıt kavramları bir arada kullanma; tecahül-i arif = bilinen şeyi bilmiyormuş gibi söyleme.`
+  },
+
+  "tyt-turkce-dil-bilgisi": {
+    summary: "TYT Türkçe dil bilgisi; sözcüklerin yapısını, sözcük türlerini, fiil ve fiilimsi yapılarını, ses ve yazım özelliklerini, cümle ögelerini, cümle türlerini ve anlatım bozukluklarını inceler. Konuları ezberlemek yerine sözcüğün cümledeki görevini ve aldığı eklerin işlevini birlikte değerlendirmek gerekir.",
+    detail: `## 1. Sözcükte yapı ve ekler
+- Kök, sözcüğün anlamlı en küçük parçasıdır. İsim kökü (göz, taş) ve fiil kökü (gel-, yaz-) ayrımı yapılır; kök ile gövdeyi karıştırma.
+- Yapım eki yeni bir sözcük veya sözcük türü oluşturabilir: göz-lük, sev-gi, tuz-lu. Çekim eki ise sözcüğün cümledeki ilişkisini kurar; tek başına yeni bir sözlük birimi oluşturmaz: ev-ler, ev-den, gel-di.
+- Bir sözcükte birden fazla ek bulunabilir. Ekleri soldan sağa ayır; her ekin görevini ayrı belirle. “kitapçılarımızdan” = kitap + çı (yapım) + lar (çoğul) + ımız (iyelik) + dan (ayrılma hâli).
+- Basit sözcük yapım eki almamıştır; çekim eki alması basitliğini bozmaz. Türemiş sözcük en az bir yapım eki alır. Birleşik sözcük, birden fazla sözcüğün kalıplaşmasıyla oluşur.
+
+## 2. İsimler ve isim çekim ekleri
+- İsim; canlı, cansız, kavram, duygu ve varlıkları karşılayan sözcüktür. Özel isim belirli varlığı, cins isim aynı türden varlıkları karşılar.
+- Somut isim duyularla algılanabilir; soyut isim duyularla algılanamayan kavram ve duyguları karşılar. Topluluk adı tekil biçimde birden çok varlığı bildirir: ordu, sürü, meclis.
+- İsim hâlleri: yalın (ev), belirtme (-i: evi), yönelme (-e: eve), bulunma (-de: evde), ayrılma (-den: evden). Hâl eklerini iyelik ekiyle karıştırma.
+- İyelik eki sahiplik ilişkisi kurar: kitabım, kitabın, kitabı. Tamlayan eki (-ın/-in vb.) ile tamlanan iyelik eki birlikte isim tamlaması kurabilir: çocuğun kitabı.
+- Çoğul eki -ler/-lar; eşitlik eki -ce/-ca; vasıta eki -le/-la ve soru eki mi ayrı görevlerle kullanılır. Her ekin görevini cümledeki bağlam belirler.
+- Belirtili isim tamlamasında iki unsur da ek alır (evin kapısı); belirtisiz isim tamlamasında tamlayan ek almaz (okul çantası); zincirleme tamlamada birden fazla tamlama ilişkisi bulunur.
+
+## 3. Sıfatlar
+- Sıfat, ismi niteleyen veya belirten sözcüktür; çoğunlukla nitelediği isimden önce gelir: eski ev, üç kitap.
+- Niteleme sıfatı “nasıl?” sorusuna; belirtme sıfatları ise işaret (bu), sayı (iki), belgisiz (bazı) ve soru (hangi) anlamlarına dayanır.
+- Sıfat tamlamasında sıfat + isim ilişkisi vardır. “Güzel konuştu” örneğinde güzel fiili etkilediği için sıfat değil zarftır.
+- Sıfat görevindeki sözcük isim düşerse adlaşmış sıfat olur: “Yaralılar hastaneye taşındı.” Burada yaralılar, yaralı kişiler anlamında isimleşmiştir.
+
+## 4. Zamirler
+- Zamir, ismin yerini tutar: ben, sen, o; bu, şu, onlar; biri, herkes; kim, ne; kendi.
+- Kişi, işaret, belgisiz, soru ve dönüşlülük zamirleri temel gruplardır.
+- “Bu kitap güzel.” cümlesinde bu, kitabı belirttiği için işaret sıfatıdır; “Bu çok güzel.” cümlesinde ismin yerini tuttuğu için işaret zamiridir.
+- İlgi zamiri -ki, daha önce belirtilen bir ismin yerini tutar: “Benim kalemim mavi, seninki siyah.” Bağlaç olan ki ve sıfat yapan -ki ile karıştırma.
+
+## 5. Zarflar
+- Zarf; fiili, fiilimsiyi, sıfatı veya başka bir zarfı zaman, durum, miktar, yer-yön ya da soru bakımından belirtir.
+- Durum (yavaşça), zaman (dün), miktar (çok), yer-yön (ileri, geri) ve soru zarfları (nasıl, ne zaman, ne kadar) temel gruplardır.
+- Bir sözcüğün türü cümledeki görevine bağlıdır: “Hızlı araba”da hızlı sıfat; “Hızlı koştu”da zarf.
+- Yer-yön zarfları genellikle hâl eki almadan yükleme yönelir: “İçeri girdi.” “İçeriye girdi.” biçiminde ek alırsa isimleşmiş kabul edilir.
+
+## 6. Edat, bağlaç ve ünlem
+- Edat (ilgeç), tek başına tam anlam taşımayan ve sözcükler arasında anlam ilişkisi kuran görevli sözcüktür: gibi, kadar, için, göre, rağmen, dolayı.
+- Bağlaç; sözcükleri, söz gruplarını veya cümleleri bağlar: ve, ama, fakat, çünkü, ya da, de/da, ki.
+- Bağlaç olan de/da ayrı yazılır ve cümleden çıkarıldığında yapı genellikle korunur; bulunma hâli eki -de/-da bitişik yazılır. “Ben de geldim” / “evde kaldım”.
+- Ünlem; sevinç, korku, seslenme, şaşma gibi duygu ve seslenmeleri bildirir: ey, ah, hey, vah.
+- “Yalnız” ve “ancak” gibi sözcükler bağlama göre sıfat, zarf, edat veya bağlaç olabilir; tek başına sözcük listesine bakarak karar verme.
+
+## 7. Fiiller ve fiilde anlam
+- Fiil; iş, oluş veya durum bildirir ve kip-kişi çekimiyle yargı kurabilir: yaz-, sarar-, bekle-.
+- İş/kılış fiilleri öznenin yaptığı ve nesne alabilen eylemlerdir; oluş fiilleri kendiliğinden değişimi; durum fiilleri öznenin içinde bulunduğu hâli bildirir.
+- Fiil kök ve gövdeleri yapıca basit, türemiş veya birleşik olabilir. “Güzelleşmek” yapım ekiyle türemiş; “yardım etmek” yardımcı fiille kurulmuş birleşik fiildir.
+- Birleşik fiiller; yardımcı fiille kurulanlar (fark etmek, yardım etmek), kurallı birleşik fiiller (yeterlik, tezlik, sürerlik, yaklaşma) ve anlamca kaynaşmış fiiller olarak incelenir.
+
+## 8. Kip, zaman ve kişi
+- Haber kipleri zaman bildirir: görülen geçmiş (-di), öğrenilen geçmiş (-miş), şimdiki (-yor), gelecek (-ecek), geniş (-r).
+- Dilek kipleri tasarlama/istek anlamı taşır: gereklilik (-malı/-meli), şart (-sa/-se), istek (-a/-e), emir. Dilek kipleri her zaman gerçek zaman bildirmez.
+- Kişi ekleri eylemi kimin yaptığını bildirir. Kip eki ile kişi eki farklı görevlerdir: gel-ecek-sin.
+- Birleşik zamanlı fiilde çekimli fiile ek fiilin hikâye, rivayet veya şart biçimi eklenir: geliyordu, gelmişmiş, gelecekse.
+- Ek fiil, isim soylu sözcükleri yüklem yapabilir (hava güzel-di) ve çekimli fiillere birleşik zaman kazandırabilir. “Yardım etmek”teki et- ise yardımcı fiildir; ek fiille aynı şey değildir.
+
+## 9. Fiilde çatı
+- Çatı, fiilin özne ve nesneyle ilişkisini gösterir; yalnızca yüklemi fiil olan cümlelerde incelenir.
+- Etken çatıda işi özne yapar; edilgen çatıda işi yapan belli değildir veya geri plandadır, fiil çoğunlukla -l/-n eki alır.
+- Dönüşlü çatıda özne işi kendi üzerinde yapar; işteş çatıda eylem karşılıklı veya birlikte gerçekleşir; ettirgen çatıda özne işi başkasına yaptırır.
+- Çatı eki tek başına yeterli değildir; anlam ve cümledeki özne-nesne ilişkisi birlikte değerlendirilmelidir.
+
+## 10. Fiilimsiler
+- Fiilimsiler fiilden türeyen; fiil anlamını korurken cümlede isim, sıfat veya zarf görevinde kullanılan sözcüklerdir. Kip ve kişi eki alarak çekimli yüklem olmazlar.
+- İsim-fiil ekleri: -ma/-me, -mak/-mek, -ış/-iş/-uş/-üş. “Kitap okumak yararlıdır.”
+- Sıfat-fiil ekleri: -an/-en, -ası/-esi, -mez/-maz, -ar/-er, -dik, -ecek, -miş. “Gelen öğrenci.”
+- Zarf-fiil ekleri: -ıp/-ip, -arak/-erek, -ınca/-ince, -madan/-meden, -ken, -alı/-eli, -dıkça/-dikçe vb. “Gülerek konuştu.”
+- Her ek her sözcükte fiilimsi oluşturmaz: kalıplaşmış isimler ve olumsuzluk eki -ma/-me bağlam içinde ayırt edilmelidir.
+
+## 11. Ses bilgisi
+- Büyük ünlü uyumu kalınlık-incelik; küçük ünlü uyumu düzlük-yuvarlaklık ilişkisine dayanır. Türkçe sözcüklerde eğilimdir; alıntı sözcükler ve bazı ekler istisna oluşturabilir.
+- Ünlü düşmesi: ağız-ağzı; ünlü daralması: başla-yor → başlıyor; ünlü türemesi: az-cık → azıcık.
+- Ünsüz yumuşaması: kitap-ı → kitabı; sertleşme/benzeşme: sınıf-da → sınıfta; ünsüz türemesi: his-i → hissi; ünsüz düşmesi: küçük-cük → küçücük.
+- Kaynaştırma ünsüzleri y, ş, s, n; ulama ise ünsüzle biten sözcüğün ardından ünlüyle başlayan sözcüğün akıcı okunmasıdır. Kaynaştırma harfi ile ulama aynı olay değildir.
+
+## 12. Cümle ögeleri
+- Yüklem cümlenin yargısını bildirir; isim veya fiil soylu olabilir. Özne yüklemin bildirdiği işi yapan ya da durumda bulunan ögedir.
+- Nesne, geçişli fiilin etkilediği varlıktır: belirtili nesne “kimi/neyi?”, belirtisiz nesne “ne?” sorularıyla bulunur.
+- Dolaylı tümleç yönelme, bulunma ve ayrılma hâl ekleriyle; zarf tümleci zaman, durum, miktar, sebep, araç gibi anlamlarla yüklemi tamamlar.
+- Öge bulurken önce yüklemi belirle; sonra soruları yükleme yönelt. Kelime sırasını tek başına ölçüt alma.
+- Ara söz ve cümle dışı unsur, temel öge dizilişinden ayrı değerlendirilir. Bir söz grubunu bölerek öge bulma.
+
+## 13. Cümle türleri
+- Yüklemin türüne göre fiil ve isim cümlesi; yüklemin yerine göre kurallı, devrik ve eksiltili cümle ayrımı yapılır.
+- Anlamına göre olumlu, olumsuz ve soru cümleleri; yapısına göre basit, birleşik, sıralı ve bağlı cümleler incelenir.
+- Birleşik cümlede temel yargıya ek olarak yan yargı bulunur; fiilimsi bulunan her cümle, kullanılan sınıflandırma yaklaşımı açıklanmadan otomatik olarak birleşik sayılmamalıdır.
+- Sıralı cümleler virgül veya noktalı virgülle; bağlı cümleler bağlaçla ilişkilendirilebilir.
+
+## 14. Anlatım bozuklukları
+- Anlama dayalı bozukluklar gereksiz sözcük, yanlış anlamda sözcük, anlamca çelişen sözler, mantık hatası, deyim/atasözü yanlışlığı ve belirsizlikten doğabilir.
+- Dil bilgisine dayalı bozukluklar özne-yüklem uyumsuzluğu, öge eksikliği, ek yanlışlığı, tamlama yanlışlığı, çatı uyuşmazlığı ve fiilimsi/yüklem uyumsuzluğu gibi nedenlerle oluşabilir.
+- Bozukluğu düzeltirken cümlenin amaçlanan anlamını koru; yalnızca kulağa hoş gelmesine göre karar verme.
+
+## Sınavda özellikle karıştırılanlar
+- Yapım eki yeni sözcük/tür oluşturabilir; çekim eki sözcüğün cümledeki görevini ve ilişkisini kurar.
+- Basit sözcük çekim eki alabilir; basitlik “hiç ek almamak” demek değildir.
+- Sıfat ismi niteler/belirtir; zamir ismin yerini tutar; zarf fiili, fiilimsiyi, sıfatı veya zarfı etkiler.
+- Fiilimsi fiilden türemiştir ama kip-kişi çekimiyle yargı bildiren çekimli fiil değildir.
+- Ek fiil ile yardımcı fiil farklıdır; fiilde çatı yalnızca fiil yüklemlerde aranır.
+- Ögeler sözcük sırasına göre değil, yüklemle kurdukları anlam ve görev ilişkisine göre bulunur.
+
+## Kaynaklar
+- OGM Materyal Türk Dili ve Edebiyatı / Türkçe içerikleri: https://ogmmateryal.eba.gov.tr/
+- MEB öğretim programları ve ders materyalleri: https://mufredat.meb.gov.tr/
+- Türk Dil Kurumu Güncel Türkçe Sözlük ve yazım kaynakları: https://tdk.gov.tr/
+`,
+    exam_note: `Yapım eki yeni sözcük/gövde kurar; çekim eki görev ve ilişki kurar. Çekim eki alan sözcük basit kalabilir.
+İsim hâlleri: yalın, belirtme (-i), yönelme (-e), bulunma (-de), ayrılma (-den). İyelik eki sahiplik bildirir.
+Sıfat ismi niteler/belirtir; zamir ismin yerini tutar; zarf fiil/sıfat/zarfı etkiler.
+Haber kipleri: -di, -miş, -yor, -ecek, -r. Dilek kipleri: -malı, -sa, -a, emir.
+Ek fiil isim soylu sözcüğü yüklem yapar veya birleşik zaman kurar; yardımcı fiil etmek/olmak/kılmak/eylemek gibi fiillerdir.
+Fiilimsi: isim-fiil (-ma, -mak, -ış), sıfat-fiil (-an, -dik, -ecek vb.), zarf-fiil (-ıp, -arak, -ınca vb.); çekimli yüklem değildir.
+Çatı yalnızca fiil yükleminde incelenir. Etken, edilgen, dönüşlü, işteş, ettirgen ayrımında özne-nesne ilişkisine bak.
+Ögeleri bulurken önce yüklemi bul; nesne, dolaylı tümleç ve zarf tümlecini yükleme sorularla belirle.
+`
   }
 };
 

@@ -17,9 +17,9 @@ export default async function TopicsPage() {
   return (
     <div className="space-y-7">
       <PageHeading
-        eyebrow="AYT EDEBİYAT ÇALIŞMA MERKEZİ"
+        eyebrow="TYT TÜRKÇE VE AYT EDEBİYAT ÇALIŞMA MERKEZİ"
         title="Konu Anlatımları"
-        description="Kısa özetten ayrıntılı konu anlatımına, oradan sınav notlarına ilerle. Konuları sırayla çalışabilir veya eksik olduğun başlığı seçebilirsin."
+        description="TYT Türkçe ve AYT Edebiyat konu anlatımlarını kısa özetten ayrıntılı nota, oradan sınav tekrarına taşı. Konuları sırayla çalışabilir veya eksik olduğun başlığı seçebilirsin."
         icon={<BookOpenText />}
         meta={`${topics.length} konu başlığı`}
         action={
@@ -36,7 +36,7 @@ export default async function TopicsPage() {
         </div>
         <div className="flex items-center gap-3 rounded-2xl border bg-white p-4 dark:bg-slate-900">
           <span className="rounded-xl bg-amber-100 p-2.5 text-amber-800 dark:bg-amber-950 dark:text-amber-200"><Layers3 size={20} /></span>
-          <div><p className="text-lg font-extrabold">3 bölüm</p><p className="text-xs text-muted-foreground">Özet · Anlatım · AYT notu</p></div>
+          <div><p className="text-lg font-extrabold">3 bölüm</p><p className="text-xs text-muted-foreground">Özet · Anlatım · Sınav notu</p></div>
         </div>
         <div className="flex items-center gap-3 rounded-2xl border bg-white p-4 dark:bg-slate-900">
           <span className="rounded-xl bg-emerald-100 p-2.5 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"><GraduationCap size={20} /></span>
@@ -56,11 +56,11 @@ export default async function TopicsPage() {
               <CardTitle className="text-lg leading-6"><Link className="hover:text-violet-700 dark:hover:text-violet-300" href={`/konular/${topic.slug}`}>{topic.title}</Link></CardTitle>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col pt-1">
-              <p className="text-sm leading-6 text-muted-foreground">Bu başlığın kısa özetini ayrı sayfada rahatça oku; ardından ayrıntılı anlatıma ve AYT notlarına geç.</p>
+              <p className="text-sm leading-6 text-muted-foreground">Bu başlığın kısa özetini ayrı sayfada rahatça oku; ardından ayrıntılı anlatıma ve TYT/AYT sınav notlarına geç.</p>
               <div className="mt-5 flex flex-wrap gap-1.5">
                 <span className="rounded-lg bg-violet-50 px-2 py-1 text-[10px] font-semibold text-violet-800 dark:bg-violet-950/50 dark:text-violet-200">Kısa özet</span>
                 <span className="rounded-lg bg-sky-50 px-2 py-1 text-[10px] font-semibold text-sky-800 dark:bg-sky-950/50 dark:text-sky-200">Detaylı anlatım</span>
-                <span className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">AYT notları</span>
+                <span className="rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">Sınav notları</span>
               </div>
               <Link className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-700 transition hover:gap-3 dark:text-violet-300" href={`/ozetler#${topic.slug}`}>
                 Özeti ayrı sayfada oku <ArrowUpRight size={16} />
