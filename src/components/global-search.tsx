@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -149,9 +150,9 @@ export function GlobalSearch() {
         <kbd className="hidden rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[9px] font-semibold text-slate-400 xl:inline dark:border-slate-700 dark:bg-slate-800">Ctrl K</kbd>
       </button>
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal((
         <div
-          className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 pt-[8vh] backdrop-blur-sm sm:p-8 sm:pt-[12vh]"
+          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/60 p-3 pt-[max(1rem,8vh)] backdrop-blur-sm sm:p-8 sm:pt-[12vh]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeSearch();
           }}
@@ -241,17 +242,18 @@ export function GlobalSearch() {
                 <div className="px-3 py-9 text-center">
                   <Search className="mx-auto h-7 w-7 text-slate-300" />
                   <p className="mt-3 text-sm font-bold text-slate-700 dark:text-slate-200">Eşleşen içerik bulunamadı</p>
-                  <p className="mt-1 text-xs text-slate-500">Farklı bir yazar, eser veya kavram adı deneyebilirsin.</p>
+                  <p className="mt-1 text-xs text-slate-500">Bu ifade içerik arşivinde yok. Kelimeyse TDK ve doğru yazım arşivinde de arayabilirsin.</p>
+                  <button type="button" onClick={() => goTo("/yazim-rehberi?ara=" + encodeURIComponent(query.trim()))} className="mt-4 rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-bold text-white hover:bg-violet-800">Kelimeyi TDK ve yazım arşivinde ara</button>
                 </div>
               )}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-4 py-3 text-[10px] text-slate-400 dark:border-slate-800 dark:bg-slate-900/70">
               <span>Yayımlanmış içerikler arasında arama</span>
-              <span>AYT Edebiyat</span>
+              <span>NetRota · TYT + AYT</span>
             </div>
           </section>
         </div>
-      )}
+      ), document.body)}
     </>
   );
 }
