@@ -915,7 +915,7 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
                     ) : (
                       <p className="mt-2 text-xs text-slate-500">TDK kaydında bu madde için açıklama yayımlanmamış.</p>
                     )}
-                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/kelime/${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
+                    <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 hover:underline dark:text-emerald-300" href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(result.word)}`} target="_blank" rel="noreferrer">TDK kaydını aç <ExternalLink className="h-3 w-3" /></a>
                   </article>
                 ))}
               </section>
