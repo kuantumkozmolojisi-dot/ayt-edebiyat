@@ -202,14 +202,14 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-glass sticky top-0 z-40 border-b border-violet-200/50 shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80">
-        <div className="container flex h-16 items-center justify-between gap-3">
-          <Link href="/" onClick={closeMenu} className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <div className="container flex h-16 min-w-0 items-center justify-between gap-2 sm:gap-3">
+          <Link href="/" onClick={closeMenu} className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white shadow-lg shadow-violet-600/20 ring-4 ring-violet-500/[0.06] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
               <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="leading-tight">
-              <span className="block text-[15px] font-extrabold tracking-tight text-foreground">AYT Edebiyat</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.13em] text-muted-foreground sm:block">ÖĞREN · TEKRAR ET · BAŞAR</span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[15px] font-extrabold tracking-tight text-foreground">NetRota</span>
+              <span className="hidden text-[10px] font-medium tracking-wide text-muted-foreground sm:block">TYT · AYT · ÇALIŞMA ARAÇLARI</span>
             </span>
           </Link>
 
@@ -245,12 +245,12 @@ export function SiteHeader() {
             </details>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <GlobalSearch />
-            <Link href="/testler" className={buttonVariants({ size: "sm", className: "h-10 rounded-xl px-4 shadow-md shadow-violet-600/15" })}>
+            <Link href="/testler" className={buttonVariants({ size: "sm", className: "hidden h-10 rounded-xl px-4 shadow-md shadow-violet-600/15 sm:inline-flex" })}>
               Test çöz
             </Link>
-            <div className="xl:hidden">
+            <div className="xl:hidden shrink-0">
               <button
                 type="button"
                 aria-label={menuOpen ? "Gezinme menüsünü kapat" : "Gezinme menüsünü aç"}
@@ -267,19 +267,19 @@ export function SiteHeader() {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-[70] xl:hidden">
+        <div className="fixed inset-0 z-[100] w-screen xl:hidden">
           <button
             type="button"
             aria-label="Menüyü kapat"
             onClick={closeMenu}
-            className="absolute inset-0 h-full w-full bg-slate-950/45 backdrop-blur-[2px]"
+            className="fixed inset-0 h-full w-full bg-slate-950/45 backdrop-blur-[2px]"
           />
           <aside
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="AYT Edebiyat menüsü"
-            className="relative flex h-full w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            aria-label="NetRota menüsü"
+            className="absolute left-0 top-0 flex h-[100dvh] max-h-[100dvh] w-[min(88vw,380px)] flex-col overflow-hidden rounded-r-[1.75rem] border-r border-white/60 bg-white text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
               <div className="flex min-w-0 items-center gap-3">
@@ -287,7 +287,7 @@ export function SiteHeader() {
                   <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-lg font-black tracking-tight">AYT Edebiyat</p>
+                  <p className="truncate text-lg font-black tracking-tight">NetRota</p>
                   <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-5">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-5">
               {mobileSections.map((section) => (
                 <section key={section.title}>
                   <h2 className="mb-2 px-1 text-[10px] font-black tracking-[.2em] text-violet-600 dark:text-violet-300">{section.title}</h2>
