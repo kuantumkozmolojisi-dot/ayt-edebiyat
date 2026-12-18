@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Atom, BookOpen, Clock3, Landmark, Search, ShieldCheck, X } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type Quiz = {
   id: string;
@@ -13,6 +14,7 @@ type Quiz = {
   kind: string;
   topics?: { title?: string; slug?: string } | { title?: string; slug?: string }[] | null;
   quiz_questions?: { count?: number }[] | null;
+  difficulty_distribution?: { easy: number; medium: number; hard: number };
 };
 
 type Filter = "all" | "edebiyat" | "tarih" | "fizik" | "turkce";
@@ -25,10 +27,21 @@ const filters: { id: Filter; label: string }[] = [
   { id: "turkce", label: "TYT Türkçe" }
 ];
 
-const draftSubjects = [
+type DraftSubject = {
+  id: string;
+  subject: Exclude<Filter, "all">;
+  title: string;
+  count: number;
+  duration: number;
+  description: string;
+  note: string;
+  Icon: LucideIcon;
+};
+
+const draftSubjects: DraftSubject[] = [
   {
     id: "turkce",
-    subject: "turkce" as Filter,
+    subject: "turkce",
     title: "TYT Türkçe Dil Bilgisi",
     count: 20,
     duration: 25,
@@ -38,7 +51,7 @@ const draftSubjects = [
   },
   {
     id: "fiilimsiler",
-    subject: "turkce" as const,
+    subject: "turkce",
     title: "Fiilimsiler",
     count: 10,
     duration: 15,
@@ -48,7 +61,7 @@ const draftSubjects = [
   },
   {
     id: "tarih",
-    subject: "tarih" as Filter,
+    subject: "tarih",
     title: "Tarih",
     count: 20,
     duration: 25,
@@ -58,7 +71,7 @@ const draftSubjects = [
   },
   {
     id: "fizik",
-    subject: "fizik" as Filter,
+    subject: "fizik",
     title: "Fizik",
     count: 20,
     duration: 30,
@@ -226,6 +239,8 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
             {visibleQuizzes.map((quiz) => {
               const subject = subjectOf(quiz);
               const questionCount = quiz.quiz_questions?.[0]?.count ?? 0;
+              const difficulty = quiz.difficulty_distribution ?? { easy: 0, medium: 0, hard: 0 };
+              const difficultyTotal = difficulty.easy + difficulty.medium + difficulty.hard;
               const Icon = subject === "tarih" ? Landmark : subject === "fizik" ? Atom : BookOpen;
               return (
                 <article key={quiz.id} className="group flex min-h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
@@ -240,6 +255,28 @@ export function TestDirectory({ quizzes }: { quizzes: Quiz[] }) {
                     <span>{questionCount} soru</span>
                     <span className="inline-flex items-center gap-1"><Clock3 className="h-3.5 w-3.5" />{quiz.duration_minutes} dk</span>
                     <span>{quiz.kind === "deneme" ? "Deneme" : "Konu testi"}</span>
+                  </div>
+                  <div className="mt-4 space-y-2" aria-label="Soru zorluk dağılımı">
+                    {difficultyTotal > 0 ? (
+                      <>
+                        <div
+                          className="flex h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                          role="img"
+                          aria-label={`Kolay ${difficulty.easy}, orta ${difficulty.medium}, zor ${difficulty.hard} soru`}
+                        >
+                          <span className="bg-emerald-400" style={{ width: `${(difficulty.easy / difficultyTotal) * 100}%` }} />
+                          <span className="bg-amber-400" style={{ width: `${(difficulty.medium / difficultyTotal) * 100}%` }} />
+                          <span className="bg-rose-400" style={{ width: `${(difficulty.hard / difficultyTotal) * 100}%` }} />
+                        </div>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          <span>Kolay {difficulty.easy}</span>
+                          <span>Orta {difficulty.medium}</span>
+                          <span>Zor {difficulty.hard}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <p className="text-xs text-slate-400">Zorluk dağılımı henüz alınamadı.</p>
+                    )}
                   </div>
                   <Link href={`/testler/${quiz.slug}`} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-violet-600 px-4 text-sm font-bold text-white transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">
                     Teste başla

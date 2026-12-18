@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import { glossaryAdditions } from "@/lib/glossary-additions";
 
 // Published study content is public and changes infrequently. Cache it on the
 // server so every visitor does not repeat the same Supabase round trips.
@@ -269,6 +270,14 @@ async function query_getMovements() {
   return data ?? [];
 }
 
+function normalizeGlossaryKey(value: string) {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFC")
+    .replace(/[âá]/g, "a").replace(/î/g, "i").replace(/û/g, "u")
+    .replace(/ç/g, "c").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/ö/g, "o").replace(/ş/g, "s").replace(/ü/g, "u")
+    .replace(/\s+/g, " ").trim();
+}
+
 async function query_getGlossary() {
   const supabase = createPublicSupabaseClient();
   const { data } = await supabase
@@ -276,7 +285,16 @@ async function query_getGlossary() {
     .select("*")
     .eq("published", true)
     .order("term");
-  return data ?? [];
+
+  const existing = data ?? [];
+  const seenTerms = new Set(existing.map((item: any) => normalizeGlossaryKey(String(item.term ?? ""))));
+  const additions = glossaryAdditions
+    .filter((item) => !seenTerms.has(normalizeGlossaryKey(item.term)))
+    .map((item) => ({ ...item }));
+
+  return [...existing, ...additions].sort((a: any, b: any) =>
+    String(a.term ?? "").localeCompare(String(b.term ?? ""), "tr")
+  );
 }
 
 async function query_getQuizzes() {
@@ -289,7 +307,32 @@ async function query_getQuizzes() {
     .order("created_at", { ascending: true })
     .order("slug", { ascending: true });
 
-  return data ?? [];
+  const quizzes = data ?? [];
+  if (!quizzes.length) return quizzes;
+
+  // Difficulty is public metadata; answer keys and explanations stay server-side until submission.
+  const { data: questionRows } = await supabase
+    .from("quiz_questions")
+    .select("quiz_id, questions!inner(difficulty)")
+    .in("quiz_id", quizzes.map((quiz: any) => quiz.id))
+    .eq("questions.published", true);
+
+  const distributions = new Map<string, { easy: number; medium: number; hard: number }>();
+  for (const row of questionRows ?? []) {
+    const relation = Array.isArray((row as any).questions)
+      ? (row as any).questions[0]
+      : (row as any).questions;
+    const level = relation?.difficulty;
+    if (!["easy", "medium", "hard"].includes(level)) continue;
+    const current = distributions.get((row as any).quiz_id) ?? { easy: 0, medium: 0, hard: 0 };
+    current[level as "easy" | "medium" | "hard"] += 1;
+    distributions.set((row as any).quiz_id, current);
+  }
+
+  return quizzes.map((quiz: any) => ({
+    ...quiz,
+    difficulty_distribution: distributions.get(quiz.id) ?? { easy: 0, medium: 0, hard: 0 }
+  }));
 }
 
 async function query_getQuiz(slug: string) {
@@ -332,6 +375,6 @@ export const getAuthor = cachePublicQuery("getAuthor-v1", query_getAuthor);
 export const getWorks = cachePublicQuery("getWorks-v1", query_getWorks);
 export const getWork = cachePublicQuery("getWork-v1", query_getWork);
 export const getMovements = cachePublicQuery("getMovements-v1", query_getMovements);
-export const getGlossary = cachePublicQuery("getGlossary-v1", query_getGlossary);
-export const getQuizzes = cachePublicQuery("getQuizzes-v6", query_getQuizzes);
+export const getGlossary = cachePublicQuery("getGlossary-v2", query_getGlossary);
+export const getQuizzes = cachePublicQuery("getQuizzes-v7", query_getQuizzes);
 export const getQuiz = cachePublicQuery("getQuiz-v6", query_getQuiz);

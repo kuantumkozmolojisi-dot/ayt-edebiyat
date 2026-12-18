@@ -1,0 +1,602 @@
+[
+  {
+    "term": "koşuk",
+    "category": "Halk edebiyatı",
+    "definition": "İslamiyet öncesi Türk edebiyatında kopuz eşliğinde söylenen, çoğunlukla doğa ve yiğitlik konulu şiirdir.",
+    "example": null
+  },
+  {
+    "term": "sagu",
+    "category": "Halk edebiyatı",
+    "definition": "İslamiyet öncesi Türk topluluklarında ölen kişinin ardından söylenen yas şiiridir.",
+    "example": null
+  },
+  {
+    "term": "sav",
+    "category": "Halk edebiyatı",
+    "definition": "İslamiyet öncesi Türk edebiyatında öğüt veya yaşam deneyimi bildiren özlü atasözü niteliğindeki sözdür.",
+    "example": null
+  },
+  {
+    "term": "koşma",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık edebiyatında çoğunlukla 11'li hece ölçüsüyle ve dörtlüklerle kurulan yaygın nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "semai",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık edebiyatında çoğunlukla 8'li hece ölçüsüyle söylenen, kendine özgü ezgisi de bulunan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "varsağı",
+    "category": "Halk edebiyatı",
+    "definition": "Varsak Türkmenlerinin söyleyişini yansıtan, yiğitçe seslenişleri ve çoğunlukla 8'li ölçüsüyle tanınan şiirdir.",
+    "example": null
+  },
+  {
+    "term": "destan",
+    "category": "Halk edebiyatı",
+    "definition": "Halk şiirinde toplumsal olayları, savaşları, felaketleri veya uzun anlatıları dörtlüklerle işleyen biçimdir.",
+    "example": null
+  },
+  {
+    "term": "mani",
+    "category": "Halk edebiyatı",
+    "definition": "Genellikle yedi heceli dört dizeden oluşan, kısa ve yoğun anlam taşıyan anonim halk şiiridir.",
+    "example": null
+  },
+  {
+    "term": "türkü",
+    "category": "Halk edebiyatı",
+    "definition": "Bent ve kavuştak bölümleriyle ezgi eşliğinde söylenen, halk yaşamını ve duygularını işleyen anonim şiirdir.",
+    "example": null
+  },
+  {
+    "term": "ağıt",
+    "category": "Halk edebiyatı",
+    "definition": "Ölüm veya büyük bir kayıp karşısında duyulan acıyı dile getiren halk şiiridir.",
+    "example": null
+  },
+  {
+    "term": "güzelleme",
+    "category": "Halk edebiyatı",
+    "definition": "Koşma türlerinden olup insan, doğa veya sevilen bir varlığın güzelliğini öven şiirdir.",
+    "example": null
+  },
+  {
+    "term": "koçaklama",
+    "category": "Halk edebiyatı",
+    "definition": "Yiğitlik, savaş ve kahramanlık duygusunu coşkulu bir dille işleyen koşma türüdür.",
+    "example": null
+  },
+  {
+    "term": "taşlama",
+    "category": "Halk edebiyatı",
+    "definition": "Kişi veya toplumdaki kusurları alaycı ve eleştirel bir dille ortaya koyan halk şiiri türüdür.",
+    "example": null
+  },
+  {
+    "term": "ilahi",
+    "category": "Halk edebiyatı",
+    "definition": "Tekke edebiyatında Allah sevgisi ve inancını işleyen, ezgiyle söylenebilen dinî şiirdir.",
+    "example": null
+  },
+  {
+    "term": "nefes",
+    "category": "Halk edebiyatı",
+    "definition": "Alevi-Bektaşi geleneğinde tasavvufi düşünceyi ve insan sevgisini dile getiren şiirdir.",
+    "example": null
+  },
+  {
+    "term": "nutuk",
+    "category": "Halk edebiyatı",
+    "definition": "Tekke edebiyatında mürşidin müride öğüt vermek amacıyla söylediği öğretici şiirdir.",
+    "example": null
+  },
+  {
+    "term": "devriye",
+    "category": "Halk edebiyatı",
+    "definition": "Varlığın Tanrı'dan gelip yeniden Tanrı'ya dönüşünü anlatan tasavvufi şiirdir.",
+    "example": null
+  },
+  {
+    "term": "şathiye",
+    "category": "Halk edebiyatı",
+    "definition": "Tasavvufi konuları alışılmadık, şakacı veya şaşırtıcı söyleyişle anlatan şiirdir.",
+    "example": null
+  },
+  {
+    "term": "deme",
+    "category": "Halk edebiyatı",
+    "definition": "Alevi-Bektaşi geleneğinde belirli ezgiyle söylenen, inanç ve topluluk yaşamını işleyen şiirdir.",
+    "example": null
+  },
+  {
+    "term": "deyiş",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık veya ozanların özellikle Alevi-Bektaşi çevresinde söylediği, düşünce ve duyguyu ezgiyle aktaran şiirdir.",
+    "example": null
+  },
+  {
+    "term": "hoyrat",
+    "category": "Halk edebiyatı",
+    "definition": "Güneydoğu Anadolu ve Irak Türkmenleri arasında görülen, çoğunlukla cinaslı ve serbest ritimli kısa halk şiiridir.",
+    "example": null
+  },
+  {
+    "term": "divan",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık edebiyatında aruzla söylenebilen, biçim ve söyleyiş bakımından klasik şiirden etkilenen şiir türüdür.",
+    "example": null
+  },
+  {
+    "term": "kalenderî",
+    "category": "Halk edebiyatı",
+    "definition": "Aruz ölçüsüyle yazılan halk şiiri biçimidir; Divan, semai, selis ve satranç gibi aruzlu halk şiiri örnekleri arasında sayılır.",
+    "example": null
+  },
+  {
+    "term": "atışma",
+    "category": "Halk edebiyatı",
+    "definition": "İki âşığın karşılıklı şiir söyleyerek söz ve yetenek bakımından yarışmasıdır.",
+    "example": null
+  },
+  {
+    "term": "karşılaşma",
+    "category": "Halk edebiyatı",
+    "definition": "Âşıkların bir araya gelerek soru-cevap veya doğaçlama şiir yoluyla birbirini sınamasıdır.",
+    "example": null
+  },
+  {
+    "term": "cönk",
+    "category": "Halk edebiyatı",
+    "definition": "Halk şairlerinin şiirlerinin ve halk kültürü ürünlerinin kaydedildiği uzunlamasına el yazması defterdir.",
+    "example": null
+  },
+  {
+    "term": "anonim halk edebiyatı",
+    "category": "Halk edebiyatı",
+    "definition": "Söyleyeni belli olmayan ve sözlü aktarım içinde kuşaktan kuşağa yayılan halk edebiyatı ürünleridir.",
+    "example": null
+  },
+  {
+    "term": "âşık edebiyatı",
+    "category": "Halk edebiyatı",
+    "definition": "Saz eşliğinde şiir söyleyen âşıkların oluşturduğu, çoğunlukla hece ölçüsüne dayanan edebiyat geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "tekke edebiyatı",
+    "category": "Halk edebiyatı",
+    "definition": "Tasavvufi düşünceyi halka ulaştırmak amacıyla tekke çevrelerinde gelişen dinî edebiyat geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "âşık",
+    "category": "Halk edebiyatı",
+    "definition": "Saz eşliğinde şiir söyleyen, çoğu kez mahlas kullanan halk şairidir.",
+    "example": null
+  },
+  {
+    "term": "ozan",
+    "category": "Halk edebiyatı",
+    "definition": "Eski Türk topluluklarında kopuz eşliğinde şiir söyleyen ve anlatı aktaran sanatçı tipidir.",
+    "example": null
+  },
+  {
+    "term": "saz şairi",
+    "category": "Halk edebiyatı",
+    "definition": "Şiirlerini saz eşliğinde söyleyen ve gelenek içinde yetişen halk ozanıdır.",
+    "example": null
+  },
+  {
+    "term": "kopuz",
+    "category": "Halk edebiyatı",
+    "definition": "İslamiyet öncesi Türk şiir ve müzik geleneğinde kullanılan telli çalgıdır.",
+    "example": null
+  },
+  {
+    "term": "bağlama",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık geleneğinde şiire eşlik etmek için yaygın biçimde kullanılan telli halk çalgısıdır.",
+    "example": null
+  },
+  {
+    "term": "mahlas",
+    "category": "Halk edebiyatı",
+    "definition": "Şairin şiirlerinde kendi adı yerine kullandığı takma addır.",
+    "example": null
+  },
+  {
+    "term": "tapşırma",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık şiirinde şairin son dörtlükte mahlasını söyleyerek kimliğini belirtmesidir.",
+    "example": null
+  },
+  {
+    "term": "ayak",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık şiirinde dörtlüklerin uyak sesini belirleyen ve doğaçlama söyleyişi yönlendiren ses unsurudur.",
+    "example": null
+  },
+  {
+    "term": "ayaklı mani",
+    "category": "Halk edebiyatı",
+    "definition": "Dört dizeden sonra ek bir dizeyle anlamı veya uyak düzenini genişleten mani biçimidir.",
+    "example": null
+  },
+  {
+    "term": "kesik mani",
+    "category": "Halk edebiyatı",
+    "definition": "İlk dizesi kısa tutulan, çoğu kez cinaslı uyakla kurulan mani biçimidir.",
+    "example": null
+  },
+  {
+    "term": "düz mani",
+    "category": "Halk edebiyatı",
+    "definition": "Yedi heceli dört dizeden oluşan ve genellikle aaba uyak düzeni taşıyan mani biçimidir.",
+    "example": null
+  },
+  {
+    "term": "yedekli mani",
+    "category": "Halk edebiyatı",
+    "definition": "Dört dizelik mani gövdesine iki dize eklenerek oluşturulan altı dizelik mani biçimidir.",
+    "example": null
+  },
+  {
+    "term": "cinaslı mani",
+    "category": "Halk edebiyatı",
+    "definition": "Uyakta aynı sesli fakat farklı anlamlı sözcüklerden yararlanan mani biçimidir.",
+    "example": null
+  },
+  {
+    "term": "zincirleme mani",
+    "category": "Halk edebiyatı",
+    "definition": "Bir maninin son dizesindeki sözcük veya sesin sonraki maniye bağlandığı sözlü şiir düzenidir.",
+    "example": null
+  },
+  {
+    "term": "kırık hava",
+    "category": "Halk edebiyatı",
+    "definition": "Belirli ölçü ve ritim kalıplarına bağlı, düzenli ezgiyle söylenen halk müziği türüdür.",
+    "example": null
+  },
+  {
+    "term": "uzun hava",
+    "category": "Halk edebiyatı",
+    "definition": "Serbest ritimle ve yöresel ezgi süslemeleriyle söylenen geleneksel halk müziği türüdür.",
+    "example": null
+  },
+  {
+    "term": "halk hikâyesi",
+    "category": "Halk edebiyatı",
+    "definition": "Aşk, kahramanlık veya toplumsal olayları düzyazı ve şiir parçalarını birleştirerek anlatan sözlü anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "usta-çırak geleneği",
+    "category": "Halk edebiyatı",
+    "definition": "Halk şairlerinin bir ustanın yanında yetişerek söyleyiş, repertuvar ve geleneği öğrenme yöntemidir.",
+    "example": null
+  },
+  {
+    "term": "bade içme",
+    "category": "Halk edebiyatı",
+    "definition": "Âşık anlatılarında sanatçının rüyasında kutsal veya olağanüstü bir içecek içerek âşıklık yeteneği kazanması motifidir.",
+    "example": null
+  },
+  {
+    "term": "atma türkü",
+    "category": "Halk edebiyatı",
+    "definition": "Özellikle karşılıklı söyleyişlerde, hazır ezgi üzerine doğaçlama sözlerle kurulan türkü çeşididir.",
+    "example": null
+  },
+  {
+    "term": "âşık kolu",
+    "category": "Halk edebiyatı",
+    "definition": "Bir usta âşığın söyleyişini, şiirlerini ve geleneğini sürdüren öğrenci ve takipçiler topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "tevhit",
+    "category": "Divan edebiyatı",
+    "definition": "Allah'ın birliğini ve yüceliğini konu edinen dinî şiir türüdür.",
+    "example": null
+  },
+  {
+    "term": "münacat",
+    "category": "Divan edebiyatı",
+    "definition": "Şairin Allah'a yakarışını, bağışlanma ve yardım dileğini dile getiren şiirdir.",
+    "example": null
+  },
+  {
+    "term": "naat",
+    "category": "Divan edebiyatı",
+    "definition": "Hz. Muhammed'i övmek ve ona duyulan sevgiyi anlatmak amacıyla yazılan şiirdir.",
+    "example": null
+  },
+  {
+    "term": "methiye",
+    "category": "Divan edebiyatı",
+    "definition": "Bir kişiyi veya değeri övmek amacıyla kaleme alınan edebî metin türüdür.",
+    "example": null
+  },
+  {
+    "term": "hicviye",
+    "category": "Divan edebiyatı",
+    "definition": "Kişi veya kurumların kusurlarını alaycı ve eleştirel bir dille anlatan şiirdir.",
+    "example": null
+  },
+  {
+    "term": "mersiye",
+    "category": "Divan edebiyatı",
+    "definition": "Ölen bir kişinin ardından duyulan üzüntüyü ve onun erdemlerini dile getiren şiirdir.",
+    "example": null
+  },
+  {
+    "term": "fahriye",
+    "category": "Divan edebiyatı",
+    "definition": "Şairin kendi sanatını, yeteneğini veya değerini övdüğü şiir bölümü ya da türüdür.",
+    "example": null
+  },
+  {
+    "term": "tezkire",
+    "category": "Divan edebiyatı",
+    "definition": "Şairlerin veya önemli kişilerin yaşamlarını ve eserlerini tanıtan biyografik derleme türüdür.",
+    "example": null
+  },
+  {
+    "term": "şuara tezkiresi",
+    "category": "Divan edebiyatı",
+    "definition": "Şairlerin hayatı, kişiliği ve eserleri hakkında bilgi veren tezkire çeşididir.",
+    "example": null
+  },
+  {
+    "term": "mecmua-i eşar",
+    "category": "Divan edebiyatı",
+    "definition": "Farklı şairlerin şiirlerinin bir araya getirildiği şiir derlemesidir.",
+    "example": null
+  },
+  {
+    "term": "şehrengiz",
+    "category": "Divan edebiyatı",
+    "definition": "Bir şehrin güzelliklerini, mesleklerini veya tanınmış kişilerini anlatan Divan edebiyatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "surnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Düğün, sünnet veya şenlik gibi saray törenlerini anlatan eser türüdür.",
+    "example": null
+  },
+  {
+    "term": "gazavatnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Savaşları ve askerî başarıları dinî veya tarihî bakışla anlatan eserdir.",
+    "example": null
+  },
+  {
+    "term": "fetihnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Bir yerin ele geçirilmesini ve fetih sürecini anlatan tarihî-edebî eserdir.",
+    "example": null
+  },
+  {
+    "term": "zafernâme",
+    "category": "Divan edebiyatı",
+    "definition": "Kazanılan zaferleri övmek ve anlatmak amacıyla yazılan eserdir.",
+    "example": null
+  },
+  {
+    "term": "siyasetnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Devlet yönetimi, hükümdarlık ve adalet ilkeleri üzerine öğüt veren eserdir.",
+    "example": null
+  },
+  {
+    "term": "pendnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Ahlak, davranış ve yaşam konusunda öğütler içeren eserdir.",
+    "example": null
+  },
+  {
+    "term": "nasihatnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Okura veya yöneticilere doğru davranış ve yaşam ilkeleri sunan öğretici eserdir.",
+    "example": null
+  },
+  {
+    "term": "menâkıbnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Bir din veya tarikat büyüğünün kerametlerini ve örnek yaşamını anlatan eserdir.",
+    "example": null
+  },
+  {
+    "term": "velâyetnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Bir velinin yaşamını, kerametlerini ve manevi etkisini konu edinen tasavvufi anlatıdır.",
+    "example": null
+  },
+  {
+    "term": "mevlit",
+    "category": "Divan edebiyatı",
+    "definition": "Hz. Muhammed'in doğumunu ve hayatından önemli kesitleri anlatan dinî eser türüdür.",
+    "example": null
+  },
+  {
+    "term": "hilye",
+    "category": "Divan edebiyatı",
+    "definition": "Hz. Muhammed'in fiziksel ve ahlaki özelliklerini anlatan edebî türdür.",
+    "example": null
+  },
+  {
+    "term": "miraciye",
+    "category": "Divan edebiyatı",
+    "definition": "Hz. Muhammed'in miraç hadisesini konu edinen şiir veya eserdir.",
+    "example": null
+  },
+  {
+    "term": "ramazaniye",
+    "category": "Divan edebiyatı",
+    "definition": "Ramazan ayını ve bu aya özgü gelenekleri konu edinen Divan şiiri türüdür.",
+    "example": null
+  },
+  {
+    "term": "bahariye",
+    "category": "Divan edebiyatı",
+    "definition": "Bahar mevsimini ve doğanın canlanışını betimleyen şiir türüdür.",
+    "example": null
+  },
+  {
+    "term": "şitaiye",
+    "category": "Divan edebiyatı",
+    "definition": "Kış mevsimini ve kış manzaralarını anlatan şiir türüdür.",
+    "example": null
+  },
+  {
+    "term": "sıhhatnâme",
+    "category": "Divan edebiyatı",
+    "definition": "Bir kişinin sağlığına kavuşmasını kutlamak veya sağlık dilemek amacıyla yazılan metindir.",
+    "example": null
+  },
+  {
+    "term": "arz-ı hâl",
+    "category": "Divan edebiyatı",
+    "definition": "Bir kişinin durumunu veya dileğini yetkili makama sunduğu yazılı başvurudur.",
+    "example": null
+  },
+  {
+    "term": "arz-ı mahzar",
+    "category": "Divan edebiyatı",
+    "definition": "Birden fazla kişinin ortak dilek veya şikâyetini içeren toplu başvuru yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "arzuhal",
+    "category": "Divan edebiyatı",
+    "definition": "Kişinin talep veya şikâyetini resmî makama iletmek için yazdığı dilekçedir.",
+    "example": null
+  },
+  {
+    "term": "kıyafetnâme",
+    "category": "Divan edebiyatı",
+    "definition": "İnsanların dış görünüşlerinden karakter özellikleri çıkarma düşüncesini işleyen eser türüdür.",
+    "example": null
+  },
+  {
+    "term": "münşeat",
+    "category": "Divan edebiyatı",
+    "definition": "Mektup, resmî yazı ve çeşitli nesir örneklerinden oluşan derleme türüdür.",
+    "example": null
+  },
+  {
+    "term": "inşa",
+    "category": "Divan edebiyatı",
+    "definition": "Klasik edebiyatta sanatlı düzyazı yazma ve mektup düzenleme geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "dibace",
+    "category": "Divan edebiyatı",
+    "definition": "Bir eserin başında yer alan ön söz veya giriş bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "sebeb-i telif",
+    "category": "Divan edebiyatı",
+    "definition": "Bir eserin hangi amaçla ve hangi koşullarda yazıldığını açıklayan bölümdür.",
+    "example": null
+  },
+  {
+    "term": "hâtime",
+    "category": "Divan edebiyatı",
+    "definition": "Eserin sonunda yer alan bitiriş, sonuç veya kapanış bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "nesib",
+    "category": "Divan edebiyatı",
+    "definition": "Kaside içinde asıl övgü bölümünden önce yer alan giriş bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "teşbib",
+    "category": "Divan edebiyatı",
+    "definition": "Kaside girişinde bahar, aşk veya başka bir konunun betimlendiği bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "girizgâh",
+    "category": "Divan edebiyatı",
+    "definition": "Kaside girişinden asıl konuya veya övgüye geçişi sağlayan bölümdür.",
+    "example": null
+  },
+  {
+    "term": "tegazzül",
+    "category": "Divan edebiyatı",
+    "definition": "Kaside içinde gazel biçiminde yazılmış bağımsız şiir bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "taç beyit",
+    "category": "Divan edebiyatı",
+    "definition": "Şairin mahlasının geçtiği ve kasidenin sonlarına yakın yer alan beyittir.",
+    "example": null
+  },
+  {
+    "term": "beytü'l-gazel",
+    "category": "Divan edebiyatı",
+    "definition": "Gazel içinde anlam ve söyleyiş bakımından en güzel kabul edilen beyittir.",
+    "example": null
+  },
+  {
+    "term": "hüsn-i matla",
+    "category": "Divan edebiyatı",
+    "definition": "Gazel veya kasidenin matla beytinden sonra gelen etkileyici beyit için kullanılan nitelemedir.",
+    "example": null
+  },
+  {
+    "term": "hüsn-i makta",
+    "category": "Divan edebiyatı",
+    "definition": "Gazel veya kasidenin son beytinin söyleyiş güzelliği bakımından başarılı olmasıdır.",
+    "example": null
+  },
+  {
+    "term": "yek-âhenk gazel",
+    "category": "Divan edebiyatı",
+    "definition": "Bütün beyitleri aynı duygu veya düşünce çevresinde bütünlük taşıyan gazeldir.",
+    "example": null
+  },
+  {
+    "term": "yek-âvâz gazel",
+    "category": "Divan edebiyatı",
+    "definition": "Beyitlerinin her biri aynı güçte ve etkileyicilikte kabul edilen gazeldir.",
+    "example": null
+  },
+  {
+    "term": "musammat gazel",
+    "category": "Divan edebiyatı",
+    "definition": "Beyitlerinin dizeleri iç uyaklarla bölümlenerek musammat düzeninde kurulan gazeldir.",
+    "example": null
+  },
+  {
+    "term": "müzeyyel gazel",
+    "category": "Divan edebiyatı",
+    "definition": "Gazel biçimindeki şiirin sonuna farklı bir kişiyi öven ek beyit veya beyitler getirilen türüdür.",
+    "example": null
+  },
+  {
+    "term": "hikemî şiir",
+    "category": "Divan edebiyatı",
+    "definition": "Düşünce, deneyim, ahlak ve hayat derslerini özlü söyleyişle işleyen şiir anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "sebk-i hindî",
+    "category": "Divan edebiyatı",
+    "definition": "Yoğun hayal, uzak çağrışım ve ince anlam ilişkileriyle belirginleşen klasik şiir üslubudur.",
+    "example": null
+  }
+]

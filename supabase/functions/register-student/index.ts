@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const encoder = new TextEncoder();
 const productionOrigins = new Set([
+  "https://netrota.vercel.app",
   "https://ayt-edebiyat.vercel.app",
   "https://ayt-edebiyat.netlify.app"
 ]);
@@ -12,8 +13,8 @@ function allowedOrigin(origin: string) {
     if (productionOrigins.has(url.origin)) return true;
     if (url.protocol === "http:" && url.hostname === "localhost") return true;
     return url.protocol === "https:"
-      && url.hostname.startsWith("ayt-edebiyat-")
-      && url.hostname.endsWith(".vercel.app");
+      && url.hostname.endsWith(".vercel.app")
+      && (url.hostname.startsWith("ayt-edebiyat-") || url.hostname.startsWith("netrota-"));
   } catch {
     return false;
   }

@@ -1,0 +1,614 @@
+[
+  {
+    "term": "anlatıcı",
+    "category": "Anlatı teknikleri",
+    "definition": "Edebî metinde olayları, kişileri ve durumları okura aktaran kurgusal ses veya anlatım konumudur.",
+    "example": null
+  },
+  {
+    "term": "kahraman anlatıcı",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların içinde yer alan ve yaşadıklarını birinci kişi ağzından aktaran anlatıcıdır.",
+    "example": null
+  },
+  {
+    "term": "gözlemci anlatıcı",
+    "category": "Anlatı teknikleri",
+    "definition": "Yalnızca dışarıdan gözlemleyebildiği davranış ve olayları aktaran, karakterlerin iç dünyasına girmeyen anlatıcıdır.",
+    "example": null
+  },
+  {
+    "term": "hâkim anlatıcı",
+    "category": "Anlatı teknikleri",
+    "definition": "Kişilerin geçmişini, geleceğini ve iç dünyasını bilen, olayları geniş bilgiyle aktaran anlatıcıdır.",
+    "example": null
+  },
+  {
+    "term": "çoğulcu bakış açısı",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir olay veya durumun birden fazla karakterin algı ve bilgisi üzerinden aktarılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "bakış açısı",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatıcının olayları hangi bilgi düzeyi, konum ve sınırlarla sunduğunu belirleyen anlatım unsurudur.",
+    "example": null
+  },
+  {
+    "term": "birinci kişi anlatımı",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların anlatıcının kendi deneyimi olarak ben veya biz zamiriyle sunulmasıdır.",
+    "example": null
+  },
+  {
+    "term": "üçüncü kişi anlatımı",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların anlatıcı tarafından o veya onlar zamiriyle aktarılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "iç monolog",
+    "category": "Anlatı teknikleri",
+    "definition": "Karakterin düşüncelerinin kendi zihninden, doğrudan ve çoğu kez sessiz konuşma biçiminde verilmesidir.",
+    "example": null
+  },
+  {
+    "term": "iç çözümleme",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatıcının karakterin duygu ve düşüncelerini açıklayarak okura sunması tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "bilinç akışı",
+    "category": "Anlatı teknikleri",
+    "definition": "Düşüncelerin çağrışım sırasını, kesintilerini ve zihinsel geçişlerini serbest biçimde aktarma tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "diyalog",
+    "category": "Anlatı teknikleri",
+    "definition": "İki veya daha fazla kişi arasında karşılıklı konuşma yoluyla kurulan anlatım bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "monolog",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir kişinin kendi kendine veya karşısında biri varmış gibi uzun süre konuşmasıdır.",
+    "example": null
+  },
+  {
+    "term": "iç konuşma",
+    "category": "Anlatı teknikleri",
+    "definition": "Karakterin zihninden geçen sözlerin doğrudan aktarılmasıdır; çoğu kez iç monologla birlikte değerlendirilir.",
+    "example": null
+  },
+  {
+    "term": "dış konuşma",
+    "category": "Anlatı teknikleri",
+    "definition": "Karakterlerin sesli olarak birbirleriyle iletişim kurduğu konuşma bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "geriye dönüş",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatının şimdiki zamanından daha önce gerçekleşmiş bir olaya dönerek geçmişi göstermesidir.",
+    "example": null
+  },
+  {
+    "term": "ileriye sıçrama",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatının olayların doğal sırasını aşarak gelecekteki bir duruma geçmesidir.",
+    "example": null
+  },
+  {
+    "term": "özetleme",
+    "category": "Anlatı teknikleri",
+    "definition": "Uzun bir zaman diliminde gerçekleşen olayların kısa ve yoğun biçimde aktarılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "sahneleme",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların konuşma ve ayrıntılarla, gerçekleşme süresine yakın bir genişlikte sunulmasıdır.",
+    "example": null
+  },
+  {
+    "term": "betimleme",
+    "category": "Anlatı teknikleri",
+    "definition": "Kişi, yer veya varlıkların ayırt edici özelliklerini göz önünde canlandıracak biçimde anlatmaktır.",
+    "example": null
+  },
+  {
+    "term": "öyküleme",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayları kişi, zaman ve mekân unsurlarıyla bir akış içinde aktaran anlatım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "açıklama",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir kavram veya durumun bilgi vermek ve anlaşılmasını sağlamak amacıyla anlatılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "tartışma",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir görüşü savunmak veya karşı görüşü çürütmek amacıyla gerekçeli anlatım kurmaktır.",
+    "example": null
+  },
+  {
+    "term": "olay örgüsü",
+    "category": "Anlatı teknikleri",
+    "definition": "Eserdeki olayların neden-sonuç ve zaman ilişkileriyle düzenlenmiş bütünüdür.",
+    "example": null
+  },
+  {
+    "term": "serim",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatıda kişilerin, mekânın ve temel durumun tanıtıldığı başlangıç bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "düğüm",
+    "category": "Anlatı teknikleri",
+    "definition": "Çatışmanın ve merak unsurunun yoğunlaştığı, olayların karmaşıklaştığı bölümdür.",
+    "example": null
+  },
+  {
+    "term": "çözüm",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatıdaki temel çatışma ve sorunların sonuçlandığı son bölümdür.",
+    "example": null
+  },
+  {
+    "term": "çatışma",
+    "category": "Anlatı teknikleri",
+    "definition": "Karakter, toplum, doğa veya kişinin kendi içindeki karşıt güçlerin karşı karşıya gelmesidir.",
+    "example": null
+  },
+  {
+    "term": "motif",
+    "category": "Anlatı teknikleri",
+    "definition": "Edebî eserde yinelenerek anlamı ve bütünlüğü güçlendiren küçük unsur veya düşünce birimidir.",
+    "example": null
+  },
+  {
+    "term": "izlek",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir metin veya eserde sürekli işlenen temel duygu ve düşünce çizgisidir.",
+    "example": null
+  },
+  {
+    "term": "ana düşünce",
+    "category": "Anlatı teknikleri",
+    "definition": "Öğretici veya düşünsel bir metnin okura ulaştırmak istediği temel yargıdır.",
+    "example": null
+  },
+  {
+    "term": "ana duygu",
+    "category": "Anlatı teknikleri",
+    "definition": "Şiir veya anlatının okurda uyandırmayı amaçladığı baskın duygudur.",
+    "example": null
+  },
+  {
+    "term": "tip",
+    "category": "Anlatı teknikleri",
+    "definition": "Belirli bir toplumsal veya kişilik özelliğini temsil eden, genelleştirilmiş karakterdir.",
+    "example": null
+  },
+  {
+    "term": "karakter",
+    "category": "Anlatı teknikleri",
+    "definition": "Kendine özgü kişilik, duygu ve değişim özellikleriyle bireyselleştirilmiş kurmaca kişidir.",
+    "example": null
+  },
+  {
+    "term": "figür",
+    "category": "Anlatı teknikleri",
+    "definition": "Eserde olay örgüsünde yer alan, başlıca karakter kadar derinleştirilmeyen kişidir.",
+    "example": null
+  },
+  {
+    "term": "karakterizasyon",
+    "category": "Anlatı teknikleri",
+    "definition": "Kurmaca kişinin davranış, konuşma, düşünce ve ilişkiler aracılığıyla belirginleştirilmesidir.",
+    "example": null
+  },
+  {
+    "term": "portre",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir kişinin dış görünüşünü veya ruhsal özelliklerini tanıtan betimleme bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "mekân",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların gerçekleştiği fiziksel, toplumsal veya düşsel çevredir.",
+    "example": null
+  },
+  {
+    "term": "açık mekân",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların sokak, meydan, kır veya doğa gibi dış çevrelerde geçtiği mekândır.",
+    "example": null
+  },
+  {
+    "term": "kapalı mekân",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların ev, oda, okul veya iş yeri gibi sınırları belirli alanlarda geçtiği mekândır.",
+    "example": null
+  },
+  {
+    "term": "zaman",
+    "category": "Anlatı teknikleri",
+    "definition": "Eserde olayların gerçekleştiği tarihsel dönem, süre ve anlatım sırasını belirleyen unsurdur.",
+    "example": null
+  },
+  {
+    "term": "olay zamanı",
+    "category": "Anlatı teknikleri",
+    "definition": "Kurmaca olayların hikâye dünyasında gerçekleştiği zaman dilimidir.",
+    "example": null
+  },
+  {
+    "term": "anlatma zamanı",
+    "category": "Anlatı teknikleri",
+    "definition": "Anlatıcının olayları okura aktardığı söyleme veya yazma zamanıdır.",
+    "example": null
+  },
+  {
+    "term": "anlatı süresi",
+    "category": "Anlatı teknikleri",
+    "definition": "Metinde bir olayın anlatılması için ayrılan sayfa, paragraf veya zaman miktarıdır.",
+    "example": null
+  },
+  {
+    "term": "kronolojik anlatım",
+    "category": "Anlatı teknikleri",
+    "definition": "Olayların gerçekleşme sırasına bağlı kalınarak baştan sona aktarılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "atmosfer",
+    "category": "Anlatı teknikleri",
+    "definition": "Mekân, ışık, ses ve duygu unsurlarının birlikte oluşturduğu genel ruh hâlidir.",
+    "example": null
+  },
+  {
+    "term": "leitmotif",
+    "category": "Anlatı teknikleri",
+    "definition": "Eserde belirli bir düşünceyi, kişiyi veya duyguyu hatırlatmak için yinelenen söz, imge ya da motiftir.",
+    "example": null
+  },
+  {
+    "term": "çerçeve anlatı",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir ana anlatının içine başka bir anlatının yerleştirildiği kurgu düzenidir.",
+    "example": null
+  },
+  {
+    "term": "iç içe anlatı",
+    "category": "Anlatı teknikleri",
+    "definition": "Bir anlatı içinde başka anlatıların veya öykülerin aktarılması tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "epizot",
+    "category": "Anlatı teknikleri",
+    "definition": "Olay örgüsü içinde kendi bütünlüğü bulunan, diğer bölümlerle bağlantılı olay kesitidir.",
+    "example": null
+  },
+  {
+    "term": "paralel kurgu",
+    "category": "Anlatı teknikleri",
+    "definition": "Birbirine bağlı veya karşıt iki olay çizgisinin dönüşümlü biçimde anlatılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "montaj",
+    "category": "Anlatı teknikleri",
+    "definition": "Başka bir metin, belge veya söylem parçasının kurmaca içinde kullanılması tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "roman",
+    "category": "Düzyazı türleri",
+    "definition": "Kişileri, olayları, zamanı ve mekânı geniş bir kurmaca yapı içinde işleyen uzun anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "hikâye",
+    "category": "Düzyazı türleri",
+    "definition": "Sınırlı kişi ve olay çevresinde gelişen, kısa ve yoğun anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "öykü",
+    "category": "Düzyazı türleri",
+    "definition": "Belirli bir olay, durum veya kesiti kısa anlatı yapısıyla ele alan edebî türdür.",
+    "example": null
+  },
+  {
+    "term": "novella",
+    "category": "Düzyazı türleri",
+    "definition": "Hikâyeden uzun, romandan kısa; tek bir ana olay çevresinde gelişen anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "uzun öykü",
+    "category": "Düzyazı türleri",
+    "definition": "Kısa öyküden daha geniş kişi ve olay örgüsü kuran, roman kadar kapsamlı olmayan anlatıdır.",
+    "example": null
+  },
+  {
+    "term": "kısa öykü",
+    "category": "Düzyazı türleri",
+    "definition": "Tek bir durum veya anı yoğunlaştırarak sınırlı uzunlukta anlatan kurmaca türüdür.",
+    "example": null
+  },
+  {
+    "term": "fabl",
+    "category": "Düzyazı türleri",
+    "definition": "Hayvan veya cansız varlıkları konuşturarak insan davranışlarına ilişkin ders veren kısa anlatıdır.",
+    "example": null
+  },
+  {
+    "term": "masal",
+    "category": "Düzyazı türleri",
+    "definition": "Olağanüstü kişi ve olayların belirsiz zaman ve mekânda anlatıldığı, çoğunlukla anonim anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "efsane",
+    "category": "Düzyazı türleri",
+    "definition": "Bir kişi, yer veya olay çevresinde oluşan; gerçek olduğuna inanılabilen geleneksel anlatıdır.",
+    "example": null
+  },
+  {
+    "term": "mit",
+    "category": "Düzyazı türleri",
+    "definition": "Bir toplumun evreni, doğayı ve insanın kökenini açıklayan kutsal veya simgesel eski anlatısıdır.",
+    "example": null
+  },
+  {
+    "term": "mitoloji",
+    "category": "Düzyazı türleri",
+    "definition": "Bir kültürün tanrı, kahraman ve yaratılış anlatılarının bütünü veya bunları inceleyen alandır.",
+    "example": null
+  },
+  {
+    "term": "menkıbe",
+    "category": "Düzyazı türleri",
+    "definition": "Din veya tasavvuf çevresinde örnek kişilerin olağanüstü davranışlarını anlatan kısa hikâyedir.",
+    "example": null
+  },
+  {
+    "term": "anı",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın geçmişte yaşadığı veya tanık olduğu olayları sonradan aktardığı yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "günlük",
+    "category": "Düzyazı türleri",
+    "definition": "Kişinin yaşadıklarını ve düşüncelerini tarih belirterek günü gününe kaydettiği yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "gezi yazısı",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın gezip gördüğü yerlerin coğrafyasını, kültürünü ve insanlarını tanıttığı yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "biyografi",
+    "category": "Düzyazı türleri",
+    "definition": "Bir kişinin yaşamını, çalışmalarını ve önemli yönlerini başkası tarafından anlatan yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "otobiyografi",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın kendi yaşamını ve deneyimlerini kendisinin anlattığı yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "mektup",
+    "category": "Düzyazı türleri",
+    "definition": "Bir kişi veya kuruma duygu, düşünce ya da bilgi iletmek amacıyla yazılan metindir.",
+    "example": null
+  },
+  {
+    "term": "söyleşi",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın bir konu hakkındaki düşüncelerini okurla konuşuyormuş gibi samimi bir dille sunduğu türdür.",
+    "example": null
+  },
+  {
+    "term": "röportaj",
+    "category": "Düzyazı türleri",
+    "definition": "Bir konu, kişi veya mekân hakkında gözlem, görüşme ve belgeye dayalı bilgi veren gazetecilik yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "deneme",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın herhangi bir konuda kesin kanıtlama amacı gütmeden kişisel düşüncelerini özgürce anlattığı türdür.",
+    "example": null
+  },
+  {
+    "term": "makale",
+    "category": "Düzyazı türleri",
+    "definition": "Bir düşünce veya araştırma konusunu kanıt ve gerekçelerle ele alan öğretici yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "fıkra",
+    "category": "Düzyazı türleri",
+    "definition": "Gazete veya dergide güncel bir konuya ilişkin kişisel görüşlerin kısa biçimde sunulduğu köşe yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "eleştiri",
+    "category": "Düzyazı türleri",
+    "definition": "Bir sanat eserini veya düşünceyi ölçütlere dayanarak değerlendiren yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "sohbet",
+    "category": "Düzyazı türleri",
+    "definition": "Bir konunun samimi, konuşma havasında ve okuyucuyla yakınlık kurularak anlatıldığı yazı türüdür.",
+    "example": null
+  },
+  {
+    "term": "haber yazısı",
+    "category": "Düzyazı türleri",
+    "definition": "Güncel bir olay hakkında doğrulanabilir bilgileri açık ve kısa biçimde aktaran gazetecilik metnidir.",
+    "example": null
+  },
+  {
+    "term": "söylev",
+    "category": "Düzyazı türleri",
+    "definition": "Dinleyicileri bilgilendirmek, etkilemek veya harekete geçirmek amacıyla yapılan etkili konuşmadır.",
+    "example": null
+  },
+  {
+    "term": "konferans",
+    "category": "Düzyazı türleri",
+    "definition": "Uzman bir kişinin belirli konuda bilgi vermek amacıyla topluluğa yaptığı hazırlıklı konuşmadır.",
+    "example": null
+  },
+  {
+    "term": "açık oturum",
+    "category": "Düzyazı türleri",
+    "definition": "Bir başkan yönetiminde farklı görüşteki konuşmacıların bir konuyu tartıştığı toplantıdır.",
+    "example": null
+  },
+  {
+    "term": "panel",
+    "category": "Düzyazı türleri",
+    "definition": "Uzmanların bir konuyu dinleyici önünde karşılıklı görüşlerle ele aldığı sözlü tartışma biçimidir.",
+    "example": null
+  },
+  {
+    "term": "sempozyum",
+    "category": "Düzyazı türleri",
+    "definition": "Bir konunun farklı yönlerinin uzmanlarca hazırlıklı bildirilerle sunulduğu bilimsel toplantıdır.",
+    "example": null
+  },
+  {
+    "term": "forum",
+    "category": "Düzyazı türleri",
+    "definition": "Dinleyicilerin de söz alarak katıldığı, bir konu üzerindeki görüş alışverişine dayanan toplantıdır.",
+    "example": null
+  },
+  {
+    "term": "tez",
+    "category": "Düzyazı türleri",
+    "definition": "Belirli bir savı bilimsel yöntemle inceleyen ve kanıtlamaya çalışan kapsamlı araştırma metnidir.",
+    "example": null
+  },
+  {
+    "term": "monografi",
+    "category": "Düzyazı türleri",
+    "definition": "Tek bir kişi, eser, konu veya sorun hakkında ayrıntılı ve bütünlüklü inceleme yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "inceleme",
+    "category": "Düzyazı türleri",
+    "definition": "Bir eseri, olayı veya konuyu bileşenlerine ayırarak özelliklerini açıklayan değerlendirme yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "araştırma yazısı",
+    "category": "Düzyazı türleri",
+    "definition": "Bir soruya veri, kaynak ve yöntem kullanarak yanıt arayan bilgi temelli metindir.",
+    "example": null
+  },
+  {
+    "term": "ansiklopedi",
+    "category": "Düzyazı türleri",
+    "definition": "Çeşitli alanlardaki bilgileri alfabetik veya sistematik biçimde bir araya getiren başvuru kaynağıdır.",
+    "example": null
+  },
+  {
+    "term": "sözlük",
+    "category": "Düzyazı türleri",
+    "definition": "Sözcüklerin anlamlarını, kökenlerini, yazımlarını veya kullanım özelliklerini açıklayan başvuru eseridir.",
+    "example": null
+  },
+  {
+    "term": "kronik",
+    "category": "Düzyazı türleri",
+    "definition": "Olayları çoğunlukla gerçekleşme sırasına göre kaydeden tarih anlatısıdır.",
+    "example": null
+  },
+  {
+    "term": "vakayiname",
+    "category": "Düzyazı türleri",
+    "definition": "Özellikle Osmanlı tarih yazımında olayları yıl yıl kaydeden tarihî metindir.",
+    "example": null
+  },
+  {
+    "term": "seyahatname",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın yolculuklarında gördüğü yerleri ve tanık olduğu olayları anlattığı gezi yazısıdır.",
+    "example": null
+  },
+  {
+    "term": "hatırat",
+    "category": "Düzyazı türleri",
+    "definition": "Yazarın kendi yaşamından ve tanıklık ettiği dönemden seçtiği olayları geriye dönük anlattığı eserdir.",
+    "example": null
+  },
+  {
+    "term": "tarihî roman",
+    "category": "Düzyazı türleri",
+    "definition": "Geçmiş bir dönemin olay ve kişilerini tarihsel arka planla kurmaca içinde işleyen romandır.",
+    "example": null
+  },
+  {
+    "term": "psikolojik roman",
+    "category": "Düzyazı türleri",
+    "definition": "Kişilerin iç dünyasını, duygu çatışmalarını ve ruhsal değişimlerini merkeze alan romandır.",
+    "example": null
+  },
+  {
+    "term": "sosyal roman",
+    "category": "Düzyazı türleri",
+    "definition": "Toplumsal sınıfları, kurumları ve sorunları karakterlerin yaşamı üzerinden ele alan romandır.",
+    "example": null
+  },
+  {
+    "term": "macera romanı",
+    "category": "Düzyazı türleri",
+    "definition": "Tehlike, yolculuk ve hareketli olayların merak duygusuyla öne çıktığı roman türüdür.",
+    "example": null
+  },
+  {
+    "term": "polisiye roman",
+    "category": "Düzyazı türleri",
+    "definition": "Suç, soruşturma ve çözüm süreci etrafında gelişen, okuru gizemi çözmeye yönelten romandır.",
+    "example": null
+  },
+  {
+    "term": "bilimkurgu romanı",
+    "category": "Düzyazı türleri",
+    "definition": "Bilimsel veya teknolojik varsayımlardan hareketle geleceği ya da farklı dünyaları kurgulayan romandır.",
+    "example": null
+  },
+  {
+    "term": "fantastik roman",
+    "category": "Düzyazı türleri",
+    "definition": "Doğaüstü veya olağanüstü unsurların kurmaca dünyanın temel parçası olduğu romandır.",
+    "example": null
+  },
+  {
+    "term": "tezli roman",
+    "category": "Düzyazı türleri",
+    "definition": "Belirli bir düşünceyi veya toplumsal savı olay ve karakterler yoluyla öne çıkaran romandır.",
+    "example": null
+  }
+]

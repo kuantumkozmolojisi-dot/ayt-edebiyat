@@ -1,0 +1,620 @@
+[
+  {
+    "term": "beyit",
+    "category": "Şiir ve ölçü",
+    "definition": "İki mısradan oluşan nazım birimidir; Divan şiirinde temel yapı taşıdır.",
+    "example": null
+  },
+  {
+    "term": "bent",
+    "category": "Şiir ve ölçü",
+    "definition": "Üç veya daha fazla dizeden oluşabilen şiir bölümüdür; bentler şiirin ana birimlerini kurar.",
+    "example": null
+  },
+  {
+    "term": "dörtlük",
+    "category": "Şiir ve ölçü",
+    "definition": "Dört dizeden oluşan nazım birimidir; halk şiirinde sık kullanılır.",
+    "example": null
+  },
+  {
+    "term": "nazım birimi",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin kuruluşunda esas alınan dize, beyit veya dörtlük gibi yapısal parçadır.",
+    "example": null
+  },
+  {
+    "term": "nazım biçimi",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin ölçü, uyak ve nazım birimi bakımından kazandığı dış yapıdır.",
+    "example": null
+  },
+  {
+    "term": "nazım türü",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin konu ve işleniş amacına göre aldığı içerik sınıflamasıdır.",
+    "example": null
+  },
+  {
+    "term": "hece ölçüsü",
+    "category": "Şiir ve ölçü",
+    "definition": "Dizelerdeki hece sayısının eşit tutulmasına dayanan ölçüdür.",
+    "example": null
+  },
+  {
+    "term": "aruz ölçüsü",
+    "category": "Şiir ve ölçü",
+    "definition": "Hecelerin uzunluk-kısalık değerlerine ve belirli kalıplara dayanan ölçüdür.",
+    "example": null
+  },
+  {
+    "term": "serbest nazım",
+    "category": "Şiir ve ölçü",
+    "definition": "Sabit hece veya aruz kalıbına bağlı kalmadan kurulan şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "durak",
+    "category": "Şiir ve ölçü",
+    "definition": "Hece ölçülü dizelerde ritmi düzenleyen anlamlı ses bölümlemesidir.",
+    "example": null
+  },
+  {
+    "term": "aruz kalıbı",
+    "category": "Şiir ve ölçü",
+    "definition": "Uzun ve kısa hecelerin belirli sırayla dizilmesiyle oluşan ölçü şablonudur.",
+    "example": null
+  },
+  {
+    "term": "tefile",
+    "category": "Şiir ve ölçü",
+    "definition": "Aruz kalıplarını oluşturan ve tekrarlanan ritmik birimdir.",
+    "example": null
+  },
+  {
+    "term": "imale",
+    "category": "Şiir ve ölçü",
+    "definition": "Aruzda kısa okunması gereken hecenin vezin gereği uzun okunmasıdır.",
+    "example": null
+  },
+  {
+    "term": "zihaf",
+    "category": "Şiir ve ölçü",
+    "definition": "Aruzda uzun hecenin vezin gereği kısa okunmasıdır; kusur sayılabilir.",
+    "example": null
+  },
+  {
+    "term": "med",
+    "category": "Şiir ve ölçü",
+    "definition": "Aruzda kapalı hecenin, vezin gereği bir buçuk hece değerinde okunmasıdır; ölçüye ahenk katar.",
+    "example": null
+  },
+  {
+    "term": "ulama",
+    "category": "Şiir ve ölçü",
+    "definition": "Bir kelimenin sonundaki ünsüzün sonraki kelimenin ünlüsüne bağlanarak okunmasıdır.",
+    "example": null
+  },
+  {
+    "term": "kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonlarında görev ve anlamı farklı sözcükler arasındaki ses benzerliğidir.",
+    "example": null
+  },
+  {
+    "term": "redif",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonlarında aynı görev ve anlamla tekrarlanan ek, sözcük veya sözcük grubudur.",
+    "example": null
+  },
+  {
+    "term": "yarım kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonlarında tek ses benzerliğiyle kurulan uyaktır.",
+    "example": null
+  },
+  {
+    "term": "tam kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonlarında iki sesin benzeşmesiyle oluşan uyaktır.",
+    "example": null
+  },
+  {
+    "term": "zengin kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonlarında en az üç sesin benzeşmesiyle kurulan uyaktır.",
+    "example": null
+  },
+  {
+    "term": "tunç kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Bir sözcüğün başka bir sözcüğün sonunda bütünüyle yer almasıyla oluşan uyaktır.",
+    "example": null
+  },
+  {
+    "term": "cinaslı kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Yazılışı veya söylenişi aynı, anlamları farklı sözcüklerle kurulan uyaktır.",
+    "example": null
+  },
+  {
+    "term": "iç kafiye",
+    "category": "Şiir ve ölçü",
+    "definition": "Dize sonu dışında, dize içindeki sözcükler arasında kurulan ses benzerliğidir.",
+    "example": null
+  },
+  {
+    "term": "düz uyak",
+    "category": "Şiir ve ölçü",
+    "definition": "Uyak seslerinin dizelerde art arda veya ikili kümeler hâlinde sıralandığı örgüdür.",
+    "example": null
+  },
+  {
+    "term": "çapraz uyak",
+    "category": "Şiir ve ölçü",
+    "definition": "Birinci ve üçüncü, ikinci ve dördüncü dizelerin uyaklandığı abab düzenidir.",
+    "example": null
+  },
+  {
+    "term": "sarma uyak",
+    "category": "Şiir ve ölçü",
+    "definition": "Birinci ve dördüncü, ikinci ve üçüncü dizelerin uyaklandığı abba düzenidir.",
+    "example": null
+  },
+  {
+    "term": "mesnevi kafiyesi",
+    "category": "Şiir ve ölçü",
+    "definition": "Her beyitin kendi içinde uyaklandığı aa, bb, cc biçimindeki düzenidir.",
+    "example": null
+  },
+  {
+    "term": "kavuştak",
+    "category": "Şiir ve ölçü",
+    "definition": "Türküde bentlerin sonunda yinelenen ve ezgiye bağlanan bölümdür.",
+    "example": null
+  },
+  {
+    "term": "nakarat",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiir veya şarkı içinde belirli aralıklarla aynen yinelenen söz ya da dize bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "aliterasyon",
+    "category": "Şiir ve ölçü",
+    "definition": "Ünsüz seslerin belirgin biçimde yinelenmesiyle sağlanan ses sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "asonans",
+    "category": "Şiir ve ölçü",
+    "definition": "Ünlü seslerin tekrarlanmasıyla oluşturulan ses uyumudur.",
+    "example": null
+  },
+  {
+    "term": "ritim",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirde ses, vurgu, ölçü ve tekrarların oluşturduğu düzenli akıştır.",
+    "example": null
+  },
+  {
+    "term": "ahenk",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirde ölçü, uyak, ses tekrarı ve söyleyişin oluşturduğu işitsel uyumdur.",
+    "example": null
+  },
+  {
+    "term": "iç ahenk",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin sözcük seçimi, ses tekrarları ve söz dizimiyle metin içinde kurulan uyumudur.",
+    "example": null
+  },
+  {
+    "term": "dış ahenk",
+    "category": "Şiir ve ölçü",
+    "definition": "Ölçü, uyak ve redif gibi biçimsel unsurların sağladığı ses düzenidir.",
+    "example": null
+  },
+  {
+    "term": "mısra",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin tek bir satırını oluşturan ölçülü veya serbest söz birimidir.",
+    "example": null
+  },
+  {
+    "term": "dize",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiir metninde alt alta yazılan her bir satırdır.",
+    "example": null
+  },
+  {
+    "term": "manzume",
+    "category": "Şiir ve ölçü",
+    "definition": "Ölçü ve uyakla yazılan, çoğunlukla öğretici veya anlatıcı özellik taşıyan şiirdir.",
+    "example": null
+  },
+  {
+    "term": "mensur şiir",
+    "category": "Şiir ve ölçü",
+    "definition": "Ölçü ve uyak zorunluluğu olmadan şiirsel dil ve imgelerle yazılan düzyazıdır.",
+    "example": null
+  },
+  {
+    "term": "anjambman",
+    "category": "Şiir ve ölçü",
+    "definition": "Cümle veya anlamın dize sonunda bitmeyip sonraki dizeye taşırılması tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "şiir dili",
+    "category": "Şiir ve ölçü",
+    "definition": "Çağrışım, imge, ses ve söz sanatlarıyla yoğunlaştırılmış anlatım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "imge",
+    "category": "Şiir ve ölçü",
+    "definition": "Sözcüklerin zihinde oluşturduğu özgün duyusal veya düşünsel tasarımdır.",
+    "example": null
+  },
+  {
+    "term": "sembol",
+    "category": "Şiir ve ölçü",
+    "definition": "Somut bir varlık aracılığıyla daha geniş veya soyut bir anlamı temsil eden işarettir.",
+    "example": null
+  },
+  {
+    "term": "mazmun",
+    "category": "Şiir ve ölçü",
+    "definition": "Divan şiirinde gelenek içinde yerleşmiş, ortak çağrışım taşıyan kalıplaşmış imgedir.",
+    "example": null
+  },
+  {
+    "term": "söyleyici",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirde duygu ve düşünceleri dile getiren, şairden ayrı düşünülebilen sestir.",
+    "example": null
+  },
+  {
+    "term": "şiir kişisi",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirde konuşan veya deneyim aktaran kurgusal özne konumudur.",
+    "example": null
+  },
+  {
+    "term": "tema",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin veya edebî metnin çevresinde geliştiği temel soyut duygu ya da düşüncedir.",
+    "example": null
+  },
+  {
+    "term": "poetika",
+    "category": "Şiir ve ölçü",
+    "definition": "Şiirin doğası, dili, biçimi ve işlevi üzerine geliştirilen düşünce sistemidir.",
+    "example": null
+  },
+  {
+    "term": "mısra-ı berceste",
+    "category": "Şiir ve ölçü",
+    "definition": "Bir şiirden bağımsız olarak da etkisini koruyan, çarpıcı ve özlü dizedir.",
+    "example": null
+  },
+  {
+    "term": "gazel",
+    "category": "Nazım biçimleri",
+    "definition": "Genellikle aşk, güzellik ve şarap konularını işleyen, beyitlerle kurulan Divan şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "kaside",
+    "category": "Nazım biçimleri",
+    "definition": "Bir kişiyi veya değeri övmek amacıyla yazılan, belirli bölümleri bulunan uzun Divan şiiridir.",
+    "example": null
+  },
+  {
+    "term": "mesnevi",
+    "category": "Nazım biçimleri",
+    "definition": "Her beyiti kendi içinde uyaklanan ve uzun olayları anlatmaya elverişli Divan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "rubai",
+    "category": "Nazım biçimleri",
+    "definition": "Dört dizeden oluşan, çoğunlukla felsefi veya dünya görüşü içeren klasik şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "tuyuğ",
+    "category": "Nazım biçimleri",
+    "definition": "Türk edebiyatında gelişen, dört dizeden oluşan ve çoğu kez cinaslı uyak kullanan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "murabba",
+    "category": "Nazım biçimleri",
+    "definition": "Dörder dizelik bentlerden oluşan, genellikle dört veya daha çok bentli Divan şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "muhammes",
+    "category": "Nazım biçimleri",
+    "definition": "Beş dizelik bentlerle kurulan Divan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müseddes",
+    "category": "Nazım biçimleri",
+    "definition": "Altı dizelik bentlerden oluşan Divan şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müsebba",
+    "category": "Nazım biçimleri",
+    "definition": "Yedi dizelik bentlerle kurulan musammat nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müsemmen",
+    "category": "Nazım biçimleri",
+    "definition": "Sekiz dizelik bentlerden oluşan Divan şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "mütessa",
+    "category": "Nazım biçimleri",
+    "definition": "Dokuz dizelik bentlerle kurulan musammat biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müaşşer",
+    "category": "Nazım biçimleri",
+    "definition": "On dizelik bentlerden oluşan Divan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "terkibibent",
+    "category": "Nazım biçimleri",
+    "definition": "Bentleri vasıta beytiyle birbirine bağlanan ve vasıta beyiti her bentte değişen nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "terciibent",
+    "category": "Nazım biçimleri",
+    "definition": "Bentleri birbirine aynı vasıta beytiyle bağlanan Divan nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "şarkı",
+    "category": "Nazım biçimleri",
+    "definition": "Bestelenmek amacıyla yazılan, dörtlüklerle kurulan ve nakarat içerebilen Divan şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "kıta",
+    "category": "Nazım biçimleri",
+    "definition": "İki veya daha fazla beyitle kurulan, çoğunlukla düşünce ve öğüt içeren nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müstezat",
+    "category": "Nazım biçimleri",
+    "definition": "Uzun dizelere kısa ek dizelerin eklendiği, ölçü ve uyak bakımından düzenli nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müfred",
+    "category": "Nazım biçimleri",
+    "definition": "Uyak ilişkisi başka beyitlere bağlanmayan tek beyitlik bağımsız şiirdir.",
+    "example": null
+  },
+  {
+    "term": "musammat",
+    "category": "Nazım biçimleri",
+    "definition": "Dize veya beyitlerin belirli bölümlere ayrılarak iç uyaklarla düzenlendiği şiir tekniği ve biçimler ailesidir.",
+    "example": null
+  },
+  {
+    "term": "tahmis",
+    "category": "Nazım biçimleri",
+    "definition": "Bir gazelin her beyitine üç yeni dize eklenerek beş dizelik bentler oluşturulmasıdır.",
+    "example": null
+  },
+  {
+    "term": "tesdis",
+    "category": "Nazım biçimleri",
+    "definition": "Bir şiirin beyitlerine dört yeni dize eklenerek altı dizelik bentlere dönüştürülmesidir.",
+    "example": null
+  },
+  {
+    "term": "tesbi",
+    "category": "Nazım biçimleri",
+    "definition": "Bir şiirin beyitlerine beş dize eklenerek yedi dizelik bentler kurulması işlemidir.",
+    "example": null
+  },
+  {
+    "term": "taştir",
+    "category": "Nazım biçimleri",
+    "definition": "Bir gazelin beyitleri arasına üçer dize ekleyerek yeni bentler oluşturma yoludur.",
+    "example": null
+  },
+  {
+    "term": "tardiye",
+    "category": "Nazım biçimleri",
+    "definition": "Muhammes biçiminde beş dizeli bentlerle kurulan; kendine özgü aruz kalıbı ve ilk bentte farklı uyak düzeni bulunan klasik nazım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "nazire",
+    "category": "Nazım biçimleri",
+    "definition": "Bir şairin başka bir şiiri örnek alarak aynı ölçü, uyak veya biçimde yazdığı benzer şiirdir.",
+    "example": null
+  },
+  {
+    "term": "sonnet",
+    "category": "Nazım biçimleri",
+    "definition": "On dört dizeden oluşan, belirli uyak ve bölüm düzenine sahip Batı şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "balad",
+    "category": "Nazım biçimleri",
+    "definition": "Olay veya öykü anlatan, ezgi ve tekrar özellikleri taşıyabilen lirik şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "ode",
+    "category": "Nazım biçimleri",
+    "definition": "Bir kişiyi, olayı veya düşünceyi coşkulu ve yüceltici bir dille ele alan şiir türüdür.",
+    "example": null
+  },
+  {
+    "term": "haiku",
+    "category": "Nazım biçimleri",
+    "definition": "Japon şiir geleneğinde 5-7-5 ses birimli üç dizeden oluşan kısa şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "senryu",
+    "category": "Nazım biçimleri",
+    "definition": "Haikuya benzeyen, doğa yerine insan davranışlarını çoğu kez mizahi biçimde işleyen kısa Japon şiiridir.",
+    "example": null
+  },
+  {
+    "term": "limerick",
+    "category": "Nazım biçimleri",
+    "definition": "Beş dizeli, ritmik ve çoğunlukla mizahi ya da şaşırtıcı sonlu İngiliz şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "epigram",
+    "category": "Nazım biçimleri",
+    "definition": "Kısa, özlü ve çoğu kez nükteli veya iğneleyici şiirsel söyleyiştir.",
+    "example": null
+  },
+  {
+    "term": "elegy",
+    "category": "Nazım biçimleri",
+    "definition": "Kayıp, ölüm veya yas duygusunu işleyen ağıt niteliğindeki lirik şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "pastoral şiir",
+    "category": "Nazım biçimleri",
+    "definition": "Kır ve çoban yaşamını, doğa güzelliklerini veya kırsal huzuru konu edinen şiirdir.",
+    "example": null
+  },
+  {
+    "term": "idil",
+    "category": "Nazım biçimleri",
+    "definition": "Doğa ve kır yaşamını sade, dingin ve idealize edilmiş biçimde anlatan kısa pastoral şiirdir.",
+    "example": null
+  },
+  {
+    "term": "villanelle",
+    "category": "Nazım biçimleri",
+    "definition": "İki nakarat dizesinin belirli sırayla tekrarlandığı, çoğunlukla on dokuz dizeli Batı şiiri biçimidir.",
+    "example": null
+  },
+  {
+    "term": "rondeau",
+    "category": "Nazım biçimleri",
+    "definition": "Tekrarlanan kısa nakarat bölümü ve sabit uyak düzeniyle kurulan Fransız şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "triolet",
+    "category": "Nazım biçimleri",
+    "definition": "İlk dizenin ve ikinci dizenin belirli yerlerde yinelendiği sekiz dizeli Batı şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "sestina",
+    "category": "Nazım biçimleri",
+    "definition": "Altı sözcüğün bent sonlarında belirli bir dönüşümle tekrarlandığı şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "terza rima",
+    "category": "Nazım biçimleri",
+    "definition": "Üç dizeli bentlerin aba, bcb, cdc biçiminde birbirine bağlandığı uyak düzenidir.",
+    "example": null
+  },
+  {
+    "term": "ottava rima",
+    "category": "Nazım biçimleri",
+    "definition": "Sekiz dizeli bentlerden oluşan ve çoğunlukla abababcc uyak düzeni kullanan şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "blank verse",
+    "category": "Nazım biçimleri",
+    "definition": "Özellikle İngiliz şiirinde ölçülü olup düzenli uyak taşımayan şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "heroic couplet",
+    "category": "Nazım biçimleri",
+    "definition": "İngiliz şiirinde aynı uyakla bağlanan iki ölçülü dizeden oluşan beyit biçimidir.",
+    "example": null
+  },
+  {
+    "term": "tercet",
+    "category": "Nazım biçimleri",
+    "definition": "Üç dizeden oluşan şiir birimidir; farklı uyak düzenleriyle kullanılabilir.",
+    "example": null
+  },
+  {
+    "term": "sestet",
+    "category": "Nazım biçimleri",
+    "definition": "Altı dizeden oluşan şiir bölümü veya sonenin son altı dizelik bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "oktav",
+    "category": "Nazım biçimleri",
+    "definition": "Sekiz dizeden oluşan şiir birimidir; sonenin ilk sekiz dizesi için de kullanılır.",
+    "example": null
+  },
+  {
+    "term": "akrostiş",
+    "category": "Nazım biçimleri",
+    "definition": "Dize veya bent başlarındaki harflerin bir sözcük ya da ifadeyi oluşturduğu şiir tekniğidir.",
+    "example": null
+  },
+  {
+    "term": "somut şiir",
+    "category": "Nazım biçimleri",
+    "definition": "Sözcüklerin sayfadaki görsel yerleşimini anlamın bir parçası hâline getiren şiir anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "vers libre",
+    "category": "Nazım biçimleri",
+    "definition": "Ölçü ve uyak kalıplarına bağlı olmayan serbest şiir yazma biçimidir.",
+    "example": null
+  },
+  {
+    "term": "canzone",
+    "category": "Nazım biçimleri",
+    "definition": "İtalyan şiir geleneğinde bent ve nakarat düzeniyle kurulabilen lirik şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "pantoum",
+    "category": "Nazım biçimleri",
+    "definition": "Dizelerin sonraki bentlerde belirli sırayla yinelendiği, Malezya kökenli şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "rondelet",
+    "category": "Nazım biçimleri",
+    "definition": "Kısa nakarat ve sınırlı uyak düzeniyle kurulan Fransız şiir biçimidir.",
+    "example": null
+  },
+  {
+    "term": "canso",
+    "category": "Nazım biçimleri",
+    "definition": "Orta Çağ Oksitan şiirinde aşk temasını işleyen, ozan geleneğine bağlı lirik şiir biçimidir.",
+    "example": null
+  }
+]

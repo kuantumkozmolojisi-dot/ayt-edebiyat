@@ -1,0 +1,602 @@
+[
+  {
+    "term": "teşbih",
+    "category": "Edebî sanatlar",
+    "definition": "Bir varlığın özelliğini daha belirgin kılmak için başka bir varlığa benzetilmesidir.",
+    "example": null
+  },
+  {
+    "term": "teşbih-i beliğ",
+    "category": "Edebî sanatlar",
+    "definition": "Benzetme edatı ve benzetme yönü söylenmeden, yalnız benzeyen ve benzetilenle kurulan benzetmedir.",
+    "example": null
+  },
+  {
+    "term": "benzetme öğeleri",
+    "category": "Edebî sanatlar",
+    "definition": "Benzeyen, benzetilen, benzetme yönü ve benzetme edatından oluşan dört temel unsurdur.",
+    "example": null
+  },
+  {
+    "term": "benzeyen",
+    "category": "Edebî sanatlar",
+    "definition": "Benzetmede niteliği açıklanmak için başka bir varlıkla karşılaştırılan unsurdur.",
+    "example": null
+  },
+  {
+    "term": "benzetilen",
+    "category": "Edebî sanatlar",
+    "definition": "Benzetmede özellikleri örnek alınan veya kendisine benzetilen güçlü unsurdur.",
+    "example": null
+  },
+  {
+    "term": "benzetme edatı",
+    "category": "Edebî sanatlar",
+    "definition": "Benzetmede iki unsur arasında ilişki kuran gibi, kadar veya sanki türündeki sözcüktür.",
+    "example": null
+  },
+  {
+    "term": "benzetme yönü",
+    "category": "Edebî sanatlar",
+    "definition": "Benzeyen ile benzetilen arasında ortak kabul edilen niteliktir.",
+    "example": null
+  },
+  {
+    "term": "istiare",
+    "category": "Edebî sanatlar",
+    "definition": "Benzetmenin temel unsurlarından yalnız birinin kullanıldığı eğretileme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "açık istiare",
+    "category": "Edebî sanatlar",
+    "definition": "Yalnız benzetilenin söylendiği, benzeyenin söylenmediği istiare çeşididir.",
+    "example": null
+  },
+  {
+    "term": "kapalı istiare",
+    "category": "Edebî sanatlar",
+    "definition": "Yalnız benzeyenin söylendiği, benzetilenin söylenmeyip çağrıştırıldığı istiare çeşididir.",
+    "example": null
+  },
+  {
+    "term": "mecaz-ı mürsel",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcüğün benzetme amacı olmadan, ilişkili olduğu başka bir varlık yerine kullanılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "mecaz-ı aklî",
+    "category": "Edebî sanatlar",
+    "definition": "Bir eylemin gerçek yapanı dışında, sebep veya ilişki kurulan başka bir unsura yüklenmesidir.",
+    "example": null
+  },
+  {
+    "term": "kinaye",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözün hem gerçek anlamı düşünülebilecek hem de asıl mecaz anlamı kastedilecek biçimde kullanılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "tariz",
+    "category": "Edebî sanatlar",
+    "definition": "Bir düşünceyi tersini söyleyerek, alay veya eleştiri yoluyla dolaylı biçimde anlatma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tezat",
+    "category": "Edebî sanatlar",
+    "definition": "Birbirine karşıt duygu, kavram veya durumların aynı anlatımda birlikte kullanılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "mübalağa",
+    "category": "Edebî sanatlar",
+    "definition": "Bir durumu olduğundan çok büyük veya küçük göstererek etkisini artırma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "teşhis",
+    "category": "Edebî sanatlar",
+    "definition": "İnsan dışındaki varlıklara insana özgü özellikler yükleme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "intak",
+    "category": "Edebî sanatlar",
+    "definition": "İnsan dışındaki varlıkları konuşturarak anlatma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "hüsnütalil",
+    "category": "Edebî sanatlar",
+    "definition": "Gerçek nedeni bilinen bir olayı hayalî ve güzel bir nedene bağlama sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tecahül-i arif",
+    "category": "Edebî sanatlar",
+    "definition": "Bilinen bir gerçeği, anlatımı etkili kılmak için bilmiyormuş gibi soru yoluyla sunma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "telmih",
+    "category": "Edebî sanatlar",
+    "definition": "Herkesçe bilinen tarihî, dinî veya edebî bir olaya ya da kişiye kısa gönderme yapma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tenasüp",
+    "category": "Edebî sanatlar",
+    "definition": "Anlamca ilişkili sözcük ve kavramları aynı anlatım içinde bir araya getirme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "leff ü neşr",
+    "category": "Edebî sanatlar",
+    "definition": "Önce birkaç unsurun sıralanıp ardından bunlarla ilişkili özelliklerin düzenli biçimde verilmesidir.",
+    "example": null
+  },
+  {
+    "term": "nida",
+    "category": "Edebî sanatlar",
+    "definition": "Duygu ve heyecanı artırmak için ünlem veya seslenme sözleriyle hitap etme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "istifham",
+    "category": "Edebî sanatlar",
+    "definition": "Cevap beklemekten çok etki oluşturmak amacıyla soru sorma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tekrir",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcük veya söz grubunu anlamı güçlendirmek amacıyla yineleme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "irsalimesel",
+    "category": "Edebî sanatlar",
+    "definition": "Düşünceyi atasözü veya özdeyiş niteliğindeki bir sözle destekleme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tevriye",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcüğün yakın anlamı düşündürülürken uzak anlamının kastedilmesi sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "cinas",
+    "category": "Edebî sanatlar",
+    "definition": "Söylenişi veya yazılışı aynı ya da benzer, anlamları farklı sözcükleri birlikte kullanma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "akis",
+    "category": "Edebî sanatlar",
+    "definition": "Bir söz grubundaki sözcüklerin sırasını tersine çevirerek anlamlı bir düzen kurma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "rücu",
+    "category": "Edebî sanatlar",
+    "definition": "Söylenen bir düşünceden dönülüyormuş gibi yaparak sözü daha etkili biçimde yeniden kurma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "iade",
+    "category": "Edebî sanatlar",
+    "definition": "Bir dizenin veya söz grubunun sonundaki sözcüğü sonraki bölümün başında yineleme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tarsi",
+    "category": "Edebî sanatlar",
+    "definition": "Dize veya cümlelerdeki söz gruplarını ölçülü ve karşılıklı ses uyumuyla düzenleme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "seci",
+    "category": "Edebî sanatlar",
+    "definition": "Düzyazıda cümle veya söz öbeklerinin sonlarında uyak benzeri ses benzerliği kurma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "iktibas",
+    "category": "Edebî sanatlar",
+    "definition": "Anlatımı güçlendirmek için ayet, hadis veya tanınmış bir metinden söz aktarma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tazmin",
+    "category": "Edebî sanatlar",
+    "definition": "Başka bir şairin dizesini veya sözünü kendi şiiri içinde kullanma yoludur.",
+    "example": null
+  },
+  {
+    "term": "mukabele",
+    "category": "Edebî sanatlar",
+    "definition": "Birbirine karşıt veya denk unsurları karşılıklı biçimde sıralayarak anlatımı güçlendirme sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "tedric",
+    "category": "Edebî sanatlar",
+    "definition": "Bir düşünce veya duyguyu aşamalı olarak yükselterek ya da azaltarak anlatma sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "istifham-ı inkârî",
+    "category": "Edebî sanatlar",
+    "definition": "Olumsuz bir yargıyı soru biçiminde ve reddedici anlamla dile getiren soru sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "istifham-ı takrirî",
+    "category": "Edebî sanatlar",
+    "definition": "Cevabı açık olan bir soruyla dinleyiciyi düşünceyi kabul etmeye yönelten anlatımdır.",
+    "example": null
+  },
+  {
+    "term": "temsilî teşbih",
+    "category": "Edebî sanatlar",
+    "definition": "Bir düşünceyi tek bir benzetme yerine bütünlüklü bir örnek veya olayla açıklayan benzetmedir.",
+    "example": null
+  },
+  {
+    "term": "istiare-i temsiliye",
+    "category": "Edebî sanatlar",
+    "definition": "Bir durumun veya olayın başka bir duruma benzetilerek bütün hâlinde eğretilemeli anlatılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "mecaz",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcüğün gerçek anlamı dışında, ilişki veya çağrışım yoluyla kazandığı anlamdır.",
+    "example": null
+  },
+  {
+    "term": "gerçek anlam",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcüğün sözlükteki ilk ve temel anlamıdır.",
+    "example": null
+  },
+  {
+    "term": "yan anlam",
+    "category": "Edebî sanatlar",
+    "definition": "Bir sözcüğün temel anlamıyla bağlantısını koruyarak kazandığı yeni anlamdır.",
+    "example": null
+  },
+  {
+    "term": "örtülü anlatım",
+    "category": "Edebî sanatlar",
+    "definition": "Anlamın doğrudan söylenmeyip bağlam, çağrışım veya ima yoluyla sezdirilmesidir.",
+    "example": null
+  },
+  {
+    "term": "sezdirme",
+    "category": "Edebî sanatlar",
+    "definition": "Bir duygu veya düşüncenin açıkça belirtilmeden ayrıntılar aracılığıyla hissettirilmesidir.",
+    "example": null
+  },
+  {
+    "term": "ima",
+    "category": "Edebî sanatlar",
+    "definition": "Bir düşünceyi doğrudan açıklamadan, dolaylı söz veya işaretle düşündürme yoludur.",
+    "example": null
+  },
+  {
+    "term": "kinayeli söyleyiş",
+    "category": "Edebî sanatlar",
+    "definition": "Sözcüğün gerçek anlamını da koruyarak asıl mesajı dolaylı biçimde aktaran anlatımdır.",
+    "example": null
+  },
+  {
+    "term": "söz oyunu",
+    "category": "Edebî sanatlar",
+    "definition": "Ses veya anlam benzerliklerinden yararlanarak çok anlamlı, şaşırtıcı ya da nükteli anlatım kurmaktır.",
+    "example": null
+  },
+  {
+    "term": "nükte",
+    "category": "Edebî sanatlar",
+    "definition": "Kısa, zekice ve çoğu kez ince alay içeren söz veya anlatımdır.",
+    "example": null
+  },
+  {
+    "term": "taaccüp",
+    "category": "Edebî sanatlar",
+    "definition": "Şaşırma duygusunu belirginleştiren söz ve anlatım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "düzanlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün veya ifadenin doğrudan, temel ve bağlamdan bağımsız kabul edilen anlamıdır.",
+    "example": null
+  },
+  {
+    "term": "yananlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir göstergenin temel anlamına eklenen kültürel, duygusal veya çağrışımsal anlam katmanıdır.",
+    "example": null
+  },
+  {
+    "term": "mecaz anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün gerçek anlamından uzaklaşarak benzetme veya ilişki yoluyla kazandığı anlamdır.",
+    "example": null
+  },
+  {
+    "term": "terim anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün bilim, sanat veya meslek alanında özel ve sınırlı bir kavramı karşılayan anlamıdır.",
+    "example": null
+  },
+  {
+    "term": "çok anlamlılık",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün temel anlamıyla bağlantılı birden fazla anlamda kullanılabilmesidir.",
+    "example": null
+  },
+  {
+    "term": "eş seslilik",
+    "category": "Anlam ve retorik",
+    "definition": "Yazılışı veya söylenişi aynı, anlamları ve kökenleri farklı sözcüklerin özelliğidir.",
+    "example": null
+  },
+  {
+    "term": "eş anlamlılık",
+    "category": "Anlam ve retorik",
+    "definition": "Anlamları aynı veya birbirine çok yakın olan farklı sözcükler arasındaki ilişkidir.",
+    "example": null
+  },
+  {
+    "term": "zıt anlamlılık",
+    "category": "Anlam ve retorik",
+    "definition": "Anlam bakımından karşıtlık taşıyan sözcüklerin kurduğu ilişkidir.",
+    "example": null
+  },
+  {
+    "term": "yakın anlamlılık",
+    "category": "Anlam ve retorik",
+    "definition": "Birbirine benzeyen ancak her bağlamda birbirinin yerine geçemeyen anlamların ilişkisidir.",
+    "example": null
+  },
+  {
+    "term": "somut anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Beş duyu organından en az biriyle algılanabilen varlık veya nitelikleri karşılayan anlamdır.",
+    "example": null
+  },
+  {
+    "term": "soyut anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Duyularla doğrudan algılanamayan duygu, düşünce ve kavramları karşılayan anlamdır.",
+    "example": null
+  },
+  {
+    "term": "soyutlama",
+    "category": "Anlam ve retorik",
+    "definition": "Somut ayrıntılardan hareketle genel veya zihinsel bir kavrama ulaşma işlemidir.",
+    "example": null
+  },
+  {
+    "term": "somutlama",
+    "category": "Anlam ve retorik",
+    "definition": "Soyut bir duygu veya düşüncenin somut bir nesne, olay ya da görüntüyle anlatılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "çağrışım",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün veya imgenin okurun zihninde uyandırdığı ek düşünce ve duygulardır.",
+    "example": null
+  },
+  {
+    "term": "bağlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözün anlamını belirleyen yakın sözcükler, cümleler ve metin koşullarının bütünüdür.",
+    "example": null
+  },
+  {
+    "term": "alt metin",
+    "category": "Anlam ve retorik",
+    "definition": "Metinde açıkça söylenmeyen, ima veya ayrıntılar yoluyla sezdirilen ikinci anlam katmanıdır.",
+    "example": null
+  },
+  {
+    "term": "metinlerarasılık",
+    "category": "Anlam ve retorik",
+    "definition": "Bir metnin başka metinlerden alıntı, gönderme veya biçimsel izler taşıması ilişkisidir.",
+    "example": null
+  },
+  {
+    "term": "gönderge",
+    "category": "Anlam ve retorik",
+    "definition": "Bir dilsel göstergenin işaret ettiği kişi, nesne, durum veya kavramdır.",
+    "example": null
+  },
+  {
+    "term": "gönderim",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözün metin içindeki ya da dış dünyadaki başka bir unsura işaret etme ilişkisidir.",
+    "example": null
+  },
+  {
+    "term": "gösteren",
+    "category": "Anlam ve retorik",
+    "definition": "Dilsel göstergenin ses veya yazı biçimindeki algılanabilir yüzüdür.",
+    "example": null
+  },
+  {
+    "term": "gösterilen",
+    "category": "Anlam ve retorik",
+    "definition": "Dilsel göstergenin zihinde oluşturduğu kavram veya içeriktir.",
+    "example": null
+  },
+  {
+    "term": "gösterge",
+    "category": "Anlam ve retorik",
+    "definition": "Bir kavramı veya nesneyi temsil eden, gösteren ve gösterilenden oluşan birimdir.",
+    "example": null
+  },
+  {
+    "term": "göstergebilim",
+    "category": "Anlam ve retorik",
+    "definition": "Göstergelerin nasıl anlam ürettiğini ve sistemler içinde nasıl işlediğini inceleyen alandır.",
+    "example": null
+  },
+  {
+    "term": "anlam katmanı",
+    "category": "Anlam ve retorik",
+    "definition": "Bir metnin doğrudan anlamı dışında çağrışım, simge ve bağlamla oluşturduğu farklı yorum düzeyidir.",
+    "example": null
+  },
+  {
+    "term": "çok katmanlılık",
+    "category": "Anlam ve retorik",
+    "definition": "Metnin birden fazla anlam düzeyini aynı anda barındırması özelliğidir.",
+    "example": null
+  },
+  {
+    "term": "sembolik anlatım",
+    "category": "Anlam ve retorik",
+    "definition": "Bir düşünce veya değerin başka bir nesne, kişi ya da olayla temsil edilmesidir.",
+    "example": null
+  },
+  {
+    "term": "alegori",
+    "category": "Anlam ve retorik",
+    "definition": "Soyut düşüncelerin kişi, olay ve simgeler aracılığıyla baştan sona somut bir anlatıya dönüştürülmesidir.",
+    "example": null
+  },
+  {
+    "term": "alegorik anlatı",
+    "category": "Anlam ve retorik",
+    "definition": "Kişi ve olayların gerçek anlamlarının yanında soyut kavramları temsil ettiği anlatı türüdür.",
+    "example": null
+  },
+  {
+    "term": "parodi",
+    "category": "Anlam ve retorik",
+    "definition": "Bir metin, tür veya üslubun özelliklerini taklit ederek çoğu kez mizahi eleştiri oluşturma yöntemidir.",
+    "example": null
+  },
+  {
+    "term": "pastiş",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sanatçının veya dönemin anlatım özelliklerini bilinçli biçimde taklit ederek yeni bir metin kurmaktır.",
+    "example": null
+  },
+  {
+    "term": "ironi",
+    "category": "Anlam ve retorik",
+    "definition": "Söylenenle kastedilen arasında karşıtlık oluşturarak eleştiri veya mizah üretme yoludur.",
+    "example": null
+  },
+  {
+    "term": "kara mizah",
+    "category": "Anlam ve retorik",
+    "definition": "Acı, ölüm veya toplumsal sorunları sarsıcı ve çoğu kez alaycı bir mizah yoluyla ele almaktır.",
+    "example": null
+  },
+  {
+    "term": "mizah",
+    "category": "Anlam ve retorik",
+    "definition": "İnsan, olay veya durumların gülünç yönlerini ortaya çıkaran anlatım ve sanat anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "satir",
+    "category": "Anlam ve retorik",
+    "definition": "Toplumsal kusurları, kurumları veya davranışları keskin eleştiriyle hedef alan yergi biçimidir.",
+    "example": null
+  },
+  {
+    "term": "hiciv",
+    "category": "Anlam ve retorik",
+    "definition": "Kişi veya toplumsal aksaklıkları alaycı, iğneleyici bir dille eleştiren edebî anlatımdır.",
+    "example": null
+  },
+  {
+    "term": "yergi",
+    "category": "Anlam ve retorik",
+    "definition": "Yanlış veya eksik görülen davranış ve kurumları eleştirel biçimde ortaya koyan anlatım türüdür.",
+    "example": null
+  },
+  {
+    "term": "grotesk",
+    "category": "Anlam ve retorik",
+    "definition": "Gülünç ile ürkütücü, gerçek ile tuhaf unsurları birleştiren çarpıtılmış anlatım biçimidir.",
+    "example": null
+  },
+  {
+    "term": "absürd",
+    "category": "Anlam ve retorik",
+    "definition": "Geleneksel mantık ve anlam düzeninin bozulduğu, varoluşsal anlamsızlığın öne çıktığı sanat anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "paradoks",
+    "category": "Anlam ve retorik",
+    "definition": "İlk bakışta çelişkili görünen, ancak üzerinde düşünüldüğünde anlam taşıyan ifade veya durumdur.",
+    "example": null
+  },
+  {
+    "term": "güzel adlandırma",
+    "category": "Anlam ve retorik",
+    "definition": "Kaba, rahatsız edici veya ürkütücü bir kavramı daha yumuşak sözlerle dile getirmektir.",
+    "example": null
+  },
+  {
+    "term": "dolaylama",
+    "category": "Anlam ve retorik",
+    "definition": "Bir varlığı tek sözcük yerine onu belirginleştiren birden fazla sözcükle anlatma yoludur.",
+    "example": null
+  },
+  {
+    "term": "duyular arası aktarım",
+    "category": "Anlam ve retorik",
+    "definition": "Bir duyuya ait özelliğin başka bir duyuya aktarılmasıyla kurulan anlatımdır.",
+    "example": null
+  },
+  {
+    "term": "deyim aktarması",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün anlamının benzerlik ilişkisiyle başka bir varlık veya alana aktarılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "ad aktarması",
+    "category": "Anlam ve retorik",
+    "definition": "Bir varlığın adının benzetme olmadan, ilişkili olduğu başka bir varlık yerine kullanılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "çağrışımsal anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir sözcüğün temel anlamının ötesinde kültür, deneyim ve duygularla kazandığı anlamdır.",
+    "example": null
+  },
+  {
+    "term": "bağlamsal anlam",
+    "category": "Anlam ve retorik",
+    "definition": "Bir kelime veya ifadenin kullanıldığı metin ve durum içinde kazandığı özel anlamdır.",
+    "example": null
+  },
+  {
+    "term": "anlam belirsizliği",
+    "category": "Anlam ve retorik",
+    "definition": "Bir ifadenin birden fazla yoruma açık olması ve kesin anlamın bağlamla belirlenememesidir.",
+    "example": null
+  },
+  {
+    "term": "çok anlamlı okuma",
+    "category": "Anlam ve retorik",
+    "definition": "Bir metnin farklı okur veya bağlamlarda birden fazla tutarlı yorum üretebilmesidir.",
+    "example": null
+  }
+]

@@ -1,0 +1,572 @@
+[
+  {
+    "term": "tiyatro",
+    "category": "Tiyatro",
+    "definition": "Olayların sahnede oyuncular tarafından canlandırılması amacıyla yazılan veya oynanan edebî sanat dalıdır.",
+    "example": null
+  },
+  {
+    "term": "trajedi",
+    "category": "Tiyatro",
+    "definition": "Acı veren ciddi çatışmaları, yüksek konumlu kişileri ve kaçınılmaz sonu işleyen tiyatro türüdür.",
+    "example": null
+  },
+  {
+    "term": "komedi",
+    "category": "Tiyatro",
+    "definition": "İnsanların ve toplumun gülünç yanlarını eleştirerek güldürme amacı taşıyan tiyatro türüdür.",
+    "example": null
+  },
+  {
+    "term": "melodram",
+    "category": "Tiyatro",
+    "definition": "Duygusal karşıtlıkları, güçlü tesadüfleri ve keskin iyi-kötü ayrımlarını öne çıkaran oyun türüdür.",
+    "example": null
+  },
+  {
+    "term": "fars",
+    "category": "Tiyatro",
+    "definition": "Abartılı hareket, yanlış anlama ve durum komiğine dayanan hızlı tempolu tiyatro türüdür.",
+    "example": null
+  },
+  {
+    "term": "vodvil",
+    "category": "Tiyatro",
+    "definition": "Hafif konuları, hareketli olayları, yanlış anlamaları ve sürprizleri kullanan eğlenceli oyun türüdür.",
+    "example": null
+  },
+  {
+    "term": "orta oyunu",
+    "category": "Tiyatro",
+    "definition": "Açık alanda, dekor kullanımı sınırlı biçimde oynanan geleneksel Türk halk tiyatrosudur.",
+    "example": null
+  },
+  {
+    "term": "karagöz",
+    "category": "Tiyatro",
+    "definition": "Tasvirlerin ışıkla perdeye yansıtıldığı, Karagöz ve Hacivat tipleriyle tanınan gölge tiyatrosudur.",
+    "example": null
+  },
+  {
+    "term": "meddah",
+    "category": "Tiyatro",
+    "definition": "Tek kişinin farklı karakterleri taklit ederek anlattığı geleneksel gösteri ve anlatı biçimidir.",
+    "example": null
+  },
+  {
+    "term": "kukla tiyatrosu",
+    "category": "Tiyatro",
+    "definition": "Kuklaların oyuncu veya düzeneklerle hareket ettirilerek sahnelendiği tiyatro biçimidir.",
+    "example": null
+  },
+  {
+    "term": "gölge oyunu",
+    "category": "Tiyatro",
+    "definition": "Işık kaynağı önündeki tasvirlerin yarı saydam perdeye yansıtılmasıyla kurulan gösteridir.",
+    "example": null
+  },
+  {
+    "term": "köy seyirlik oyunu",
+    "category": "Tiyatro",
+    "definition": "Köy yaşamı, mevsimlik törenler ve toplumsal geleneklerle bağlantılı olarak oynanan halk tiyatrosudur.",
+    "example": null
+  },
+  {
+    "term": "tuluat tiyatrosu",
+    "category": "Tiyatro",
+    "definition": "Oyuncuların metne sıkı sıkıya bağlı kalmadan doğaçlama söz ve hareketlerle oynadığı tiyatro geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "geleneksel Türk tiyatrosu",
+    "category": "Tiyatro",
+    "definition": "Karagöz, orta oyunu, meddah ve köy seyirlik oyunları gibi sözlü-sözsüz sahne geleneklerinin bütünüdür.",
+    "example": null
+  },
+  {
+    "term": "Batılı tiyatro",
+    "category": "Tiyatro",
+    "definition": "Sahnelenmiş yazılı metin, perde ve dekor gibi öğelerle gelişen modern tiyatro geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "sahne",
+    "category": "Tiyatro",
+    "definition": "Tiyatro oyununda oyuncuların eylemi seyirci önünde gerçekleştirdiği oyun alanıdır.",
+    "example": null
+  },
+  {
+    "term": "perde",
+    "category": "Tiyatro",
+    "definition": "Dramatik eserde olay örgüsünü bölen ana bölüm veya sahnede açılıp kapanan örtüdür.",
+    "example": null
+  },
+  {
+    "term": "kulis",
+    "category": "Tiyatro",
+    "definition": "Oyuncuların ve sahne ekibinin oyun öncesi hazırlandığı, seyircinin görmediği sahne arkası alanıdır.",
+    "example": null
+  },
+  {
+    "term": "dekor",
+    "category": "Tiyatro",
+    "definition": "Oyun mekânını ve çevresini sahnede görünür kılan nesne ve düzenlemelerin bütünüdür.",
+    "example": null
+  },
+  {
+    "term": "kostüm",
+    "category": "Tiyatro",
+    "definition": "Oyuncuların canlandırdıkları kişilerin kimliğini ve dönemini yansıtan sahne giysisidir.",
+    "example": null
+  },
+  {
+    "term": "aksesuar",
+    "category": "Tiyatro",
+    "definition": "Sahnede oyuncuların kullandığı veya dekoru tamamlayan taşınabilir nesnedir.",
+    "example": null
+  },
+  {
+    "term": "ışık tasarımı",
+    "category": "Tiyatro",
+    "definition": "Sahnede zaman, mekân ve atmosfer oluşturmak için ışığın planlı kullanılmasıdır.",
+    "example": null
+  },
+  {
+    "term": "ses tasarımı",
+    "category": "Tiyatro",
+    "definition": "Oyunun müzik, efekt ve ses düzeylerinin dramatik etki oluşturacak biçimde düzenlenmesidir.",
+    "example": null
+  },
+  {
+    "term": "mizansen",
+    "category": "Tiyatro",
+    "definition": "Oyuncu hareketleri, sahne düzeni ve görsel unsurların oyun içindeki yerleşimidir.",
+    "example": null
+  },
+  {
+    "term": "reji",
+    "category": "Tiyatro",
+    "definition": "Bir tiyatro metninin sahneye aktarılması için yapılan yönetim ve yorumlama çalışmasıdır.",
+    "example": null
+  },
+  {
+    "term": "yönetmen",
+    "category": "Tiyatro",
+    "definition": "Oyuncu, tasarım ve sahne unsurlarını bir araya getirerek oyunun sahne yorumunu kuran kişidir.",
+    "example": null
+  },
+  {
+    "term": "dramaturg",
+    "category": "Tiyatro",
+    "definition": "Oyun metnini, tarihsel bağlamını ve dramatik yapısını inceleyerek sahneleme sürecine katkı sağlayan uzmandır.",
+    "example": null
+  },
+  {
+    "term": "oyuncu",
+    "category": "Tiyatro",
+    "definition": "Tiyatro eserindeki karakteri beden, ses ve yorumla seyirci önünde canlandıran sanatçıdır.",
+    "example": null
+  },
+  {
+    "term": "tirat",
+    "category": "Tiyatro",
+    "definition": "Bir karakterin sahnede uzun ve kesintisiz biçimde yaptığı konuşmadır.",
+    "example": null
+  },
+  {
+    "term": "replik",
+    "category": "Tiyatro",
+    "definition": "Oyunda bir karakterin söylediği söz veya karşılıklı konuşmadaki tek konuşma sırasıdır.",
+    "example": null
+  },
+  {
+    "term": "koro",
+    "category": "Tiyatro",
+    "definition": "Tiyatroda olayları yorumlayan, ortak duygu veya düşünceyi dile getiren toplu oyuncu grubudur.",
+    "example": null
+  },
+  {
+    "term": "prolog",
+    "category": "Tiyatro",
+    "definition": "Oyun başlamadan önce sunulan, olay veya bağlam hakkında bilgi veren giriş bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "epilog",
+    "category": "Tiyatro",
+    "definition": "Oyun sonunda yer alan, sonuç veya değerlendirme niteliğindeki kapanış bölümüdür.",
+    "example": null
+  },
+  {
+    "term": "sahne yönergesi",
+    "category": "Tiyatro",
+    "definition": "Oyuncu hareketi, ses tonu, dekor veya ışık gibi sahne uygulamalarını belirten metin notudur.",
+    "example": null
+  },
+  {
+    "term": "oyun kişisi",
+    "category": "Tiyatro",
+    "definition": "Dramatik eserde olayları yaşayan veya olay akışına katılan kurmaca karakterdir.",
+    "example": null
+  },
+  {
+    "term": "perde arası",
+    "category": "Tiyatro",
+    "definition": "Bir tiyatro oyununun perdeleri arasında verilen kısa dinlenme süresidir.",
+    "example": null
+  },
+  {
+    "term": "dramatik yapı",
+    "category": "Tiyatro",
+    "definition": "Olay, çatışma, karakter ve sahne bölümlerinin oyunda düzenleniş biçimidir.",
+    "example": null
+  },
+  {
+    "term": "dramatik çatışma",
+    "category": "Tiyatro",
+    "definition": "Oyunda karşıt amaç ve güçlerin eylem içinde karşı karşıya gelmesidir.",
+    "example": null
+  },
+  {
+    "term": "trajik kahraman",
+    "category": "Tiyatro",
+    "definition": "Ciddi bir çatışma yaşayan ve çoğu kez kendi seçimi veya koşullar nedeniyle yıkıma sürüklenen oyun kişisidir.",
+    "example": null
+  },
+  {
+    "term": "trajik kusur",
+    "category": "Tiyatro",
+    "definition": "Trajedi kahramanının düşüşüne katkıda bulunan karakter zaafı veya yanlış yargısıdır.",
+    "example": null
+  },
+  {
+    "term": "katharsis",
+    "category": "Tiyatro",
+    "definition": "Aristoteles'in tragedya bağlamında kullandığı, izleyicide korku ve acıma duygularının arınması etkisidir.",
+    "example": null
+  },
+  {
+    "term": "üç birlik kuralı",
+    "category": "Tiyatro",
+    "definition": "Klasik tiyatroda olay, zaman ve mekân birliğine bağlı kalmayı öngören dramatik ilkedir.",
+    "example": null
+  },
+  {
+    "term": "dramatik ironi",
+    "category": "Tiyatro",
+    "definition": "Seyircinin bildiği bir gerçeğin sahnedeki karakter tarafından bilinmemesinden doğan gerilim veya etki biçimidir.",
+    "example": null
+  },
+  {
+    "term": "trajikomedi",
+    "category": "Tiyatro",
+    "definition": "Acıklı ve gülünç olayları aynı eserde birleştiren tiyatro türüdür.",
+    "example": null
+  },
+  {
+    "term": "epik tiyatro",
+    "category": "Tiyatro",
+    "definition": "Seyircinin olayla özdeşleşmesinden çok eleştirel düşünmesini hedefleyen, yabancılaştırma etkisini kullanan tiyatro anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "absürd tiyatro",
+    "category": "Tiyatro",
+    "definition": "İletişimsizlik, anlamsızlık ve varoluşsal çıkmazları geleneksel dramatik yapıdan uzak biçimde sahneleyen tiyatro anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "belgesel tiyatro",
+    "category": "Tiyatro",
+    "definition": "Gerçek belgeler, tanıklıklar ve tarihî malzemelerden yararlanarak oluşturulan tiyatro biçimidir.",
+    "example": null
+  },
+  {
+    "term": "müzikal tiyatro",
+    "category": "Tiyatro",
+    "definition": "Oyunculuk ve konuşmanın şarkı, müzik ve dansla birlikte kullanıldığı sahne türüdür.",
+    "example": null
+  },
+  {
+    "term": "opera",
+    "category": "Tiyatro",
+    "definition": "Dramatik metnin büyük ölçüde şarkılı söyleyiş ve orkestrayla sunulduğu sahne sanatıdır.",
+    "example": null
+  },
+  {
+    "term": "operet",
+    "category": "Tiyatro",
+    "definition": "Müzik, şarkı ve konuşmalı bölümleri birleştiren, çoğunlukla hafif ve eğlenceli sahne türüdür.",
+    "example": null
+  },
+  {
+    "term": "klasisizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Akıl, ölçü, denge ve kuralları öne çıkaran; Antik Yunan ve Roma sanatını örnek alan edebî akımdır.",
+    "example": null
+  },
+  {
+    "term": "romantizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Duygu, hayal, bireysellik ve doğayı öne çıkaran; klasisizmin katı kurallarına tepki geliştiren akımdır.",
+    "example": null
+  },
+  {
+    "term": "realizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Gözlem ve nesnelliğe dayanarak insanı ve toplumu gerçekçi ayrıntılarla anlatmayı amaçlayan akımdır.",
+    "example": null
+  },
+  {
+    "term": "natüralizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "İnsanı kalıtım ve çevre koşullarıyla açıklayan, deney ve gözlemci tutumu öne çıkaran akımdır.",
+    "example": null
+  },
+  {
+    "term": "parnasizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Şiirde biçim kusursuzluğunu, nesnel betimlemeyi ve ölçülü söyleyişi önemseyen akımdır.",
+    "example": null
+  },
+  {
+    "term": "sembolizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Duygu ve düşünceleri doğrudan açıklamak yerine simge, çağrışım ve müzikal söyleyişle sezdiren akımdır.",
+    "example": null
+  },
+  {
+    "term": "empresyonizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Dış dünyanın sanatçıda bıraktığı anlık izlenimleri ve öznel duyumları yansıtan akımdır.",
+    "example": null
+  },
+  {
+    "term": "ekspresyonizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Sanatçının iç gerilimini ve öznel algısını dış dünyayı çarpıtarak anlatan akımdır.",
+    "example": null
+  },
+  {
+    "term": "sürrealizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Bilinçaltı, rüya ve çağrışımları mantıksal denetimden uzak biçimde sanatın merkezine alan akımdır.",
+    "example": null
+  },
+  {
+    "term": "dadaizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Geleneksel sanat değerlerini ve mantıklı düzeni sorgulayan, rastlantı ve yıkıcı karşı çıkışı kullanan akımdır.",
+    "example": null
+  },
+  {
+    "term": "fütürizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Hız, makine, teknoloji, hareket ve modern kent yaşamını yücelten sanat akımıdır.",
+    "example": null
+  },
+  {
+    "term": "kübizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Nesneleri tek bakış açısından değil, farklı yönleri ve geometrik parçalarıyla sunan sanat anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "egzistansiyalizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Bireyin özgürlüğünü, seçimini, sorumluluğunu ve varoluş kaygısını merkeze alan düşünce ve edebiyat akımıdır.",
+    "example": null
+  },
+  {
+    "term": "modernizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Geleneksel anlatım biçimlerini sorgulayan, bireyin parçalanmış deneyimini ve yeni anlatım tekniklerini öne çıkaran anlayıştır.",
+    "example": null
+  },
+  {
+    "term": "postmodernizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Tek ve kesin gerçeklik düşüncesini sorgulayan, metinlerarasılık ve kurmaca oyunlarından yararlanan sanat anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "toplumcu gerçekçilik",
+    "category": "Akımlar ve dönemler",
+    "definition": "Toplumsal sınıfları, emek ilişkilerini ve eşitsizlikleri gerçekçi ve eleştirel bakışla işleyen edebî anlayıştır.",
+    "example": null
+  },
+  {
+    "term": "büyülü gerçekçilik",
+    "category": "Akımlar ve dönemler",
+    "definition": "Gerçekçi gündelik yaşam içinde olağanüstü olayların doğal karşılandığı anlatım anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "neoklasisizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Klasik sanatın biçim, ölçü ve denge ilkelerini yeni dönem koşullarında yeniden benimseyen anlayıştır.",
+    "example": null
+  },
+  {
+    "term": "akmeizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Açık, somut ve belirgin anlatımı; sözcüklerin anlam kesinliğini önemseyen Rus şiir akımıdır.",
+    "example": null
+  },
+  {
+    "term": "imajizm",
+    "category": "Akımlar ve dönemler",
+    "definition": "Şiirde kesin, yoğun ve doğrudan imgeler kullanmayı savunan modern şiir akımıdır.",
+    "example": null
+  },
+  {
+    "term": "Edebiyat-ı Cedide",
+    "category": "Akımlar ve dönemler",
+    "definition": "Servet-i Fünun çevresinde gelişen, Batı etkili biçim ve sanatlı dili öne çıkaran edebiyat topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "Tanzimat edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Osmanlı'da Batı edebiyatı tür ve düşüncelerinin etkisiyle gelişen, toplumsal konuları öne alan edebiyat dönemidir.",
+    "example": null
+  },
+  {
+    "term": "Servet-i Fünun edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Sanatlı dil, bireysel temalar ve Batılı nazım-nesir biçimleriyle belirginleşen edebiyat dönemidir.",
+    "example": null
+  },
+  {
+    "term": "Fecr-i Ati",
+    "category": "Akımlar ve dönemler",
+    "definition": "“Sanat şahsi ve muhteremdir” görüşüyle tanınan, kısa süreli edebiyat topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "Millî Edebiyat",
+    "category": "Akımlar ve dönemler",
+    "definition": "Sade Türkçe, millî kaynaklar ve yerli yaşam konularını öne çıkaran edebiyat hareketidir.",
+    "example": null
+  },
+  {
+    "term": "Cumhuriyet Dönemi Türk edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "1923 sonrasında değişen toplum ve kültür yaşamını farklı tür ve anlayışlarla işleyen geniş edebiyat dönemidir.",
+    "example": null
+  },
+  {
+    "term": "Divan edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Aruz ölçüsü, beyit ve mazmun geleneğiyle gelişen klasik Türk yazılı edebiyatıdır.",
+    "example": null
+  },
+  {
+    "term": "Halk edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Sözlü aktarım, halkın dili ve geleneksel nazım biçimleriyle gelişen edebiyat alanıdır.",
+    "example": null
+  },
+  {
+    "term": "İslamiyet öncesi Türk edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Türklerin İslamiyet'i kabulünden önceki sözlü ve yazılı şiir-anlatı geleneğidir.",
+    "example": null
+  },
+  {
+    "term": "İslamiyet etkisindeki Türk edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "İslam kültürü ve düşüncesinin Türk edebiyatının konu, tür ve biçimlerini etkilediği dönemsel alandır.",
+    "example": null
+  },
+  {
+    "term": "Batı etkisinde gelişen Türk edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Batı'dan alınan tür ve düşüncelerin Türkçe edebiyatta benimsenmesiyle gelişen modern edebiyat çizgisidir.",
+    "example": null
+  },
+  {
+    "term": "Garip akımı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Gündelik dili, sıradan insanı ve ölçü-uyak zorunluluğundan uzak şiiri savunan topluluktur.",
+    "example": null
+  },
+  {
+    "term": "İkinci Yeni",
+    "category": "Akımlar ve dönemler",
+    "definition": "Yoğun imge, alışılmamış bağdaştırma ve kapalı çağrışımlı söyleyişi öne çıkaran modern Türk şiiri hareketidir.",
+    "example": null
+  },
+  {
+    "term": "Beş Hececiler",
+    "category": "Akımlar ve dönemler",
+    "definition": "Hece ölçüsü ve Anadolu konularını benimseyen beş şairin çevresinde anılan şiir topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "Yedi Meşaleciler",
+    "category": "Akımlar ve dönemler",
+    "definition": "Canlılık, samimiyet ve sürekli yenilik ilkelerini savunan Cumhuriyet dönemi edebiyat topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "Maviciler",
+    "category": "Akımlar ve dönemler",
+    "definition": "1950'lerde Garip şiirine ve toplumcu şiirin bazı yönlerine eleştirel yaklaşan edebiyat çevresidir.",
+    "example": null
+  },
+  {
+    "term": "Hisarcılar",
+    "category": "Akımlar ve dönemler",
+    "definition": "Gelenekten yararlanmayı ve yaşayan Türkçeyle şiir yazmayı savunan edebiyat topluluğudur.",
+    "example": null
+  },
+  {
+    "term": "saf şiir",
+    "category": "Akımlar ve dönemler",
+    "definition": "Şiirde anlam aktarımından çok ahenk, imge ve estetik değeri öne çıkaran şiir anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "memleketçi edebiyat",
+    "category": "Akımlar ve dönemler",
+    "definition": "Anadolu coğrafyasını, halk yaşamını ve yerel özellikleri edebî eserlerin merkezine alan eğilimdir.",
+    "example": null
+  },
+  {
+    "term": "köy edebiyatı",
+    "category": "Akımlar ve dönemler",
+    "definition": "Köy yaşamını, üretim ilişkilerini ve kırsal toplumsal sorunları konu edinen edebiyat çizgisidir.",
+    "example": null
+  },
+  {
+    "term": "Yeni Lisan hareketi",
+    "category": "Akımlar ve dönemler",
+    "definition": "Yazı dilinin konuşma Türkçesine yaklaşmasını ve yabancı dil kurallarının azaltılmasını savunan dil hareketidir.",
+    "example": null
+  },
+  {
+    "term": "Türkî-i Basit",
+    "category": "Akımlar ve dönemler",
+    "definition": "Divan şiirinde sade Türkçe kullanmayı amaçlayan, Türkçe sözcük ve söyleyişe yönelen eğilimdir.",
+    "example": null
+  },
+  {
+    "term": "mahallileşme",
+    "category": "Akımlar ve dönemler",
+    "definition": "Edebiyatta yerel yaşamın, konuşma dilinin ve kültürel özelliklerin belirgin biçimde kullanılması eğilimidir.",
+    "example": null
+  },
+  {
+    "term": "toplumcu şiir",
+    "category": "Akımlar ve dönemler",
+    "definition": "Toplumsal eşitsizlik, emek, özgürlük ve dayanışma konularını şiirin merkezine alan şiir anlayışıdır.",
+    "example": null
+  },
+  {
+    "term": "bireysel şiir",
+    "category": "Akımlar ve dönemler",
+    "definition": "Bireyin iç dünyası, kişisel duyarlıkları ve özel yaşantısını öne çıkaran şiir çizgisidir.",
+    "example": null
+  }
+]
