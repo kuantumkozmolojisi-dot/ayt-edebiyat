@@ -1,6 +1,6 @@
 {
   "subject": "Edebiyat",
-  "count": 9,
+  "count": 10,
   "created_at": "2026-12-18",
   "status": "Taslak — kaynak doğrulaması ve ikinci editoryal inceleme bekliyor.",
   "difficulty_distribution": {
@@ -259,6 +259,34 @@
         "C": "Diyalog karşılıklı konuşmadır.",
         "D": "Betimleme varlıkların özelliklerini anlatır.",
         "E": "İç çözümleme karakterin ruhsal durumunu aktarır."
+      }
+    },
+    {
+      "id": "fbe00000-0000-4000-8000-000000000010",
+      "subject": "Edebiyat",
+      "body": "Bir anlatıda aynı nesne, kahramanın yaşamının farklı dönemlerinde tekrar tekrar görünür ve her görünüşünde farklı bir anlam kazanır. Bu tekrar eden anlatı unsuru hangi teknikle ilişkilidir?",
+      "option_a": "İç monolog",
+      "option_b": "Geriye dönüş",
+      "option_c": "Leitmotiv",
+      "option_d": "Bilinç akışı",
+      "option_e": "Montaj",
+      "correct_option": "C",
+      "explanation": "Tekrarlanan nesne, söz veya motifin anlatı boyunca anlam yüklenerek yinelenmesi leitmotiv tekniğidir.",
+      "difficulty": "medium",
+      "question_type": "kavram",
+      "learning_objective": "Anlatıda tekrar eden motifin leitmotiv işlevini belirleme.",
+      "source_title": "MEB OGM Materyal – Türk Dili ve Edebiyatı 11 anlatım teknikleri",
+      "source_url": "https://ogmmateryal.eba.gov.tr/konu-ozetleri?ders=Turk%20Dili%20ve%20Edebiyati&sinif=11",
+      "source_verified": false,
+      "reviewed_at": null,
+      "needs_review": true,
+      "published": false,
+      "option_explanations": {
+        "A": "İç monolog karakterin düşüncelerini kendi sesiyle aktarmaktır.",
+        "B": "Geriye dönüş anlatı zamanının geçmişe yönelmesidir.",
+        "C": "Doğru: Anlatı boyunca yinelenen ve her defasında anlam kazanan motif leitmotivdir.",
+        "D": "Bilinç akışı zihinsel çağrışımların kesintisiz aktarımıdır.",
+        "E": "Montaj başka metin veya belge parçalarının anlatıya alınmasıdır."
       }
     }
   ]
