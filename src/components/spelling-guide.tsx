@@ -794,6 +794,19 @@ export function SpellingGuide({ initialQuery = "", initialView = "words" }: { in
             {tdkStatus === "loading" ? "Aranıyor…" : "TDK anlamını getir"}
           </button>
         </form>
+        {globalSearch.trim().length >= 2 && (
+          <p className="mt-2 text-xs text-slate-500">
+            TDK’nin kendi sayfasında da görmek için{" "}
+            <a
+              className="font-bold text-violet-700 underline underline-offset-2 dark:text-violet-300"
+              href={`https://sozluk.gov.tr/?ara=${encodeURIComponent(globalSearch.trim())}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              TDK’de ara
+            </a>
+          </p>
+        )}
 
         {globalSearch.trim().length > 0 && globalSearch.trim().length < 2 && (
           <p className="mt-3 text-xs text-slate-500">Arama için en az iki harf yaz.</p>
