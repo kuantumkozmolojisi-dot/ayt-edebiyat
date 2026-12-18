@@ -582,16 +582,16 @@ export function SpellingGuide() {
     setWordQuery(word);
     setVisibleCount(24);
   };
-  const openGlobalConfusionResult = () => {
+  const openGlobalConfusionResult = (entry: ConfusionEntry) => {
     setView("confusions");
     setConfusionCategory("Tümü");
-    setConfusionQuery(globalSearch.trim());
+    setConfusionQuery(entry.correctForm ?? entry.wrongForms?.[0] ?? entry.relatedTerms?.[0] ?? globalSearch.trim());
     setConfusionVisibleCount(18);
   };
-  const openGlobalRuleResult = () => {
+  const openGlobalRuleResult = (title: string) => {
     setView("rules");
     setRuleCategory("Tüm kurallar");
-    setRuleQuery(globalSearch.trim());
+    setRuleQuery(title);
   };
 
   return (
@@ -693,7 +693,7 @@ export function SpellingGuide() {
                     </div>
                     <div className="space-y-2">
                       {globalSearchResults.confusions.slice(0,3).map((entry)=>(
-                        <button key={entry.id} type="button" onClick={openGlobalConfusionResult} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left hover:border-amber-300 dark:border-slate-700 dark:bg-slate-950">
+                        <button key={entry.id} type="button" onClick={()=>openGlobalConfusionResult(entry)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left hover:border-amber-300 dark:border-slate-700 dark:bg-slate-950">
                           <span className="min-w-0">
                             <span className="block break-words text-sm font-bold text-slate-950 dark:text-white">{entry.correctForm ? `${entry.wrongForms?.join(" / ")} → ${entry.correctForm}` : entry.relatedTerms?.join(" ↔ ")}</span>
                             <span className="mt-0.5 block text-[10px] text-slate-500">{entry.sourceTitle}</span>
@@ -713,7 +713,7 @@ export function SpellingGuide() {
                     </div>
                     <div className="space-y-2">
                       {globalSearchResults.rules.slice(0,3).map((rule)=>(
-                        <button key={rule.id} type="button" onClick={openGlobalRuleResult} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left hover:border-sky-300 dark:border-slate-700 dark:bg-slate-950">
+                        <button key={rule.id} type="button" onClick={()=>openGlobalRuleResult(rule.title)} className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left hover:border-sky-300 dark:border-slate-700 dark:bg-slate-950">
                           <span className="min-w-0">
                             <span className="block text-sm font-bold text-slate-950 dark:text-white">{rule.title}</span>
                             <span className="mt-0.5 block truncate text-[10px] text-slate-500">{rule.category}</span>
