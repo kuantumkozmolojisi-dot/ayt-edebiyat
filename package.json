@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/validate-spelling-guide.mjs && npm run validate:questions && next build",
+    "build": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && npm run validate:questions && next build",
     "start": "next start",
     "lint": "next lint",
     "validate:questions": "node scripts/validate-question-bank.mjs && node scripts/validate-multisubject-question-bank.mjs",
     "validate:multisubject": "node scripts/validate-multisubject-question-bank.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate:netrota-questions": "node scripts/validate-netrota-questions.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.2",
