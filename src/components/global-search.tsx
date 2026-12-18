@@ -77,10 +77,18 @@ export function GlobalSearch() {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
+
+    // Avoid mobile browsers scrolling the page to an automatically focused input.
+    // The user can tap the field after the dialog opens; desktop keeps keyboard focus.
+    let frame = 0;
+    const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (isDesktopPointer && window.innerWidth >= 640) {
+      frame = window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+    }
+
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.cancelAnimationFrame(frame);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [open]);
 
@@ -152,7 +160,7 @@ export function GlobalSearch() {
 
       {open && typeof document !== "undefined" && createPortal((
         <div
-          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/60 p-3 pt-[max(1rem,8vh)] backdrop-blur-sm sm:p-8 sm:pt-[12vh]"
+          className="fixed inset-0 z-[120] flex h-[100dvh] items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/60 p-3 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-sm sm:h-screen sm:p-8 sm:pt-[12vh]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeSearch();
           }}
@@ -161,7 +169,7 @@ export function GlobalSearch() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="global-search-title"
-            className="w-full max-w-2xl overflow-hidden rounded-[1.6rem] border border-white/60 bg-white shadow-2xl shadow-slate-950/30 dark:border-slate-700 dark:bg-slate-950"
+            className="flex w-full max-h-[calc(100dvh-2rem)] max-w-2xl flex-col overflow-hidden rounded-[1.6rem] border border-white/60 bg-white shadow-2xl shadow-slate-950/30 sm:max-h-[min(76vh,720px)] dark:border-slate-700 dark:bg-slate-950"
           >
             <div className="border-b border-slate-100 p-4 sm:p-5 dark:border-slate-800">
               <div className="mb-3 flex items-center justify-between gap-3">
@@ -184,14 +192,14 @@ export function GlobalSearch() {
                   aria-label="NetRota genel arama"
                   aria-controls="global-search-results"
                   aria-activedescendant={results[activeIndex] ? "global-search-result-" + activeIndex : undefined}
-                  className="h-full min-w-0 flex-1 bg-transparent py-3 text-sm font-medium text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+                  className="h-full min-w-0 flex-1 bg-transparent py-3 text-base font-medium text-slate-900 outline-none placeholder:text-slate-400 sm:text-sm dark:text-white"
                 />
                 {query && <button type="button" onClick={() => setQuery("")} aria-label="Arama metnini temizle" className="rounded-lg p-1.5 text-slate-400 hover:bg-white hover:text-violet-700 dark:hover:bg-slate-800"><X className="h-4 w-4" /></button>}
               </div>
               <p className="mt-2 text-[10px] text-slate-400">Kısayol: Ctrl + K veya ⌘ + K · Çıkış: Esc · Seçim: ↑ ↓ Enter</p>
             </div>
 
-            <div id="global-search-results" role="listbox" aria-label="Arama sonuçları" className="max-h-[min(52vh,440px)] overflow-y-auto p-3 sm:p-4">
+            <div id="global-search-results" role="listbox" aria-label="Arama sonuçları" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
               {!query.trim() ? (
                 <div>
                   <p className="mb-3 px-1 text-[10px] font-black tracking-[.15em] text-slate-400">HIZLI ERİŞİM</p>
