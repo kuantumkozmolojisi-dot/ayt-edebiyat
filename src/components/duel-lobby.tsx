@@ -45,7 +45,7 @@ export function DuelLobby({ isAuthenticated, totalCounts, periods, topics }: Pro
     ? questionCount
     : (questionOptions.filter((value) => value <= available).at(-1) ?? 5)) as 5 | 10 | 15;
   const playerValue = customPlayers.trim() ? Number(customPlayers) : maxPlayers;
-  const playersValid = customPlayers.trim() !== "0" && (playerValue === 0 || (Number.isInteger(playerValue) && playerValue >= 1 && playerValue <= 100));
+  const playersValid = customPlayers.trim() !== "0" && (playerValue === 0 || (Number.isSafeInteger(playerValue) && playerValue >= 1));
   const playerLabel = playerValue === 0 ? "Sınırsız oyunculu" : playerValue + " kişilik";
 
   function goToRoom(code: string) {
@@ -63,7 +63,7 @@ export function DuelLobby({ isAuthenticated, totalCounts, periods, topics }: Pro
       return;
     }
     if (!playersValid) {
-      setError("Oyuncu sayısı 1 ile 100 arasında olmalı ya da sınırsız seçilmeli.");
+      setError("Oyuncu sayısı pozitif bir tam sayı olmalı ya da sınırsız seçilmeli.");
       return;
     }
     setLoading(true);
@@ -131,8 +131,8 @@ export function DuelLobby({ isAuthenticated, totalCounts, periods, topics }: Pro
                 {playerOptions.map((value) => <button key={value} type="button" aria-pressed={!customPlayers && maxPlayers === value} onClick={() => { setMaxPlayers(value); setCustomPlayers(""); setError(""); }} className={"rounded-xl border py-3 text-sm font-bold transition " + (!customPlayers && maxPlayers === value ? "border-violet-400 bg-violet-50 text-violet-800 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:text-violet-100" : "hover:border-violet-200")}>{value}</button>)}
                 <button type="button" aria-pressed={!customPlayers && maxPlayers === 0} onClick={() => { setMaxPlayers(0); setCustomPlayers(""); setError(""); }} className={"rounded-xl border py-3 text-xs font-extrabold transition " + (!customPlayers && maxPlayers === 0 ? "border-violet-400 bg-violet-50 text-violet-800 ring-2 ring-violet-100 dark:bg-violet-400/10 dark:text-violet-100" : "hover:border-violet-200")}>Sınırsız</button>
               </div>
-              <label htmlFor="duel-custom-players" className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">Özel sayı (1–100):
-                <input id="duel-custom-players" inputMode="numeric" value={customPlayers} onChange={(event) => { setCustomPlayers(event.target.value.replace(/[^0-9]/g, "").slice(0, 3)); setError(""); }} placeholder="örn. 25" className="h-10 w-24 rounded-xl border bg-background px-3 text-center text-sm font-bold text-foreground outline-none focus:border-violet-400" />
+              <label htmlFor="duel-custom-players" className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">Özel sayı (1 ve üzeri):
+                <input id="duel-custom-players" inputMode="numeric" value={customPlayers} onChange={(event) => { setCustomPlayers(event.target.value.replace(/[^0-9]/g, "").slice(0, 16)); setError(""); }} placeholder="örn. 25" className="h-10 w-24 rounded-xl border bg-background px-3 text-center text-sm font-bold text-foreground outline-none focus:border-violet-400" />
               </label>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">{playerValue === 0 ? "Davet kodunu alan herkes katılabilir. Oda sahibi istediği anda başlatabilir." : playerValue === 1 ? "Tek kişilik deneme maçı açabilirsin." : playerValue + " kişi katılabilir; oda sahibi katılımcılar hazır olduğunda maçı başlatır."}</p>
             </div>
