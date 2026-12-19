@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && node scripts/validate-multisubject-question-bank.mjs && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "validate:questions": "node scripts/validate-multisubject-question-bank.mjs",
@@ -14,7 +14,8 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "prebuild": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && node scripts/validate-multisubject-question-bank.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
