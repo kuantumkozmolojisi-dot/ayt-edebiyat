@@ -2,8 +2,12 @@
 
 const MESSAGE = "Canlı düello, Supabase bağımlılığını kaldırmak ve Appwrite gerçek zamanlı oda altyapısını tamamlamak için geçici olarak durduruldu. Bu sırada tek kişilik testleri ve edebiyat oyunlarını kullanabilirsin.";
 
-export async function createDuelAction(_input: unknown) {
-  return { ok: false as const, error: MESSAGE };
+type CreateDuelActionResult =
+  | { ok: true; data: { code: string } }
+  | { ok: false; error: string };
+
+export async function createDuelAction(_input: unknown): Promise<CreateDuelActionResult> {
+  return { ok: false, error: MESSAGE };
 }
 export async function joinDuelAction(_code: string) {
   return { ok: false as const, error: MESSAGE };
