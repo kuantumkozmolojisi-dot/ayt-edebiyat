@@ -19,6 +19,12 @@ export const APPWRITE_TABLES = {
   literaryPeriods: "literary_periods",
   literaryMovements: "literary_movements",
   flashcards: "flashcards",
+  gameScores: "game_scores",
+  globalChatMessages: "global_chat_messages",
+  studyGroups: "study_groups",
+  studyGroupMembers: "study_group_members",
+  studyGroupMessages: "study_group_messages",
+  siteVisits: "site_visits",
 } as const;
 
 export const APPWRITE_BUCKETS = {
