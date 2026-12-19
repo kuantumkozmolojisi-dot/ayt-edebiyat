@@ -36,7 +36,7 @@ async function ensureStudentProfile(userId: string, fullName: string) {
 
 export async function loginWithAppwrite(email: string, password: string) {
   const normalizedEmail = email.trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail) || !password) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || !password) {
     return { ok: false, message: "E-posta veya şifre hatalı." };
   }
 
@@ -62,11 +62,11 @@ export async function loginWithAppwrite(email: string, password: string) {
 }
 
 export async function registerWithAppwrite(fullName: string, email: string, password: string) {
-  const normalizedName = fullName.trim().replace(/\\s+/g, " ");
+  const normalizedName = fullName.trim().replace(/\s+/g, " ");
   const normalizedEmail = email.trim().toLowerCase();
 
   if (normalizedName.length < 2 || normalizedName.length > 40 ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
       password.length < 8 || password.length > 72) {
     return { ok: false, message: "Adını, e-posta adresini ve en az 8 karakterlik şifreni kontrol et." };
   }
@@ -107,7 +107,7 @@ export async function logoutWithAppwrite() {
 
 export async function requestPasswordRecovery(email: string, origin: string) {
   const normalizedEmail = String(email ?? "").trim().toLowerCase();
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
     return { ok: false as const, message: "Geçerli bir e-posta adresi yaz." };
   }
   let redirectUrl: URL;
