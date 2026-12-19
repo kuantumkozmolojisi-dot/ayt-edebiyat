@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -205,12 +204,12 @@ export function SiteHeader() {
       <header className="site-glass sticky top-0 z-40 border-b border-violet-200/50 shadow-sm shadow-slate-900/[0.04] dark:border-slate-700/80">
         <div className="container flex h-16 min-w-0 items-center justify-between gap-2 sm:gap-3">
           <Link href="/" onClick={closeMenu} className="group flex min-w-0 shrink items-center gap-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white shadow-md ring-1 ring-violet-200/70 transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105 dark:bg-slate-900 dark:ring-violet-300/20">
-              <Image src="/netrota-mark.svg" alt="NetRota Yayınları" width={40} height={40} priority />
+            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 text-white shadow-lg shadow-violet-600/20 ring-4 ring-violet-500/[0.06] transition-transform duration-200 group-hover:-rotate-3 group-hover:scale-105">
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[15px] font-extrabold tracking-tight text-foreground">NetRota</span>
-              <span className="hidden text-[10px] font-semibold tracking-[0.12em] text-muted-foreground sm:block">YAYINLARI · TYT · AYT</span>
+              <span className="hidden text-[10px] font-medium tracking-wide text-muted-foreground sm:block">TYT · AYT · ÇALIŞMA ARAÇLARI</span>
             </span>
           </Link>
 
@@ -284,12 +283,12 @@ export function SiteHeader() {
           >
             <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-violet-50 via-indigo-50 to-sky-50 px-5 py-5 dark:from-violet-950/70 dark:via-indigo-950/60 dark:to-slate-900">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-md ring-1 ring-violet-200/70 dark:bg-slate-900 dark:ring-violet-300/20">
-                  <Image src="/netrota-mark.svg" alt="NetRota Yayınları" width={48} height={48} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 text-white shadow-lg shadow-violet-600/20">
+                  <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-lg font-black tracking-tight">NetRota</p>
-                  <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">NETROTA YAYINLARI</p>
+                  <p className="text-[10px] font-bold tracking-[.15em] text-violet-600 dark:text-violet-300">ÇALIŞMA MENÜSÜ</p>
                 </div>
               </div>
               <button type="button" onClick={closeMenu} aria-label="Menüyü kapat" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900">
