@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { getHomeData } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/auth";
+import { APPWRITE_DATABASE_ID, createAppwritePublicClient, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { Query, TablesDB } from "appwrite";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Tile = {
@@ -77,26 +79,47 @@ export default async function HomePage() {
     );
   }
 
-  const supabase = createSupabaseServerClient();
-  const [attemptResult, progressResult, activityResult] = await Promise.all([
-    supabase.from("attempts")
-      .select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)", { count: "exact" })
-      .eq("user_id", current.user.id)
-      .order("finished_at", { ascending: false })
-      .limit(4),
-    supabase.from("progress")
-      .select("status, last_viewed_at, completed_at, topics(title, slug)")
-      .eq("user_id", current.user.id)
-      .order("last_viewed_at", { ascending: false }),
-    supabase.from("user_activity_days")
-      .select("activity_date")
-      .eq("user_id", current.user.id)
-      .order("activity_date", { ascending: false })
-      .limit(370)
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) {
+    return (
+      <LearningHub
+        displayName={current.profile?.display_name || "Öğrenci"}
+        topicTotal={stats.topics}
+        attemptTotal={0}
+        completedTopics={0}
+        streak={0}
+        activeDays={0}
+        latestTopics={latestTopics}
+        featuredQuizzes={featuredQuizzes}
+      />
+    );
+  }
+
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  const userId = current.user.id;
+  const [attemptResponse, progressResponse, activityResponse] = await Promise.all([
+    tables.listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "quiz_attempts", queries: [Query.equal("user_id", userId), Query.orderDesc("completed_at"), Query.limit(100)] }),
+    tables.listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "topic_progress", queries: [Query.equal("user_id", userId), Query.limit(100)] }),
+    tables.listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "activity_days", queries: [Query.equal("user_id", userId), Query.orderDesc("activity_date"), Query.limit(370)] }),
   ]);
 
-  const progressRows = progressResult.data ?? [];
-  const activityDays = (activityResult.data ?? []).map((item) => String(item.activity_date));
+  const attempts = await Promise.all((attemptResponse.rows ?? []).slice(0, 4).map(async (attempt: any) => {
+    let quiz: any = null;
+    try {
+      quiz = await new TablesDB(createAppwritePublicClient()).getRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "tests", rowId: attempt.test_id });
+    } catch {}
+    return { ...attempt, quizzes: quiz ? { title: quiz.title, slug: quiz.$id } : null, finished_at: attempt.completed_at };
+  }));
+
+  const progressRows = await Promise.all((progressResponse.rows ?? []).map(async (progress: any) => {
+    let topic: any = null;
+    try {
+      topic = await new TablesDB(createAppwritePublicClient()).getRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "topics", rowId: progress.topic_id });
+    } catch {}
+    return { ...progress, status: progress.status, topics: topic ? { title: topic.title, slug: topic.slug } : null, last_viewed_at: progress.last_studied_at };
+  }));
+
+  const activityDays = (activityResponse.rows ?? []).map((item: any) => String(item.activity_date));
   const activitySet = new Set(activityDays);
   const today = turkeyDate(new Date());
   let cursor = activitySet.has(today) ? today : shiftDate(today, -1);
@@ -109,12 +132,13 @@ export default async function HomePage() {
   return (
     <LearningHub
       displayName={current.profile?.display_name || "Öğrenci"}
+      publicStats={stats}
       topicTotal={stats.topics}
-      attemptTotal={attemptResult.count ?? 0}
-      completedTopics={progressRows.filter((item) => item.status === "completed").length}
+      attemptTotal={attemptResponse.total ?? attempts.length}
+      completedTopics={progressRows.filter((item: any) => item.status === "completed").length}
       streak={streak}
       activeDays={activitySet.size}
-      attempts={attemptResult.data ?? []}
+      attempts={attempts}
       progressRows={progressRows}
       latestTopics={latestTopics}
       featuredQuizzes={featuredQuizzes}
