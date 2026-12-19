@@ -9,6 +9,7 @@ import {
   ClipboardList,
   Dna,
   Flame,
+  FlaskConical,
   Gamepad2,
   Lightbulb,
   LibraryBig,
@@ -37,6 +38,7 @@ const studentTiles: Tile[] = [
   { href: "/konular", title: "Dersler", description: "Edebiyat konu anlatımları", eyebrow: "ÖĞREN", art: "📚", icon: BookOpen, tone: "blue" },
   { href: "/fizik", title: "Fizik", description: "2027 TYT ve AYT fizik özetleri, konu anlatımları ve okuma modu", eyebrow: "FEN BİLİMLERİ", art: "⚛️", icon: Atom, tone: "indigo" },
   { href: "/biyoloji", title: "Biyoloji", description: "TYT ve AYT biyoloji konu haritaları, MEB temaları ve tam ekran okuma", eyebrow: "FEN BİLİMLERİ", art: "🧬", icon: Dna, tone: "green" },
+  { href: "/kimya", title: "Kimya", description: "MEB kapsamına göre TYT ve AYT kimya konu anlatımları ve örnekler", eyebrow: "FEN BİLİMLERİ", art: "🧪", icon: FlaskConical, tone: "blue" },
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
   { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
