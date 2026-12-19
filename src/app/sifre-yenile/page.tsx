@@ -1,14 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { completePasswordRecovery } from "@/app/(auth)/actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
@@ -26,11 +28,12 @@ export default function ResetPasswordPage() {
       return;
     }
     setLoading(true);
-    const supabase = createSupabaseBrowserClient();
-    const { error: updateError } = await supabase.auth.updateUser({ password });
+    const userId = searchParams.get("userId") ?? "";
+    const secret = searchParams.get("secret") ?? "";
+    const result = await completePasswordRecovery(userId, secret, password);
     setLoading(false);
-    if (updateError) {
-      setError("Bağlantı geçersiz veya süresi dolmuş olabilir. Giriş sayfasından yeni bağlantı iste.");
+    if (!result.ok) {
+      setError(result.message);
       return;
     }
     router.push("/giris?password=updated");
