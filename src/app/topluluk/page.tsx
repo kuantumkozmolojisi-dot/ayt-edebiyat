@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Users, Trophy, UserPlus, Plus, ArrowRight } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
-import { Query, TablesDB } from "appwrite";
+import { Query, TablesDB } from "node-appwrite";
 import { createStudyGroup, joinStudyGroup } from "./actions";
 import { PageHeading } from "@/components/page-heading";
 
