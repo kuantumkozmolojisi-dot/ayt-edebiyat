@@ -544,11 +544,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           </div>
 
           <div className="relative isolate overflow-hidden rounded-2xl">
-            <div aria-hidden="true" className="pointer-events-none absolute right-1 top-1 z-0 rotate-[-12deg] select-none opacity-[0.075] dark:opacity-[0.11]">
-              <div className="flex items-center gap-1.5 rounded-lg border-2 border-violet-700 px-2 py-1 text-violet-800 dark:border-violet-300 dark:text-violet-200">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[9px] font-black">N</span>
-                <span className="text-[10px] font-black tracking-[0.22em]">NETROTA</span>
-                <span className="text-[8px] font-bold tracking-[0.12em]">ÖZGÜN İÇERİK</span>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.075] dark:opacity-[0.11]">
+              <div className="flex h-56 w-56 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-64 sm:w-64">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-current text-2xl font-black tracking-tight">N</span>
+                <span className="mt-2 text-2xl font-black tracking-[0.18em]">NETROTA</span>
+                <span className="mt-1 text-[9px] font-bold tracking-[0.24em]">ÖZGÜN EĞİTİM İÇERİĞİ</span>
               </div>
             </div>
             <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
