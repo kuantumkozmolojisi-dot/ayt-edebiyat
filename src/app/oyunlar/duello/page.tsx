@@ -24,7 +24,7 @@ async function listAllRows(db: TablesDB, tableId: string, filters: string[] = []
       tableId,
       queries: [...filters, Query.limit(100), ...(cursor ? [Query.cursorAfter(cursor)] : [])],
     });
-    const batch = response.rows as DataRow[];
+    const batch = response.rows as unknown as DataRow[];
     rows.push(...batch);
     if (batch.length < 100) break;
     cursor = batch[batch.length - 1].$id;
