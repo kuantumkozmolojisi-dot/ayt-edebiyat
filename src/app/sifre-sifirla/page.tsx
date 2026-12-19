@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { requestPasswordRecovery } from "@/app/(auth)/actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -17,17 +17,13 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     setError("");
     setMessage("");
-    const supabase = createSupabaseBrowserClient();
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: baseUrl + "/sifre-yenile"
-    });
+    const result = await requestPasswordRecovery(email, window.location.origin);
     setLoading(false);
-    if (resetError) {
-      setError("Sıfırlama e-postası gönderilemedi. Biraz sonra tekrar dene.");
+    if (!result.ok) {
+      setError(result.message);
       return;
     }
-    setMessage("Eğer bu e-posta ile kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Gelen kutunu ve Spam klasörünü kontrol et.");
+    setMessage("Eğer bu e-posta ile kayıtlı bir hesap varsa Appwrite şifre yenileme bağlantısı gönderdi. Gelen kutunu ve Spam klasörünü kontrol et.");
   }
 
   return (
