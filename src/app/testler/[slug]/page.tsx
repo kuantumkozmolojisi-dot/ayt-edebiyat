@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { QuizEngine } from "@/components/quiz-engine";
 import { getQuiz } from "@/lib/queries";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const quiz = await getQuiz(params.slug);
   return {
     title: quiz?.title ?? "Test bulunamadı",
@@ -10,7 +11,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function QuizPage({ params }: { params: { slug: string } }) {
+export default async function QuizPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const quiz = await getQuiz(params.slug);
   if (!quiz) notFound();
 
