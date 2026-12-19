@@ -147,6 +147,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
   const applyState = useCallback((next: DuelState) => {
     setClockOffset(new Date(next.serverNow).getTime() - Date.now());
     setState(next);
+    setOnlineCount(next.players.filter((player) => !player.hasLeft && Date.now() - new Date(player.lastSeenAt).getTime() < 45000).length);
   }, []);
 
   const loadState = useCallback(async () => {
@@ -534,7 +535,7 @@ export function DuelRoom({ code, userId, displayName }: Props) {
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {unlimited
                 ? "Davet bağlantısını istediğin kadar kişiye gönder. Oda sahibi bir veya daha fazla oyuncuyla istediği zaman başlatabilir."
-                : "Davet bağlantısını arkadaşlarına gönder. " + room.maxPlayers + " oyuncu da hazır olunca ilk soru aynı anda açılır. Oda sahibi en az 2 kişiyle erken başlatabilir."}
+                : "Davet bağlantısını arkadaşlarına gönder. " + room.maxPlayers + " oyuncu da hazır olunca ilk soru aynı anda açılır. Oda sahibi tek kişiyle bile şimdi başlatabilir."}
             </p>
             <div className="mt-4 rounded-2xl border border-dashed border-violet-300 bg-violet-50/70 p-4 text-center dark:border-violet-400/25 dark:bg-violet-400/10">
               <p className="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-200">8 karakterli davet kodu</p>
