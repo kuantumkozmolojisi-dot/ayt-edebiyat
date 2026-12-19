@@ -158,9 +158,12 @@ async function query_getTopic(slug: string) {
   const parent = topic.parent_id ? await getRow("literary_periods", topic.parent_id) : null;
   return {
     ...withId(topic),
-    detail: topic.content ?? "",
+    title: String(topic.title ?? ""),
+    slug: String(topic.slug ?? topic.$id),
+    summary: String(topic.summary ?? ""),
+    detail: String(topic.content ?? ""),
     exam_note: "",
-    periods: parent ? { id: parent.$id, name: parent.name, slug: parent.slug } : null,
+    periods: parent ? { id: parent.$id, name: String(parent.name ?? ""), slug: String(parent.slug ?? parent.$id) } : null,
   };
 }
 
