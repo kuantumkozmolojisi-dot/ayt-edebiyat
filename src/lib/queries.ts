@@ -208,8 +208,14 @@ async function query_getWork(slug: string) {
 
 async function query_getMovements() {
   return (await listRows("literary_movements", [Query.equal("published", true)]))
-    .map((row) => ({ ...withId(row), features: row.features ?? "[]" }))
-    .sort((a, b) => String(a.name).localeCompare(String(b.name), "tr"));
+    .map((row) => ({
+      ...withId(row),
+      slug: String(row.slug ?? row.$id),
+      name: String(row.name ?? ""),
+      description: String(row.description ?? ""),
+      features: typeof row.features === "string" ? row.features : JSON.stringify(row.features ?? []),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, "tr"));
 }
 
 async function query_getGlossary() {
