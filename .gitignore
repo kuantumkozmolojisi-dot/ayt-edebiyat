@@ -8,3 +8,10 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .netlify
+
+# Cloudflare Workers / OpenNext
+.open-next
+.wrangler
+.dev.vars
+worker-configuration.d.ts
+cloudflare-env.d.ts
