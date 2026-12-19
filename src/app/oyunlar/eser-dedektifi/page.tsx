@@ -2,7 +2,9 @@ import { FileSearch } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { WorkDetectiveGame } from "@/components/work-detective-game";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getWorks } from "@/lib/queries";
+import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { Query, TablesDB } from "appwrite";
 
 export const metadata = {
   title: "Eser Dedektifi",
@@ -27,32 +29,19 @@ function safeSummary(summary: string, forbidden: string[]) {
 }
 
 export default async function WorkDetectivePage() {
-  const supabase = createSupabaseServerClient();
   const current = await getCurrentUser();
-  const { data } = await supabase
-    .from("works")
-    .select("id, title, genre, publish_year, summary, authors!inner(id, name, published, needs_review, periods(name))")
-    .eq("published", true)
-    .eq("needs_review", false)
-    .eq("authors.published", true)
-    .eq("authors.needs_review", false)
-    .order("title");
-
-  const works = (data ?? [])
-    .map((item: any) => {
-      const author = relationOne(item.authors);
-      const period = relationOne(author?.periods);
-      return {
-        id: item.id,
-        title: item.title,
-        genre: item.genre ?? "",
-        publishYear: item.publish_year ?? 0,
-        summary: item.summary ?? "",
-        authorId: author?.id ?? "",
-        authorName: author?.name ?? "",
-        periodName: period?.name ?? ""
-      };
-    })
+  const workRows = await getWorks();
+  const works = workRows
+    .map((item: any) => ({
+      id: item.id,
+      title: item.title,
+      genre: item.genre ?? "",
+      publishYear: Number(item.publish_year ?? 0),
+      summary: item.summary ?? "",
+      authorId: item.authors?.id ?? "",
+      authorName: item.authors?.name ?? "",
+      periodName: item.period || item.authors?.period || "",
+    }))
     .filter((item: any) => item.title && item.authorId && item.authorName);
 
   const clueReadyWorks = works.filter((work: any) =>
@@ -63,13 +52,16 @@ export default async function WorkDetectivePage() {
 
   let bestScore = 0;
   let totalGames = 0;
-  if (current) {
-    const [{ data: best }, { count }] = await Promise.all([
-      supabase.from("game_scores").select("score").eq("user_id", current.user.id).order("score", { ascending: false }).limit(1).maybeSingle(),
-      supabase.from("game_scores").select("id", { count: "exact", head: true }).eq("user_id", current.user.id)
-    ]);
-    bestScore = best?.score ?? 0;
-    totalGames = count ?? 0;
+  const secret = current ? await getAppwriteSessionSecret() : null;
+  if (current && secret) {
+    const tables = new TablesDB(createAppwriteSessionClient(secret));
+    const history = await tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "game_scores",
+      queries: [Query.equal("user_id", current.user.id), Query.orderDesc("score"), Query.limit(100)],
+    });
+    bestScore = history.rows.reduce((best: number, row: any) => Math.max(best, Number(row.score ?? 0)), 0);
+    totalGames = history.total ?? history.rows.length;
   }
 
   return (
