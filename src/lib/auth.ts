@@ -38,6 +38,7 @@ export async function getCurrentUser() {
       user: {
         ...user,
         id: user.$id,
+        created_at: user.$createdAt,
         email_confirmed_at: user.emailVerification ? user.$updatedAt : null,
       },
       profile,
