@@ -5,7 +5,8 @@ import { getGlossary } from "@/lib/queries";
 
 export const metadata = { title: "Edebiyat Sözlüğü" };
 
-export default async function GlossaryPage({ searchParams }: { searchParams?: { ara?: string } }) {
+export default async function GlossaryPage({ searchParams: searchParamsPromise }: { searchParams?: Promise<{ ara?: string }> }) {
+  const searchParams = searchParamsPromise ? await searchParamsPromise : undefined;
   const terms = await getGlossary();
 
   return (
