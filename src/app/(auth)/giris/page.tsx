@@ -6,7 +6,7 @@ import Link from "next/link";
 import {
   ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole, Mail
 } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { loginWithAppwrite } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -45,19 +45,9 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password
-      });
-
-      if (signInError) {
-        setError(friendlyLoginError(signInError.message));
-        return;
-      }
-
-      if (!data.session) {
-        setError("Giriş oturumu oluşturulamadı. Biraz sonra tekrar dene.");
+      const result = await loginWithAppwrite(email, password);
+      if (!result.ok) {
+        setError(result.message || "Giriş yapılamadı. Bilgilerini kontrol edip tekrar dene.");
         return;
       }
 
