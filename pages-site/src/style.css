@@ -529,3 +529,48 @@
   .physics-objectives{grid-template-columns:minmax(0,1fr)}
   .physics-source-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Netrota · Physics study layout: keep the selected lesson beside the topic map. */
+.physics-study-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 18px;
+}
+.physics-topic-list { min-width: 0; }
+.physics-topic-list .physics-units-grid { margin-top: 0; }
+.physics-study-layout .physics-lesson-panel {
+  position: sticky;
+  top: 94px;
+  align-self: start;
+  max-height: calc(100vh - 112px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-margin-top: 90px;
+}
+.physics-study-layout .physics-lesson-panel:focus { outline: none; }
+.test-difficulty-line {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15px;
+}
+@media (max-width: 980px) {
+  .physics-study-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .92fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .physics-study-layout { grid-template-columns: minmax(0, 1fr); }
+  .physics-study-layout .physics-lesson-panel {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+    scroll-margin-top: 88px;
+  }
+}
