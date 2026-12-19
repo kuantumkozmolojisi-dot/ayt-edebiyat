@@ -95,6 +95,8 @@ async function query_getPeriod(slug: string) {
   });
   return {
     ...withId(period),
+    name: String(period.name ?? ""),
+    slug: String(period.slug ?? period.$id),
     summary: period.description ?? "",
     start_year: null,
     end_year: null,
