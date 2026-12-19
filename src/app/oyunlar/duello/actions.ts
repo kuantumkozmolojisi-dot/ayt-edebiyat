@@ -325,22 +325,18 @@ export async function createDuelAction(input: CreateInput) {
         completed_at: null,
       },
     });
-    await db.createRows({
+    await Promise.all(selected.map((question, index) => db.createRow({
       databaseId: APPWRITE_DATABASE_ID,
       tableId: QUESTIONS,
-      rows: selected.map((question, index) => ({
-        $id: stableId("question", roomId, index + 1),
-        data: {
-          room_id: roomId,
-          position: index + 1,
-          question_id: question.$id,
-          correct_option: String(question.correct_option).toUpperCase(),
-          resolved_at: null,
-          advanced_at: null,
-        },
-        permissions: [],
-      })),
-    });
+      rowId: stableId("question", roomId, index + 1),
+      permissions: [],
+      data: {
+        room_id: roomId,
+        position: index + 1,
+        question_id: question.$id,
+        correct_option: String(question.correct_option).toUpperCase(),
+      },
+    })));
     return { ok: true as const, data: { roomId: room.$id, code, status: "waiting", maxPlayers: input.maxPlayers } };
   } catch (error) {
     return { ok: false as const, error: errorMessage(error, "Düello odası oluşturulamadı.") };
