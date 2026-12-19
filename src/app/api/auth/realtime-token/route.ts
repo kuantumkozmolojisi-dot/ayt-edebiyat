@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { Account } from "appwrite";
+import { Account } from "node-appwrite";
 import { createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
 
 export const dynamic = "force-dynamic";
