@@ -544,19 +544,18 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           </div>
 
           <div className="relative isolate overflow-hidden rounded-2xl">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.11] dark:opacity-[0.15]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.16] dark:opacity-[0.19]">
               <div className="flex h-56 w-56 flex-col items-center justify-center rounded-full border-[3px] border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-64 sm:w-64">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-current text-xl font-black tracking-tight">N</span>
                 <span className="mt-2 text-2xl font-black tracking-[0.24em]">NETROTA</span>
                 <span className="mt-1 text-[9px] font-extrabold tracking-[0.24em]">ÖZGÜN EĞİTİM</span>
               </div>
             </div>
-            <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
-              {currentQuestion.body}
-            </h1>
-          </div>
-
-          <div className="mt-7 space-y-3">
+            <div className="relative z-10">
+              <h1 key={currentQuestion.id} aria-live="polite" className="text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
+                {currentQuestion.body}
+              </h1>
+              <div className="mt-7 space-y-3">
             {options(currentQuestion).map((option) => {
               const selected = answers[currentQuestion.id] === option.key;
               return (
@@ -580,7 +579,9 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   {selected && <CheckCircle2 className="h-5 w-5 shrink-0 text-violet-600 dark:text-violet-300" />}
                 </button>
               );
-            })}
+              })}
+              </div>
+            </div>
           </div>
 
           {answers[currentQuestion.id] && (
