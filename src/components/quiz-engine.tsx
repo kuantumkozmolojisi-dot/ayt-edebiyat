@@ -403,7 +403,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <Link href="/testler" className="inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
               <ArrowLeft className="h-5 w-5" /> Testlere dön
             </Link>
-            <span className="text-xs font-black tracking-[.14em] text-violet-700 dark:text-violet-300">AYT EDEBİYAT</span>
+            <span className="rounded-full border border-amber-300/70 bg-gradient-to-r from-slate-950 via-slate-800 to-slate-950 px-4 py-2 text-[11px] font-black tracking-[.24em] text-amber-300 shadow-md shadow-slate-950/15">NETROTA</span>
           </div>
         </header>
         <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6">
@@ -462,7 +462,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <ArrowLeft className="h-5 w-5" /> <span className="hidden xs:inline">Testlerden çık</span><span className="xs:hidden">Çık</span>
           </Link>
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate text-sm font-black sm:text-base">AYT Edebiyat</p>
+            <p className="inline-flex items-center justify-center rounded-full border border-amber-300/70 bg-gradient-to-r from-slate-950 via-slate-800 to-slate-950 px-4 py-1.5 text-[11px] font-black tracking-[.24em] text-amber-300 shadow-md shadow-slate-950/15">NETROTA</p>
             <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">{quiz.title}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
@@ -544,11 +544,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           </div>
 
           <div className="relative isolate overflow-hidden rounded-2xl">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.055] dark:opacity-[0.075]">
-              <div className="flex h-48 w-48 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-56 sm:w-56">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.11] dark:opacity-[0.15]">
+              <div className="flex h-56 w-56 flex-col items-center justify-center rounded-full border-[3px] border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-64 sm:w-64">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-current text-xl font-black tracking-tight">N</span>
-                <span className="mt-2 text-xl font-black tracking-[0.2em]">NETROTA</span>
-                <span className="mt-1 text-[8px] font-bold tracking-[0.22em]">ÖZGÜN EĞİTİM</span>
+                <span className="mt-2 text-2xl font-black tracking-[0.24em]">NETROTA</span>
+                <span className="mt-1 text-[9px] font-extrabold tracking-[0.24em]">ÖZGÜN EĞİTİM</span>
               </div>
             </div>
             <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
