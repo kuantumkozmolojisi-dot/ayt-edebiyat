@@ -1,4 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChartNoAxesCombined } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
 import { appwriteAdminFetch } from "@/lib/appwrite/admin";
@@ -77,7 +78,7 @@ export default async function VisitorAnalyticsPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <PageHeading eyebrow="YÖNETİM PANELİ" title="Ziyaretçi İstatistikleri" description="Açık rıza veren ziyaretçilerden gelen anonim tarayıcı ve sayfa görüntüleme kayıtları. IP adresi saklanmaz." meta="Appwrite · Son 100 kayıt" />
+      <PageHeading eyebrow="YÖNETİM PANELİ" title="Ziyaretçi İstatistikleri" description="Açık rıza veren ziyaretçilerden gelen anonim tarayıcı ve sayfa görüntüleme kayıtları. IP adresi saklanmaz." icon={<ChartNoAxesCombined />} meta="Appwrite · Son 100 kayıt" />
       {error ? <Card><CardContent className="p-5 text-sm text-amber-800 dark:text-amber-200">{error}</CardContent></Card> : (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
