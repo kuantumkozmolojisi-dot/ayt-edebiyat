@@ -59,12 +59,14 @@ Bu tablo, 19 Aralık 2026 tarihinde bağlı Appwrite `NETROTA` projesinden okuna
 | Edebî dönem | 9 |
 | Edebî akım | 14 |
 | Sözlük terimi | 30 |
+| Benzersiz soru kaydı | 64 |
 | Kaynağı doğrulanmış, yayımlanmış özgün soru | 50 |
+| İnceleme bekleyen, yayımlanmamış soru taslağı | 14 |
 | Yayımlanmış test/deneme | 6 |
 | Test-soru atama kaydı | 100 |
 | Yayımlanmış bilgi kartı | 19 |
 
-Test-soru atama kaydı sayısı benzersiz soru sayısı değildir; aynı soru birden fazla testte kullanılabilir.
+Test-soru atama kaydı sayısı benzersiz soru sayısı değildir; aynı soru birden fazla testte kullanılabilir. GitHub'dan aktarılan 14 soru taslağı `published=false` ve `needs_review=true` durumundadır; kaynak/ikinci inceleme tamamlanmadan öğrencilere gösterilmez.
 
 ### Öğrenci ve yönetim verisi aktarım durumu
 
