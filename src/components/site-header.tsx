@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { ID, Query } from "appwrite";
+import { appwriteAccount, appwriteTables } from "@/lib/appwrite/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
@@ -91,68 +92,72 @@ export function SiteHeader() {
     (isAdmin && pathname.startsWith("/admin"));
 
   useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
     let active = true;
 
-    const loadAdminStatus = async (userId: string | null) => {
-      if (!userId) {
+    void appwriteAccount.get().then(async (user) => {
+      try {
+        const profile = await appwriteTables.getRow({
+          databaseId: "netrota-main",
+          tableId: "profiles",
+          rowId: user.$id,
+        });
+        if (active) setIsAdmin(profile.role === "admin");
+      } catch {
         if (active) setIsAdmin(false);
-        return;
       }
-
-      const { data } = await supabase
-        .from("profiles")
-        .select("role")
-        .eq("id", userId)
-        .maybeSingle();
-
-      if (active) setIsAdmin(data?.role === "admin");
-    };
-
-    void supabase.auth.getUser().then(({ data: { user } }) => {
-      void loadAdminStatus(user?.id ?? null);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      const userId = session?.user?.id ?? null;
-      queueMicrotask(() => {
-        void loadAdminStatus(userId);
-      });
+    }).catch(() => {
+      if (active) setIsAdmin(false);
     });
 
     return () => {
       active = false;
-      subscription.unsubscribe();
     };
   }, []);
 
   useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
     const getLocalDate = () => new Intl.DateTimeFormat("en-CA", {
       timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
     }).format(new Date());
 
     const recordToday = async (userId: string) => {
       const activityDate = getLocalDate();
-      if (recordedDate.current === userId + ":" + activityDate) return;
-      const { error } = await supabase.from("user_activity_days").upsert(
-        { user_id: userId, activity_date: activityDate },
-        { onConflict: "user_id,activity_date", ignoreDuplicates: true }
-      );
-      if (!error) recordedDate.current = userId + ":" + activityDate;
-      else console.warn("Günlük çalışma kaydı oluşturulamadı:", error.message);
+      const recordKey = userId + ":" + activityDate;
+      if (recordedDate.current === recordKey) return;
+
+      try {
+        const existing = await appwriteTables.listRows({
+          databaseId: "netrota-main",
+          tableId: "activity_days",
+          queries: [
+            Query.equal("user_id", userId),
+            Query.equal("activity_date", activityDate),
+            Query.limit(1),
+          ],
+        });
+
+        if ((existing.rows ?? []).length === 0) {
+          await appwriteTables.createRow({
+            databaseId: "netrota-main",
+            tableId: "activity_days",
+            rowId: ID.unique(),
+            data: { user_id: userId, activity_date: activityDate, minutes: 0 },
+          });
+        }
+        recordedDate.current = recordKey;
+      } catch (error) {
+        console.warn("Günlük çalışma kaydı oluşturulamadı:", error);
+      }
     };
 
     let activeUserId: string | null = null;
-    void supabase.auth.getUser().then(({ data: { user } }) => {
-      activeUserId = user?.id ?? null;
-      if (activeUserId) void recordToday(activeUserId);
-    });
+    let active = true;
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      activeUserId = session?.user?.id ?? null;
-      if (activeUserId) void recordToday(activeUserId);
-      else recordedDate.current = null;
+    void appwriteAccount.get().then((user) => {
+      if (!active) return;
+      activeUserId = user.$id;
+      return recordToday(user.$id);
+    }).catch(() => {
+      activeUserId = null;
     });
 
     const refreshActivity = () => {
@@ -162,7 +167,7 @@ export function SiteHeader() {
     document.addEventListener("visibilitychange", refreshActivity);
 
     return () => {
-      subscription.unsubscribe();
+      active = false;
       window.removeEventListener("focus", refreshActivity);
       document.removeEventListener("visibilitychange", refreshActivity);
     };
