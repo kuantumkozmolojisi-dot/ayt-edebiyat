@@ -35,7 +35,7 @@ export async function updatePasswordWithAppwrite(newPassword: string) {
   const secret = await getAppwriteSessionSecret();
   if (!current || !secret) throw new Error("Oturumun sona ermiş. Yeniden giriş yap.");
 
-  const { Account } = await import("appwrite");
+  const { Account } = await import("node-appwrite");
   try {
     await new Account(createAppwriteSessionClient(secret)).updatePassword({ password: newPassword });
   } catch (error) {
