@@ -56,14 +56,14 @@ async function query_getHomeData() {
     .map((test) => ({
       id: test.$id,
       slug: test.$id,
-      title: test.title,
-      description: test.description ?? "",
-      duration_minutes: test.duration_minutes,
-      kind: test.test_type,
+      title: String(test.title ?? ""),
+      description: String(test.description ?? ""),
+      duration_minutes: Number(test.duration_minutes ?? 0),
+      kind: String(test.test_type ?? "test"),
     }));
   return {
     stats: { topics: topics.length, authors: authors.length, works: works.length, questions: questions.length },
-    latestTopics: topics.slice(0, 6).map((topic) => ({ ...withId(topic), periods: null })),
+    latestTopics: topics.slice(0, 6).map((topic) => ({ ...withId(topic), title: String(topic.title ?? ""), slug: String(topic.slug ?? topic.$id), summary: String(topic.summary ?? ""), periods: null })),
     featuredQuizzes,
   };
 }
@@ -71,7 +71,7 @@ async function query_getHomeData() {
 async function query_getPeriods() {
   return (await listRows("literary_periods", [Query.equal("published", true)]))
     .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
-    .map((row) => ({ ...withId(row), summary: row.description ?? "", start_year: null, end_year: null }));
+    .map((row) => ({ ...withId(row), name: String(row.name ?? ""), slug: String(row.slug ?? row.$id), summary: String(row.description ?? ""), start_year: null, end_year: null }));
 }
 
 async function query_getPeriod(slug: string) {
@@ -122,7 +122,10 @@ async function query_getTopics() {
   const periodById = new Map(periods.map((period) => [period.$id, { name: period.name, slug: period.slug }]));
   return topics.sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0)).map((topic) => ({
     ...withId(topic),
-    detail: topic.content ?? "",
+    title: String(topic.title ?? ""),
+    slug: String(topic.slug ?? topic.$id),
+    summary: String(topic.summary ?? ""),
+    detail: String(topic.content ?? ""),
     exam_note: "",
     periods: topic.parent_id ? periodById.get(topic.parent_id) ?? null : null,
   }));
@@ -177,12 +180,14 @@ async function query_getAuthors() {
     const period = periods.find((p) => p.name === author.period);
     return {
       ...withId(author),
-      bio: author.biography ?? "",
+      name: String(author.name ?? ""),
+      slug: String(author.slug ?? author.$id),
+      bio: String(author.biography ?? ""),
       birth_year: null,
       death_year: null,
-      periods: period ? { name: period.name, slug: period.slug } : null,
+      periods: period ? { name: String(period.name ?? ""), slug: String(period.slug ?? period.$id) } : null,
       movements: movements.find((m) => String(author.biography ?? "").toLowerCase().includes(String(m.name).toLowerCase()))
-        ? { name: movements.find((m) => String(author.biography ?? "").toLowerCase().includes(String(m.name).toLowerCase()))?.name }
+        ? { name: String(movements.find((m) => String(author.biography ?? "").toLowerCase().includes(String(m.name).toLowerCase()))?.name ?? "") }
         : null,
     };
   });
@@ -194,7 +199,7 @@ async function query_getAuthor(slug: string) {
   const author = authors.find((item: any) => item.slug === slug || normalizeAuthorSlug(item.slug) === normalizeAuthorSlug(slug));
   if (!author) return null;
   const works = await listRows("works", [Query.equal("author_id", author.id), Query.equal("published", true)]);
-  return { ...author, works: works.map((work) => ({ ...withId(work), publish_year: null })) };
+  return { ...author, works: works.map((work) => ({ ...withId(work), title: String(work.title ?? ""), slug: work.$id, summary: String(work.summary ?? ""), genre: String(work.genre ?? ""), publish_year: work.publish_year ?? null })) };
 }
 
 async function query_getWorks() {
@@ -205,7 +210,7 @@ async function query_getWorks() {
   const authorById = new Map(authors.map((author) => [author.$id, author]));
   return works.sort((a, b) => String(a.title).localeCompare(String(b.title), "tr")).map((work) => {
     const author = work.author_id ? authorById.get(work.author_id) : null;
-    return { ...withId(work), slug: work.$id, authors: author ? { id: author.$id, name: author.name, slug: author.slug, period: author.period } : null };
+    return { ...withId(work), title: String(work.title ?? ""), slug: work.$id, summary: String(work.summary ?? ""), genre: String(work.genre ?? ""), publish_year: work.publish_year ?? null, authors: author ? { id: author.$id, name: String(author.name ?? ""), slug: String(author.slug ?? author.$id), period: String(author.period ?? "") } : null };
   });
 }
 
@@ -252,10 +257,10 @@ async function query_getQuizzes() {
     return {
       id: test.$id,
       slug: test.$id,
-      title: test.title,
-      description: test.description ?? "",
-      duration_minutes: test.duration_minutes,
-      kind: test.test_type,
+      title: String(test.title ?? ""),
+      description: String(test.description ?? ""),
+      duration_minutes: Number(test.duration_minutes ?? 0),
+      kind: String(test.test_type ?? "test"),
       topics: null,
       quiz_questions: [{ count }],
     };
