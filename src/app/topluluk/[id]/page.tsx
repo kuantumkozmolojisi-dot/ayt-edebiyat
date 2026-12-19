@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Crown, Medal, Trophy, Users, CalendarDays, ClipboardList } from "lucide-react";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth";
+import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { appwriteAdminFetch } from "@/lib/appwrite/admin";
+import { Query, TablesDB } from "appwrite";
 import { leaveStudyGroup, removeGroupMember } from "../actions";
 import { ConfirmActionForm, CopyInviteCode } from "./group-controls";
 import { StudyGroupChat } from "./group-chat";
@@ -14,32 +17,79 @@ type Props = {
 };
 
 export default async function StudyGroupPage({ params, searchParams }: Props) {
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/giris");
+  const current = await getCurrentUser();
+  if (!current) redirect("/giris");
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) redirect("/giris");
+  const user = { id: current.user.id };
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
 
-  const { data: group } = await supabase.from("study_groups")
-    .select("id, name, description, invite_code, owner_id, created_at")
-    .eq("id", params.id).maybeSingle();
-  if (!group) notFound();
+  const groupRow = await tables.getRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_groups",
+    rowId: params.id,
+  }).catch(() => null);
+  if (!groupRow) notFound();
+  const group = { ...groupRow, id: groupRow.$id };
 
   const period = ["all", "week", "month"].includes(searchParams?.period ?? "")
     ? searchParams?.period ?? "all" : "all";
 
-  const [{ data: members, error: membersError }, { data: leaderboard, error: leaderboardError }] = await Promise.all([
-    supabase.from("study_group_members").select("user_id, display_name, member_role, joined_at")
-      .eq("group_id", group.id).order("joined_at", { ascending: true }),
-    supabase.rpc("get_study_group_leaderboard", { p_group_id: group.id, p_period: period })
+  const [memberResponse, chatResponse] = await Promise.all([
+    tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "study_group_members",
+      queries: [Query.equal("group_id", group.id), Query.orderAsc("created_at"), Query.limit(100)],
+    }),
+    tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "study_group_messages",
+      queries: [Query.equal("group_id", group.id), Query.orderDesc("created_at"), Query.limit(100)],
+    }),
   ]);
 
-  const memberRows = (members ?? []) as Array<{ user_id: string; display_name: string; member_role: string; joined_at: string }>;
-  const leaderboardRows = (leaderboard ?? []) as Array<{ user_id: string; display_name: string; attempt_count: number | string; correct_total: number | string; net_total: number | string }>;
+  const memberRows = (memberResponse.rows ?? []).map((row: any) => ({
+    id: row.$id,
+    user_id: row.user_id,
+    display_name: row.display_name,
+    member_role: row.member_role,
+    joined_at: row.created_at,
+  })) as Array<{ id: string; user_id: string; display_name: string; member_role: string; joined_at: string }>;
   const myRole = memberRows.find((member) => member.user_id === user.id)?.member_role;
   if (!myRole) notFound();
 
-  const { data: chatMessages } = await supabase.from("study_group_messages")
-    .select("id, user_id, display_name, body, created_at")
-    .eq("group_id", group.id).order("created_at", { ascending: false }).limit(100);
+  const chatMessages = (chatResponse.rows ?? []).map((row: any) => ({
+    id: row.$id,
+    user_id: row.user_id,
+    display_name: row.display_name,
+    body: row.body,
+    created_at: row.created_at,
+  })).reverse();
+
+  let leaderboardRows: Array<{ user_id: string; display_name: string; attempt_count: number; correct_total: number; net_total: number }> = [];
+  let leaderboardError: any = null;
+  try {
+    const since = period === "week" ? Date.now() - 7 * 86400000 : period === "month" ? Date.now() - 30 * 86400000 : 0;
+    leaderboardRows = await Promise.all(memberRows.map(async (member) => {
+      const query = encodeURIComponent(JSON.stringify({ method: "equal", attribute: "user_id", values: [member.user_id] }));
+      const limit = encodeURIComponent(JSON.stringify({ method: "limit", values: [100] }));
+      const response = await appwriteAdminFetch<{ rows?: any[] }>(
+        `/databases/${APPWRITE_DATABASE_ID}/tables/quiz_attempts/rows?queries%5B%5D=${query}&queries%5B%5D=${limit}`
+      );
+      const attempts = (response.rows ?? []).filter((attempt) => !since || new Date(attempt.completed_at).getTime() >= since);
+      return {
+        user_id: member.user_id,
+        display_name: member.display_name,
+        attempt_count: attempts.length,
+        correct_total: attempts.reduce((sum, attempt) => sum + Number(attempt.correct_count ?? 0), 0),
+        net_total: Number(attempts.reduce((sum, attempt) => sum + Number(attempt.net ?? 0), 0).toFixed(2)),
+      };
+    }));
+    leaderboardRows.sort((a, b) => b.net_total - a.net_total || b.correct_total - a.correct_total);
+  } catch (error) {
+    leaderboardError = error;
+  }
+  const membersError = null;
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
   const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
