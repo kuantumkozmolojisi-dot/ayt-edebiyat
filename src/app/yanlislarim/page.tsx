@@ -5,7 +5,7 @@ import { ClipboardX } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
 import { APPWRITE_DATABASE_ID, createAppwritePublicClient, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
-import { Query, TablesDB } from "appwrite";
+import { Query, TablesDB } from "node-appwrite";
 
 export const metadata = { title: "Yanlışlarım" };
 
