@@ -94,6 +94,7 @@ export default function PhysicsTopicPage({
 
       {lesson ? (
         <>
+          <ReadingMode title={`${topic.title} · Konu özeti`}>
           <section className="relative overflow-hidden rounded-3xl border border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 dark:border-sky-400/15 dark:from-sky-950/30 dark:via-slate-900 dark:to-indigo-950/20 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-[10px] font-black tracking-[.14em] text-sky-800 dark:text-sky-200">
@@ -107,6 +108,7 @@ export default function PhysicsTopicPage({
             <p className="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">{lesson.summary}</p>
             <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">{lesson.priorityReason}</p>
           </section>
+          </ReadingMode>
 
           <nav aria-label="Fizik konu çalışma bölümleri" className="grid grid-cols-3 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
             {[
@@ -127,8 +129,7 @@ export default function PhysicsTopicPage({
           </nav>
 
           {tab === "ozet" && (
-            <ReadingMode title={`${topic.title} · Konu özeti`}>
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+            <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
                 <div className="flex items-center gap-2 text-xs font-black tracking-[.14em] text-sky-700 dark:text-sky-300">
                   <CheckCircle2 className="h-4 w-4" /> ÖĞRENME HEDEFLERİ
                 </div>
@@ -150,8 +151,7 @@ export default function PhysicsTopicPage({
                   </Link>
                 </div>
               </section>
-            </ReadingMode>
-          )}
+)}
 
           {tab === "detay" && (
             <ReadingMode title={`${topic.title} · Ayrıntılı konu anlatımı`}>
