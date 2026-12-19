@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ID } from "appwrite";
+import { appwriteAdminFetch } from "@/lib/appwrite/admin";
+import { APPWRITE_DATABASE_ID } from "@/lib/appwrite/schema";
+
+export const runtime = "nodejs";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PATH_PATTERN = /^\/[a-zA-Z0-9/_-]{0,159}$/;
@@ -14,20 +18,28 @@ export async function POST(request: NextRequest) {
     if (!UUID_PATTERN.test(visitorId) || !UUID_PATTERN.test(sessionId) || !PATH_PATTERN.test(path) || path.includes("//")) {
       return NextResponse.json({ error: "Geçersiz ziyaret kaydı." }, { status: 400 });
     }
-
-    const supabase = createSupabaseServerClient();
-    const { error } = await supabase.rpc("record_site_visit", {
-      p_visitor_id: visitorId,
-      p_session_id: sessionId,
-      p_page_path: path
-    });
-
-    if (error) {
-      return NextResponse.json({ error: "Ziyaret kaydı alınamadı." }, { status: 503 });
+    if (path === "/admin" || path.startsWith("/admin/") || path === "/panel" || path.startsWith("/panel/")) {
+      return new NextResponse(null, { status: 204 });
     }
 
+    await appwriteAdminFetch(
+      `/databases/${APPWRITE_DATABASE_ID}/tables/site_visits/rows`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          rowId: ID.unique(),
+          data: {
+            visitor_id: visitorId,
+            session_id: sessionId,
+            page_path: path,
+            visited_at: new Date().toISOString(),
+          },
+        }),
+      },
+    );
     return new NextResponse(null, { status: 204 });
-  } catch {
-    return NextResponse.json({ error: "İstek işlenemedi." }, { status: 400 });
+  } catch (error) {
+    console.error("Appwrite ziyaret kaydı alınamadı:", error);
+    return NextResponse.json({ error: "Ziyaret kaydı şu anda alınamıyor." }, { status: 503 });
   }
 }
