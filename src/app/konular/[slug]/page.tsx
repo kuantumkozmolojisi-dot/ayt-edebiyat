@@ -7,18 +7,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TopicExamNotes, TopicLessonContent } from "@/components/topic-lesson-content";
 import { getTopicLesson } from "@/lib/topic-lessons";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const topic = await getTopic(params.slug);
   return { title: topic?.title ?? "Konu bulunamadı", description: topic?.summary };
 }
 
 export default async function TopicPage({
-  params,
-  searchParams
+  params: paramsPromise,
+  searchParams: searchParamsPromise
 }: {
-  params: { slug: string };
-  searchParams: { tab?: string };
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
+  const params = await paramsPromise;
+  const searchParams = await searchParamsPromise;
   const storedTopic = await getTopic(params.slug);
   if (!storedTopic) notFound();
   const topic = { ...storedTopic, ...(getTopicLesson(params.slug) ?? {}) };
