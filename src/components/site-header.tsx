@@ -20,6 +20,7 @@ const primaryLinks = [
 ];
 
 const studyLinks = [
+  { href: "/fizik", label: "Fizik Öğrenme Alanı" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -62,6 +63,7 @@ export function SiteHeader() {
     {
       title: "ÇALIŞMA",
       links: [
+        { href: "/fizik", label: "Fizik Öğrenme Alanı" },
         { href: "/konular", label: "Konular" },
         { href: "/ozetler", label: "Konu Özetleri" },
         { href: "/donemler", label: "Edebiyat Dönemleri" },
