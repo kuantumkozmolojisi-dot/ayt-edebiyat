@@ -77,7 +77,7 @@ export default function BiologyHomePage() {
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
         <p className="font-bold">Resmî kaynaklar</p>
         <div className="mt-2 flex flex-wrap gap-4">
-          <a href="https://tymm.meb.gov.tr/ogretim-programlari/ders/biyoloji-dersi" target="_blank" rel="noreferrer" className="font-bold text-emerald-700 underline dark:text-emerald-300">MEB · Türkiye Yüzyılı Maarif Modeli Biyoloji</a>
+          <a href="https://tymm.meb.gov.tr/ogretim-programlari/biyoloji-dersi/11" target="_blank" rel="noreferrer" className="font-bold text-emerald-700 underline dark:text-emerald-300">MEB · Türkiye Yüzyılı Maarif Modeli Biyoloji</a>
           <a href="https://ttkb.meb.gov.tr/www/osym-tarafindan-2027-yilinda-gerceklestirilecek-yuksekogretim-kurumlari-sinavi039na-yks-esas-derslere-ait-konu-ve-kazanimlar-bakanligimizca-belirlendi/icerik/950/tr" target="_blank" rel="noreferrer" className="font-bold text-emerald-700 underline dark:text-emerald-300">MEB TTKB · 2027 YKS konu ve kazanımları</a>
         </div>
       </section>
