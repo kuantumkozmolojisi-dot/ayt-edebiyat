@@ -50,8 +50,9 @@ export async function loginWithAppwrite(email: string, password: string) {
     return { ok: true };
   } catch (error) {
     const message = error instanceof Error ? error.message.toLowerCase() : "";
-    if (message.includes("invalid credentials") || message.includes("user_invalid_token")) {
-      return { ok: false, message: "E-posta veya şifre hatalı. Bilgilerini kontrol edip tekrar dene." };
+    const errorType = error && typeof error === "object" && "type" in error ? String((error as { type?: unknown }).type ?? "") : "";
+    if (["user_invalid_credentials", "user_not_found", "user_blocked"].includes(errorType) || message.includes("invalid credentials") || message.includes("user_invalid_token")) {
+      return { ok: false, message: "E-posta veya şifre hatalı. Eski sistemdeki hesaplar yeni Appwrite hesabına otomatik aktarılmadıysa, aynı e-posta adresiyle ücretsiz kayıt oluşturabilirsin. E-posta doğrulaması istenmez." };
     }
     if (message.includes("rate limit") || message.includes("too many")) {
       return { ok: false, message: "Çok fazla giriş denemesi yapıldı. Biraz bekleyip tekrar dene." };
@@ -73,6 +74,7 @@ export async function registerWithAppwrite(fullName: string, email: string, pass
   try {
     const account = new Account(createAppwritePublicClient());
     await account.create({ userId: ID.unique(), email: normalizedEmail, password, name: normalizedName });
+    // Appwrite permits unverified users to sign in. No verification email or OTP is sent.
     const session = await account.createEmailPasswordSession({ email: normalizedEmail, password });
     await setAppwriteSessionCookie(session.secret, session.expire);
     const signedIn = new Account(createAppwriteSessionClient(session.secret));

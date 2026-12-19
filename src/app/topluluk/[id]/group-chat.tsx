@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react";
 import { MessageCircle, Send, Loader2, Sparkles, Users } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { subscribeToAppwriteTable } from "@/lib/appwrite/realtime";
 import { sendStudyGroupMessage } from "../actions";
 
 type ChatMessage = {
@@ -39,52 +39,35 @@ export function StudyGroupChat({
   const [messages, setMessages] = useState(initialMessages);
   const [body, setBody] = useState("");
   const [error, setError] = useState("");
+  const [connection, setConnection] = useState<"connecting" | "connected" | "reconnecting">("connecting");
   const [isPending, startTransition] = useTransition();
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
     let active = true;
-    const channel = supabase
-      .channel(`study-group-chat-${groupId}`)
-      .on("postgres_changes", {
-        event: "INSERT",
-        schema: "public",
-        table: "study_group_messages",
-        filter: `group_id=eq.${groupId}`
-      }, (payload) => {
-        const next = payload.new as ChatMessage;
-        if (!active) return;
-        setMessages((current) => current.some((item) => item.id === next.id)
-          ? current
-          : [...current, next].slice(-100));
-      })
-      .subscribe(async (status) => {
-        if (status === "SUBSCRIBED") {
-          const { data } = await supabase
-            .from("study_group_messages")
-            .select("id, user_id, display_name, body, created_at")
-            .eq("group_id", groupId)
-            .order("created_at", { ascending: false })
-            .limit(100);
-          if (active && data) {
-            setMessages((current) => {
-              const merged = new Map<string, ChatMessage>();
-              for (const message of current) merged.set(message.id, message);
-              for (const message of data as ChatMessage[]) merged.set(message.id, message);
-              return [...merged.values()]
-                .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())
-                .slice(-100);
-            });
-          }
-        }
-      });
-
-    return () => {
-      active = false;
-      void supabase.removeChannel(channel);
+    let unsubscribe: (() => Promise<void>) | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const stop = async () => { const current = unsubscribe; unsubscribe = null; if (current) await current(); };
+    const connect = async () => {
+      if (!active) return;
+      try {
+        unsubscribe = await subscribeToAppwriteTable("study_group_messages", (event) => {
+          if (!active || !event.events.some((name) => name.endsWith(".create"))) return;
+          const row = event.payload;
+          if (String(row.group_id ?? "") !== groupId) return;
+          const next: ChatMessage = { id: String(row.$id ?? ""), user_id: String(row.user_id ?? ""), display_name: String(row.display_name ?? "Öğrenci"), body: String(row.body ?? ""), created_at: String(row.created_at ?? new Date().toISOString()) };
+          if (!next.id) return;
+          setMessages((current) => current.some((item) => item.id === next.id) ? current : [...current, next].slice(-100));
+        });
+        if (!active) { await stop(); return; }
+        setConnection("connected");
+        timer = setTimeout(() => { setConnection("reconnecting"); void rotate(); }, 10 * 60 * 1000);
+      } catch { if (active) { setConnection("reconnecting"); timer = setTimeout(() => void connect(), 5000); } }
     };
+    const rotate = async () => { await stop(); if (active) void connect(); };
+    void connect();
+    return () => { active = false; if (timer) clearTimeout(timer); void stop(); };
   }, [groupId]);
 
   useEffect(() => {
@@ -118,8 +101,8 @@ export function StudyGroupChat({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <h2 className="font-bold tracking-tight">Çalışma odası</h2>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-200">
-                <span className="size-1.5 rounded-full bg-emerald-300" /> Canlı
+              <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${connection === "connected" ? "border-emerald-300/20 bg-emerald-400/10 text-emerald-200" : "border-amber-300/20 bg-amber-400/10 text-amber-100"}`}>
+                <span className={`size-1.5 rounded-full ${connection === "connected" ? "bg-emerald-300" : "bg-amber-300"}`} /> {connection === "connected" ? "Canlı" : connection === "connecting" ? "Bağlanıyor" : "Yeniden bağlanıyor"}
               </span>
             </div>
             <p className="mt-0.5 text-xs text-indigo-200">Grubunla konuş, sorularını paylaş ve birlikte ilerle.</p>

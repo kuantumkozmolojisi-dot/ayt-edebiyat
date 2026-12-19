@@ -21,7 +21,7 @@ export default async function DuelResultPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-6 text-muted-foreground">
-            Canlı düello sonuçları Appwrite sonuç altyapısına aktarılıyor. Bu geçiş sırasında eski paylaşım bağlantıları açılmaz.
+            Canlı düello sonuç kartları şu anda bakımda. Bu sırada eski paylaşım bağlantıları kullanılamaz.
           </p>
           <Link href="/testler" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
             <BookOpen className="size-4" /> Test çöz

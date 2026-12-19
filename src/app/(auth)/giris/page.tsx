@@ -19,17 +19,6 @@ function getSafeNextPath() {
     : "/panel";
 }
 
-function friendlyLoginError(message: string) {
-  const value = message.toLowerCase();
-  if (value.includes("email not confirmed")) {
-    return "Bu hesap eski kayıt sisteminden kalmış ve tamamlanmamış. E-posta doğrulaması göndermiyoruz. Yönetici eski kaydı temizledikten sonra aynı e-posta ile yeniden kayıt olabilirsin.";
-  }
-  if (value.includes("invalid login credentials")) return "E-posta veya şifre hatalı. Bilgilerini kontrol edip tekrar dene.";
-  if (value.includes("rate limit") || value.includes("too many requests")) return "Çok fazla giriş denemesi yapıldı. Güvenliğin için biraz bekleyip tekrar dene.";
-  if (value.includes("network") || value.includes("fetch")) return "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.";
-  return "Giriş sırasında bir sorun oluştu. Lütfen bilgilerini kontrol edip tekrar dene.";
-}
-
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -76,7 +65,7 @@ export default function LoginPage() {
 
         <CardHeader className="space-y-2 px-5 pb-2 pt-6 sm:px-8 sm:pt-7">
           <CardTitle className="text-2xl font-black tracking-tight sm:text-[28px]">Tekrar hoş geldin</CardTitle>
-          <CardDescription className="leading-6">Çalışma geçmişine ve kişisel paneline erişmek için hesabına giriş yap.</CardDescription>
+          <CardDescription className="leading-6">Appwrite hesabınla giriş yap. E-posta doğrulaması gerekmez; eski sistemden kalan hesapların yeni sisteme taşınmadıysa aynı e-posta ile ücretsiz kayıt oluşturabilirsin.</CardDescription>
         </CardHeader>
         <CardContent className="px-5 pb-6 pt-4 sm:px-8 sm:pb-8">
           <form onSubmit={signIn} className="space-y-3.5">

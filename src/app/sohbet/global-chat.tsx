@@ -1,7 +1,7 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState, useTransition } from "react";
 import { Loader2, MessageCircle, Send, Sparkles, Trash2, Wifi, WifiOff } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { subscribeToAppwriteTable } from "@/lib/appwrite/realtime";
 import { deleteGlobalChatMessage, loadOlderGlobalChatMessages, sendGlobalChatMessage } from "./actions";
 
 export type ChatMessage = { id: string; user_id: string; display_name: string; body: string; created_at: string };
@@ -29,24 +29,32 @@ export function GlobalChat({ currentUserId, isAdmin, initialMessages, initialHas
   const previousHeightRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const supabase = createSupabaseBrowserClient();
     let active = true;
-    const channel = supabase.channel("global-community-chat")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "global_chat_messages" }, (payload) => {
-        const next = payload.new as ChatMessage;
-        if (active) setMessages((current) => current.some((item) => item.id === next.id) ? current : [...current, next].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime() || a.id.localeCompare(b.id)));
-      })
-      .on("postgres_changes", { event: "DELETE", schema: "public", table: "global_chat_messages" }, (payload) => {
-        const deleted = payload.old as Partial<ChatMessage>;
-        if (active && deleted.id) setMessages((current) => current.filter((item) => item.id !== deleted.id));
-      })
-      .subscribe((status) => {
-        if (!active) return;
-        if (status === "SUBSCRIBED") setConnection("connected");
-        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setConnection("reconnecting");
-        else if (status === "CLOSED") setConnection("offline");
-      });
-    return () => { active = false; void supabase.removeChannel(channel); };
+    let unsubscribe: (() => Promise<void>) | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const stop = async () => { const current = unsubscribe; unsubscribe = null; if (current) await current(); };
+    const connect = async () => {
+      if (!active) return;
+      try {
+        unsubscribe = await subscribeToAppwriteTable("global_chat_messages", (event) => {
+          if (!active) return;
+          const payload = event.payload;
+          if (event.events.some((name) => name.endsWith(".create"))) {
+            const next: ChatMessage = { id: String(payload.$id ?? ""), user_id: String(payload.user_id ?? ""), display_name: String(payload.display_name ?? "Öğrenci"), body: String(payload.body ?? ""), created_at: String(payload.created_at ?? new Date().toISOString()) };
+            if (next.id) setMessages((current) => current.some((item) => item.id === next.id) ? current : [...current, next].sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime() || a.id.localeCompare(b.id)));
+          } else if (event.events.some((name) => name.endsWith(".delete"))) {
+            const deletedId = String(payload.$id ?? "");
+            if (deletedId) setMessages((current) => current.filter((item) => item.id !== deletedId));
+          }
+        });
+        if (!active) { await stop(); return; }
+        setConnection("connected");
+        timer = setTimeout(() => { setConnection("reconnecting"); void rotate(); }, 10 * 60 * 1000);
+      } catch { if (active) { setConnection("reconnecting"); timer = setTimeout(() => void connect(), 5000); } }
+    };
+    const rotate = async () => { await stop(); if (active) void connect(); };
+    void connect();
+    return () => { active = false; if (timer) clearTimeout(timer); void stop(); };
   }, []);
 
   useEffect(() => {

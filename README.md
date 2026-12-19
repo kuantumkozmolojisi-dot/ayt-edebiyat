@@ -48,7 +48,7 @@ Tarayıcıda yalnızca Appwrite endpoint ve proje kimliği kullanılır. `APPWRI
 
 ## Güncel içerik envanteri
 
-Bu tablo, 19 Aralık 2026 tarihinde bağlı Appwrite `NETROTA` projesinden okunan mevcut kayıtları gösterir. Eski Supabase veritabanındaki önceki envanterin tamamının taşındığı anlamına gelmez.
+Bu tablo, 19 Aralık 2026 tarihinde bağlı Appwrite `NETROTA` projesinden okunan mevcut kayıtları gösterir. Önceki veritabanındaki envanterin tamamının taşındığı anlamına gelmez.
 
 | İçerik | Appwrite kaydı |
 |---|---:|
@@ -70,11 +70,11 @@ Test-soru atama kaydı sayısı benzersiz soru sayısı değildir; aynı soru bi
 
 ### Öğrenci ve yönetim verisi aktarım durumu
 
-Appwrite projesinde şu an Auth kullanıcı sayısı 0. Profil, deneme geçmişi, cevap geçmişi, favoriler, kişisel notlar, konu ilerlemeleri, etkinlik günleri, çalışma grupları ve sohbet tablolarında da henüz kayıt yok. Bu nedenle eski Supabase kullanıcı hesapları ve kişisel çalışma geçmişi bu aktarımda geri yüklenmiş değildir.
+Appwrite projesinde şu an Auth kullanıcı sayısı 0. Profil, deneme geçmişi, cevap geçmişi, favoriler, kişisel notlar, konu ilerlemeleri, etkinlik günleri, çalışma grupları ve sohbet tablolarında da henüz kayıt yok. Bu nedenle önceki kullanıcı hesapları ve kişisel çalışma geçmişi bu aktarımda geri yüklenmiş değildir.
 
 Appwrite Storage içindeki `netrota-brand-assets` bucket'ında `netrota-mark.svg` adlı tek marka dosyası bulunur. Web uygulaması Vercel'de çalışır; Appwrite projesinde ayrıca Appwrite Sites veya Functions dağıtımı bulunmaz.
 
-Eski Supabase proje referansı bağlı Supabase hesabında listelenemediği için eski kullanıcı/veritabanı kayıtları doğrulanıp içeri alınamamıştır. GitHub'daki içerik ve migration dosyaları korunur; ancak bunlar eski Supabase'in tüm canlı kayıtlarının yerine geçmez.
+Önceki veritabanı projesine erişim sağlanamadığı için eski kullanıcı/veritabanı kayıtları doğrulanıp içeri alınamamıştır. GitHub'daki içerik dosyaları eski canlı kayıtların tamamının yerine geçmez.
 
 ## Yeni ders soru paketleri
 

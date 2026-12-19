@@ -13,7 +13,7 @@ export function DuelRoom({ code }: { code: string; userId: string; displayName: 
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-100">
-          Gerçek zamanlı düello altyapısı Appwrite'a taşınıyor. Eski Supabase oda servisi kapatıldı; mevcut davet kodları bu sırada çalışmaz.
+          Canlı düello odaları şu anda bakımda. Mevcut davet kodları geçici olarak kullanılamaz; tek kişilik testleri kullanmaya devam edebilirsin.
         </div>
         <p className="text-sm text-muted-foreground">Davet kodu: <span className="font-mono font-semibold">{code}</span></p>
         <Link href="/testler" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">

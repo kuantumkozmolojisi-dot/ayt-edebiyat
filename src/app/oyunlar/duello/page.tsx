@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Canlı Düello | NETROTA",
-  description: "NETROTA canlı edebiyat düellosu. Appwrite altyapısına taşınıyor."
+  description: "NETROTA canlı edebiyat düellosu. Bakım çalışması sürüyor."
 };
 
 export default async function DuelLobbyPage() {
@@ -17,7 +17,7 @@ export default async function DuelLobbyPage() {
         title="Canlı Düello"
         description="Bir arkadaşınla aynı soruları aynı anda çözerek yarış."
         icon={<Swords />}
-        meta="Appwrite gerçek zamanlı altyapısına geçiş"
+        meta="Canlı oyun bakımda · Tek kişilik testler açık"
       />
       <Card className="mx-auto max-w-2xl rounded-3xl">
         <CardHeader>
@@ -28,7 +28,7 @@ export default async function DuelLobbyPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm leading-6 text-muted-foreground">
-            Eski Supabase oda ve gerçek zamanlı bağlantıları kapatıldı. Appwrite üzerinde güvenli oda, davet kodu, oyuncu durumu ve canlı eşitleme tamamlanana kadar yeni düello oluşturma ve katılma işlemleri kullanılamaz.
+            Canlı oda, davet kodu ve oyuncu eşitlemesi henüz tamamlanmadı. Bu alan yeniden açılana kadar tek kişilik testleri kullanabilirsin.
           </p>
           <Link href="/testler" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
             <BookOpen className="size-4" /> Test çözmeye devam et
