@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { ResourceForm } from "@/components/admin/resource-form";
 import { ResourceTable } from "@/components/admin/resource-table";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { APPWRITE_DATABASE_ID, createAppwritePublicTables } from "@/lib/appwrite/server";
+import { Query } from "appwrite";
 
 export const metadata = { title: "Konu Yönetimi" };
 
@@ -11,8 +12,8 @@ export default async function AdminTopicsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
-  const { data } = await supabase.from("topics").select("*").order("created_at", { ascending: false }).limit(50);
+  const response = await createAppwritePublicTables().listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "topics", queries: [Query.limit(50)] });
+  const data = (response.rows ?? []).map((row: any) => ({ ...row, id: row.$id, detail: row.content ?? "", exam_note: "" }));
 
   return (
     <div className="space-y-6">
