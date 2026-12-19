@@ -1,47 +1,85 @@
 "use server";
+
 import { revalidatePath } from "next/cache";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { APPWRITE_DATABASE_ID, createAppwritePublicTables, createAppwriteSessionClient, getAppwriteSessionSecret, ID, Permission, Query, Role, TablesDB } from "@/lib/appwrite/server";
+import { getCurrentUser } from "@/lib/auth";
+
 export type ChatCursor = { created_at: string; id: string };
 
 export async function sendGlobalChatMessage(rawBody: string) {
-  const supabase = createSupabaseServerClient();
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user) throw new Error("Mesaj göndermek için giriş yapmalısın.");
+  const current = await getCurrentUser();
+  const secret = await getAppwriteSessionSecret();
+  if (!current || !secret) throw new Error("Mesaj göndermek için giriş yapmalısın.");
   const body = String(rawBody ?? "").trim();
   if (!body || body.length > 1000) throw new Error("Mesaj 1–1000 karakter arasında olmalı.");
-  const { error } = await supabase.from("global_chat_messages").insert({ user_id: user.id, body });
-  if (error) {
-    console.error("Genel sohbet mesajı gönderilemedi:", error.message);
-    if (error.message.includes("bekle")) throw new Error("Çok hızlı mesaj gönderiyorsun. Lütfen birkaç saniye bekle.");
-    throw new Error("Mesaj gönderilemedi. Bağlantını kontrol edip tekrar deneyebilirsin.");
-  }
+
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  await tables.createRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "global_chat_messages",
+    rowId: ID.unique(),
+    data: {
+      user_id: current.user.id,
+      display_name: current.profile?.display_name || current.user.name || "Öğrenci",
+      body,
+      created_at: new Date().toISOString(),
+    },
+    permissions: [
+      Permission.read(Role.any()),
+      Permission.delete(Role.user(current.user.id)),
+    ],
+  });
   revalidatePath("/sohbet");
 }
 
 export async function loadOlderGlobalChatMessages(cursor: ChatCursor) {
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Sohbeti görüntülemek için giriş yapmalısın.");
-  const { data, error } = await supabase.from("global_chat_messages").select("id, user_id, display_name, body, created_at")
-    .or(`created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`)
-    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(51);
-  if (error) {
-    console.error("Eski sohbet mesajları yüklenemedi:", error.message);
-    throw new Error("Eski mesajlar yüklenemedi. Tekrar deneyebilirsin.");
+  const current = await getCurrentUser();
+  if (!current) throw new Error("Sohbeti görüntülemek için giriş yapmalısın.");
+  if (!cursor || typeof cursor.created_at !== "string" || typeof cursor.id !== "string") {
+    throw new Error("Mesaj sayfalama bilgisi geçersiz.");
   }
-  const rows = data ?? [];
-  return { messages: rows.slice(0, 50).reverse(), hasMore: rows.length > 50 };
+
+  const response = await createAppwritePublicTables().listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "global_chat_messages",
+    queries: [Query.orderDesc("created_at"), Query.limit(100)],
+  });
+  const older = response.rows
+    .filter((row: any) =>
+      String(row.created_at) < cursor.created_at ||
+      (String(row.created_at) === cursor.created_at && String(row.$id) < cursor.id)
+    )
+    .slice(0, 51)
+    .reverse()
+    .map((row: any) => ({
+      id: row.$id,
+      user_id: row.user_id,
+      display_name: row.display_name,
+      body: row.body,
+      created_at: row.created_at,
+    }));
+  return { messages: older.slice(0, 50), hasMore: older.length > 50 };
 }
 
 export async function deleteGlobalChatMessage(messageId: string) {
-  const supabase = createSupabaseServerClient();
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user) throw new Error("Mesaj silmek için giriş yapmalısın.");
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(messageId)) throw new Error("Geçersiz mesaj seçimi.");
-  const { data, error } = await supabase.from("global_chat_messages").delete().eq("id", messageId).select("id").maybeSingle();
-  if (error || !data) {
-    console.error("Genel sohbet mesajı silinemedi:", error?.message ?? "Yetki yok veya mesaj bulunamadı");
+  const current = await getCurrentUser();
+  const secret = await getAppwriteSessionSecret();
+  if (!current || !secret) throw new Error("Mesaj silmek için giriş yapmalısın.");
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(messageId)) throw new Error("Geçersiz mesaj seçimi.");
+
+  const message = await createAppwritePublicTables().getRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "global_chat_messages",
+    rowId: messageId,
+  }).catch(() => null);
+  if (!message || message.user_id !== current.user.id) {
     throw new Error("Bu mesajı silemezsin veya mesaj artık mevcut değil.");
   }
+
+  await new TablesDB(createAppwriteSessionClient(secret)).deleteRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "global_chat_messages",
+    rowId: messageId,
+  });
   revalidatePath("/sohbet");
 }
