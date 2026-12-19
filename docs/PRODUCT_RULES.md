@@ -25,11 +25,12 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 
 ## 3. Kayıt ve oturum açma akışı
 
-- Kayıt ekranı: /kayit (App Router dosyası: src/app/(auth)/kayit/page.tsx).
-- Kayıt Edge Function: supabase/functions/register-student/index.ts.
-- Fonksiyon girdi doğrulaması, origin kontrolü ve hız sınırı uygular.
-- Kullanıcı Supabase Auth içinde e-posta onaylı olarak oluşturulur; bu, e-posta gönderildiği anlamına gelmez. Amaç onay bekleme adımını kaldırmaktır.
-- Oturum oluşturulduktan sonra güvenli next adresine veya /panel rotasına yönlendirilir.
+- Kayıt ekranı: `/kayit` (App Router dosyası: `src/app/(auth)/kayit/page.tsx`).
+- Kimlik doğrulama sağlayıcısı Appwrite Auth'tur. Kayıt, Appwrite Account API ile kullanıcı oluşturur ve ardından e-posta/şifre oturumu başlatır.
+- Kullanıcıdan e-posta doğrulaması beklenmez; kullanıcı doğrulama bağlantısı veya OTP girmeden uygulamaya alınır.
+- Yeni kullanıcı için `profiles` tablosunda aynı Appwrite user ID ile profil kaydı oluşturulur. Varsayılan rol `student` değeridir.
+- Yönetici rolü yalnızca güvenilir sunucu işlemiyle atanır; istemci girdisi rol belirleyemez.
+- Oturum sırrı `a_session_<PROJECT_ID>` adlı HttpOnly cookie'de tutulur. Sunucu bileşenleri ve Server Actions oturum sırrını kullanarak kullanıcıyı Appwrite üzerinden doğrular.
 - Giriş yapılmamış kullanıcılar kişisel panel/kişisel veri sayfalarından girişe yönlendirilir.
 - Test motoru misafirlerin test çözmesine ve sonuç görmesine izin verir; giriş yapan kullanıcının denemesi geçmişe kaydedilir.
 
@@ -49,33 +50,34 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 
 - Next.js App Router + TypeScript.
 - Tailwind CSS ve shadcn/ui tabanlı bileşenler.
-- Supabase Auth, PostgreSQL, Row Level Security ve Edge Functions.
-- Vercel üzerinde üretim dağıtımı.
-- Genel yayımlanmış içerikler anon/publishable anahtarla, RLS üzerinden okunur.
-- Kişisel veriler sunucu tarafında oturum sahibi kullanıcı kimliğiyle filtrelenir; RLS ikinci güvenlik katmanıdır.
-- Kullanıcıya ait yazma işlemleri server action/RPC ve RLS kurallarına tabidir.
+- Appwrite Auth, TablesDB ve Storage.
+- Appwrite veritabanı kimliği: `netrota-main`; marka bucket'ı: `netrota-brand-assets`.
+- Vercel üzerinde üretim dağıtımı. Appwrite, kimlik doğrulama ve veri katmanıdır; Next.js web uygulamasının barındırma platformu Vercel'dir.
+- Genel yayımlanmış içerikler Appwrite tablolarındaki `read(any)` izinleri üzerinden okunur.
+- Kişisel veriler Appwrite oturumuyla çalışan server actions üzerinden ve kullanıcıya ait row permissions ile okunur/yazılır.
+- Yönetici ve çapraz-kullanıcı işlemleri yalnızca Vercel sunucusunda bulunan `APPWRITE_API_KEY` ile yapılır. API anahtarı tarayıcıya gönderilmez.
 - Genel içerik sorguları kısa süreli cache kullanabilir. Yeni içerik eklenince ilgili cache invalidation/revalidation düşünülmelidir.
 
 ## 6. Güvenlik ve veri koruma
 
-- RLS'yi kapatma veya kullanıcıya ait tablolarda herkese açık okuma/yazma politikası açma.
+- Kullanıcıya ait Appwrite tablolarında row security'yi kapatma veya herkese açık okuma/yazma izinleri açma.
 - Kullanıcı kimliğini formdan veya URL'den güvenilir kabul etme; oturumdan al.
 - Admin rolünü istemci girdisinden alma.
 - Service-role anahtarını, parola veya token'ı loglama.
 - Kayıt hız sınırı ve origin kontrolünü kaldırma.
-- SQL migration'larında geniş kapsamlı DELETE/TRUNCATE veya kullanıcı verisi sıfırlama yapma.
+- Appwrite tablo/kolon değişikliklerinde mevcut kayıtları silme veya kullanıcı verisini sıfırlama.
 - Auth güvenlik ayarları değiştirilecekse önce etkisi açıklanmalı. E-posta doğrulamasını kapalı tutma kuralı, güvenli parola ve hız sınırı gibi diğer korumaları kaldırma izni değildir.
 
 ## 7. Geliştirme ve yayın süreci
 
-1. Önce mevcut kodu, veritabanı şemasını ve ilgili kullanıcı akışını incele.
+1. Önce mevcut kodu, Appwrite tablo şemasını ve ilgili kullanıcı akışını incele.
 2. Üretim branch'ine doğrudan riskli değişiklik yapma; ayrı branch/commit kullan.
-3. Şema değişikliklerini Supabase migration dosyasıyla sürümle.
-4. Var olan kayıtları koruyan, tekrar çalıştırılabilir ve mümkün olduğunca geriye uyumlu migration yaz.
-5. TypeScript/lint/build kontrollerini çalıştır.
-6. Önizleme dağıtımında kritik rotaları kontrol et.
-7. Giriş gerektiren ekranları oturumsuz kontrolün ötesinde, gerçek kullanıcı oturumuyla da test et; erişimin yoksa bunu açıkça belirt.
-8. Üretim dağıtımının READY olduğunu ve doğru production alias'ının bağlı olduğunu doğrula.
+3. Şema değişikliklerini Appwrite TablesDB üzerinden kontrollü ve geriye uyumlu uygula; değişiklikleri Git'te belgeleyen migration/seed dosyası tut.
+4. Var olan kayıtları koru; öğrenci verisini silme veya sıfırlama.
+5. TypeScript/lint/build ve içerik doğrulayıcılarını çalıştır.
+6. Önizleme/üretim dağıtımında kritik rotaları ve Appwrite bağlantısını kontrol et.
+7. Giriş gerektiren ekranları gerçek kullanıcı oturumuyla da test et; erişimin yoksa bunu açıkça belirt.
+8. Vercel dağıtımının READY olduğunu ve doğru production alias'ının bağlı olduğunu doğrula.
 9. Sonuçta commit, deployment ve doğrulanan kontrolleri raporla; test edilmemiş şeyi test edilmiş gibi söyleme.
 
 ## 8. İçerik ve telif yaklaşımı
