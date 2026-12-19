@@ -2,7 +2,9 @@ import { AuthorWorkGame } from "@/components/author-work-game";
 import { Puzzle } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getWorks } from "@/lib/queries";
+import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { Query, TablesDB } from "appwrite";
 
 export const metadata = {
   title: "Yazar-Eser Eşleştirme Oyunu",
@@ -10,32 +12,28 @@ export const metadata = {
 };
 
 export default async function AuthorWorkGamePage() {
-  const supabase = createSupabaseServerClient();
   const current = await getCurrentUser();
-  const { data } = await supabase
-    .from("works")
-    .select("id, title, authors!inner(name)")
-    .eq("published", true)
-    .eq("authors.published", true)
-    .order("title");
-
-  const works = (data ?? [])
+  const worksResult = await getWorks();
+  const works = worksResult
     .map((item: any) => ({
       id: item.id,
       title: item.title,
-      author: Array.isArray(item.authors) ? item.authors[0]?.name : item.authors?.name
+      author: item.authors?.name ?? "",
     }))
     .filter((item: any) => item.title && item.author);
 
   let bestScore = 0;
   let totalGames = 0;
-  if (current) {
-    const [{ data: best }, { count }] = await Promise.all([
-      supabase.from("game_scores").select("score").eq("user_id", current.user.id).order("score", { ascending: false }).limit(1).maybeSingle(),
-      supabase.from("game_scores").select("id", { count: "exact", head: true }).eq("user_id", current.user.id)
-    ]);
-    bestScore = best?.score ?? 0;
-    totalGames = count ?? 0;
+  const secret = current ? await getAppwriteSessionSecret() : null;
+  if (current && secret) {
+    const tables = new TablesDB(createAppwriteSessionClient(secret));
+    const history = await tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "game_scores",
+      queries: [Query.equal("user_id", current.user.id), Query.orderDesc("score"), Query.limit(100)],
+    });
+    bestScore = history.rows.reduce((best: number, row: any) => Math.max(best, Number(row.score ?? 0)), 0);
+    totalGames = history.total ?? history.rows.length;
   }
 
   return (
