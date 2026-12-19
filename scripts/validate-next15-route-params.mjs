@@ -25,10 +25,9 @@ const errors = [];
 
 for (const file of pageFiles) {
   const routePath = path.relative(appDirectory, path.dirname(file)).split(path.sep).join("/");
-  if (!dynamicSegment.test(routePath)) continue;
-
+  const isDynamicRoute = dynamicSegment.test(routePath);
   const source = await readFile(file, "utf8");
-  if (legacyParams.test(source)) {
+  if (isDynamicRoute && legacyParams.test(source)) {
     errors.push(path.relative(process.cwd(), file) + ": params must use Promise<> in Next.js 15.");
   }
   if (legacySearchParams.test(source)) {
