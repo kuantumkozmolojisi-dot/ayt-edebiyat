@@ -12,7 +12,8 @@ export const metadata = {
 
 type Row = Record<string, any> & { $id: string };
 
-export default async function DuelResultPage({ params }: { params: { token: string } }) {
+export default async function DuelResultPage({ params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise;
   const token = String(params.token ?? "").trim();
   if (!/^[a-f0-9]{48}$/i.test(token)) notFound();
 
