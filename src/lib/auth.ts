@@ -1,4 +1,4 @@
-import { Account } from "appwrite";
+import { Account } from "node-appwrite";
 import { createAppwriteSessionClient, getAppwriteSessionSecret, TablesDB, APPWRITE_DATABASE_ID } from "@/lib/appwrite/server";
 
 export async function getCurrentUser() {
