@@ -11,11 +11,13 @@ import { StudyGroupChat } from "./group-chat";
 export const metadata = { title: "Grup Detayı" };
 
 type Props = {
-  params: { id: string };
-  searchParams?: { period?: string; error?: string };
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<{ period?: string; error?: string }>;
 };
 
-export default async function StudyGroupPage({ params, searchParams }: Props) {
+export default async function StudyGroupPage({ params: paramsPromise, searchParams: searchParamsPromise }: Props) {
+  const params = await paramsPromise;
+  const searchParams = searchParamsPromise ? await searchParamsPromise : undefined;
   const current = await getCurrentUser();
   if (!current) redirect("/giris");
   const secret = await getAppwriteSessionSecret();
