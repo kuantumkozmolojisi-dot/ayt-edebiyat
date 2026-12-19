@@ -32,7 +32,8 @@ export function createAppwriteSessionClient(sessionSecret?: string) {
 }
 
 export async function getAppwriteSessionSecret() {
-  return cookies().get(APPWRITE_SESSION_COOKIE)?.value ?? null;
+  const cookieStore = await cookies();
+  return cookieStore.get(APPWRITE_SESSION_COOKIE)?.value ?? null;
 }
 
 export async function createAppwriteSessionTables() {
@@ -43,7 +44,8 @@ export async function createAppwriteSessionTables() {
 
 export async function setAppwriteSessionCookie(secret: string, expiresAt?: string) {
   if (!secret) throw new Error("Appwrite did not return a session secret; refusing to set an empty auth cookie.");
-  cookies().set(APPWRITE_SESSION_COOKIE, secret, {
+  const cookieStore = await cookies();
+  cookieStore.set(APPWRITE_SESSION_COOKIE, secret, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
@@ -52,8 +54,9 @@ export async function setAppwriteSessionCookie(secret: string, expiresAt?: strin
   });
 }
 
-export function clearAppwriteSessionCookie() {
-  cookies().delete(APPWRITE_SESSION_COOKIE);
+export async function clearAppwriteSessionCookie() {
+  const cookieStore = await cookies();
+  cookieStore.delete(APPWRITE_SESSION_COOKIE);
 }
 
 export { Account, ID, Permission, Query, Role, TablesDB, APPWRITE_DATABASE_ID };
