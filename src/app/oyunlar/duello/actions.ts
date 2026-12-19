@@ -372,7 +372,7 @@ export async function joinDuelAction(code: string) {
           data: {
             next_slot: Operator.increment(1),
             participant_count: Operator.increment(1),
-          },
+          } as any,
         }) as Row;
         slot = Number(allocated.next_slot);
         try {
@@ -400,7 +400,7 @@ export async function joinDuelAction(code: string) {
             databaseId: APPWRITE_DATABASE_ID,
             tableId: ROOMS,
             rowId: room.$id,
-            data: { participant_count: Operator.decrement(1) },
+            data: { participant_count: Operator.decrement(1) } as any,
           }).catch(() => null);
           if (!isConflict(error)) throw error;
           const duplicateUser = await myPlayer(db, room.$id, identity.id);
@@ -459,7 +459,7 @@ export async function joinDuelAction(code: string) {
         databaseId: APPWRITE_DATABASE_ID,
         tableId: ROOMS,
         rowId: room.$id,
-        data: { participant_count: Operator.increment(1) },
+        data: { participant_count: Operator.increment(1) } as any,
       });
     }
 
