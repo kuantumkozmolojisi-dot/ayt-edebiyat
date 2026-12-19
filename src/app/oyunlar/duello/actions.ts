@@ -62,13 +62,15 @@ async function listAllRows<T extends Row = Row>(
 ): Promise<T[]> {
   const output: T[] = [];
   let cursor: string | null = null;
-  for (let page = 0; page < 1000; page += 1) {
+  while (true) {
     const queries = [...extraQueries, Query.limit(100), ...(cursor ? [Query.cursorAfter(cursor)] : [])];
     const response = await db.listRows({ databaseId: APPWRITE_DATABASE_ID, tableId, queries });
     const batch = response.rows as unknown as T[];
     output.push(...batch);
     if (batch.length < 100) break;
-    cursor = batch[batch.length - 1].$id;
+    const nextCursor = batch[batch.length - 1]?.$id;
+    if (!nextCursor || nextCursor === cursor) break;
+    cursor = nextCursor;
   }
   return output;
 }
@@ -173,7 +175,8 @@ async function ensureQuestionResolved(db: TablesDB, room: Row, players?: Row[]) 
   const currentAnswers = timedOut
     ? await listAllRows(db, ANSWERS, [Query.equal("room_id", room.$id), Query.equal("position", position)])
     : answers;
-  if (activePlayers.length === 0 || activePlayers.some((player) => !currentAnswers.some((answer) => answer.user_id === player.user_id))) {
+  const currentAnsweredUsers = new Set(currentAnswers.map((answer) => String(answer.user_id)));
+  if (activePlayers.length === 0 || activePlayers.some((player) => !currentAnsweredUsers.has(String(player.user_id)))) {
     return;
   }
 
@@ -186,12 +189,19 @@ async function ensureQuestionResolved(db: TablesDB, room: Row, players?: Row[]) 
 }
 
 function rankPlayers(players: Row[], answers: Row[]): Array<Row & { score: number; correct_count: number; total_time_ms: number }> {
+  const answersByUser = new Map<string, Row[]>();
+  for (const answer of answers) {
+    const userId = String(answer.user_id);
+    const own = answersByUser.get(userId) ?? [];
+    own.push(answer);
+    answersByUser.set(userId, own);
+  }
   const ranked: Array<Row & { score: number; correct_count: number; total_time_ms: number }> = players.map((player) => {
-    const own = answers.filter((answer) => answer.user_id === player.user_id);
+    const own = answersByUser.get(String(player.user_id)) ?? [];
     return {
       ...player,
       score: own.reduce((sum, answer) => sum + Number(answer.points_awarded || 0), 0),
-      correct_count: own.filter((answer) => answer.is_correct).length,
+      correct_count: own.reduce((count, answer) => count + (answer.is_correct ? 1 : 0), 0),
       total_time_ms: own.reduce((sum, answer) => sum + Number(answer.time_taken_ms || 0), 0),
     };
   });
