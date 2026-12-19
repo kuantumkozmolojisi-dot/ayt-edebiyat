@@ -8,6 +8,7 @@ import {
   TablesDB,
   APPWRITE_DATABASE_ID,
   createAppwritePublicClient,
+  createAppwriteAdminClient,
   createAppwriteSessionClient,
   setAppwriteSessionCookie,
   clearAppwriteSessionCookie,
@@ -131,8 +132,8 @@ export async function loginWithAppwrite(email: string, password: string) {
   }
 
   try {
-    const account = new Account(createAppwritePublicClient());
-    const session = await account.createEmailPasswordSession({
+    const account = new Account(createAppwriteAdminClient());
+    const session = await new Account(createAppwriteAdminClient()).createEmailPasswordSession({
       email: normalizedEmail,
       password,
     });
