@@ -1,33 +1,35 @@
-import { redirect } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeading } from "@/components/page-heading";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { appwriteAdminFetch } from "@/lib/appwrite/admin";
+import { APPWRITE_DATABASE_ID } from "@/lib/appwrite/schema";
+import { redirect } from "next/navigation";
 
 export const metadata = { title: "Ziyaretçi İstatistikleri" };
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
-type Analytics = {
-  today: { visitors: number; pageviews: number };
-  last7: { visitors: number; pageviews: number };
-  last30: { visitors: number; pageviews: number };
-  daily: { date: string; visitors: number; pageviews: number }[];
-  topPages: { path: string; views: number; visitors: number }[];
-  updatedAt: string;
-};
+type Visit = { $id: string; visitor_id: string; session_id: string; page_path: string; visited_at: string };
 
-function MetricCard({ title, visitors, pageviews, description }: {
-  title: string; visitors: number; pageviews: number; description: string;
-}) {
+function dateInTurkey(value: Date) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(value);
+  const get = (key: string) => parts.find((part) => part.type === key)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function shiftDate(date: string, amount: number) {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + amount)).toISOString().slice(0, 10);
+}
+function distinctVisitors(visits: Visit[]) {
+  return new Set(visits.map((visit) => visit.visitor_id)).size;
+}
+function Metric({ title, visitors, pageviews, detail }: { title: string; visitors: number; pageviews: number; detail: string }) {
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardDescription>{title}</CardDescription>
-        <CardTitle className="text-3xl tabular-nums">{visitors.toLocaleString("tr-TR")}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">Tekil tarayıcı tahmini</p>
-        <p className="mt-2 text-sm font-medium">{pageviews.toLocaleString("tr-TR")} sayfa görüntüleme</p>
-        <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-      </CardContent>
+      <CardHeader className="pb-2"><CardDescription>{title}</CardDescription><CardTitle className="text-3xl tabular-nums">{visitors.toLocaleString("tr-TR")}</CardTitle></CardHeader>
+      <CardContent><p className="text-sm font-medium">{pageviews.toLocaleString("tr-TR")} sayfa görüntüleme</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></CardContent>
     </Card>
   );
 }
@@ -37,84 +39,70 @@ export default async function VisitorAnalyticsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase.rpc("get_site_analytics");
-  const analytics = data as Analytics | null;
-
-  if (error || !analytics) {
-    return (
-      <div className="space-y-4">
-        <h1 className="text-3xl font-bold">Ziyaretçi İstatistikleri</h1>
-        <Card><CardContent className="pt-6 text-sm text-muted-foreground">
-          İstatistikler şu anda yüklenemedi. Sayfayı yenileyebilirsin.
-        </CardContent></Card>
-      </div>
+  let visits: Visit[] = [];
+  let error = "";
+  try {
+    const limit = encodeURIComponent(JSON.stringify({ method: "limit", values: [100] }));
+    const order = encodeURIComponent(JSON.stringify({ method: "orderDesc", attribute: "visited_at" }));
+    const response = await appwriteAdminFetch<{ rows?: Visit[] }>(
+      `/databases/${APPWRITE_DATABASE_ID}/tables/site_visits/rows?queries%5B%5D=${order}&queries%5B%5D=${limit}`
     );
+    visits = response.rows ?? [];
+  } catch (cause) {
+    error = cause instanceof Error ? cause.message : "Ziyaret verileri Appwrite üzerinden okunamadı.";
   }
 
-  const maxVisitors = Math.max(1, ...analytics.daily.map((item) => item.visitors));
+  const today = dateInTurkey(new Date());
+  const day7 = shiftDate(today, -6);
+  const day30 = shiftDate(today, -29);
+  const todayRows = visits.filter((visit) => dateInTurkey(new Date(visit.visited_at)) === today);
+  const weekRows = visits.filter((visit) => dateInTurkey(new Date(visit.visited_at)) >= day7);
+  const monthRows = visits.filter((visit) => dateInTurkey(new Date(visit.visited_at)) >= day30);
+  const dailyMap = new Map<string, Visit[]>();
+  for (const visit of monthRows) {
+    const key = dateInTurkey(new Date(visit.visited_at));
+    dailyMap.set(key, [...(dailyMap.get(key) ?? []), visit]);
+  }
+  const daily = Array.from({ length: 30 }, (_, index) => {
+    const date = shiftDate(today, index - 29);
+    const rows = dailyMap.get(date) ?? [];
+    return { date, visitors: distinctVisitors(rows), pageviews: rows.length };
+  });
+  const topMap = new Map<string, Visit[]>();
+  for (const visit of monthRows) topMap.set(visit.page_path, [...(topMap.get(visit.page_path) ?? []), visit]);
+  const topPages = Array.from(topMap.entries())
+    .map(([path, rows]) => ({ path, views: rows.length, visitors: distinctVisitors(rows) }))
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 8);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Ziyaretçi İstatistikleri</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          İzin veren tarayıcılardan alınan yaklaşık değerler. IP adresleri kaydedilmez.
-        </p>
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <MetricCard title="Bugün" visitors={analytics.today.visitors} pageviews={analytics.today.pageviews} description="Türkiye saatine göre bugün" />
-        <MetricCard title="Son 7 gün" visitors={analytics.last7.visitors} pageviews={analytics.last7.pageviews} description="Son 7 takvim günü" />
-        <MetricCard title="Son 30 gün" visitors={analytics.last30.visitors} pageviews={analytics.last30.pageviews} description="Son 30 takvim günü" />
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Son 30 günün ziyaretçi grafiği</CardTitle>
-          <CardDescription>Her gün için farklı tarayıcı kimlikleri sayılır. Aynı tarayıcı farklı günlerde tekrar sayılabilir.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex h-44 items-end gap-1 overflow-x-auto pb-2" role="img" aria-label="Son 30 günün günlük tekil tarayıcı tahmini grafiği">
-            {analytics.daily.map((item) => {
-              const height = Math.max(4, (item.visitors / maxVisitors) * 100);
-              return (
-                <div key={item.date} className="flex h-full min-w-2 flex-1 flex-col items-center justify-end gap-1" title={`${item.date}: ${item.visitors} ziyaretçi tahmini, ${item.pageviews} görüntüleme`}>
-                  <span className="text-[10px] tabular-nums text-muted-foreground">{item.visitors || ""}</span>
-                  <div className="w-full rounded-t-md bg-primary/80" style={{ height: `${height}%` }} />
-                  <span className="text-[9px] text-muted-foreground">{item.date.slice(8)}</span>
-                </div>
-              );
-            })}
+    <div className="mx-auto max-w-6xl space-y-6">
+      <PageHeading eyebrow="YÖNETİM PANELİ" title="Ziyaretçi İstatistikleri" description="Açık rıza veren ziyaretçilerden gelen anonim tarayıcı ve sayfa görüntüleme kayıtları. IP adresi saklanmaz." meta="Appwrite · Son 100 kayıt" />
+      {error ? <Card><CardContent className="p-5 text-sm text-amber-800 dark:text-amber-200">{error}</CardContent></Card> : (
+        <>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Metric title="Bugün" visitors={distinctVisitors(todayRows)} pageviews={todayRows.length} detail={today} />
+            <Metric title="Son 7 gün" visitors={distinctVisitors(weekRows)} pageviews={weekRows.length} detail="Rıza veren tarayıcılar" />
+            <Metric title="Son 30 gün" visitors={distinctVisitors(monthRows)} pageviews={monthRows.length} detail="Son 100 kayıt içindeki değerler" />
           </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>En çok ziyaret edilen sayfalar</CardTitle>
-          <CardDescription>Son 30 günlük sayfa görüntülemelerine göre sıralanır.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {analytics.topPages.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Henüz ziyaret kaydı yok. İzin veren ziyaretçiler geldikçe burada görünecek.</p>
-          ) : (
-            <div className="space-y-3">
-              {analytics.topPages.map((page) => (
-                <div key={page.path} className="flex items-center justify-between gap-3 border-b pb-3 last:border-0 last:pb-0">
-                  <span className="min-w-0 truncate text-sm font-medium">{page.path}</span>
-                  <span className="shrink-0 text-right text-sm tabular-nums text-muted-foreground">
-                    {page.views.toLocaleString("tr-TR")} görüntüleme · {page.visitors.toLocaleString("tr-TR")} tarayıcı
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-      <p className="text-xs text-muted-foreground">
-        Son güncelleme: {new Date(analytics.updatedAt).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" })}. İstatistikler yalnızca ölçüme izin veren ziyaretçileri kapsar; kesin insan sayısı değildir.
-      </p>
+          <Card>
+            <CardHeader><CardTitle>Günlük görünüm</CardTitle><CardDescription>Son 30 gün; en fazla 100 ziyaret kaydı dikkate alınır.</CardDescription></CardHeader>
+            <CardContent className="space-y-2">
+              {daily.map((item) => <div key={item.date} className="grid grid-cols-[92px_1fr_52px] items-center gap-3 text-sm">
+                <span className="text-muted-foreground">{item.date.slice(5)}</span>
+                <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-violet-600" style={{ width: `${Math.min(100, item.pageviews / Math.max(1, ...daily.map((day) => day.pageviews)) * 100)}%` }} /></div>
+                <span className="text-right tabular-nums">{item.pageviews}</span>
+              </div>)}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader><CardTitle>En çok ziyaret edilen sayfalar</CardTitle><CardDescription>Son 30 güne ait son 100 kayıt içinde.</CardDescription></CardHeader>
+            <CardContent>
+              {topPages.length ? <div className="space-y-3">{topPages.map((item) => <div key={item.path} className="flex items-center justify-between gap-3 text-sm"><span className="truncate font-medium">{item.path}</span><span className="shrink-0 text-muted-foreground tabular-nums">{item.views} görüntüleme · {item.visitors} ziyaretçi</span></div>)}</div> : <p className="text-sm text-muted-foreground">Henüz ziyaret kaydı yok.</p>}
+            </CardContent>
+          </Card>
+        </>
+      )}
     </div>
   );
 }
