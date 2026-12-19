@@ -544,11 +544,11 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           </div>
 
           <div className="relative isolate overflow-hidden rounded-2xl">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.075] dark:opacity-[0.11]">
-              <div className="flex h-56 w-56 -rotate-12 flex-col items-center justify-center rounded-full border-2 border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-64 sm:w-64">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-current text-2xl font-black tracking-tight">N</span>
-                <span className="mt-2 text-2xl font-black tracking-[0.18em]">NETROTA</span>
-                <span className="mt-1 text-[9px] font-bold tracking-[0.24em]">ÖZGÜN EĞİTİM İÇERİĞİ</span>
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center select-none opacity-[0.055] dark:opacity-[0.075]">
+              <div className="flex h-48 w-48 -rotate-6 flex-col items-center justify-center rounded-full border-2 border-violet-700 text-violet-900 dark:border-violet-300 dark:text-violet-200 sm:h-56 sm:w-56">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-current text-xl font-black tracking-tight">N</span>
+                <span className="mt-2 text-xl font-black tracking-[0.2em]">NETROTA</span>
+                <span className="mt-1 text-[8px] font-bold tracking-[0.22em]">ÖZGÜN EĞİTİM</span>
               </div>
             </div>
             <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
