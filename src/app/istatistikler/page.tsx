@@ -5,7 +5,7 @@ import { ChartNoAxesCombined, Flame, Target, Clock3, Trophy, BookOpen } from "lu
 import { PageHeading } from "@/components/page-heading";
 import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
 import { getTopics } from "@/lib/queries";
-import { Query, TablesDB } from "appwrite";
+import { Query, TablesDB } from "node-appwrite";
 
 export const metadata = { title: "İstatistiklerim" };
 export const dynamic = "force-dynamic";
