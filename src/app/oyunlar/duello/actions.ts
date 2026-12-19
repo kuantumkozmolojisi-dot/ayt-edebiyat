@@ -360,25 +360,72 @@ export async function joinDuelAction(code: string) {
     if (room.status !== "waiting") throw new Error("Bu düello artık katılıma açık değil.");
     if (new Date(room.expires_at).getTime() <= Date.now()) throw new Error("Düello davetinin süresi dolmuş.");
 
-    const players = await roomPlayers(db, room.$id);
-    const occupied = new Set(players.map((player) => Number(player.slot)));
     const cap = Number(room.max_players);
-    let slot = 1;
-    if (cap > 0) {
+    let slot = 0;
+    let joined: Row | null = null;
+
+    if (cap === 0) {
+      // Atomic counter allocation: unlimited rooms do not scan/reuse slots and
+      // simultaneous joiners cannot collide on the same next slot.
+      for (let attempt = 0; attempt < 5 && !joined; attempt += 1) {
+        const allocated = await db.updateRow({
+          databaseId: APPWRITE_DATABASE_ID,
+          tableId: ROOMS,
+          rowId: room.$id,
+          data: {
+            next_slot: Operator.increment(1),
+            participant_count: Operator.increment(1),
+          },
+        }) as Row;
+        slot = Number(allocated.next_slot);
+        try {
+          joined = await db.createRow({
+            databaseId: APPWRITE_DATABASE_ID,
+            tableId: PLAYERS,
+            rowId: stableId("player", room.$id, slot),
+            permissions: [],
+            data: {
+              room_id: room.$id,
+              user_id: identity.id,
+              slot,
+              display_name: identity.displayName,
+              score: 0,
+              correct_count: 0,
+              total_time_ms: 0,
+              is_ready: false,
+              ready_next: false,
+              last_seen_at: new Date().toISOString(),
+              has_left: false,
+            },
+          }) as Row;
+        } catch (error) {
+          await db.updateRow({
+            databaseId: APPWRITE_DATABASE_ID,
+            tableId: ROOMS,
+            rowId: room.$id,
+            data: { participant_count: Operator.decrement(1) },
+          }).catch(() => null);
+          if (!isConflict(error)) throw error;
+          const duplicateUser = await myPlayer(db, room.$id, identity.id);
+          if (duplicateUser) {
+            return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status } };
+          }
+          continue;
+        }
+      }
+      if (!joined) throw new Error("Odaya katılım kaydedilemedi. Lütfen tekrar dene.");
+    } else {
+      const players = await roomPlayers(db, room.$id);
+      const occupied = new Set(players.map((player) => Number(player.slot)));
       slot = 0;
       for (let candidate = 1; candidate <= cap; candidate += 1) {
-        if (occupied.has(candidate)) continue;
-        slot = candidate;
-        break;
+        if (!occupied.has(candidate)) {
+          slot = candidate;
+          break;
+        }
       }
       if (slot === 0) throw new Error("Bu düello odası dolu.");
-    } else {
-      slot = Math.max(0, ...Array.from(occupied)) + 1;
-    }
 
-    let joined: Row | null = null;
-    for (let attempts = 0; attempts < (cap > 0 ? cap : 20); attempts += 1) {
-      if (cap > 0 && slot > cap) throw new Error("Bu düello odası dolu.");
       try {
         joined = await db.createRow({
           databaseId: APPWRITE_DATABASE_ID,
@@ -397,27 +444,24 @@ export async function joinDuelAction(code: string) {
             ready_next: false,
             last_seen_at: new Date().toISOString(),
             has_left: false,
-            left_at: null,
-            completed_at: null,
           },
         }) as Row;
-        break;
       } catch (error) {
-        if (!isConflict(error)) throw error;
-        const duplicateUser = await myPlayer(db, room.$id, identity.id);
-        if (duplicateUser) return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status } };
-        const currentPlayers = await roomPlayers(db, room.$id);
-        const currentSlots = new Set(currentPlayers.map((player) => Number(player.slot)));
-        if (cap > 0) {
-          slot = 1;
-          while (currentSlots.has(slot) && slot <= cap) slot += 1;
-          if (slot > cap) throw new Error("Bu düello odası dolu.");
-        } else {
-          slot = Math.max(0, ...Array.from(currentSlots)) + 1;
+        if (isConflict(error)) {
+          const duplicateUser = await myPlayer(db, room.$id, identity.id);
+          if (duplicateUser) return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status } };
+          throw new Error("Bu oda aynı anda doldu. Sayfayı yenileyip tekrar dene.");
         }
+        throw error;
       }
+
+      await db.updateRow({
+        databaseId: APPWRITE_DATABASE_ID,
+        tableId: ROOMS,
+        rowId: room.$id,
+        data: { participant_count: Operator.increment(1) },
+      });
     }
-    if (!joined) throw new Error("Odaya katılım kaydedilemedi. Tekrar dene.");
 
     const permissions = Array.from(new Set([
       ...(room.$permissions ?? []),
@@ -427,10 +471,11 @@ export async function joinDuelAction(code: string) {
       databaseId: APPWRITE_DATABASE_ID,
       tableId: ROOMS,
       rowId: room.$id,
-      data: { participant_count: Operator.increment(1) },
+      data: {},
       permissions,
     });
-    return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status, playerCount: players.length + 1, maxPlayers: cap } };
+    const latestPlayers = await roomPlayers(db, room.$id);
+    return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status, playerCount: latestPlayers.length, maxPlayers: cap } };
   } catch (error) {
     return { ok: false as const, error: errorMessage(error, "Düelloya katılınamadı.") };
   }
