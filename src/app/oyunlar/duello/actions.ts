@@ -411,45 +411,48 @@ export async function joinDuelAction(code: string) {
       }
       if (!joined) throw new Error("Odaya katılım kaydedilemedi. Lütfen tekrar dene.");
     } else {
-      const players = await roomPlayers(db, room.$id);
-      const occupied = new Set(players.map((player) => Number(player.slot)));
-      slot = 0;
-      for (let candidate = 1; candidate <= cap; candidate += 1) {
-        if (!occupied.has(candidate)) {
-          slot = candidate;
-          break;
+      for (let attempt = 0; attempt <= cap && !joined; attempt += 1) {
+        const players = await roomPlayers(db, room.$id);
+        const occupied = new Set(players.map((player) => Number(player.slot)));
+        slot = 0;
+        for (let candidate = 1; candidate <= cap; candidate += 1) {
+          if (!occupied.has(candidate)) {
+            slot = candidate;
+            break;
+          }
         }
-      }
-      if (slot === 0) throw new Error("Bu düello odası dolu.");
+        if (slot === 0) throw new Error("Bu düello odası dolu.");
 
-      try {
-        joined = await db.createRow({
-          databaseId: APPWRITE_DATABASE_ID,
-          tableId: PLAYERS,
-          rowId: stableId("player", room.$id, slot),
-          permissions: [],
-          data: {
-            room_id: room.$id,
-            user_id: identity.id,
-            slot,
-            display_name: identity.displayName,
-            score: 0,
-            correct_count: 0,
-            total_time_ms: 0,
-            is_ready: false,
-            ready_next: false,
-            last_seen_at: new Date().toISOString(),
-            has_left: false,
-          },
-        }) as Row;
-      } catch (error) {
-        if (isConflict(error)) {
+        try {
+          joined = await db.createRow({
+            databaseId: APPWRITE_DATABASE_ID,
+            tableId: PLAYERS,
+            rowId: stableId("player", room.$id, slot),
+            permissions: [],
+            data: {
+              room_id: room.$id,
+              user_id: identity.id,
+              slot,
+              display_name: identity.displayName,
+              score: 0,
+              correct_count: 0,
+              total_time_ms: 0,
+              is_ready: false,
+              ready_next: false,
+              last_seen_at: new Date().toISOString(),
+              has_left: false,
+            },
+          }) as Row;
+        } catch (error) {
+          if (!isConflict(error)) throw error;
           const duplicateUser = await myPlayer(db, room.$id, identity.id);
-          if (duplicateUser) return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status } };
-          throw new Error("Bu oda aynı anda doldu. Sayfayı yenileyip tekrar dene.");
+          if (duplicateUser) {
+            return { ok: true as const, data: { roomId: room.$id, code: normalized, status: room.status } };
+          }
+          continue;
         }
-        throw error;
       }
+      if (!joined) throw new Error("Odaya katılım aynı anda yoğunlaştı. Tekrar dene.");
 
       await db.updateRow({
         databaseId: APPWRITE_DATABASE_ID,
