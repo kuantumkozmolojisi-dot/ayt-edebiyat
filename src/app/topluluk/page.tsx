@@ -1,27 +1,35 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Users, Trophy, UserPlus, Plus, ArrowRight } from "lucide-react";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth";
+import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { Query, TablesDB } from "appwrite";
 import { createStudyGroup, joinStudyGroup } from "./actions";
 import { PageHeading } from "@/components/page-heading";
 
 export const metadata = { title: "Çalışma Grupları" };
 
 export default async function CommunityPage({ searchParams }: { searchParams?: { error?: string } }) {
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/giris");
+  const current = await getCurrentUser();
+  if (!current) redirect("/giris");
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) redirect("/giris");
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  const membershipResponse = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_group_members",
+    queries: [Query.equal("user_id", current.user.id), Query.orderDesc("created_at"), Query.limit(100)],
+  });
 
-  const { data: memberships, error } = await supabase
-    .from("study_group_members")
-    .select("group_id, member_role, study_groups(id, name, description, invite_code, owner_id, created_at)")
-    .eq("user_id", user.id)
-    .order("joined_at", { ascending: false });
-
-  const groups = (memberships ?? []).map((row: any) => ({
-    ...row.study_groups,
-    member_role: row.member_role
-  })).filter(Boolean);
+  const groups = (await Promise.all((membershipResponse.rows ?? []).map(async (membership: any) => {
+    const group = await tables.getRow({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "study_groups",
+      rowId: membership.group_id,
+    }).catch(() => null);
+    return group ? { ...group, id: group.$id, member_role: membership.member_role } : null;
+  }))).filter(Boolean);
+  const error = null;
 
   const errorMessage = searchParams?.error === "code" ? "Davet kodu 8 karakter olmalı."
     : searchParams?.error === "join" ? "Bu kodla grup bulunamadı veya katılım başarısız oldu."
