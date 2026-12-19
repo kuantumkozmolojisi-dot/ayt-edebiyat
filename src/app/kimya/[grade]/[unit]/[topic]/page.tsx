@@ -68,7 +68,7 @@ export default function ChemistryTopicPage({ params }: { params: { grade: string
       </ReadingMode>
       <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-6 text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
         <p className="font-bold">Müfredat ve kaynak notu</p>
-        <p className="mt-1">Bu konu başlığının sınav yolu 2027 YKS için TTKB'nin belirlediği kapsamla ilişkilendirilmiştir. Öğretim yaklaşımı ve kavram açıklamaları MEB Kimya Dersi Öğretim Programı ile karşılaştırılmıştır. Özet ve örnekler NetRota için özgün biçimde hazırlanmıştır.</p>
+        <p className="mt-1">Bu konu başlığının sınav yolu TTKB'nin 2027 YKS için yayımladığı resmî kapsam belgesine göre belirlenmiştir. Belgenin kimya bölümü 2018 Kimya Dersi Öğretim Programı'nın kazanımlarını içerir. 2024 Türkiye Yüzyılı Maarif Modeli Kimya Programı güncel sınıf temaları ve öğretim yaklaşımı için ayrıca incelenmiştir; iki programın kapsamı birbirine karıştırılmaz. Özet ve örnekler NetRota için özgün biçimde hazırlanmıştır.</p>
         <div className="mt-3 flex flex-wrap gap-4">
           <a href="https://ttkb.meb.gov.tr/dosyalar/duyurular/ekler/tytaytveydtsinav.pdf" target="_blank" rel="noreferrer" className="font-bold text-cyan-800 underline dark:text-cyan-300">MEB TTKB · 2027 YKS konu ve kazanımları</a>
           <a href="https://tymm.meb.gov.tr/ogretim-programlari/ders/kimya-dersi" target="_blank" rel="noreferrer" className="font-bold text-cyan-800 underline dark:text-cyan-300">MEB · Kimya Dersi Öğretim Programı</a>
