@@ -27,7 +27,7 @@ const QUESTIONS = "duel_questions";
 const ANSWERS = "duel_answers";
 const ADVANCES = "duel_advances";
 
-function tables() {
+function tables(): any {
   return new TablesDB(createAppwriteAdminClient());
 }
 
