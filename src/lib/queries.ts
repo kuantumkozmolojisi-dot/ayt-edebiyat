@@ -191,7 +191,7 @@ async function query_getWorks() {
   const authorById = new Map(authors.map((author) => [author.$id, author]));
   return works.sort((a, b) => String(a.title).localeCompare(String(b.title), "tr")).map((work) => {
     const author = work.author_id ? authorById.get(work.author_id) : null;
-    return { ...withId(work), slug: work.$id, authors: author ? { name: author.name, slug: author.slug } : null };
+    return { ...withId(work), slug: work.$id, authors: author ? { id: author.$id, name: author.name, slug: author.slug, period: author.period } : null };
   });
 }
 
