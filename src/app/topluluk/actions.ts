@@ -147,24 +147,34 @@ export async function removeGroupMember(groupId: string, memberId: string) {
 }
 
 export async function leaveStudyGroup(groupId: string) {
-  const { current } = await requireUser();
+  const { current, tables } = await requireUser();
   if (!safeId(groupId)) redirect("/topluluk");
-  const group = await appwriteAdminFetch<any>(`/databases/${APPWRITE_DATABASE_ID}/tables/study_groups/rows/${appwritePath(groupId)}`);
-  const memberResponse = await appwriteAdminFetch<{ rows?: any[] }>(groupPath(groupId, "study_group_members"));
-  const members = memberResponse.rows ?? [];
-  const own = members.find((member) => member.user_id === current.user.id);
+  const group = await tables.getRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_groups",
+    rowId: groupId,
+  }).catch(() => null);
+  if (!group) redirect("/topluluk");
+
+  const membershipResponse = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_group_members",
+    queries: [Query.equal("group_id", groupId), Query.equal("user_id", current.user.id), Query.limit(1)],
+  });
+  const own = membershipResponse.rows[0];
   if (!own) redirect("/topluluk");
 
+  await tables.deleteRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_group_members",
+    rowId: own.$id,
+  });
   if (group.owner_id === current.user.id) {
-    const messageResponse = await appwriteAdminFetch<{ rows?: any[] }>(groupPath(groupId, "study_group_messages"));
-    await Promise.all([
-      ...(messageResponse.rows ?? []).map((row) => appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/study_group_messages/rows/${appwritePath(row.$id)}`, {method:"DELETE"})),
-      ...members.map((row) => appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/study_group_members/rows/${appwritePath(row.$id)}`, {method:"DELETE"})),
-    ]);
-    await appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/study_groups/rows/${appwritePath(groupId)}`, {method:"DELETE"});
-  } else {
-    await appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/study_group_members/rows/${appwritePath(own.$id)}`, {method:"DELETE"});
-    await syncGroupPermissions(groupId, group.owner_id, members.filter((member) => member.$id !== own.$id));
+    await tables.deleteRow({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "study_groups",
+      rowId: groupId,
+    });
   }
   revalidatePath("/topluluk");
   redirect("/topluluk");
