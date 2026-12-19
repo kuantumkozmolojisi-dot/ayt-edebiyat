@@ -1,7 +1,7 @@
 import { FlashCards, type FlashcardPeriod } from "@/components/flash-cards";
 import { OfflineFlashcardSaver } from "@/components/offline-flashcard-saver";
 import { periodKnowledgeCards } from "@/lib/flashcard-content";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getPeriods, getWorks } from "@/lib/queries";
 
 export const metadata = {
   title: "Dönemlere Göre Bilgi Kartları",
@@ -9,20 +9,18 @@ export const metadata = {
 };
 
 export default async function FlashCardsPage() {
-  const supabase = createSupabaseServerClient();
-  const [{ data: periods }, { data: works }] = await Promise.all([
-    supabase
-      .from("periods")
-      .select("id, name, slug, start_year, end_year")
-      .eq("published", true)
-      .order("sort_order"),
-    supabase
-      .from("works")
-      .select("id, title, genre, authors!inner(id, name, period_id)")
-      .eq("published", true)
-      .eq("authors.published", true)
-      .order("title")
-  ]);
+  const [periodRows, works] = await Promise.all([getPeriods(), getWorks()]);
+
+  const pairRows = works.map((item: any) => {
+    const period = periodRows.find((row: any) => row.name === item.authors?.period);
+    return {
+      id: item.id,
+      author: item.authors?.name ?? "",
+      work: item.title ?? "",
+      genre: item.genre ?? null,
+      periodId: period?.id ?? null
+    };
+  }).filter((item: any) => item.author && item.work && item.periodId);
 
   const periodRows = periods ?? [];
   const pairRows = (works ?? []).map((item: any) => {
@@ -36,12 +34,12 @@ export default async function FlashCardsPage() {
     };
   }).filter((item: any) => item.author && item.work && item.periodId);
 
-  const decks: FlashcardPeriod[] = periodRows.map((period) => ({
+  const decks: FlashcardPeriod[] = periodRows.map((period: any) => ({
     id: period.id,
     name: period.name,
     slug: period.slug,
-    startYear: period.start_year,
-    endYear: period.end_year,
+    startYear: null,
+    endYear: null,
     pairs: pairRows
       .filter((pair: any) => pair.periodId === period.id)
       .map(({ periodId: _periodId, ...pair }: any) => pair),
