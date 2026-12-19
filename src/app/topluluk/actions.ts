@@ -176,9 +176,13 @@ export async function sendStudyGroupMessage(groupId: string, rawBody: string) {
   const body = String(rawBody ?? "").trim();
   if (!body || body.length > 1000) throw new Error("Mesaj 1–1000 karakter arasında olmalı.");
 
-  const membersResponse = await appwriteAdminFetch<{ rows?: any[] }>(groupPath(groupId, "study_group_members"));
+  const membersResponse = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "study_group_members",
+    queries: [Query.equal("group_id", groupId), Query.limit(100)],
+  });
   const members = membersResponse.rows ?? [];
-  if (!members.some((member) => member.user_id === current.user.id)) throw new Error("Bu grubun sohbetine erişimin yok.");
+  if (!members.some((member: any) => member.user_id === current.user.id)) throw new Error("Bu grubun sohbetine erişimin yok.");
   const permissions = [...new Set(members.map((member) => String(member.user_id)))].map((id) => Permission.read(Role.user(id)));
   permissions.push(Permission.delete(Role.user(current.user.id)));
   permissions.push(Permission.delete(Role.user(String(members.find((member) => member.member_role === "owner")?.user_id ?? current.user.id))));
