@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Atom,
   BookOpen,
   BookText,
   ExternalLink,
@@ -32,7 +33,8 @@ type Tile = {
 const studentTiles: Tile[] = [
   { href: "/sozluk", title: "Edebiyat Sözlüğü", description: "Edebiyat terimlerini ve kavramları keşfet", eyebrow: "KAVRAMLAR", art: "📖", icon: BookText, tone: "green" },
   { href: "/yazim-rehberi", title: "Doğru Yazım", description: "1.500 kelime, TDK anlamları ve karıştırılanlar", eyebrow: "SÖZ VARLIĞI", art: "🔤", icon: BookOpen, tone: "indigo" },
-  { href: "/konular", title: "Dersler", description: "TYT ve AYT konu anlatımları", eyebrow: "ÖĞREN", art: "📚", icon: BookOpen, tone: "blue" },
+  { href: "/konular", title: "Dersler", description: "Edebiyat konu anlatımları", eyebrow: "ÖĞREN", art: "📚", icon: BookOpen, tone: "blue" },
+  { href: "/fizik", title: "Fizik", description: "2027 TYT ve AYT fizik özetleri, konu anlatımları ve okuma modu", eyebrow: "FEN BİLİMLERİ", art: "⚛️", icon: Atom, tone: "indigo" },
   { href: "/testler", title: "Testler", description: "Süreli testlerle bilgini ölç", eyebrow: "ÖLÇ", art: "📝", icon: ClipboardList, tone: "violet" },
   { href: "/yanlislarim", title: "Hatalarım", description: "Yanlış sorularını yeniden çöz", eyebrow: "TEKRAR", art: "🧩", icon: CheckCircle2, tone: "amber" },
   { href: "/oyunlar/duello", title: "Düello", description: "Bilgini arkadaşlarınla yarıştır", eyebrow: "YARIŞ", art: "⚔️", icon: Swords, tone: "rose" }
