@@ -568,8 +568,8 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   className={
                     "group flex min-h-[62px] w-full items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm leading-6 transition-all sm:min-h-[68px] sm:px-5 sm:text-base " +
                     (selected
-                      ? "border-violet-500 bg-violet-50 text-violet-950 shadow-[0_0_0_3px_rgba(139,92,246,.10)] dark:border-violet-400 dark:bg-violet-400/10 dark:text-violet-100"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:bg-violet-400/5")
+                      ? "border-violet-500 bg-violet-50/80 text-violet-950 shadow-[0_0_0_3px_rgba(139,92,246,.10)] dark:border-violet-400 dark:bg-violet-400/15 dark:text-violet-100"
+                      : "border-slate-200 bg-white/75 text-slate-700 hover:border-violet-300 hover:bg-violet-50/70 dark:border-slate-700 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:bg-violet-400/10")
                   }
                 >
                   <span className={"flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-black transition " + (selected ? "bg-violet-600 text-white" : "bg-slate-100 text-slate-600 group-hover:bg-violet-100 group-hover:text-violet-700 dark:bg-slate-800 dark:text-slate-300")}>
