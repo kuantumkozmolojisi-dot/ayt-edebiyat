@@ -5,7 +5,7 @@ import { WrongAnswerPractice } from "@/components/wrong-answer-practice";
 import { getCurrentUser } from "@/lib/auth";
 import { APPWRITE_DATABASE_ID, createAppwritePublicTables, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
 import { getTopics } from "@/lib/queries";
-import { Query, TablesDB } from "appwrite";
+import { Query, TablesDB } from "node-appwrite";
 
 export const metadata = { title: "Yanlış Soruları Tekrar Çöz" };
 export const dynamic = "force-dynamic";
