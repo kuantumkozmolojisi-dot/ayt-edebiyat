@@ -471,7 +471,6 @@ export async function joinDuelAction(code: string) {
       databaseId: APPWRITE_DATABASE_ID,
       tableId: ROOMS,
       rowId: room.$id,
-      data: {},
       permissions,
     });
     const latestPlayers = await roomPlayers(db, room.$id);
