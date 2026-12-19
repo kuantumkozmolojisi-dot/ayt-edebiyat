@@ -19,5 +19,5 @@ export async function listPublishedContent<T = Record<string, unknown>>(
     ],
   });
 
-  return response.documents as T[];
+  return response.rows as T[];
 }
