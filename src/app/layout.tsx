@@ -13,10 +13,13 @@ const inter = Inter({ subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://netrota.vercel.app"),
-  applicationName: "NetRota",
+  applicationName: "NetRota Yayınları",
+  creator: "NetRota Yayınları",
+  publisher: "NetRota Yayınları",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
+      { url: "/netrota-mark.svg", type: "image/svg+xml" },
       { url: "/icon-192", type: "image/png", sizes: "192x192" },
       { url: "/icon-512", type: "image/png", sizes: "512x512" }
     ],
@@ -24,16 +27,16 @@ export const metadata: Metadata = {
   },
   appleWebApp: { capable: true, title: "NetRota", statusBarStyle: "black-translucent" },
   title: {
-    default: "NetRota | TYT ve AYT için ders ve çalışma araçları",
-    template: "%s | NetRota"
+    default: "NetRota Yayınları | TYT ve AYT",
+    template: "%s | NetRota Yayınları"
   },
   description: "TYT ve AYT hazırlığı için ders içerikleri, konu anlatımları, testler, tekrar araçları ve kişisel çalışma alanı.",
   keywords: ["YKS", "TYT", "AYT", "ders içerikleri", "konu anlatımı", "testler", "çalışma araçları", "NetRota"],
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    title: "NetRota",
-    description: "TYT ve AYT için ders içerikleri, testler ve çalışma araçları."
+    title: "NetRota Yayınları",
+    description: "TYT ve AYT için özgün sorular, ders içerikleri ve çalışma araçları."
   }
 };
 
