@@ -5,7 +5,7 @@ import { ID, Query } from "appwrite";
 import { appwriteAccount, appwriteTables } from "@/lib/appwrite/client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import { BookOpen, ChevronDown, Dna, Menu, X } from "lucide-react";
 import { GlobalSearch } from "@/components/global-search";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -21,6 +21,7 @@ const primaryLinks = [
 
 const studyLinks = [
   { href: "/fizik", label: "Fizik Öğrenme Alanı" },
+  { href: "/biyoloji", label: "Biyoloji Öğrenme Alanı" },
   { href: "/ozetler", label: "Konu Özetleri" },
   { href: "/eserler", label: "Eserler" },
   { href: "/akimlar", label: "Edebî akımlar" },
@@ -64,6 +65,7 @@ export function SiteHeader() {
       title: "ÇALIŞMA",
       links: [
         { href: "/fizik", label: "Fizik Öğrenme Alanı" },
+        { href: "/biyoloji", label: "Biyoloji Öğrenme Alanı" },
         { href: "/konular", label: "Konular" },
         { href: "/ozetler", label: "Konu Özetleri" },
         { href: "/donemler", label: "Edebiyat Dönemleri" },
