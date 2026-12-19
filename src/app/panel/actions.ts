@@ -1,37 +1,66 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  APPWRITE_DATABASE_ID,
+  createAppwritePublicClient,
+  createAppwriteSessionClient,
+  getAppwriteSessionSecret,
+  ID,
+  Permission,
+  Query,
+  Role,
+  TablesDB,
+} from "@/lib/appwrite/server";
+import { getCurrentUser } from "@/lib/auth";
 
 const validOptions = new Set(["A", "B", "C", "D", "E"]);
+const rowPermissions = (userId: string) => [
+  Permission.read(Role.user(userId)),
+  Permission.update(Role.user(userId)),
+  Permission.delete(Role.user(userId)),
+];
+
+function parseOptionExplanations(value: unknown): Record<string, string> {
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+  return value && typeof value === "object" ? value as Record<string, string> : {};
+}
 
 export async function toggleBookmark(kind: string, targetId: string) {
   const allowedKinds = new Set(["topic", "author", "work", "movement", "glossary", "question"]);
-  if (!allowedKinds.has(kind) || !/^[0-9a-f-]{36}$/i.test(targetId)) {
+  if (!allowedKinds.has(kind) || !/^[a-zA-Z0-9._-]{1,36}$/.test(targetId)) {
     throw new Error("Geçersiz favori kaydı.");
   }
+  const current = await getCurrentUser();
+  if (!current) throw new Error("Giriş yapmalısın.");
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) throw new Error("Oturumun sona ermiş. Yeniden giriş yap.");
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
 
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Giriş yapmalısın.");
-
-  const { data: existing, error: lookupError } = await supabase
-    .from("bookmarks")
-    .select("id")
-    .eq("user_id", user.id)
-    .eq("kind", kind)
-    .eq("target_id", targetId)
-    .maybeSingle();
-  if (lookupError) throw new Error(lookupError.message);
-
-  if (existing) {
-    const { error } = await supabase.from("bookmarks").delete().eq("id", existing.id);
-    if (error) throw new Error(error.message);
+  const existing = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "favorites",
+    queries: [Query.equal("user_id", current.user.id), Query.equal("item_type", kind), Query.equal("item_id", targetId), Query.limit(1)],
+  });
+  const row = existing.rows[0];
+  if (row) {
+    await tables.deleteRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "favorites", rowId: row.$id });
   } else {
-    const { error } = await supabase.from("bookmarks").insert({ user_id: user.id, kind, target_id: targetId });
-    if (error) throw new Error(error.message);
+    await tables.createRow({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "favorites",
+      rowId: ID.unique(),
+      data: { user_id: current.user.id, item_type: kind, item_id: targetId, created_at: new Date().toISOString() },
+      permissions: rowPermissions(current.user.id),
+    });
   }
-
   revalidatePath("/panel");
 }
 
@@ -40,145 +69,165 @@ export async function saveQuizAttempt(
   submittedAnswers: Record<string, string>,
   elapsedSeconds: number
 ) {
-  if (!/^[0-9a-f-]{36}$/i.test(quizId) || !submittedAnswers || typeof submittedAnswers !== "object" || Array.isArray(submittedAnswers)) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(quizId) ||
+      !submittedAnswers || typeof submittedAnswers !== "object" || Array.isArray(submittedAnswers)) {
     throw new Error("Geçersiz test gönderimi.");
   }
 
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  // Guests can complete and receive a score; only signed-in users get a saved history entry.
+  const publicTables = new TablesDB(createAppwritePublicClient());
+  let quiz: any;
+  try {
+    quiz = await publicTables.getRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "tests", rowId: quizId });
+  } catch {
+    throw new Error("Test bulunamadı veya yayında değil.");
+  }
+  if (!quiz.published) throw new Error("Test bulunamadı veya yayında değil.");
 
-  const { data: quiz, error: quizError } = await supabase
-    .from("quizzes")
-    .select("id, slug, duration_minutes")
-    .eq("id", quizId)
-    .eq("published", true)
-    .maybeSingle();
-  if (quizError || !quiz) throw new Error("Test bulunamadı veya yayında değil.");
+  const linkResponse = await publicTables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "test_questions",
+    queries: [Query.equal("test_id", quizId), Query.orderAsc("sort_order"), Query.limit(100)],
+  });
+  const questions = await Promise.all((linkResponse.rows ?? []).map(async (link: any) => {
+    try {
+      return await publicTables.getRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "questions", rowId: link.question_id });
+    } catch {
+      return null;
+    }
+  }));
+  const validQuestions = questions.filter((question: any) => question && question.published);
+  if (!validQuestions.length) throw new Error("Bu testte henüz yayınlanmış soru bulunmuyor.");
 
-  const { data: links, error: questionError } = await supabase
-    .from("quiz_questions")
-    .select("question_id, questions!inner(id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e, source_title, source_url, question_type, learning_objective)")
-    .eq("quiz_id", quiz.id)
-    .eq("questions.published", true);
-  if (questionError) throw new Error(questionError.message);
-
-  const questions = (links ?? [])
-    .map((row: any) => Array.isArray(row.questions) ? row.questions[0] : row.questions)
-    .filter(Boolean);
-  if (questions.length === 0) throw new Error("Bu testte henüz soru bulunmuyor.");
-
-  const questionIds = new Set(questions.map((question: any) => question.id));
+  const questionIds = new Set(validQuestions.map((question: any) => question.$id));
   for (const [questionId, option] of Object.entries(submittedAnswers)) {
     if (!questionIds.has(questionId) || !validOptions.has(option)) {
       throw new Error("Gönderilen cevaplardan biri geçersiz.");
     }
   }
 
-  const answerRows = questions.map((question: any) => {
-    const selected = submittedAnswers[question.id] ?? null;
+  const answerRows = validQuestions.map((question: any) => {
+    const selected = submittedAnswers[question.$id] ?? null;
     return {
-      question_id: question.id,
+      question_id: question.$id,
       selected_option: selected,
-      is_correct: selected !== null && selected === question.correct_option
+      is_correct: selected !== null && selected === question.correct_option,
+      is_blank: selected === null,
     };
   });
 
-  const correct = answerRows.filter((answer: any) => answer.is_correct).length;
-  const wrong = answerRows.filter((answer: any) => answer.selected_option !== null && !answer.is_correct).length;
+  const correct = answerRows.filter((answer) => answer.is_correct).length;
+  const wrong = answerRows.filter((answer) => answer.selected_option !== null && !answer.is_correct).length;
   const blank = answerRows.length - correct - wrong;
   const net = correct - wrong / 4;
-  const duration = Math.max(0, Math.min(quiz.duration_minutes * 60, Math.floor(Number(elapsedSeconds) || 0)));
+  const duration = Math.max(0, Math.min((Number(quiz.duration_minutes) || 0) * 60, Math.floor(Number(elapsedSeconds) || 0)));
 
-  if (!user) {
+  const resultFor = (question: any) => {
+    const selected = submittedAnswers[question.$id] ?? null;
     return {
-      correct,
-      wrong,
-      blank,
-      net,
-      saved: false,
-      questionResults: Object.fromEntries(questions.map((question: any) => [
-        question.id,
-        {
-          correctOption: question.correct_option,
-          selectedOption: submittedAnswers[question.id] ?? null,
-          correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
-          selectedText: submittedAnswers[question.id] ? question[`option_${String(submittedAnswers[question.id]).toLowerCase()}`] : null,
-          explanation: question.explanation,
-          optionExplanations: question.option_explanations ?? {},
-          sourceTitle: question.source_title ?? null,
-          sourceUrl: question.source_url ?? null,
-          questionType: question.question_type ?? null,
-          learningObjective: question.learning_objective ?? null
-        }
-      ]))
+      correctOption: question.correct_option,
+      selectedOption: selected,
+      correctText: question[`option_${String(question.correct_option).toLowerCase()}`],
+      selectedText: selected ? question[`option_${String(selected).toLowerCase()}`] : null,
+      explanation: question.explanation ?? "",
+      optionExplanations: parseOptionExplanations(question.option_explanations),
+      sourceTitle: question.source_title ?? null,
+      sourceUrl: question.source_url ?? null,
+      questionType: question.question_type ?? null,
+      learningObjective: question.learning_objective ?? null,
+    };
+  };
+
+  const current = await getCurrentUser();
+  if (!current) {
+    return {
+      correct, wrong, blank, net, saved: false,
+      questionResults: Object.fromEntries(validQuestions.map((question: any) => [question.$id, resultFor(question)])),
     };
   }
 
-  const { data: savedResult, error: saveError } = await supabase.rpc("submit_quiz_attempt", {
-    p_quiz_id: quiz.id,
-    p_submitted_answers: submittedAnswers,
-    p_elapsed_seconds: duration
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) throw new Error("Oturumun sona ermiş. Sonucun kaydedilemedi.");
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  const userId = current.user.id;
+  const attemptId = ID.unique();
+  await tables.createRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "quiz_attempts",
+    rowId: attemptId,
+    data: {
+      user_id: userId,
+      test_id: quizId,
+      correct_count: correct,
+      wrong_count: wrong,
+      blank_count: blank,
+      net,
+      elapsed_seconds: duration,
+      completed_at: new Date().toISOString(),
+    },
+    permissions: rowPermissions(userId),
   });
-  if (saveError || !savedResult) {
-    throw new Error(saveError?.message ?? "Test sonucu kaydedilemedi.");
-  }
 
+  await Promise.all(answerRows.map((answer) => tables.createRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "attempt_answers",
+    rowId: ID.unique(),
+    data: { attempt_id: attemptId, ...answer },
+    permissions: rowPermissions(userId),
+  })));
+
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  await tables.createRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "activity_days",
+    rowId: ID.unique(),
+    data: { user_id: userId, activity_date: today, minutes: Math.max(1, Math.ceil(duration / 60)) },
+    permissions: rowPermissions(userId),
+  });
+
+  revalidatePath("/");
   revalidatePath("/panel");
   revalidatePath("/yanlislarim");
   revalidatePath("/yanlislarim/tekrar");
-  const questionById = new Map<string, any>(questions.map((question: any): [string, any] => [question.id, question]));
-  const withSources = {
-    ...savedResult,
-    questionResults: Object.fromEntries(Object.entries(savedResult.questionResults ?? {}).map(([questionId, result]: [string, any]) => {
-      const question = questionById.get(questionId) as any;
-      return [questionId, {
-        ...result,
-        sourceTitle: question?.source_title ?? null,
-        sourceUrl: question?.source_url ?? null,
-        questionType: question?.question_type ?? null,
-        learningObjective: question?.learning_objective ?? null
-      }];
-    }))
+  return {
+    correct, wrong, blank, net, saved: true,
+    questionResults: Object.fromEntries(validQuestions.map((question: any) => [question.$id, resultFor(question)])),
   };
-  return withSources;
 }
 
-
 export async function checkWrongAnswerForReview(questionId: string, selectedOption: string) {
-  if (!/^[0-9a-f-]{36}$/i.test(questionId) || !validOptions.has(selectedOption)) {
+  if (!/^[a-zA-Z0-9._-]{1,36}$/.test(questionId) || !validOptions.has(selectedOption)) {
     throw new Error("Geçersiz soru cevabı.");
   }
+  const current = await getCurrentUser();
+  if (!current) throw new Error("Yanlışlarını tekrar çözmek için giriş yapmalısın.");
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) throw new Error("Oturumun sona ermiş. Yeniden giriş yap.");
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
 
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Yanlışlarını tekrar çözmek için giriş yapmalısın.");
+  const answerRows = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "attempt_answers",
+    queries: [Query.equal("question_id", questionId), Query.equal("is_correct", false), Query.limit(100)],
+  });
+  if (!answerRows.rows.length) throw new Error("Bu soru kişisel yanlış defterinde bulunmuyor.");
 
-  const { data: previousWrong, error: historyError } = await supabase
-    .from("answers")
-    .select("id, attempts!inner(user_id)")
-    .eq("question_id", questionId)
-    .eq("is_correct", false)
-    .eq("attempts.user_id", user.id)
-    .limit(1)
-    .maybeSingle();
-
-  if (historyError) throw new Error("Yanlış soru kaydın doğrulanamadı.");
+  const ownedAttempts = await tables.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "quiz_attempts",
+    queries: [Query.equal("user_id", current.user.id), Query.limit(100)],
+  });
+  const ownedIds = new Set(ownedAttempts.rows.map((row: any) => row.$id));
+  const previousWrong = answerRows.rows.find((row: any) => ownedIds.has(row.attempt_id));
   if (!previousWrong) throw new Error("Bu soru kişisel yanlış defterinde bulunmuyor.");
 
-  const { data: question, error: questionError } = await supabase
-    .from("questions")
-    .select("id, correct_option, explanation, option_explanations, option_a, option_b, option_c, option_d, option_e")
-    .eq("id", questionId)
-    .eq("published", true)
-    .maybeSingle();
-
-  if (questionError || !question) throw new Error("Soru artık erişilebilir değil.");
-
+  const question = await new TablesDB(createAppwritePublicClient()).getRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "questions",
+    rowId: questionId,
+  });
   const correctOption = String(question.correct_option).trim();
-  const selectedText = question[`option_${selectedOption.toLowerCase()}` as keyof typeof question];
-  const correctText = question[`option_${correctOption.toLowerCase()}` as keyof typeof question];
-
+  const selectedText = question[`option_${selectedOption.toLowerCase()}`];
+  const correctText = question[`option_${correctOption.toLowerCase()}`];
   return {
     correct: selectedOption === correctOption,
     correctOption,
@@ -186,6 +235,6 @@ export async function checkWrongAnswerForReview(questionId: string, selectedOpti
     selectedOption,
     selectedText: String(selectedText ?? ""),
     explanation: question.explanation ?? "",
-    optionExplanations: question.option_explanations ?? {}
+    optionExplanations: parseOptionExplanations(question.option_explanations),
   };
 }
