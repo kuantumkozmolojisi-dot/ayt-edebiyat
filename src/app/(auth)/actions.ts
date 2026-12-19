@@ -132,7 +132,6 @@ export async function loginWithAppwrite(email: string, password: string) {
   }
 
   try {
-    const account = new Account(createAppwriteAdminClient());
     const session = await new Account(createAppwriteAdminClient()).createEmailPasswordSession({
       email: normalizedEmail,
       password,
@@ -178,7 +177,7 @@ export async function registerWithAppwrite(fullName: string, email: string, pass
 
     // Do not call createVerification or send an OTP. Create the session
     // immediately so an unverified email address can use the new account.
-    const session = await account.createEmailPasswordSession({
+    const session = await new Account(createAppwriteAdminClient()).createEmailPasswordSession({
       email: normalizedEmail,
       password,
     });
