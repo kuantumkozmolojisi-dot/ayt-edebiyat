@@ -17,7 +17,8 @@ type Author = {
   works: Work[];
 };
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const period = await getPeriod(params.slug);
   return {
     title: period?.name ?? "Edebiyat Dönemi",
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
+export default async function PeriodDetailPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const [period, periodQuestions] = await Promise.all([getPeriod(params.slug), getPeriodQuestions(params.slug)]);
   if (!period) notFound();
 
