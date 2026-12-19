@@ -198,10 +198,10 @@ async function query_getWorks() {
 async function query_getWork(slug: string) {
   const work = await getRow("works", slug);
   if (!work || !work.published) return null;
-  if (!work) return null;
   const author = work.author_id ? await getRow("authors", work.author_id) : null;
   return {
     ...withId(work),
+    slug: work.$id,
     authors: author ? { id: author.$id, name: author.name, slug: author.slug } : null,
   };
 }
