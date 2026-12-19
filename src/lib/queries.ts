@@ -212,8 +212,12 @@ async function query_getWork(slug: string) {
   const author = work.author_id ? await getRow("authors", work.author_id) : null;
   return {
     ...withId(work),
+    title: String(work.title ?? ""),
     slug: work.$id,
-    authors: author ? { id: author.$id, name: author.name, slug: author.slug } : null,
+    summary: String(work.summary ?? ""),
+    genre: String(work.genre ?? ""),
+    publish_year: work.publish_year ?? null,
+    authors: author ? { id: author.$id, name: String(author.name ?? ""), slug: String(author.slug ?? author.$id) } : null,
   };
 }
 
