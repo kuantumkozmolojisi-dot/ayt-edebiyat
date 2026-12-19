@@ -21,7 +21,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: { params: { grade: string; unit: string; topic: string } }) {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ grade: string; unit: string; topic: string }> }) {
+  const params = await paramsPromise;
   const grade = physicsGrades.find((item) => item.id === params.grade);
   const unit = grade?.units.find((item) => item.slug === params.unit);
   const topic = unit?.topics.find((item) => item.slug === params.topic);
@@ -44,13 +45,15 @@ const priorityTone = {
   temel: "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-200"
 } as const;
 
-export default function PhysicsTopicPage({
-  params,
-  searchParams
+export default async function PhysicsTopicPage({
+  params: paramsPromise,
+  searchParams: searchParamsPromise
 }: {
-  params: { grade: string; unit: string; topic: string };
-  searchParams: { tab?: string };
+  params: Promise<{ grade: string; unit: string; topic: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
+  const params = await paramsPromise;
+  const searchParams = await searchParamsPromise;
   const gradeIndex = physicsGrades.findIndex((item) => item.id === params.grade);
   const grade = physicsGrades[gradeIndex];
   const unitIndex = grade?.units.findIndex((item) => item.slug === params.unit) ?? -1;
