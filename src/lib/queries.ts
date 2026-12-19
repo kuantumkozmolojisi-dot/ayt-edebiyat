@@ -87,6 +87,8 @@ async function query_getPeriod(slug: string) {
     const authorWorks = workRows.filter((work) => work.author_id === author.$id);
     return {
       ...withId(author),
+      name: String(author.name ?? ""),
+      slug: String(author.slug ?? author.$id),
       bio: author.biography ?? "",
       birth_year: null,
       death_year: null,
