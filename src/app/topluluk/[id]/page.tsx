@@ -3,7 +3,6 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Crown, Medal, Trophy, Users, CalendarDays, ClipboardList } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
-import { appwriteAdminFetch } from "@/lib/appwrite/admin";
 import { Query, TablesDB } from "appwrite";
 import { leaveStudyGroup, removeGroupMember } from "../actions";
 import { ConfirmActionForm, CopyInviteCode } from "./group-controls";
@@ -66,29 +65,8 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
     created_at: row.created_at,
   })).reverse();
 
-  let leaderboardRows: Array<{ user_id: string; display_name: string; attempt_count: number; correct_total: number; net_total: number }> = [];
-  let leaderboardError: any = null;
-  try {
-    const since = period === "week" ? Date.now() - 7 * 86400000 : period === "month" ? Date.now() - 30 * 86400000 : 0;
-    leaderboardRows = await Promise.all(memberRows.map(async (member) => {
-      const query = encodeURIComponent(JSON.stringify({ method: "equal", attribute: "user_id", values: [member.user_id] }));
-      const limit = encodeURIComponent(JSON.stringify({ method: "limit", values: [100] }));
-      const response = await appwriteAdminFetch<{ rows?: any[] }>(
-        `/databases/${APPWRITE_DATABASE_ID}/tables/quiz_attempts/rows?queries%5B%5D=${query}&queries%5B%5D=${limit}`
-      );
-      const attempts = (response.rows ?? []).filter((attempt) => !since || new Date(attempt.completed_at).getTime() >= since);
-      return {
-        user_id: member.user_id,
-        display_name: member.display_name,
-        attempt_count: attempts.length,
-        correct_total: attempts.reduce((sum, attempt) => sum + Number(attempt.correct_count ?? 0), 0),
-        net_total: Number(attempts.reduce((sum, attempt) => sum + Number(attempt.net ?? 0), 0).toFixed(2)),
-      };
-    }));
-    leaderboardRows.sort((a, b) => b.net_total - a.net_total || b.correct_total - a.correct_total);
-  } catch (error) {
-    leaderboardError = error;
-  }
+  const leaderboardRows: Array<{ user_id: string; display_name: string; attempt_count: number; correct_total: number; net_total: number }> = [];
+  const leaderboardError = true;
   const membersError = null;
 
   const leaveAction = leaveStudyGroup.bind(null, group.id);
@@ -144,7 +122,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
             </Link>
           ))}
         </div>
-        {leaderboardError ? <p className="p-5 text-sm text-red-600">Sıralama şu anda yüklenemedi. Sayfayı yenileyebilirsin.</p> : <div className="divide-y">
+        {leaderboardError ? <p className="p-5 text-sm text-red-600">Grup liderlik tablosu, Appwrite sunucu API anahtarı eklenene kadar geçici olarak kapalı. Grup üyeliğin ve grup sohbetin etkilenmez.</p> : <div className="divide-y">
           {leaderboardRows.map((row, index) => <div key={row.user_id} className="flex items-center gap-3 px-4 py-4 sm:px-5">
             <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-black ${index === 0 ? "bg-amber-100 text-amber-700" : index === 1 ? "bg-slate-100 text-slate-700" : index === 2 ? "bg-orange-100 text-orange-700" : "bg-muted text-muted-foreground"}`}>{index + 1}</span>
             <div className="min-w-0 flex-1"><p className="truncate font-semibold">{row.display_name}{row.user_id === user.id ? <span className="ml-2 text-xs text-violet-600">(Sen)</span> : null}</p><p className="text-xs text-muted-foreground">{row.attempt_count} test · {row.correct_total} doğru</p></div>
