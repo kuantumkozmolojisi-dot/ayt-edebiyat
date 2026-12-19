@@ -332,3 +332,200 @@
   .biology-example,.biology-keypoint{padding:12px 13px}
   .biology-source-links{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Focused content reader: only the selected lesson/question is portalled into this layer. */
+.reading-focus{width:100%;min-width:0}
+.reading-focus-actions{display:flex;justify-content:flex-end;margin:0 0 8px}
+.reading-focus-open{
+  min-height:34px;padding:7px 10px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-size:10px;font-weight:800;box-shadow:0 2px 6px rgba(20,30,50,.035)
+}
+.reading-focus-open:hover{color:var(--text);border-color:var(--gold);background:var(--surface-2)}
+.reading-focus.compact .reading-focus-actions{margin:0}
+.reading-focus.compact .reading-focus-open{width:32px;height:32px;min-height:32px;padding:0;border-radius:9px}
+.reading-focus.compact .reading-focus-open span{display:none}
+.reading-focus-overlay{
+  position:fixed;inset:0;z-index:2200;display:flex;flex-direction:column;
+  width:100vw;height:100dvh;overflow:hidden;
+  background:var(--bg);color:var(--text);
+  padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+}
+.reading-focus-header{
+  position:relative;z-index:2;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px clamp(14px,3vw,28px);
+  background:var(--surface);border-bottom:1px solid var(--line);
+  box-shadow:0 3px 14px rgba(20,30,50,.045)
+}
+.reading-focus-heading{min-width:0;display:flex;flex-direction:column;gap:4px}
+.reading-focus-heading>span{font-size:9px;font-weight:900;letter-spacing:1.6px;color:var(--gold)}
+.reading-focus-heading>strong{font:800 14px/1.3 Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reading-focus-controls{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.reading-focus-controls button{
+  height:38px;min-width:39px;padding:0 10px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface-2);color:var(--text);
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  font-size:12px;font-weight:900
+}
+.reading-focus-controls button:disabled{opacity:.38;cursor:not-allowed}
+.reading-focus-scroll{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:clamp(17px,3vw,32px) 16px calc(32px + env(safe-area-inset-bottom))
+}
+.reading-focus-reading{width:100%;max-width:900px;margin:0 auto;line-height:1.82;overflow-wrap:anywhere}
+.reading-focus-reading .article-body,.reading-focus-reading .biology-reading-content,.reading-focus-reading .physics-reading-panel{
+  width:100%;max-width:none;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent
+}
+.reading-focus-reading .rich-content p,.reading-focus-reading .biology-lesson-content p,
+.reading-focus-reading .biology-example p,.reading-focus-reading .biology-keypoint p{
+  font-size:1em;line-height:1.9
+}
+.reading-focus-reading .rich-content h2{font-size:1.42em;line-height:1.35}
+.reading-focus-reading .rich-content h3{font-size:1.2em;line-height:1.4}
+.reading-focus-reading .question-card-content>h3{font-size:1.22em;line-height:1.72}
+.reading-focus-reading .option{font-size:1em;line-height:1.65;min-height:54px}
+.reading-focus-reading .question-watermark{display:none}
+.reading-focus-reading .question-card-content{width:100%;min-width:0}
+.reading-focus-reading .biology-example,.reading-focus-reading .biology-keypoint{margin-top:20px}
+.reading-focus-reading .physics-objectives{font-size:.95em}
+:fullscreen .reading-focus-overlay{background:var(--bg)}
+
+/* The test catalogue is filterable by subject, exam path and test type. */
+.test-directory-tools{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(140px,1fr));gap:10px;margin:20px 0 13px}
+.test-directory-tools>*{min-width:0;width:100%;max-width:none;min-height:48px}
+.test-directory-tools .search-box input,.test-directory-tools .select-box select{font-size:12px}
+.test-directory-summary{font-size:11px;color:var(--muted);margin:0 0 17px}
+.test-directory-summary strong{color:var(--text);font-weight:900}
+.test-card-tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.test-card-tags>span{display:inline-flex;align-items:center;min-height:22px;padding:4px 7px;border-radius:7px;background:var(--surface-2);font-size:9px;font-weight:900;letter-spacing:.5px;color:var(--muted)}
+.test-card-tags .test-label{background:#edf5ff;color:#245c8d}
+.test-card-tags .test-exam-tag{background:#f1ebff;color:#6842a8}
+.test-card-tags .test-kind-tag{background:#f2f3f6;color:#657184}
+:root[data-theme=dark] .test-card-tags .test-label{background:#1b334d;color:#bbd8f2}
+:root[data-theme=dark] .test-card-tags .test-exam-tag{background:#30254a;color:#d8c9f3}
+:root[data-theme=dark] .test-card-tags .test-kind-tag{background:#293649;color:#c0cad8}
+
+/* Physics course: compact horizontal selectors, unit cards and side-by-side exam topics. */
+.physics-page{max-width:1240px}
+.physics-exam-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0 20px}
+.physics-summary-card{padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:grid;grid-template-columns:1fr auto;align-items:center;box-shadow:var(--shadow)}
+.physics-summary-card span{font-size:10px;font-weight:900;letter-spacing:1.4px;color:var(--muted)}
+.physics-summary-card strong{grid-column:2;grid-row:1/3;font:800 26px Manrope}
+.physics-summary-card p{font-size:12px;font-weight:800;margin:5px 0 2px}
+.physics-summary-card small{font-size:10px;color:var(--muted)}
+.physics-summary-card.tyt{border-top:3px solid #27866c}.physics-summary-card.ayt{border-top:3px solid #7551bd}
+.physics-exam-trend,.physics-library,.physics-lesson-panel,.physics-sources{
+  margin:19px 0;padding:19px;border:1px solid var(--line);
+  border-radius:18px;background:var(--surface);box-shadow:var(--shadow);min-width:0
+}
+.physics-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.physics-section-heading h2,.physics-sources h2{font:800 21px/1.3 Manrope;letter-spacing:-.55px;margin:6px 0 0}
+.physics-section-heading>span{font-size:10px;color:var(--muted);text-align:right}
+.physics-trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.physics-trend-card{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);min-width:0}
+.physics-trend-card h3{font:800 13px Manrope;margin:0 0 10px}
+.physics-trend-card>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.physics-trend-card>div>span{
+  min-width:0;min-height:39px;padding:7px 8px;border:1px solid var(--line);
+  border-radius:9px;background:var(--surface);display:flex;align-items:center;gap:7px;
+  font-size:10px;line-height:1.35;overflow-wrap:anywhere
+}
+.physics-trend-card b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:6px;background:var(--surface-2);font-size:9px;color:var(--muted)}
+.physics-method-note{font-size:10px;line-height:1.65;color:var(--muted);margin:12px 2px 0}
+.physics-path-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}
+.physics-path-group{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);min-width:0}
+.physics-path-group>span{display:block;font-size:9px;letter-spacing:1.5px;font-weight:900;color:var(--muted);margin-bottom:9px}
+.physics-path-group>div{display:flex;flex-wrap:wrap;gap:7px}
+.physics-path-group button{padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:10px;font-weight:900;color:var(--muted)}
+.physics-path-group button.active{background:var(--navy);border-color:var(--navy);color:white}
+.physics-path-description{padding:12px 14px;border-left:3px solid var(--gold);border-radius:9px;background:var(--surface-2);margin:11px 0}
+.physics-path-description strong{font:800 13px Manrope}
+.physics-path-description p{font-size:11px;line-height:1.55;margin:5px 0;color:var(--text)}
+.physics-path-description small{font-size:9px;line-height:1.4;color:var(--muted)}
+.physics-search{width:100%;max-width:none;margin:12px 0}
+.physics-units-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start}
+.physics-unit-card{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);min-width:0}
+.physics-unit-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.physics-unit-heading>b{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:var(--navy);color:white;font-size:10px}
+.physics-unit-heading>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.physics-unit-heading strong{font:800 12px/1.35 Manrope}
+.physics-unit-heading small{font-size:9px;color:var(--muted)}
+.physics-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.physics-topic-choice{min-width:0;min-height:59px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:5px;color:var(--text)}
+.physics-topic-choice>span{font-size:10px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}
+.physics-topic-choice small{font-size:8px;color:var(--muted)}
+.physics-topic-choice.active{border-color:#8e78c8;background:#f5f0ff;color:#50368b}
+:root[data-theme=dark] .physics-topic-choice.active{background:#2a2240;color:#ded3fa}
+.physics-lesson-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.physics-lesson-heading>div{min-width:0}
+.physics-lesson-heading h2{font:800 24px/1.3 Manrope;margin:7px 0}
+.physics-lesson-heading p{font-size:11px;color:var(--muted);margin:0}
+.physics-priority{flex:0 0 auto;padding:6px 8px;border-radius:8px;background:var(--surface-2);font-size:9px;font-weight:900;color:var(--muted)}
+.physics-lesson-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.physics-lesson-tabs button{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:10px;font-weight:900;color:var(--muted)}
+.physics-lesson-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.physics-reading-panel{padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+.physics-reading-kicker{font-size:9px;letter-spacing:1.6px;font-weight:900;color:var(--gold);margin-bottom:10px}
+.physics-summary-text{font-size:14px;line-height:1.85;margin:0 0 12px;color:var(--text)}
+.physics-priority-reason{font-size:11px;line-height:1.65;color:var(--muted)}
+.physics-reading-panel>h3{font:800 15px Manrope;margin:17px 0 10px}
+.physics-objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.physics-objectives>div{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:10px;line-height:1.5}
+.physics-objectives b{flex:0 0 22px;height:22px;border-radius:6px;background:var(--surface-2);display:grid;place-items:center}
+.physics-source-strip{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:13px;font-size:10px;color:var(--muted)}
+.physics-source-strip a{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:800;color:var(--text)}
+.physics-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.physics-source-grid a{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:10px;font-weight:800}
+.physics-source-grid svg{flex:0 0 auto;color:var(--gold)}
+
+/* Test filters responsive row */
+@media(max-width:760px){
+  .reading-focus-open{min-height:34px}
+  .reading-focus-overlay{height:100dvh}
+  .reading-focus-header{padding-left:12px;padding-right:12px}
+  .reading-focus-heading>strong{font-size:12px;max-width:42vw}
+  .reading-focus-controls{gap:5px}
+  .reading-focus-controls button{min-width:35px;height:36px;padding:0 8px}
+  .reading-focus-controls button:last-child span{display:none}
+  .reading-focus-scroll{padding:16px 13px calc(24px + env(safe-area-inset-bottom))}
+  .reading-focus-reading .question-card{padding:17px 14px}
+  .test-directory-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .test-directory-tools .search-box{grid-column:1/-1}
+  .test-directory-tools .select-box{min-width:0;min-height:47px;padding:0 9px}
+  .test-directory-tools .select-box select{font-size:11px}
+  .test-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .test-card{min-width:0;padding:13px;border-radius:14px}
+  .test-card h3{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .test-card p{font-size:10px;line-height:1.5}
+  .test-card-tags>span{font-size:8px;padding:4px 6px}
+  .test-card .test-meta{flex-wrap:wrap;gap:7px;font-size:9px}
+  .physics-exam-summary{gap:8px;margin:13px 0}
+  .physics-summary-card{padding:11px 10px}
+  .physics-summary-card strong{font-size:21px}
+  .physics-summary-card span{font-size:8px;letter-spacing:1px}
+  .physics-summary-card p{font-size:10px}
+  .physics-summary-card small{font-size:8px;line-height:1.35}
+  .physics-exam-trend,.physics-library,.physics-lesson-panel,.physics-sources{padding:13px;margin:14px 0;border-radius:14px}
+  .physics-section-heading{align-items:flex-start}
+  .physics-section-heading h2,.physics-sources h2{font-size:17px;line-height:1.35}
+  .physics-section-heading>span{max-width:100px;font-size:8px}
+  .physics-trend-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .physics-trend-card{padding:10px}
+  .physics-trend-card>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .physics-trend-card>div>span{min-height:43px;padding:6px;font-size:9px}
+  .physics-path-groups{grid-template-columns:minmax(0,1fr);gap:8px}
+  .physics-path-group{padding:10px}
+  .physics-path-group button{font-size:9px;padding:7px 9px}
+  .physics-units-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .physics-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .physics-topic-choice{min-height:56px;padding:8px}
+  .physics-topic-choice>span{font-size:9px}
+  .physics-topic-choice small{font-size:7px}
+  .physics-lesson-heading h2{font-size:20px}
+  .physics-objectives{grid-template-columns:minmax(0,1fr)}
+  .physics-source-grid{grid-template-columns:minmax(0,1fr)}
+}
