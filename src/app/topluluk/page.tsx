@@ -9,7 +9,8 @@ import { PageHeading } from "@/components/page-heading";
 
 export const metadata = { title: "Çalışma Grupları" };
 
-export default async function CommunityPage({ searchParams }: { searchParams?: { error?: string } }) {
+export default async function CommunityPage({ searchParams: searchParamsPromise }: { searchParams?: Promise<{ error?: string }> }) {
+  const searchParams = searchParamsPromise ? await searchParamsPromise : undefined;
   const current = await getCurrentUser();
   if (!current) redirect("/giris");
   const secret = await getAppwriteSessionSecret();
