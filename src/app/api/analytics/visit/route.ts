@@ -22,6 +22,12 @@ export async function POST(request: NextRequest) {
       return new NextResponse(null, { status: 204 });
     }
 
+    // Analytics stays disabled until the server-only key is configured.
+    // Do not turn a missing optional integration into repeated runtime errors.
+    if (!process.env.APPWRITE_API_KEY) {
+      return new NextResponse(null, { status: 204 });
+    }
+
     await appwriteAdminFetch(
       `/databases/${APPWRITE_DATABASE_ID}/tables/site_visits/rows`,
       {
