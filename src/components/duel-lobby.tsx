@@ -45,7 +45,7 @@ export function DuelLobby({ isAuthenticated, totalCounts, periods, topics }: Pro
     ? questionCount
     : (questionOptions.filter((value) => value <= available).at(-1) ?? 5)) as 5 | 10 | 15;
   const playerValue = customPlayers.trim() ? Number(customPlayers) : maxPlayers;
-  const playersValid = playerValue === 0 || (Number.isInteger(playerValue) && playerValue >= 1 && playerValue <= 100);
+  const playersValid = customPlayers.trim() !== "0" && (playerValue === 0 || (Number.isInteger(playerValue) && playerValue >= 1 && playerValue <= 100));
   const playerLabel = playerValue === 0 ? "Sınırsız oyunculu" : playerValue + " kişilik";
 
   function goToRoom(code: string) {
