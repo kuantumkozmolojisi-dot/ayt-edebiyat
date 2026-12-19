@@ -4,7 +4,7 @@ import path from "node:path";
 const appDirectory = path.resolve("src/app");
 const dynamicSegment = /(^|\/)\[[^/]+\](?=\/|$)/;
 const legacyParams = /\bparams\s*:\s*\{/;
-const legacySearchParams = /\bsearchParams\s*:\s*\{/;
+const legacySearchParams = /\bsearchParams\s*\??\s*:\s*\{/;
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
