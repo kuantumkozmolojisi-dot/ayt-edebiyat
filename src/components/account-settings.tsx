@@ -6,8 +6,8 @@ import {
   BadgeCheck, CalendarDays, Eye, EyeOff, KeyRound, LogOut,
   ShieldCheck, UserRound
 } from "lucide-react";
-import { updateProfileName } from "@/app/ayarlar/actions";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { updatePasswordWithAppwrite, updateProfileName } from "@/app/ayarlar/actions";
+import { logoutWithAppwrite } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -71,12 +71,7 @@ export function AccountSettings({ displayName, email, emailConfirmed, createdAt 
 
     setLoading(true);
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
-      if (updateError) {
-        setError("Şifre güncellenemedi. Oturumunu yenileyip tekrar dene.");
-        return;
-      }
+      await updatePasswordWithAppwrite(newPassword);
       setNewPassword("");
       setConfirmPassword("");
       setShowNewPassword(false);
@@ -93,12 +88,7 @@ export function AccountSettings({ displayName, email, emailConfirmed, createdAt 
     setLoading(true);
     setError("");
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { error: signOutError } = await supabase.auth.signOut();
-      if (signOutError) {
-        setError("Çıkış yapılamadı. Lütfen tekrar dene.");
-        return;
-      }
+      await logoutWithAppwrite();
       router.push("/");
       router.refresh();
     } catch {
