@@ -65,7 +65,7 @@ async function listAllRows<T extends Row = Row>(
   for (let page = 0; page < 1000; page += 1) {
     const queries = [...extraQueries, Query.limit(100), ...(cursor ? [Query.cursorAfter(cursor)] : [])];
     const response = await db.listRows({ databaseId: APPWRITE_DATABASE_ID, tableId, queries });
-    const batch = response.rows as T[];
+    const batch = response.rows as unknown as T[];
     output.push(...batch);
     if (batch.length < 100) break;
     cursor = batch[batch.length - 1].$id;
