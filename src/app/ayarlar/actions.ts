@@ -3,7 +3,6 @@
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret, TablesDB } from "@/lib/appwrite/server";
-import { getCurrentUser } from "@/lib/auth";
 
 export async function updateProfileName(formData: FormData) {
   const displayName = String(formData.get("display_name") ?? "").trim().replace(/\\s+/g, " ");
