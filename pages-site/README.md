@@ -1,39 +1,12 @@
-# NetRota — GitHub Pages frontend
+# NetRota — GitHub Pages
 
-This is the static-hosting frontend for the NetRota project. GitHub Pages serves only static assets; Appwrite Cloud remains the backend for authentication and database access.
+Membership-free static AYT Literature learning site.
 
-## Local development
+Included: 14 published topic lessons, 50 published and reviewed questions, 6 tests, 53 authors, 59 works, 30 glossary entries, 9 periods, 14 literary movements and 19 flashcards.
 
-```bash
-cd pages-site
-npm install
-cp .env.example .env.local
-npm run dev
-```
+No login, registration, profiles, duel, chat, Appwrite or Supabase requests are used by the published app. Answers and bookmarks stay in browser localStorage on the current device and do not synchronize.
 
-## Environment variables
+Development: npm install, npm run dev
+Build: npm run build
 
-Only public Appwrite configuration belongs in Vite variables. Vite embeds `VITE_*` values into browser files.
-
-- `VITE_APPWRITE_ENDPOINT`
-- `VITE_APPWRITE_PROJECT_ID`
-
-Never put `APPWRITE_API_KEY`, admin tokens, or other secrets in this folder or in any `VITE_*` variable.
-
-## GitHub Pages URL
-
-The project site is built with base path `/ayt-edebiyat/` and uses HashRouter so client-side navigation does not request non-existent server routes. Expected URL:
-
-`https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/`
-
-## Appwrite setup
-
-Add the exact GitHub Pages hostname to Appwrite Console → Project → Platforms → Add platform → Web:
-
-`kuantumkozmolojisi-dot.github.io`
-
-Keep public content tables read-only for guests. Student-owned rows must be protected with Appwrite row permissions. Do not expose API keys in the browser.
-
-## Scope
-
-This is the first static-compatible foundation: responsive shell, theme switch, Appwrite email/password registration/login, session restore/logout, and published-topic listing. It does not yet port every legacy Next.js page, server action, admin workflow, duel service, or API route. Those must be migrated feature-by-feature to browser-safe Appwrite SDK calls or Appwrite Functions before replacing the existing production site.
+GitHub Actions builds and deploys pages-site/dist to GitHub Pages.
