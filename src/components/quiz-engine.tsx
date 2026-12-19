@@ -74,48 +74,6 @@ function formatTime(totalSeconds: number) {
   return minutes + ":" + String(seconds).padStart(2, "0");
 }
 
-function NetRotaPublisherSeal() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 512 512"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-auto w-[78%] max-w-[22rem] text-slate-950 opacity-[0.065] dark:text-slate-100 dark:opacity-[0.075]"
-    >
-      <circle cx="256" cy="256" r="224" stroke="currentColor" strokeWidth="2.5" />
-      <path
-        d="M176 296V205C176 184 202 176 217 193L295 282C310 299 337 289 337 267V198"
-        stroke="currentColor"
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M317 198L337 178L357 198"
-        stroke="currentColor"
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="176" cy="296" r="6" fill="currentColor" />
-      <circle cx="337" cy="178" r="5" fill="currentColor" />
-      <text
-        x="256"
-        y="385"
-        fill="currentColor"
-        textAnchor="middle"
-        fontFamily="Georgia, 'Times New Roman', serif"
-        fontSize="30"
-        fontWeight="700"
-        letterSpacing="3"
-      >
-        NETROTA YAYINLARI
-      </text>
-    </svg>
-  );
-}
-
 export function QuizEngine({ quiz }: { quiz: any }) {
   const questions: Question[] = quiz.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -349,10 +307,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
                   </span>
                 </summary>
 
-                <div className="relative isolate overflow-hidden border-t border-slate-100 px-4 py-5 dark:border-slate-800 sm:px-5">
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center overflow-hidden">
-                    <NetRotaPublisherSeal />
-                  </div>
+                <div className="border-t border-slate-100 px-4 py-5 dark:border-slate-800 sm:px-5">
                   <h3 className="text-base font-bold leading-7 sm:text-lg">{question.body}</h3>
                   {(feedback.questionType || feedback.learningObjective) && (
                     <div className="mt-3 rounded-xl border border-violet-100 bg-violet-50/70 p-4 dark:border-violet-400/15 dark:bg-violet-400/5">
@@ -582,10 +537,7 @@ export function QuizEngine({ quiz }: { quiz: any }) {
           )}
         </div>
 
-        <section className="relative isolate mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_50px_-35px_rgba(15,23,42,.28)] dark:border-slate-800 dark:bg-slate-900 sm:mt-7 sm:p-8">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 flex select-none items-center justify-center overflow-hidden">
-            <NetRotaPublisherSeal />
-          </div>
+        <section className="mt-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_16px_50px_-35px_rgba(15,23,42,.28)] dark:border-slate-800 dark:bg-slate-900 sm:mt-7 sm:p-8">
           <div className="mb-5 flex items-center justify-between gap-3">
             <span className="rounded-full bg-violet-100 px-3 py-1.5 text-xs font-black text-violet-800 dark:bg-violet-400/15 dark:text-violet-200">SORU {currentIndex + 1}</span>
             <span className="text-xs font-semibold text-slate-400">Bir doğru cevap seç</span>
@@ -595,8 +547,8 @@ export function QuizEngine({ quiz }: { quiz: any }) {
             <div aria-hidden="true" className="pointer-events-none absolute right-1 top-1 z-0 rotate-[-12deg] select-none opacity-[0.075] dark:opacity-[0.11]">
               <div className="flex items-center gap-1.5 rounded-lg border-2 border-violet-700 px-2 py-1 text-violet-800 dark:border-violet-300 dark:text-violet-200">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current text-[9px] font-black">N</span>
-                <span className="text-[10px] font-black tracking-[0.18em]">NETROTA YAYINLARI</span>
-                <span className="text-[8px] font-bold tracking-[0.12em]">ÖZGÜN SORU</span>
+                <span className="text-[10px] font-black tracking-[0.22em]">NETROTA</span>
+                <span className="text-[8px] font-bold tracking-[0.12em]">ÖZGÜN İÇERİK</span>
               </div>
             </div>
             <h1 key={currentQuestion.id} aria-live="polite" className="relative z-10 text-lg font-extrabold leading-8 tracking-tight text-slate-900 dark:text-white sm:text-2xl sm:leading-9">
