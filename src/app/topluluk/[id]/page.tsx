@@ -34,7 +34,13 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
     description?: string;
     invite_code?: string;
   };
-  const group = { ...groupData, id: groupData.$id };
+  const group = {
+    ...groupData,
+    id: groupData.$id,
+    name: groupData.name ?? "Çalışma Grubu",
+    description: groupData.description ?? "",
+    invite_code: groupData.invite_code ?? "",
+  };
 
   const period = ["all", "week", "month"].includes(searchParams?.period ?? "")
     ? searchParams?.period ?? "all" : "all";
