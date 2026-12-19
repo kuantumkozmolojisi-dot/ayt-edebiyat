@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">NetRota Yayınları</title><desc id="desc">Dairesel mühür içinde özgün N monogramı.</desc>
+<defs><linearGradient id="g" x1="70" y1="40" x2="440" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#25204f"/><stop offset=".55" stop-color="#5141a8"/><stop offset="1" stop-color="#1686a8"/></linearGradient></defs>
+<circle cx="256" cy="256" r="245" fill="#fff"/><circle cx="256" cy="256" r="237" fill="none" stroke="url(#g)" stroke-width="13"/><circle cx="256" cy="256" r="216" fill="none" stroke="url(#g)" stroke-width="3"/><circle cx="256" cy="256" r="195" fill="#fbfbff" stroke="#d9d7ef" stroke-width="2"/>
+<path d="M154 346V166c0-17 21-25 33-12l138 157V166" fill="none" stroke="url(#g)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 166h35v35" fill="none" stroke="#1686a8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="154" cy="346" r="10" fill="#5141a8"/><circle cx="325" cy="166" r="10" fill="#1686a8"/>
+<text x="256" y="90" fill="#312b65" font-family="Georgia,serif" font-size="25" font-weight="700" letter-spacing="5" text-anchor="middle">NETROTA</text>
+<text x="256" y="430" fill="#312b65" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4" text-anchor="middle">YAYINLARI</text>
+<circle cx="83" cy="256" r="6" fill="#5141a8"/><circle cx="429" cy="256" r="6" fill="#1686a8"/>
+</svg>
