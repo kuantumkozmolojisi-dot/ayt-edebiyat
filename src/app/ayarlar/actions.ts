@@ -1,24 +1,28 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth";
+import { APPWRITE_DATABASE_ID, createAppwriteSessionClient, getAppwriteSessionSecret, TablesDB } from "@/lib/appwrite/server";
 
 export async function updateProfileName(formData: FormData) {
-  const displayName = String(formData.get("display_name") ?? "").trim();
+  const displayName = String(formData.get("display_name") ?? "").trim().replace(/\\s+/g, " ");
   if (displayName.length < 2 || displayName.length > 40) {
     throw new Error("Adın 2 ile 40 karakter arasında olmalı.");
   }
 
-  const supabase = createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Bu işlem için giriş yapmalısın.");
+  const current = await getCurrentUser();
+  const secret = await getAppwriteSessionSecret();
+  if (!current || !secret) throw new Error("Bu işlem için giriş yapmalısın.");
 
-  const { error } = await supabase.rpc("update_member_display_name", {
-    p_user_id: user.id,
-    p_display_name: displayName
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  await tables.updateRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId: "profiles",
+    rowId: current.user.id,
+    data: { full_name: displayName },
   });
-  if (error) throw new Error("Profil bilgisi kaydedilemedi: " + error.message);
 
+  revalidatePath("/");
   revalidatePath("/panel");
   revalidatePath("/ayarlar");
 }
