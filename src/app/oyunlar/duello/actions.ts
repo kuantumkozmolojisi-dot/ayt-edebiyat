@@ -238,8 +238,8 @@ export async function createDuelAction(input: CreateInput) {
     if (!["all", "easy", "medium", "hard"].includes(input.difficulty)) throw new Error("Zorluk seçimi geçersiz.");
     if (![5, 10, 15].includes(input.questionCount)) throw new Error("Soru sayısı 5, 10 veya 15 olmalıdır.");
     if (![15, 20, 30].includes(input.timeLimitSeconds)) throw new Error("Soru süresi geçersiz.");
-    if (!(input.maxPlayers === 0 || (Number.isInteger(input.maxPlayers) && input.maxPlayers >= 1 && input.maxPlayers <= 100))) {
-      throw new Error("Oyuncu sayısı 1–100 arasında veya sınırsız olmalıdır.");
+    if (!(input.maxPlayers === 0 || (Number.isSafeInteger(input.maxPlayers) && input.maxPlayers >= 1))) {
+      throw new Error("Oyuncu sayısı pozitif ve güvenli bir tam sayı olmalı ya da sınırsız seçilmelidir.");
     }
     if (input.subject !== "ayt_edebiyat") throw new Error("Bu dersin soru havuzu henüz düelloya açılmadı.");
 
