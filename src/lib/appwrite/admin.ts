@@ -4,7 +4,7 @@ const projectId = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID ?? "6b265546003209
 export async function appwriteAdminFetch<T = any>(path: string, init: RequestInit = {}): Promise<T> {
   const apiKey = process.env.APPWRITE_API_KEY;
   if (!apiKey) {
-    throw new Error("Yönetici işlemleri için Vercel üzerinde APPWRITE_API_KEY tanımlanmalıdır. Öğrenci oturumlarıyla yönetici yetkisi verilmez.");
+    throw new Error("Yönetici işlemleri için sunucu ortamında APPWRITE_API_KEY tanımlanmalıdır. Öğrenci oturumlarıyla yönetici yetkisi verilmez.");
   }
 
   const response = await fetch(`${endpoint}${path}`, {
