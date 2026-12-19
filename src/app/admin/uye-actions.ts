@@ -2,24 +2,24 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { APPWRITE_DATABASE_ID } from "@/lib/appwrite/schema";
+import { appwriteAdminFetch, appwritePath } from "@/lib/appwrite/admin";
 
 export async function updateMemberDisplayName(formData: FormData) {
   await requireAdmin();
   const userId = String(formData.get("user_id") ?? "");
-  const displayName = String(formData.get("display_name") ?? "").trim();
-  if (!/^[0-9a-f-]{36}$/i.test(userId)) throw new Error("Geçersiz üye.");
-  if (displayName.length < 2 || displayName.length > 40) {
-    throw new Error("Görünen ad 2 ile 40 karakter arasında olmalı.");
-  }
+  const displayName = String(formData.get("display_name") ?? "").trim().replace(/\\s+/g, " ");
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(userId)) throw new Error("Geçersiz üye.");
+  if (displayName.length < 2 || displayName.length > 40) throw new Error("Görünen ad 2 ile 40 karakter arasında olmalı.");
 
-  const supabase = createSupabaseServerClient();
-  const { error } = await supabase.rpc("update_member_display_name", {
-    p_user_id: userId,
-    p_display_name: displayName
+  await appwriteAdminFetch(`/users/${appwritePath(userId)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ name: displayName }),
   });
-
-  if (error) throw new Error("Üye adı güncellenemedi: " + error.message);
+  await appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/profiles/rows/${appwritePath(userId)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ data: { full_name: displayName } }),
+  });
 
   revalidatePath("/admin/uyeler");
   revalidatePath("/panel");
@@ -28,30 +28,23 @@ export async function updateMemberDisplayName(formData: FormData) {
 
 export async function deleteLegacyMember(userId: string) {
   const current = await requireAdmin();
-  if (!/^[0-9a-f-]{36}$/i.test(userId)) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(userId)) {
     return { ok: false as const, message: "Geçersiz üye kaydı." };
   }
   if (current.user.id === userId) {
     return { ok: false as const, message: "Kendi yönetici hesabını buradan silemezsin." };
   }
 
-  const supabase = createSupabaseServerClient();
-  const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-  if (sessionError || !session?.access_token) {
-    return { ok: false as const, message: "Yönetici oturumu doğrulanamadı. Tekrar giriş yap." };
+  const user = await appwriteAdminFetch<any>(`/users/${appwritePath(userId)}`);
+  if (user.emailVerification || user.accessedAt) {
+    return { ok: false as const, message: "Sadece e-posta doğrulaması yapılmamış ve hiç oturum açmamış eski hesaplar silinebilir." };
+  }
+  if (user.labels?.includes("admin")) {
+    return { ok: false as const, message: "Yönetici hesapları bu ekrandan silinemez." };
   }
 
-  const { data, error } = await supabase.functions.invoke("admin-delete-user", {
-    body: { user_id: userId },
-    headers: { Authorization: `Bearer ${session.access_token}` }
-  });
-
-  if (error || !data?.success) {
-    return {
-      ok: false as const,
-      message: data?.message || "Eski hesap silinemedi. Hesap durumu ve yönetici yetkisi kontrol edilmeli."
-    };
-  }
+  await appwriteAdminFetch(`/users/${appwritePath(userId)}`, { method: "DELETE" });
+  await appwriteAdminFetch(`/databases/${APPWRITE_DATABASE_ID}/tables/profiles/rows/${appwritePath(userId)}`, { method: "DELETE" }).catch(() => null);
 
   revalidatePath("/admin/uyeler");
   revalidatePath("/panel");
