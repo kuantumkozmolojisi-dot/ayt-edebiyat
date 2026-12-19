@@ -14,7 +14,8 @@ export async function generateMetadata() {
   };
 }
 
-export default async function DuelRoomPage({ params }: { params: { code: string } }) {
+export default async function DuelRoomPage({ params: paramsPromise }: { params: Promise<{ code: string }> }) {
+  const params = await paramsPromise;
   const current = await getCurrentUser();
   if (!current) redirect("/giris?next=" + encodeURIComponent("/duello/" + params.code));
   return <div className="mx-auto max-w-5xl space-y-6 pb-10">
