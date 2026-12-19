@@ -16,7 +16,8 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: { params: { grade: string; unit: string; topic: string } }) {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ grade: string; unit: string; topic: string }> }) {
+  const params = await paramsPromise;
   const found = getChemistryTopic(params.grade, params.unit, params.topic);
   return {
     title: found ? `${found.topic.title} | ${found.grade.title} | Kimya` : "Konu bulunamadı",
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: { params: { grade: string; un
   };
 }
 
-export default function ChemistryTopicPage({ params }: { params: { grade: string; unit: string; topic: string } }) {
+export default async function ChemistryTopicPage({ params: paramsPromise }: { params: Promise<{ grade: string; unit: string; topic: string }> }) {
+  const params = await paramsPromise;
   const found = getChemistryTopic(params.grade, params.unit, params.topic);
   if (!found) notFound();
   const { grade, unit, topic } = found;
