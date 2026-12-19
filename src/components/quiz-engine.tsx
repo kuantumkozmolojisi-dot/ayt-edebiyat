@@ -110,7 +110,7 @@ function NetRotaPublisherSeal() {
         fontWeight="700"
         letterSpacing="3"
       >
-        NETROTA
+        NETROTA YAYINLARI
       </text>
     </svg>
   );
