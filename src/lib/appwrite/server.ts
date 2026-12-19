@@ -1,4 +1,4 @@
-import { Account, Client, ID, Permission, Query, Role, TablesDB } from "appwrite";
+import { Account, Client, ID, Permission, Query, Role, TablesDB } from "node-appwrite";
 import { cookies } from "next/headers";
 import { APPWRITE_DATABASE_ID } from "./schema";
 
@@ -9,6 +9,16 @@ export const APPWRITE_SESSION_COOKIE = `a_session_${PROJECT_ID}`;
 
 export function createAppwritePublicClient() {
   return new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+}
+
+/**
+ * Appwrite's Web SDK deliberately does not return a usable session secret in
+ * server-side calls. SSR must mint the session with node-appwrite + sessions.write.
+ */
+export function createAppwriteAdminClient() {
+  const key = process.env.APPWRITE_API_KEY;
+  if (!key) throw new Error("APPWRITE_API_KEY is missing from the server environment.");
+  return new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID).setKey(key);
 }
 
 export function createAppwritePublicTables() {
@@ -32,6 +42,7 @@ export async function createAppwriteSessionTables() {
 }
 
 export async function setAppwriteSessionCookie(secret: string, expiresAt?: string) {
+  if (!secret) throw new Error("Appwrite did not return a session secret; refusing to set an empty auth cookie.");
   cookies().set(APPWRITE_SESSION_COOKIE, secret, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
