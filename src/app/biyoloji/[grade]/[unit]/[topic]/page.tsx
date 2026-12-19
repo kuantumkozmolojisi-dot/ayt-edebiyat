@@ -12,13 +12,15 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({ params }: { params: { grade: string; unit: string; topic: string } }) {
-  const found = getBiologyTopic(params.grade, params.unit, params.topic);
+export async function generateMetadata({ params }: { params: Promise<{ grade: string; unit: string; topic: string }> }) {
+  const routeParams = await params;
+  const found = getBiologyTopic(routeParams.grade, routeParams.unit, routeParams.topic);
   return { title: found ? `${found.topic.title} | ${found.grade.title}` : "Konu bulunamadı", description: found?.topic.summary };
 }
 
-export default function BiologyTopicPage({ params }: { params: { grade: string; unit: string; topic: string } }) {
-  const found = getBiologyTopic(params.grade, params.unit, params.topic);
+export default async function BiologyTopicPage({ params }: { params: Promise<{ grade: string; unit: string; topic: string }> }) {
+  const routeParams = await params;
+  const found = getBiologyTopic(routeParams.grade, routeParams.unit, routeParams.topic);
   if (!found) notFound();
   const { grade, unit, topic } = found;
   const detail = `## Temel çerçeve\n${topic.focus}\n\n## Kavramlar arası ilişki\nBu konuyu öğrenirken tanımları tek tek ezberlemek yerine yapı, görev ve süreç arasındaki neden-sonuç ilişkisini kur. Bir biyolojik olayın başlangıç koşullarını, gerçekleştiği yeri, görev alan yapıları ve ortaya çıkan sonucu birlikte değerlendir.\n\n## Öğrenme kontrolü\nKonuyu kendi cümlelerinle açıklayabilmeli, bir şema üzerinde gösterebilmeli ve verilen yeni bir örneğe uygulayabilmelisin.`;
