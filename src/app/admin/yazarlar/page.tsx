@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import { ResourceForm } from "@/components/admin/resource-form";
 import { ResourceTable } from "@/components/admin/resource-table";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { APPWRITE_DATABASE_ID, createAppwritePublicTables } from "@/lib/appwrite/server";
+import { Query } from "appwrite";
 
 export const metadata = { title: "Yazar Yönetimi" };
 
@@ -11,8 +12,8 @@ export default async function AdminAuthorsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
-  const { data } = await supabase.from("authors").select("*").order("name").limit(50);
+  const response = await createAppwritePublicTables().listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "authors", queries: [Query.limit(50)] });
+  const data = (response.rows ?? []).map((row: any) => ({ ...row, id: row.$id, bio: row.biography ?? "", birth_year: null, death_year: null }));
 
   return (
     <div className="space-y-6">
