@@ -11,12 +11,12 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 ## 2. Kesinlikle ihlal edilmeyecek ürün kuralları
 
 1. **E-posta doğrulaması istenmeyecek.** Kullanıcı kayıt olduktan sonra gelen kutusuna bağlantı gönderilmesi, OTP kodu girmesi veya e-posta onayı beklemesi zorunlu olmayacak.
-2. **Kayıt sonrası doğrudan oturum açılacak.** Kayıt başarılıysa kullanıcı doğrulama beklemeden uygulamaya alınacak. Mevcut kayıt akışı Supabase Admin API ile email_confirm: true oluşturur ve oturumu hemen başlatır.
+2. **Kayıt sonrası doğrudan oturum açılacak.** Kayıt başarılıysa Appwrite Auth ile kullanıcı oluşturulur ve e-posta/şifre oturumu hemen başlatılır; kullanıcı doğrulama beklemeden uygulamaya alınır.
 3. **Kayıt için gerekli bilgiler ad-soyad, e-posta ve şifredir.** E-posta adresi kimlik/oturum hesabı için kullanılır; doğrulama adımı değildir. Mevcut sınırlar: ad 2–40 karakter, şifre 8–72 karakter.
 4. **Yeni hesap varsayılan olarak öğrenci rolündedir.** Kullanıcı formu veya istemci isteği kendi rolünü admin yapamaz. Admin yetkisi yalnızca güvenilir sunucu/veritabanı yönetimiyle verilir.
 5. **E-posta doğrulaması eklemek, kayıt akışını magic link'e çevirmek veya kayıt sonrası kullanıcıyı bekletmek yasaktır.** Böyle bir değişiklik yapılmadan önce ürün sahibinin açık izni gerekir.
-6. **Öğrenci verileri gizlidir.** Deneme geçmişi, cevaplar, konu ilerlemesi, notlar, favoriler ve etkinlik kayıtları yalnızca ilgili kullanıcı tarafından görülebilir/değiştirilebilir; RLS politikaları korunur.
-7. **Service-role anahtarı tarayıcıya gönderilmez.** Gizli anahtarlar yalnızca sunucu/Edge Function ortamında tutulur. NEXT_PUBLIC_ değişkenlerine gizli anahtar konmaz.
+6. **Öğrenci verileri gizlidir.** Deneme geçmişi, cevaplar, konu ilerlemesi, notlar, favoriler ve etkinlik kayıtları Appwrite row-level permissions ile yalnızca ilgili kullanıcıya açılır; sunucu işlemleri oturumdaki kullanıcı kimliğini doğrular.
+7. **Appwrite API anahtarı tarayıcıya gönderilmez.** Gizli anahtar yalnızca Vercel sunucu ortamında APPWRITE_API_KEY olarak tutulur. NEXT_PUBLIC_ değişkenlerine gizli anahtar konmaz.
 8. **Admin kontrolleri sunucu tarafında yapılır.** İstemcide butonu gizlemek güvenlik değildir. Server Action/API, rolü tekrar doğrulamalıdır.
 9. **Mevcut öğrenci verisi ve çalışan rotalar korunur.** Veritabanı değişiklikleri geriye uyumlu migration ile yapılır; mevcut test, deneme, geçmiş ve kullanıcı kayıtları silinmez.
 10. **Kalitesiz içerik sırf sayıyı artırmak için yayımlanmaz.** Kaynağı belirsiz, birden fazla doğru cevabı olan veya açıklaması hatalı soru yayına alınmaz. Admin panelinde yeni sorular varsayılan olarak taslak (published=false) ve inceleme bekliyor (needs_review=true) kaydedilir; yalnızca kaynak doğrulanıp inceleme tamamlanınca yayımlanabilir.
@@ -63,7 +63,7 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 - Kullanıcıya ait Appwrite tablolarında row security'yi kapatma veya herkese açık okuma/yazma izinleri açma.
 - Kullanıcı kimliğini formdan veya URL'den güvenilir kabul etme; oturumdan al.
 - Admin rolünü istemci girdisinden alma.
-- Service-role anahtarını, parola veya token'ı loglama.
+- APPWRITE_API_KEY değerini, parola veya oturum token'ını loglama.
 - Kayıt hız sınırı ve origin kontrolünü kaldırma.
 - Appwrite tablo/kolon değişikliklerinde mevcut kayıtları silme veya kullanıcı verisini sıfırlama.
 - Auth güvenlik ayarları değiştirilecekse önce etkisi açıklanmalı. E-posta doğrulamasını kapalı tutma kuralı, güvenli parola ve hız sınırı gibi diğer korumaları kaldırma izni değildir.
