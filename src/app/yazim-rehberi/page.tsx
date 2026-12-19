@@ -7,7 +7,8 @@ export const metadata = {
   description: "1.500 kelimelik doğru yazım arşivini, TDK anlamlarını, karıştırılan yazımları ve yazım kurallarını tek aramayla bul."
 };
 
-export default function SpellingGuidePage({ searchParams }: { searchParams?: { ara?: string; bolum?: string } }) {
+export default async function SpellingGuidePage({ searchParams: searchParamsPromise }: { searchParams?: Promise<{ ara?: string; bolum?: string }> }) {
+  const searchParams = searchParamsPromise ? await searchParamsPromise : undefined;
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <PageHeading
