@@ -102,3 +102,47 @@ export async function logoutWithAppwrite() {
   }
   clearAppwriteSessionCookie();
 }
+
+export async function requestPasswordRecovery(email: string, origin: string) {
+  const normalizedEmail = String(email ?? "").trim().toLowerCase();
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalizedEmail)) {
+    return { ok: false as const, message: "Geçerli bir e-posta adresi yaz." };
+  }
+  let redirectUrl: URL;
+  try {
+    redirectUrl = new URL("/sifre-yenile", origin);
+    if (!["https:", "http:"].includes(redirectUrl.protocol)) throw new Error("protocol");
+  } catch {
+    return { ok: false as const, message: "Şifre yenileme adresi oluşturulamadı." };
+  }
+  try {
+    await new Account(createAppwritePublicClient()).createRecovery({
+      email: normalizedEmail,
+      url: redirectUrl.toString(),
+    });
+    return { ok: true as const };
+  } catch (error) {
+    console.error("Appwrite password recovery request failed:", error);
+    // Do not reveal whether an email exists in the project.
+    return { ok: true as const };
+  }
+}
+
+export async function completePasswordRecovery(userId: string, secret: string, password: string) {
+  if (typeof userId !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(userId) ||
+      typeof secret !== "string" || secret.length < 10 ||
+      typeof password !== "string" || password.length < 8 || password.length > 72) {
+    return { ok: false as const, message: "Yenileme bağlantısı geçersiz veya süresi dolmuş. Yeni bağlantı iste." };
+  }
+  try {
+    await new Account(createAppwritePublicClient()).updateRecovery({
+      userId,
+      secret,
+      password,
+    });
+    return { ok: true as const };
+  } catch (error) {
+    console.error("Appwrite password recovery completion failed:", error);
+    return { ok: false as const, message: "Yenileme bağlantısı geçersiz veya süresi dolmuş. Yeni bağlantı iste." };
+  }
+}
