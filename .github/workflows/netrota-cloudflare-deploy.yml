@@ -39,7 +39,7 @@ jobs:
         run: bun install
 
       - name: Build Next.js with OpenNext for Cloudflare
-        run: bun run build
+        run: bun run cf:build
         env:
           NEXT_PUBLIC_APPWRITE_ENDPOINT: https://fra.cloud.appwrite.io/v1
           NEXT_PUBLIC_APPWRITE_PROJECT_ID: 6b26554600320944d90a
