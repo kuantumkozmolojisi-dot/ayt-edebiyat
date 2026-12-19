@@ -1,0 +1,48 @@
+import { Account, Client, ID, Permission, Query, Role, TablesDB } from "appwrite";
+import { cookies } from "next/headers";
+import { APPWRITE_DATABASE_ID } from "./schema";
+
+const ENDPOINT = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT ?? "https://fra.cloud.appwrite.io/v1";
+const PROJECT_ID = process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID ?? "6b26554600320944d90a";
+
+export const APPWRITE_SESSION_COOKIE = `a_session_${PROJECT_ID}`;
+
+export function createAppwritePublicClient() {
+  return new Client().setEndpoint(ENDPOINT).setProject(PROJECT_ID);
+}
+
+export function createAppwritePublicTables() {
+  return new TablesDB(createAppwritePublicClient());
+}
+
+export function createAppwriteSessionClient(sessionSecret?: string) {
+  const client = createAppwritePublicClient();
+  if (sessionSecret) client.setSession(sessionSecret);
+  return client;
+}
+
+export async function getAppwriteSessionSecret() {
+  return cookies().get(APPWRITE_SESSION_COOKIE)?.value ?? null;
+}
+
+export async function createAppwriteSessionTables() {
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) return null;
+  return new TablesDB(createAppwriteSessionClient(secret));
+}
+
+export async function setAppwriteSessionCookie(secret: string, expiresAt?: string) {
+  cookies().set(APPWRITE_SESSION_COOKIE, secret, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/",
+    ...(expiresAt ? { expires: new Date(expiresAt) } : {}),
+  });
+}
+
+export function clearAppwriteSessionCookie() {
+  cookies().delete(APPWRITE_SESSION_COOKIE);
+}
+
+export { Account, ID, Permission, Query, Role, TablesDB, APPWRITE_DATABASE_ID };
