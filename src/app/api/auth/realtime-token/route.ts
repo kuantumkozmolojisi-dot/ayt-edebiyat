@@ -30,7 +30,8 @@ export async function GET() {
       method: "POST",
       headers: {
         "X-Appwrite-Project": APPWRITE_PROJECT_ID,
-        "X-Appwrite-Session": sessionSecret,
+        // Appwrite client REST authentication persists sessions with cookies.
+        Cookie: `${` + "`" + `a_session_${APPWRITE_PROJECT_ID}` + "`" + `}=${sessionSecret}; ${` + "`" + `a_session_${APPWRITE_PROJECT_ID}_legacy` + "`" + `}=${sessionSecret}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({}),
