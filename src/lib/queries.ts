@@ -84,7 +84,7 @@ async function query_getPeriod(slug: string) {
     listRows("works", [Query.equal("published", true)]),
   ]);
   const authors = authorRows.filter((author) => author.period === period.name).map((author) => {
-    const authorWorks = workRows.filter((work) => work.author_id === author.$id || work.period === period.name);
+    const authorWorks = workRows.filter((work) => work.author_id === author.$id);
     return {
       ...withId(author),
       bio: author.biography ?? "",
@@ -191,13 +191,13 @@ async function query_getWorks() {
   const authorById = new Map(authors.map((author) => [author.$id, author]));
   return works.sort((a, b) => String(a.title).localeCompare(String(b.title), "tr")).map((work) => {
     const author = work.author_id ? authorById.get(work.author_id) : null;
-    return { ...withId(work), authors: author ? { name: author.name, slug: author.slug } : null };
+    return { ...withId(work), slug: work.$id, authors: author ? { name: author.name, slug: author.slug } : null };
   });
 }
 
 async function query_getWork(slug: string) {
-  const works = await listRows("works", [Query.equal("slug", slug), Query.equal("published", true)]);
-  const work = works[0] ?? null;
+  const work = await getRow("works", slug);
+  if (!work || !work.published) return null;
   if (!work) return null;
   const author = work.author_id ? await getRow("authors", work.author_id) : null;
   return {
