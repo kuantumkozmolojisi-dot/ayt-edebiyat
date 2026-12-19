@@ -27,7 +27,7 @@ export default async function DuelResultPage({ params }: { params: { token: stri
       Query.limit(1),
     ],
   });
-  const room = matches.rows[0] as Row | undefined;
+  const room = matches.rows[0] as unknown as Row | undefined;
   if (!room) notFound();
 
   const [playersResult, answersResult] = await Promise.all([
@@ -42,8 +42,8 @@ export default async function DuelResultPage({ params }: { params: { token: stri
       queries: [Query.equal("room_id", room.$id), Query.limit(500)],
     }),
   ]);
-  const players = playersResult.rows as Row[];
-  const answers = answersResult.rows as Row[];
+  const players = playersResult.rows as unknown as Row[];
+  const answers = answersResult.rows as unknown as Row[];
   const ranking = players.map((player) => {
     const own = answers.filter((answer) => answer.user_id === player.user_id);
     return {
