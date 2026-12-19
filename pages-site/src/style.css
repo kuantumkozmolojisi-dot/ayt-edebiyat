@@ -628,3 +628,38 @@
 .history-source-grid svg{flex:0 0 auto;color:var(--gold)}
 @media(max-width:900px){.history-study-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}.history-topic-choice{padding:10px 8px;gap:7px}.history-topic-copy strong{font-size:10px}.history-priority{font-size:7px}}
 @media(max-width:760px){.history-path-switch{grid-template-columns:repeat(2,minmax(0,1fr))}.history-study-layout{grid-template-columns:minmax(0,1fr)}.history-reader-panel{position:static;top:auto;max-height:none;overflow:visible;scroll-margin-top:88px;padding:16px}.history-source-section{grid-template-columns:minmax(0,1fr)}.history-source-grid{grid-template-columns:minmax(0,1fr)}.history-directory-heading h2{font-size:21px}}
+
+
+/* Green question-library counter */
+.question-bank-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 20px;padding:20px 23px;border:1px solid rgba(25,150,92,.23);border-radius:18px;background:linear-gradient(115deg,#e9f8ef 0%,#d9f2e4 52%,#eefaf2 100%);color:#12452f;box-shadow:0 10px 28px rgba(22,120,72,.09);overflow:hidden}
+.question-bank-banner-copy{display:flex;flex-direction:column;gap:3px}
+.question-bank-kicker{display:flex;align-items:center;gap:8px;color:#28764f;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.question-bank-kicker i{width:8px;height:8px;border-radius:99px;background:#25a65f;box-shadow:0 0 0 5px rgba(37,166,95,.13)}
+.question-bank-banner-copy strong{font:900 clamp(34px,5vw,48px)/1.05 Manrope,sans-serif;letter-spacing:-1.8px;color:#12643e}
+.question-bank-banner-copy small{font-size:11px;color:#42775d;font-weight:700}
+.question-bank-banner-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.question-bank-banner-actions>a{display:inline-flex;align-items:center;gap:8px;border-radius:10px;background:#18784a;color:#fff;padding:11px 14px;font-size:11px;font-weight:800;box-shadow:0 5px 12px rgba(24,120,74,.18)}
+.pwa-install-button{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(20,111,67,.25);border-radius:9px;background:rgba(255,255,255,.62);color:#1d7148;padding:8px 11px;font-size:10px;font-weight:800}
+.pwa-install-hint{display:inline-flex;align-items:center;gap:6px;max-width:260px;color:#4c7d62;font-size:9px;line-height:1.45;text-align:right}
+@media(max-width:600px){.question-bank-banner{align-items:flex-start;padding:17px;gap:10px}.question-bank-banner-actions{align-items:flex-end}.question-bank-banner-actions>a{font-size:10px;padding:9px}.question-bank-banner-copy small{max-width:170px}.pwa-install-hint{max-width:170px;font-size:8px}}
+/* Expanded flashcard study workspace */
+.flash-tools{display:grid;grid-template-columns:minmax(190px,1.5fr) minmax(130px,.8fr) minmax(140px,1fr) auto;gap:9px;margin:17px 0 13px}
+.flash-progress-panel{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:15px}
+.flash-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--text)}
+.flash-progress-top span{color:var(--muted);font-size:10px}
+.flash-progress-track{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin:10px 0 7px}
+.flash-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1c8c57,#54c486);transition:width .2s ease}
+.flash-progress-panel small{color:var(--muted);font-size:9px}
+.flash-page-expanded .flash-counter{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.flash-page-expanded .flash-card{min-height:300px;max-width:760px;margin:0 auto 15px}
+.flash-page-expanded .flash-card strong{max-width:650px;font-size:clamp(20px,3vw,28px);line-height:1.55}
+.flash-rating-controls{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.flash-help-note{max-width:760px;margin:14px auto 0;text-align:center;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:760px){.flash-tools{grid-template-columns:1fr 1fr}.flash-tools .search-box{grid-column:1/-1}.flash-tools>button{grid-column:1/-1;justify-content:center}.flash-page-expanded .flash-card{min-height:260px}.flash-progress-top{flex-direction:column;gap:4px}}
+/* Chemistry workspace reuses the split topic-reader system. */
+.chemistry-filters{display:grid;grid-template-columns:1fr 1fr minmax(190px,1.2fr);gap:12px;align-items:end;margin:17px 0 23px}
+.chemistry-search{min-width:0}
+.chemistry-source-inline{margin-top:12px}
+.chemistry-source-inline a{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-size:10px;font-weight:800}
+.chemistry-page .history-reader-panel{max-height:calc(100vh - 108px)}
+@media(max-width:760px){.chemistry-filters{grid-template-columns:1fr}.chemistry-page .history-reader-panel{max-height:none}}

@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Netrota · Ücretsiz Öğrenme Platformu",
+  "short_name": "Netrota",
+  "description": "Konu anlatımları, çözümlü sorular, testler ve bilgi kartları.",
+  "lang": "tr-TR",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#10243f",
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/netrota.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/netrota-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Soru Bankası", "short_name": "Sorular", "url": "./#/sorular", "icons": [{ "src": "icons/netrota.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Testler", "short_name": "Testler", "url": "./#/testler", "icons": [{ "src": "icons/netrota.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Bilgi Kartları", "short_name": "Kartlar", "url": "./#/kartlar", "icons": [{ "src": "icons/netrota.svg", "sizes": "any", "type": "image/svg+xml" }] }
+  ]
+}
