@@ -22,17 +22,6 @@ export default async function FlashCardsPage() {
     };
   }).filter((item: any) => item.author && item.work && item.periodId);
 
-  const periodRows = periods ?? [];
-  const pairRows = (works ?? []).map((item: any) => {
-    const author = Array.isArray(item.authors) ? item.authors[0] : item.authors;
-    return {
-      id: item.id,
-      author: author?.name ?? "",
-      work: item.title ?? "",
-      genre: item.genre ?? null,
-      periodId: author?.period_id ?? null
-    };
-  }).filter((item: any) => item.author && item.work && item.periodId);
 
   const decks: FlashcardPeriod[] = periodRows.map((period: any) => ({
     id: period.id,
