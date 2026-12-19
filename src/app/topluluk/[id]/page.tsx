@@ -29,7 +29,12 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
     rowId: params.id,
   }).catch(() => null);
   if (!groupRow) notFound();
-  const group = { ...groupRow, id: groupRow.$id };
+  const groupData = groupRow as typeof groupRow & {
+    name?: string;
+    description?: string;
+    invite_code?: string;
+  };
+  const group = { ...groupData, id: groupData.$id };
 
   const period = ["all", "week", "month"].includes(searchParams?.period ?? "")
     ? searchParams?.period ?? "all" : "all";
@@ -103,7 +108,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><Users className="h-4 w-4" /> Üye sayısı</div><p className="mt-2 text-2xl font-black tabular-nums">{members?.length ?? 0}</p></div>
+        <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><Users className="h-4 w-4" /> Üye sayısı</div><p className="mt-2 text-2xl font-black tabular-nums">{memberRows.length}</p></div>
         <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><ClipboardList className="h-4 w-4" /> Çözülen test</div><p className="mt-2 text-2xl font-black tabular-nums">{totalAttempts}</p></div>
         <div className="rounded-2xl border bg-card p-4"><div className="flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4" /> Toplam doğru</div><p className="mt-2 text-2xl font-black tabular-nums">{totalCorrect}</p></div>
       </section>
@@ -137,7 +142,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
       <StudyGroupChat groupId={group.id} currentUserId={user.id} initialMessages={((chatMessages ?? []) as Array<{ id: string; user_id: string; display_name: string; body: string; created_at: string }>).reverse()} />
 
       <section className="rounded-2xl border bg-card p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu özel gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{members?.length ?? 0} kişi</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold">Grup üyeleri</h2><p className="text-sm text-muted-foreground">Bu özel gruba katılmış öğrenciler.</p></div><span className="text-sm font-semibold">{memberRows.length} kişi</span></div>
         {membersError ? <p className="mt-3 text-sm text-red-600">Üyeler yüklenemedi.</p> : <div className="mt-4 divide-y">
           {memberRows.map((member) => {
             const removeAction = removeGroupMember.bind(null, group.id, member.user_id);
