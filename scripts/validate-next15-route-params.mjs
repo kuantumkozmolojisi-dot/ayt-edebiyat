@@ -2,9 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const appDirectory = path.resolve("src/app");
-const dynamicSegment = /(^|\\/)\\[[^/]+\\](?=\\/|$)/;
-const legacyParams = /\\bparams\\s*:\\s*\\{/;
-const legacySearchParams = /\\bsearchParams\\s*:\\s*\\{/;
+const dynamicSegment = /(^|\/)\[[^/]+\](?=\/|$)/;
+const legacyParams = /\bparams\s*:\s*\{/;
+const legacySearchParams = /\bsearchParams\s*:\s*\{/;
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -29,17 +29,17 @@ for (const file of pageFiles) {
 
   const source = await readFile(file, "utf8");
   if (legacyParams.test(source)) {
-    errors.push(`${path.relative(process.cwd(), file)}: params must use Promise<> in Next.js 15.`);
+    errors.push(\`\${path.relative(process.cwd(), file)}: params must use Promise<> in Next.js 15.\`);
   }
   if (legacySearchParams.test(source)) {
-    errors.push(`${path.relative(process.cwd(), file)}: searchParams must use Promise<> in Next.js 15.`);
+    errors.push(\`\${path.relative(process.cwd(), file)}: searchParams must use Promise<> in Next.js 15.\`);
   }
 }
 
 if (errors.length > 0) {
   console.error("Next.js 15 dynamic route parameter validation failed:");
-  for (const error of errors) console.error(`- ${error}`);
+  for (const error of errors) console.error(\`- \${error}\`);
   process.exit(1);
 }
 
-console.log(`Next.js 15 route parameter validation passed: ${pageFiles.length} page files scanned.`);
+console.log(\`Next.js 15 route parameter validation passed: \${pageFiles.length} page files scanned.\`);
