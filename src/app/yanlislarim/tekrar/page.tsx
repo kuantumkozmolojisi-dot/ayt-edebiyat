@@ -3,49 +3,56 @@ import { ClipboardCheck } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { WrongAnswerPractice } from "@/components/wrong-answer-practice";
 import { getCurrentUser } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { APPWRITE_DATABASE_ID, createAppwritePublicTables, createAppwriteSessionClient, getAppwriteSessionSecret } from "@/lib/appwrite/server";
+import { getTopics } from "@/lib/queries";
+import { Query, TablesDB } from "appwrite";
 
 export const metadata = { title: "Yanlış Soruları Tekrar Çöz" };
-
-function firstRelation(value: any) {
-  return Array.isArray(value) ? value[0] : value;
-}
+export const dynamic = "force-dynamic";
 
 export default async function WrongAnswerPracticePage() {
   const current = await getCurrentUser();
   if (!current) redirect("/giris");
+  const secret = await getAppwriteSessionSecret();
+  if (!secret) redirect("/giris");
 
-  const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase
-    .from("answers")
-    .select(`
-      id,
-      attempts!inner(finished_at),
-      questions!inner(
-        id, body, option_a, option_b, option_c, option_d, option_e,
-        published, topics(title), periods(name)
-      )
-    `)
-    .eq("attempts.user_id", current.user.id)
-    .eq("is_correct", false)
-    .not("selected_option", "is", null)
-    .eq("questions.published", true)
-    .limit(1000);
+  const tables = new TablesDB(createAppwriteSessionClient(secret));
+  const publicTables = createAppwritePublicTables();
+  const [attemptResponse, topics] = await Promise.all([
+    tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "quiz_attempts",
+      queries: [Query.equal("user_id", current.user.id), Query.orderDesc("completed_at"), Query.limit(100)],
+    }),
+    getTopics(),
+  ]);
 
-  const records = (data ?? []).slice().sort((a: any, b: any) => {
-    const aAttempt = firstRelation(a.attempts);
-    const bAttempt = firstRelation(b.attempts);
-    return new Date(aAttempt?.finished_at ?? 0).getTime() - new Date(bAttempt?.finished_at ?? 0).getTime();
-  });
-
+  const attempts = attemptResponse.rows ?? [];
+  const answerResponses = await Promise.all(attempts.map((attempt: any) =>
+    tables.listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "attempt_answers",
+      queries: [
+        Query.equal("attempt_id", attempt.$id),
+        Query.equal("is_correct", false),
+        Query.equal("is_blank", false),
+        Query.limit(100),
+      ],
+    })
+  ));
+  const answerRows = answerResponses.flatMap((response: any) => response.rows ?? []);
+  const questionIds = [...new Set(answerRows.map((answer: any) => answer.question_id))];
+  const questionRows = await Promise.all(questionIds.map((id: string) =>
+    publicTables.getRow({ databaseId: APPWRITE_DATABASE_ID, tableId: "questions", rowId: id }).catch(() => null)
+  ));
+  const topicById = new Map(topics.map((topic: any) => [topic.id, topic]));
   const uniqueQuestions = new Map<string, any>();
-  for (const record of records as any[]) {
-    const question = firstRelation(record.questions);
-    if (!question?.id) continue;
-    const topic = firstRelation(question.topics);
-    const period = firstRelation(question.periods);
-    uniqueQuestions.set(question.id, {
-      id: question.id,
+
+  for (const question of questionRows.filter(Boolean) as any[]) {
+    const topic = question.topic_id ? topicById.get(question.topic_id) as any : null;
+    const period = topic?.periods;
+    uniqueQuestions.set(question.$id, {
+      id: question.$id,
       body: question.body,
       option_a: question.option_a,
       option_b: question.option_b,
@@ -53,12 +60,11 @@ export default async function WrongAnswerPracticePage() {
       option_d: question.option_d,
       option_e: question.option_e,
       topicTitle: topic?.title ?? null,
-      periodName: period?.name ?? null
+      periodName: period?.name ?? null,
     });
   }
 
   const questions = Array.from(uniqueQuestions.values());
-
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <PageHeading
@@ -68,13 +74,7 @@ export default async function WrongAnswerPracticePage() {
         icon={<ClipboardCheck />}
         meta={`${questions.length} farklı soru`}
       />
-      {error ? (
-        <div role="alert" className="rounded-xl border border-destructive p-5 text-sm text-destructive">
-          Yanlış sorular yüklenemedi. Lütfen sayfayı yenileyerek tekrar dene.
-        </div>
-      ) : (
-        <WrongAnswerPractice questions={questions} />
-      )}
+      <WrongAnswerPractice questions={questions} />
     </div>
   );
 }
