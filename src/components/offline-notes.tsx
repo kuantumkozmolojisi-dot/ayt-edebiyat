@@ -153,7 +153,7 @@ export function OfflineNotes() {
       </section>
 
       <p className="text-xs leading-5 text-muted-foreground lg:col-span-2">
-        Gizlilik notu: Bu sayfadaki notlar Supabase hesabına gönderilmez; yalnızca kullandığın cihazın ve tarayıcının depolamasında saklanır. Tarayıcı verilerini silersen notların da silinebilir.
+        Gizlilik notu: Bu sayfadaki notlar hiçbir sunucuya gönderilmez; yalnızca kullandığın cihazın ve tarayıcının depolamasında saklanır. Tarayıcı verilerini silersen notların da silinebilir.
       </p>
     </div>
   );
