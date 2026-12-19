@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && node scripts/validate-multisubject-question-bank.mjs && opennextjs-cloudflare build",
     "start": "next start",
     "lint": "next lint",
     "validate:questions": "node scripts/validate-multisubject-question-bank.mjs",
