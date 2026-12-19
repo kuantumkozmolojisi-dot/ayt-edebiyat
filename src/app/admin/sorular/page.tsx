@@ -12,8 +12,11 @@ export default async function AdminQuestionsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const response = await createAppwritePublicTables().listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "questions", queries: [Query.limit(50)] });
-  const data = (response.rows ?? []).map((row: any) => ({ ...row, id: row.$id, option_explanations: typeof row.option_explanations === "string" ? row.option_explanations : JSON.stringify(row.option_explanations ?? {}) }));
+  const response = await createAppwritePublicTables().listRows({ databaseId: APPWRITE_DATABASE_ID, tableId: "questions", queries: [Query.limit(100)] });
+  const data = (response.rows ?? [])
+    .sort((a: any, b: any) => String(b.$createdAt ?? "").localeCompare(String(a.$createdAt ?? "")))
+    .slice(0, 50)
+    .map((row: any) => ({ ...row, id: row.$id, option_explanations: typeof row.option_explanations === "string" ? row.option_explanations : JSON.stringify(row.option_explanations ?? {}) }));
 
   return (
     <div className="space-y-6">
