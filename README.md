@@ -1,12 +1,12 @@
-# AYT Edebiyat
+# AYT Edebiyat / NetRota
 
-AYT Türk Dili ve Edebiyatı için Next.js 14+, TypeScript, Tailwind CSS ve Supabase tabanlı eğitim platformu.
+AYT Türk Dili ve Edebiyatı için Next.js 14+, TypeScript, Tailwind CSS ve Appwrite tabanlı eğitim platformu.
 
 ## Ürün ilkeleri
 
 - Kayıt sonrası **e-posta doğrulaması beklenmez**; kullanıcı doğrudan oturum açar.
 - Yeni hesaplar öğrenci rolüyle oluşturulur.
-- Öğrenciye ait veriler RLS ile korunur.
+- Öğrenciye ait veriler Appwrite TablesDB satır izinleri ve sunucu taraflı oturum denetimiyle korunur.
 - Özgün ve açıklamalı soru kalitesi, soru sayısından önce gelir.
 - Mobil kullanım ve mevcut kullanıcı verilerinin korunması temel gereksinimdir.
 
@@ -38,35 +38,41 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 
 - Next.js App Router + TypeScript
 - Tailwind CSS ve shadcn/ui tabanlı bileşenler
-- Supabase Auth, PostgreSQL, Row Level Security ve Edge Functions
+- Appwrite Auth (e-posta/şifre ve oturum yönetimi)
+- Appwrite TablesDB (içerik, soru bankası, testler ve öğrenci kayıtları)
+- Appwrite Storage (marka varlıkları)
+- Appwrite satır izinleri ve kullanıcı oturumuyla erişim denetimi
 - Vercel production deployment
+
+Tarayıcıda yalnızca Appwrite endpoint ve proje kimliği kullanılır. `APPWRITE_API_KEY` sunucu tarafında tutulur; istemciye gönderilmez.
 
 ## Güncel içerik envanteri
 
-Supabase production veritabanından 24 Kasım 2026 tarihinde sorgulanan yayımlanmış kayıtlar:
+Bu tablo, 19 Aralık 2026 tarihinde bağlı Appwrite `NETROTA` projesinden okunan mevcut kayıtları gösterir. Eski Supabase veritabanındaki önceki envanterin tamamının taşındığı anlamına gelmez.
 
-| İçerik | Yayımlanmış kayıt |
+| İçerik | Appwrite kaydı |
 |---|---:|
-| Dönem | 9 |
-| Konu | 14 |
-| Yazar | 82 |
-| Eser | 198 |
-| Edebî akım | 16 |
-| Sözlük terimi | 33 |
-| Soru | 290 |
-| Kaynak doğrulaması işaretli soru | 244 |
-| Yayımlanmış test/deneme | 16 |
+| Ders | 1 |
+| Yayımlanmış konu | 14 |
+| Yayımlanmış yazar | 53 |
+| Yayımlanmış eser | 59 |
+| Edebî dönem | 9 |
+| Edebî akım | 14 |
+| Sözlük terimi | 30 |
+| Kaynağı doğrulanmış, yayımlanmış özgün soru | 50 |
+| Yayımlanmış test/deneme | 6 |
+| Test-soru atama kaydı | 100 |
+| Yayımlanmış bilgi kartı | 19 |
 
-Veritabanında ayrıca inceleme/yayın dışı durumdaki soru kayıtları vardır. Toplam soru satırı sayısı 618'dir; bu sayı yayımlanmış soru sayısı değildir. Güncel durum için veritabanını esas alın.
+Test-soru atama kaydı sayısı benzersiz soru sayısı değildir; aynı soru birden fazla testte kullanılabilir.
 
-### İlk 50 özgün soru paketi
+### Öğrenci ve yönetim verisi aktarım durumu
 
-- 50 benzersiz soru, 5 adet 10 soruluk konu testi ve 1 adet 50 soruluk karma denemede kullanılır.
-- Test bağlantıları nedeniyle toplam 100 soru-atama satırı vardır; bu, 100 farklı soru olduğu anlamına gelmez.
-- Beş konu testi: İlk Türk Edebiyatı ve Geçiş Dönemi; Halk ve Divan Edebiyatı; Tanzimat’tan Fecr-i Âti’ye; Millî Edebiyat ve Cumhuriyet; Metin ve Şiir Yorumlama.
-- Karma deneme: AYT Edebiyat – 50 Soruluk Özgün Deneme 1 (65 dakika).
-- Paket 11 kolay, 28 orta, 11 zor sorudan oluşur; yedi beceri türü içerir.
-- Soru cevap anahtarı, seçenek açıklamaları, kaynak ve metadata kontrollerinden geçirilmiştir.
+Appwrite projesinde şu an Auth kullanıcı sayısı 0. Profil, deneme geçmişi, cevap geçmişi, favoriler, kişisel notlar, konu ilerlemeleri, etkinlik günleri, çalışma grupları ve sohbet tablolarında da henüz kayıt yok. Bu nedenle eski Supabase kullanıcı hesapları ve kişisel çalışma geçmişi bu aktarımda geri yüklenmiş değildir.
+
+Appwrite Storage içindeki `netrota-brand-assets` bucket'ında `netrota-mark.svg` adlı tek marka dosyası bulunur. Web uygulaması Vercel'de çalışır; Appwrite projesinde ayrıca Appwrite Sites veya Functions dağıtımı bulunmaz.
+
+Eski Supabase proje referansı bağlı Supabase hesabında listelenemediği için eski kullanıcı/veritabanı kayıtları doğrulanıp içeri alınamamıştır. GitHub'daki içerik ve migration dosyaları korunur; ancak bunlar eski Supabase'in tüm canlı kayıtlarının yerine geçmez.
 
 ## Yeni ders soru paketleri
 
@@ -123,19 +129,21 @@ Uygulama varsayılan olarak http://localhost:3000 adresinde açılır.
 ## Ortam değişkenleri
 
 ```env
-NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable-or-anon-key>
-SUPABASE_SERVICE_ROLE_KEY=<server-only-secret>
+NEXT_PUBLIC_APPWRITE_ENDPOINT=https://fra.cloud.appwrite.io/v1
+NEXT_PUBLIC_APPWRITE_PROJECT_ID=6b26554600320944d90a
+APPWRITE_API_KEY=<server-only-scoped-key>
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-Service-role anahtarı asla istemciye gönderilmez veya NEXT_PUBLIC_ değişkeni olarak tanımlanmaz.
+`APPWRITE_API_KEY` yalnızca Vercel sunucu ortamında tutulur. Admin/üye yönetimi, çalışma grubu davet bağlantıları ve ziyaret analitiği için gereklidir. Bu anahtarı Git'e, tarayıcıya veya `NEXT_PUBLIC_*` değişkenlerine koyma.
 
 ## Veritabanı
 
-Ana tablolar: profiles, periods, topics, authors, works, movements, glossary, questions, quizzes, quiz_questions, attempts, answers, bookmarks, progress, content_reports.
+Ana içerik tabloları: `subjects`, `topics`, `questions`, `tests`, `test_questions`, `authors`, `works`, `glossary`, `literary_periods`, `literary_movements`, `flashcards`.
 
-Şema değişiklikleri supabase/migrations altında sürümlenir. Mevcut kullanıcı verisini silen veya RLS'yi gevşeten migration yapılmaz.
+Öğrenci ve topluluk tabloları: `profiles`, `student_notes`, `favorites`, `quiz_attempts`, `attempt_answers`, `topic_progress`, `activity_days`, `game_scores`, `global_chat_messages`, `study_groups`, `study_group_members`, `study_group_messages`, `site_visits`.
+
+Veritabanı kimliği: `netrota-main`. Marka dosyaları `netrota-brand-assets` bucket'ında tutulur. Öğrenci kayıtlarında Appwrite row-level permissions etkin olmalı; kişisel kayıtlar yalnızca ilgili Appwrite kullanıcısına açılmalıdır.
 
 ## Katkı ve yayın kontrolü
 
