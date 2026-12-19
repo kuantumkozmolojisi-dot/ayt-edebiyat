@@ -1,7 +1,9 @@
 import { Dices } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 import { WheelOfLiterature } from "@/components/wheel-of-literature";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getPeriods, getTopics } from "@/lib/queries";
+import { APPWRITE_DATABASE_ID, createAppwritePublicTables } from "@/lib/appwrite/server";
+import { Query } from "appwrite";
 
 export const metadata = {
   title: "Çarkıfelek | AYT Edebiyat",
@@ -11,21 +13,36 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function WheelGamePage() {
-  const supabase = createSupabaseServerClient();
-  const [{ data: periods }, { data: standaloneTopics }, { data: questions }] = await Promise.all([
-    supabase.from("periods").select("id, name, slug, sort_order").eq("published", true).order("sort_order"),
-    supabase.from("topics").select("id, title, slug, period_id, sort_order").eq("published", true).is("period_id", null).order("sort_order"),
-    supabase.from("questions").select("period_id, topic_id")
-      .eq("published", true).eq("needs_review", false).eq("source_verified", true)
+  const [periods, allTopics, questionResponse] = await Promise.all([
+    getPeriods(),
+    getTopics(),
+    createAppwritePublicTables().listRows({
+      databaseId: APPWRITE_DATABASE_ID,
+      tableId: "questions",
+      queries: [
+        Query.equal("published", true),
+        Query.equal("needs_review", false),
+        Query.equal("source_verified", true),
+        Query.limit(100),
+      ],
+    }),
   ]);
+  const standaloneTopics = allTopics.filter((topic: any) => !topic.periods);
+  const topicToPeriod = new Map(allTopics.filter((topic: any) => topic.periods).map((topic: any) => [
+    topic.id,
+    periods.find((period: any) => period.slug === topic.periods.slug)?.id ?? null,
+  ]));
+  const questions = questionResponse.rows ?? [];
 
   const periodCounts = new Map<string, number>();
   const topicCounts = new Map<string, number>();
   let generalCount = 0;
 
-  for (const question of questions ?? []) {
-    if (question.period_id) periodCounts.set(question.period_id, (periodCounts.get(question.period_id) ?? 0) + 1);
-    else if (question.topic_id) topicCounts.set(question.topic_id, (topicCounts.get(question.topic_id) ?? 0) + 1);
+  for (const question of questions as any[]) {
+    const topicId = String(question.topic_id ?? "");
+    const periodId = topicToPeriod.get(topicId) as string | null;
+    if (periodId) periodCounts.set(periodId, (periodCounts.get(periodId) ?? 0) + 1);
+    else if (topicId) topicCounts.set(topicId, (topicCounts.get(topicId) ?? 0) + 1);
     else generalCount += 1;
   }
 
