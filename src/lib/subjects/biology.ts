@@ -106,22 +106,63 @@ const grade12: BiologyGrade = {
   ]
 };
 
-const examGrade = (id: "yks-2027-tyt" | "yks-2027-ayt", sourceGrades: BiologyGrade[]): BiologyGrade => ({
+const legacyTytUnits: BiologyUnit[] = [
+  { slug: "yks-yasam-bilimi", title: "9. Sınıf · Yaşam Bilimi Biyoloji", sourceUrl: yks2027, topics: [
+    topic("yks-biyoloji-ve-canlilar", "Biyoloji ve Canlıların Ortak Özellikleri", "Canlıların hücresel yapı, metabolizma, beslenme, solunum, boşaltım, büyüme, gelişme, üreme ve homeostazi gibi ortak özellikleri.", "Canlılık tek bir özellikle açıklanamaz. Hücresel yapı ve metabolik faaliyetler canlıların temel ayırt edici özelliklerindendir; virüslerin konumu bu ölçütlerle değerlendirilir."),
+    topic("yks-temel-bilesenler", "Canlıların Temel Bileşenleri", "Su, mineraller, karbonhidratlar, yağlar, proteinler, vitaminler, enzimler, ATP ve nükleik asitlerin canlılar için önemi.", "Organik ve inorganik bileşikleri sınıflandır; yapı taşları, görevler, enzim etkinliği ve sağlıklı beslenme bağlantılarını kur."),
+    topic("yks-hucre", "Hücre, Organeller ve Zar Geçişleri", "Hücrenin temel yapıları, organellerin görevleri ve hücre zarından madde taşınma yolları.", "Prokaryot-ökaryot hücre farkları, organellerin işlevleri, difüzyon, ozmoz, kolaylaştırılmış difüzyon ve aktif taşımayı karşılaştır.")
+  ]},
+  { slug: "yks-canlilarin-cesitliligi", title: "9. Sınıf · Canlıların Çeşitliliği", sourceUrl: yks2027, topics: [
+    topic("yks-siniflandirma", "Canlıların Sınıflandırılması", "Canlıların sınıflandırılmasında kullanılan ölçütler, modern sınıflandırma ve canlı gruplarının temel özellikleri.", "Sınıflandırmada akrabalık, hücresel yapı ve genetik benzerlik önemlidir. Tür, cins ve üst sınıflandırma basamaklarını ayırt et."),
+    topic("yks-ekosistem", "Ekosistem Ekolojisi ve Çevre Sorunları", "Ekosistemin canlı ve cansız bileşenleri, beslenme ilişkileri, enerji akışı, madde döngüleri ve çevre sorunları.", "Besin zinciri ve besin ağını, trofik düzeyleri, enerji piramidini ve biyolojik birikimi ilişkilendir; madde döngülerini enerji akışından ayır.")
+  ]},
+  { slug: "yks-hucre-bolunmeleri", title: "10. Sınıf · Hücre Bölünmeleri ve Üreme", sourceUrl: yks2027, topics: [
+    topic("yks-mitoz-mayoz", "Mitoz ve Mayoz", "Mitoz büyüme ve onarımda, mayoz ise eşeyli üreme için kromozom sayısının yarıya indirilmesinde görev alır.", "Mitoz ve mayozun evrelerini, kromozom davranışlarını ve genetik sonuçlarını karşılaştır. Crossing-over ve homolog kromozomların bağımsız dağılımının çeşitlilikteki rolünü bil."),
+    topic("yks-eseysiz-eseyli", "Eşeysiz ve Eşeyli Üreme", "Canlılarda eşeysiz ve eşeyli üreme biçimleri, temel özellikleri ve biyolojik sonuçları.", "Eşeysiz üremede döllenme yoktur; eşeyli üremenin temelinde mayoz ve döllenme bulunur. Üreme biçimlerini örneklerle sınıflandır.")
+  ]},
+  { slug: "yks-kalitim", title: "10. Sınıf · Kalıtım ve Biyolojik Çeşitlilik", sourceUrl: yks2027, topics: [
+    topic("yks-mendel-kalitim", "Kalıtımın Genel İlkeleri", "Mendel ilkeleri, monohibrit ve dihibrid çaprazlamalar, eş baskınlık, çok alellilik ve eşeye bağlı kalıtım.", "Genotip-fenotip, homozigot-heterozigot ve baskın-çekinik kavramlarını ayır. Punnett karesi, kan grupları, soyağacı ve eşeye bağlı kalıtım sorularını olasılık mantığıyla çöz."),
+    topic("yks-varyasyon", "Genetik Varyasyon ve Biyoçeşitlilik", "Mutasyon, crossing-over ve kromozomların bağımsız dağılımı genetik çeşitliliğe katkı sağlar.", "Varyasyon kaynaklarını doğal seçilimle karıştırma. Genetik çeşitlilik bireyler arasındaki kalıtsal farklılıkların temelini oluşturur.")
+  ]}
+];
+
+const legacyAytUnits: BiologyUnit[] = [
+  { slug: "yks-insan-fizyolojisi", title: "11. Sınıf · İnsan Fizyolojisi", sourceUrl: yks2027, topics: [
+    topic("yks-denetleyici-sistem", "Denetleyici ve Düzenleyici Sistemler", "Sinir sistemi, endokrin bezler, hormonlar ve vücudun iç dengesinin düzenlenmesi.", "Merkezî ve çevresel sinir sistemini, nöron ve sinaps işleyişini; hormonların hedef organlar üzerindeki etkilerini ve geri bildirim mekanizmalarını ilişkilendir."),
+    topic("yks-duyu-organlari", "Duyu Organları", "Görme, işitme, denge, koku, tat ve dokunma duyularının algılanmasında görev alan yapılar.", "Duyu organlarının reseptörlerini ve uyarıların sinir sistemine iletilmesini yapı-görev ilişkisiyle öğren."),
+    topic("yks-destek-hareket", "Destek ve Hareket Sistemi", "Kemik, kıkırdak, eklem ve kasların yapısı; hareketin oluşumunda birlikte çalışmaları.", "Kas kasılmasını sarkomer, aktin, miyozin, kalsiyum ve ATP ilişkisiyle açıkla; kemik ve eklem çeşitlerini görevleriyle eşleştir."),
+    topic("yks-sindirim", "Sindirim Sistemi", "Besinlerin mekanik ve kimyasal sindirimi, enzimler, emilim ve sindirim organlarının görevleri.", "Besin gruplarına göre sindirim ürünlerini, enzimlerin etki ettiği maddeleri ve ince bağırsakta emilim mekanizmalarını karşılaştır."),
+    topic("yks-dolasim", "Dolaşım Sistemleri", "Kalp, damarlar, kan ve lenf sistemi; maddelerin vücutta taşınması.", "Küçük ve büyük kan dolaşımını, kalbin çalışma döngüsünü, kan hücrelerinin görevlerini ve damar yapısının işlevini ilişkilendir."),
+    topic("yks-solunum", "Solunum Sistemi", "Solunum organları, gaz alışverişi ve oksijen-karbondioksit taşınması.", "Alveollerde gaz değişimini difüzyonla açıkla; soluk alma-verme mekaniği ile gazların kanda taşınmasını ayırt et."),
+    topic("yks-uriner", "Üriner Sistem", "Böbreklerin kanı süzmesi, idrar oluşumu ve su-tuz dengesinin düzenlenmesi.", "Nefronun bölümlerini, süzülme, geri emilim ve salgılama süreçlerini; ADH'nin su dengesindeki rolünü öğren."),
+    topic("yks-ureme-insan", "Üreme Sistemi ve Embriyonik Gelişim", "İnsanda üreme organları, gamet oluşumu, döllenme ve embriyonik gelişim.", "Gametlerin oluşumu, hormonların etkisi, döllenme ve gelişim basamaklarını sıralı biçimde açıkla.")
+  ]},
+  { slug: "yks-enerji-gen-bitki", title: "12. Sınıf · Enerji Dönüşümleri ve Gen", sourceUrl: yks2027, topics: [
+    topic("yks-gen-protein", "Genden Proteine", "DNA'daki genetik bilginin RNA aracılığıyla proteine aktarılması ve gen ifadesi.", "Replikasyon, transkripsiyon ve translasyonu ayırt et; kodon, antikodon ve amino asit ilişkisini kur."),
+    topic("yks-enerji-donusumleri", "Canlılarda Enerji Dönüşümleri", "ATP, hücresel solunum, fotosentez ve kemosentez süreçleriyle enerji dönüşümü.", "Oksijenli solunum, fermantasyon, fotosentez ve kemosentezi enerji kaynağı, gerçekleştiği yer ve ürünleri bakımından karşılaştır."),
+    topic("yks-bitki-biyolojisi", "Bitki Biyolojisi", "Bitkilerde taşıma, büyüme, gelişme, hormonlar, fotosentez ve üreme süreçleri.", "Ksilem-floem görevlerini, terleme ve su taşınmasını, bitki hormonlarını ve çiçekli bitkilerde üremeyi yapı-süreç ilişkisiyle açıkla."),
+    topic("yks-komunite-populasyon", "Komünite ve Popülasyon Ekolojisi", "Popülasyon büyüklüğü, komünite etkileşimleri, ekolojik ardıllık ve çevresel değişim.", "Popülasyon yoğunluğu ve büyümesini etkileyen faktörleri, türler arası ilişkileri ve ekolojik dengeyi örneklerle yorumla.")
+  ]}
+];
+
+const examGrade = (id: "yks-2027-tyt" | "yks-2027-ayt", units: BiologyUnit[]): BiologyGrade => ({
   id,
   title: id === "yks-2027-tyt" ? "2027 YKS · TYT Biyoloji" : "2027 YKS · AYT Biyoloji",
   levelLabel: id === "yks-2027-tyt" ? "2027 YKS · TYT" : "2027 YKS · AYT",
   exam: id === "yks-2027-tyt" ? "TYT" : "AYT",
   description: id === "yks-2027-tyt"
-    ? "TYT biyoloji çalışma haritası; 9 ve 10. sınıf temel biyoloji başlıkları."
-    : "AYT biyoloji çalışma haritası; insan fizyolojisi, üreme, genetik ve enerji dönüşümleri.",
+    ? "2027 sınav kapsamındaki temel biyoloji, hücre, sınıflandırma, bölünme, kalıtım ve ekoloji başlıkları."
+    : "2027 sınav kapsamındaki insan fizyolojisi, genetik bilgi, enerji dönüşümleri, bitki biyolojisi ve ekoloji başlıkları.",
   sourceUrl: yks2027,
-  units: sourceGrades.flatMap((grade) => grade.units)
+  units
 });
+
+
 
 export const biologyGrades: BiologyGrade[] = [
   grade9, grade10, grade11, grade12,
-  examGrade("yks-2027-tyt", [grade9, grade10]),
-  examGrade("yks-2027-ayt", [grade11, grade12])
+  examGrade("yks-2027-tyt", legacyTytUnits),
+  examGrade("yks-2027-ayt", legacyAytUnits)
 ];
 
 export function getBiologyTopic(gradeId: string, unitSlug: string, topicSlug: string) {
