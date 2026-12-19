@@ -187,7 +187,7 @@ export default function PhysicsTopicPage({
               <a href={grade.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">{grade.id.startsWith("yks-2027") ? "2027 sınav kapsamı" : "MEB sınıf öğretim programı"}</a>
               <a href={unit.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-sky-700 underline underline-offset-4 dark:text-sky-300">İlgili MEB ünite kaynağı</a>
             </div>
-</div>
+
           </section>
         </>
       ) : (
