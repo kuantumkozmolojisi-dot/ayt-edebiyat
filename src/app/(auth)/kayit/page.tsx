@@ -7,7 +7,7 @@ import {
   ArrowRight, BookOpen, Eye, EyeOff, LockKeyhole,
   Mail, UserRound
 } from "lucide-react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { registerWithAppwrite } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -31,17 +31,6 @@ function friendlyRegisterError(code?: string) {
     return "Adını, e-posta adresini ve şifreni kontrol edip tekrar dene.";
   }
   return "Hesap oluşturulamadı. Bu e-posta ile hesabın varsa giriş yapmayı dene; sorun sürerse daha sonra tekrar dene.";
-}
-
-async function getFunctionErrorCode(error: unknown): Promise<string | undefined> {
-  const context = (error as { context?: Response } | null)?.context;
-  if (!context || typeof context.clone !== "function") return undefined;
-  try {
-    const payload = await context.clone().json();
-    return typeof payload?.code === "string" ? payload.code : undefined;
-  } catch {
-    return undefined;
-  }
 }
 
 export default function RegisterPage() {
@@ -76,27 +65,9 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const supabase = createSupabaseBrowserClient();
-      const { data, error: registerError } = await supabase.functions.invoke("register-student", {
-        body: {
-          full_name: normalizedName,
-          email: normalizedEmail,
-          password
-        }
-      });
-
-      if (registerError) {
-        setError(friendlyRegisterError(await getFunctionErrorCode(registerError)));
-        return;
-      }
-      if (!data?.ok || !data?.session) {
-        setError(friendlyRegisterError(data?.code));
-        return;
-      }
-
-      const { error: sessionError } = await supabase.auth.setSession(data.session);
-      if (sessionError) {
-        setError("Hesabın oluşturuldu ancak oturum başlatılamadı. Giriş ekranından tekrar giriş yap.");
+      const result = await registerWithAppwrite(normalizedName, normalizedEmail, password);
+      if (!result.ok) {
+        setError(result.message || friendlyRegisterError());
         return;
       }
 
