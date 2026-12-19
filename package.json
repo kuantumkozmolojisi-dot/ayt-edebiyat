@@ -16,7 +16,7 @@
     "deploy": "bun run cf:build && opennextjs-cloudflare deploy",
     "upload": "bun run cf:build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
-    "prebuild": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && node scripts/validate-multisubject-question-bank.mjs"
+    "prebuild": "node scripts/validate-next15-route-params.mjs && node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && node scripts/validate-multisubject-question-bank.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
