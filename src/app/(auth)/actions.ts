@@ -207,7 +207,7 @@ export async function logoutWithAppwrite() {
       // The cookie is cleared even if the remote session has already expired.
     }
   }
-  clearAppwriteSessionCookie();
+  await clearAppwriteSessionCookie();
 }
 
 export async function requestPasswordRecovery(email: string, origin: string) {
