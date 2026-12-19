@@ -185,8 +185,8 @@ async function ensureQuestionResolved(db: TablesDB, room: Row, players?: Row[]) 
   });
 }
 
-function rankPlayers(players: Row[], answers: Row[]) {
-  return players.map((player) => {
+function rankPlayers(players: Row[], answers: Row[]): Array<Row & { score: number; correct_count: number; total_time_ms: number }> {
+  const ranked: Array<Row & { score: number; correct_count: number; total_time_ms: number }> = players.map((player) => {
     const own = answers.filter((answer) => answer.user_id === player.user_id);
     return {
       ...player,
@@ -194,7 +194,8 @@ function rankPlayers(players: Row[], answers: Row[]) {
       correct_count: own.filter((answer) => answer.is_correct).length,
       total_time_ms: own.reduce((sum, answer) => sum + Number(answer.time_taken_ms || 0), 0),
     };
-  }).sort((a, b) =>
+  });
+  return ranked.sort((a, b) =>
     Number(Boolean(a.has_left)) - Number(Boolean(b.has_left)) ||
     b.score - a.score ||
     a.total_time_ms - b.total_time_ms ||
