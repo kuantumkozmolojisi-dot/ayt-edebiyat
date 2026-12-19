@@ -101,7 +101,16 @@ async function query_getPeriod(slug: string) {
     start_year: null,
     end_year: null,
     topics: topicRows.filter((topic) => topic.parent_id === period.$id).map(withId),
-    authors,
+    authors: authors.map((author) => ({
+      ...author,
+      name: String(author.name ?? ""),
+      slug: String(author.slug ?? author.id),
+      works: (author.works ?? []).map((work: any) => ({
+        ...work,
+        title: String(work.title ?? ""),
+        slug: String(work.slug ?? work.id),
+      })),
+    })),
   };
 }
 
