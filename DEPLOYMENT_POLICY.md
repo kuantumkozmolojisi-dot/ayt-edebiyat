@@ -1,28 +1,22 @@
-# Deployment policy
+# Yayın politikası
 
-## Primary production host: Vercel
+## Tek yayın hedefi: GitHub Pages
 
-NetRota is published from the Vercel project `netrota`.
+NetRota yalnızca **GitHub Pages** üzerinde yayımlanır. Netlify ve Vercel kullanılmaz.
 
-- Primary production URL: `https://netrota.vercel.app`.
-- The legacy `ayt-edebiyat.vercel.app` hostname may remain as an alternate alias while links are transitioned.
-- Preview deployments stay protected. The production URL is public.
-- Netlify configuration is retained as a standby/legacy setup; do not publish an independent Netlify production release unless a rollback is deliberately chosen.
+- Yayın adresi: https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/
+- Yayımlanan klasör: `github-pages/` (statik istemci, derleme gerektirmez)
+- Arka uç: Supabase projesi **NETROTA** (Auth, PostgreSQL + RLS, Storage, Realtime)
 
-## Release gate
+## Akış
 
-1. Keep changes on a dedicated branch until checks pass.
-2. Run the spelling-data validator, question-bank validators, TypeScript, lint and Next.js production build.
-3. Wait for the Vercel deployment to reach `READY`.
-4. Smoke-test the homepage, key student routes, TDK lookup API, and direct TDK links.
-5. Assign the public production alias only to the reviewed deployment.
-6. Record the deployed commit and preserve the same code tree when later merging release work into `main`.
+1. Değişiklikler `feature/netrota-pages-supabase-20261220` dalına gönderilir.
+2. `deploy-pages.yml` statik dosyaları doğrular (`scripts/validate-github-pages.mjs`, gizli anahtar taraması).
+3. Doğrulama geçerse `main` üzerindeki `github-pages.yml` iş akışı tetiklenir ve Pages'e dağıtır.
 
-Do not publish intermediate edits. Group related changes into one reviewed deployment.
+## Kurallar
 
-## Data and account safety
-
-- Keep Supabase environment variables in the Vercel project; never place values in Git, logs or public responses.
-- Do not change Supabase Auth, RLS, student records or migrations as part of a UI/content release.
-- Registration must continue to create a session without mandatory email confirmation.
-- Use the public anon key only in supported client configuration; never expose service-role credentials.
+- Tarayıcıya yalnızca Supabase URL'si ve publishable anahtar konur; `service_role`, `sb_secret_` ve veritabanı parolası asla.
+- Tüm veri erişimi RLS ile sınırlanır; admin işlemleri RLS/RPC/Edge Function ile sunucu tarafında doğrulanır.
+- Önbellek sürümü (`?v=`) değiştiğinde `index.html`, `sw.js` ve `scripts/validate-github-pages.mjs` birlikte güncellenir.
+- Ürün kuralları için `docs/PRODUCT_RULES.md` esastır (e-posta doğrulaması zorunlu tutulmaz).

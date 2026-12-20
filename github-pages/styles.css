@@ -807,3 +807,14 @@ body { background:#f6f7fb; color:var(--ink); }
   .course-card h3 { font-size:13px; }
   .course-count { display:none; }
 }
+
+/* --- v5: erişilebilirlik ve alt bilgi --- */
+.skip-link{position:absolute;left:12px;top:-48px;z-index:1000;padding:10px 16px;border-radius:10px;background:#f5c451;color:#101a38;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}
+.noscript-note{padding:14px 18px;background:#7a1f2b;color:#fff;text-align:center;font-weight:600}
+.footer{flex-wrap:wrap;gap:8px 18px;align-items:center}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.footer-links a:hover,.footer-links a:focus-visible{opacity:1}
+:focus-visible{outline:2px solid #f5c451;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

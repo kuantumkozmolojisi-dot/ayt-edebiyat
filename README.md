@@ -1,5 +1,7 @@
 # AYT Edebiyat
 
+> **Yayın:** Canlı site GitHub Pages üzerindedir: https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/ — statik istemci `github-pages/` klasöründedir ve Supabase (NETROTA projesi) kullanır. Bu belgenin devamı eski Next.js sürümünü anlatır.
+
 AYT Türk Dili ve Edebiyatı için Next.js 14+, TypeScript, Tailwind CSS ve Supabase tabanlı eğitim platformu.
 
 ## Ürün ilkeleri
@@ -39,7 +41,7 @@ Ayrıntılı kurallar: [Ürün Kuralları](docs/PRODUCT_RULES.md) · [Soru Banka
 - Next.js App Router + TypeScript
 - Tailwind CSS ve shadcn/ui tabanlı bileşenler
 - Supabase Auth, PostgreSQL, Row Level Security ve Edge Functions
-- Vercel production deployment
+- GitHub Pages yayını (bkz. DEPLOYMENT_POLICY.md)
 
 ## Güncel içerik envanteri
 

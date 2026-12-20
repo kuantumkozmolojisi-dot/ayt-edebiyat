@@ -50,7 +50,7 @@ AYT Edebiyat; YKS'ye hazırlanan öğrenciler için Türk Dili ve Edebiyatı kon
 - Next.js App Router + TypeScript.
 - Tailwind CSS ve shadcn/ui tabanlı bileşenler.
 - Supabase Auth, PostgreSQL, Row Level Security ve Edge Functions.
-- Vercel üzerinde üretim dağıtımı.
+- GitHub Pages üzerinde yayın (statik istemci: github-pages/).
 - Genel yayımlanmış içerikler anon/publishable anahtarla, RLS üzerinden okunur.
 - Kişisel veriler sunucu tarafında oturum sahibi kullanıcı kimliğiyle filtrelenir; RLS ikinci güvenlik katmanıdır.
 - Kullanıcıya ait yazma işlemleri server action/RPC ve RLS kurallarına tabidir.
