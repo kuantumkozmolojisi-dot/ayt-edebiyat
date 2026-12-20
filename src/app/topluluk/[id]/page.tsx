@@ -14,7 +14,7 @@ type Props = {
 };
 
 export default async function StudyGroupPage({ params, searchParams }: Props) {
-  const [{ id }, query, supabase] = await Promise.all([params, searchParams ?? Promise.resolve({}), createSupabaseServerClient()]);
+  const [{ id }, query, supabase] = await Promise.all([params, searchParams ?? Promise.resolve({ period: undefined, error: undefined }), createSupabaseServerClient()]);
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 
