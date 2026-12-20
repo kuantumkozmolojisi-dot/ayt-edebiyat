@@ -441,48 +441,66 @@ async function startSocialLogin(providerKey, activeButton) {
 }
 
 async function login(event) {
-  if(event) event.preventDefault();
-  const f=$("#auth-form"),d=new FormData(f);
-  const email=String(d.get("email")||"").trim().toLowerCase();
-  const password=String(d.get("password")||"");
-  const display=String(d.get("display_name")||"").trim();
-  const confirm=String(d.get("password_confirm")||"");
-  const signup=state.authMode==="signup";
-  if(!email||!password) return;
-  const b=$("#auth-submit"),m=$("#auth-message");
-  b.disabled=true;b.textContent=signup?"Hesap oluşturuluyor…":"Giriş yapılıyor…";
+  if (event) event.preventDefault();
+  const form = $("#auth-form");
+  const values = new FormData(form);
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  const display = String(values.get("display_name") || "").trim();
+  const confirm = String(values.get("password_confirm") || "");
+  const signup = state.authMode === "signup";
+  const button = $("#auth-submit");
+  const message = $("#auth-message");
+
+  if (!email) {
+    message.textContent = "Lütfen e-posta adresini yaz.";
+    $("#auth-email").focus();
+    return;
+  }
+  if (!signup && state.authStep === "email") {
+    showLoginPasswordStep();
+    return;
+  }
+  if (!password) {
+    message.textContent = "Lütfen şifreni yaz.";
+    $("#auth-password").focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = signup ? "Hesap oluşturuluyor…" : "Giriş yapılıyor…";
   try {
-    if(signup) {
-      if(password.length<8) throw new Error("Şifren en az 8 karakter olmalı.");
-      if(password!==confirm) throw new Error("Şifreler birbiriyle eşleşmiyor.");
-      if(!display) throw new Error("Lütfen görünen adını yaz.");
-      const {data,error}=await supabase.auth.signUp({
+    if (signup) {
+      if (password.length < 8) throw new Error("Şifren en az 8 karakter olmalı.");
+      if (password !== confirm) throw new Error("Şifreler birbiriyle eşleşmiyor.");
+      if (!display) throw new Error("Lütfen görünen adını yaz.");
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options:{data:{display_name:display}}
+        options: { data: { display_name: display } }
       });
-      if(error) throw error;
-      if(data.session) {
+      if (error) throw error;
+      if (data.session) {
         $("#auth-dialog").close();
         toast("Hesabın oluşturuldu. NetRota'ya hoş geldin!");
         await syncSession(data.session);
       } else {
-        m.textContent="Kayıt isteği alındı ancak oturum açılmadı. Supabase'de Auth > Sign In / Providers > Email bölümünde Confirm email ayarını kapatmalısın.";
-        toast("Hesap oluşturuldu; e-posta doğrulama ayarı henüz kapalı değil.",true);
+        message.textContent = "Kayıt alındı ancak oturum açılmadı. Supabase'de Email → Confirm email ayarının kapalı olduğunu kontrol et.";
+        toast("Kayıt tamamlandı; oturum açılamadı.", true);
       }
     } else {
-      const {data,error}=await supabase.auth.signInWithPassword({email,password});
-      if(error) throw error;
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
       $("#auth-dialog").close();
       toast("Tekrar hoş geldin!");
       await syncSession(data.session);
     }
-  } catch(e) {
-    m.textContent=e.message||"İşlem tamamlanamadı.";
-    toast(m.textContent,true);
+  } catch (error) {
+    message.textContent = error?.message || "İşlem tamamlanamadı.";
+    toast(message.textContent, true);
   } finally {
-    b.disabled=false;
-    b.textContent=signup?"Hesabımı oluştur":"Giriş yap";
+    button.disabled = false;
+    button.textContent = signup ? "Kaydol" : state.authStep === "email" ? "Devam" : "Giriş yap";
   }
 }
 async function logout() {
@@ -498,6 +516,7 @@ async function syncSession(session) {
 document.addEventListener("click",async event=>{
   const authModeButton=event.target.closest("[data-auth-mode]");
   if(authModeButton){setAuthMode(authModeButton.dataset.authMode);return;}
+  if(event.target.closest("#auth-password-back")){event.preventDefault();returnToEmailStep();return;}
   const page=event.target.closest("[data-page]");
   if(page){nav(page.dataset.page);return;}
   const close=event.target.closest("[data-close]");
