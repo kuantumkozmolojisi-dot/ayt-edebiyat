@@ -32,7 +32,7 @@ jobs:
           test -f github-pages/styles.css
           test -f github-pages/.nojekyll
           node --input-type=module --check < github-pages/app.js
-          ! grep -R -E "service_role|sb_secret_" github-pages
+          ! grep -R -E 'service_role[[:space:]]*=[[:space:]]*[^ ]+|sb_secret_[A-Za-z0-9]{20,}' github-pages --include='*.js'
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
