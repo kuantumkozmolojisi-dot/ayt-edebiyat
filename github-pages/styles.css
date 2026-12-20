@@ -212,17 +212,31 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .modal-close { position:absolute; top:12px; right:13px; display:grid; place-items:center; width:30px; height:30px; border:0; border-radius:9px; color:#76819a; background:#f5f6f9; font-size:20px; }
 .muted { color:#8792a7; font-size:10px; line-height:1.7; }
 .form-note { margin:11px 0 0; color:#5b58b5; font-size:9px; line-height:1.6; }
-.oauth-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0 0; }
-.oauth-button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:8px 10px; border:1px solid #e3e7ef; border-radius:11px; color:#34415f; background:#fff; font-size:10px; font-weight:800; transition:.18s ease; }
-.oauth-button:hover { border-color:#bfc6d7; background:#f8f9fc; transform:translateY(-1px); }
-.oauth-mark { display:inline-grid; place-items:center; flex:0 0 22px; width:22px; height:22px; border-radius:7px; color:#263252; background:#f0f2f7; font-size:10px; font-weight:950; }
-.oauth-x .oauth-mark { color:#fff; background:#111; font-size:13px; }
+.oauth-grid { display:grid; grid-template-columns:1fr; gap:9px; margin:16px 0 0; }
+.oauth-button { display:flex; align-items:center; gap:13px; width:100%; min-height:58px; padding:10px 14px; border:1px solid #e5e9f1; border-radius:14px; color:#2b3654; background:linear-gradient(135deg,#fff,#fbfcff); text-align:left; box-shadow:0 3px 10px rgba(29,43,79,.025); transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background .18s ease; }
+.oauth-button:hover:not(:disabled) { border-color:#c5cce0; background:#fff; box-shadow:0 9px 22px rgba(31,45,82,.08); transform:translateY(-1px); }
+.oauth-button:focus-visible { outline:3px solid rgba(99,85,220,.24); outline-offset:2px; }
+.oauth-button:disabled { cursor:wait; opacity:.72; }
+.oauth-button.is-loading { border-color:#b9b2f3; background:#f7f6ff; }
+.oauth-mark { display:inline-grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:11px; color:#263252; background:#f0f2f7; font-size:12px; font-weight:950; }
+.oauth-x .oauth-mark { color:#fff; background:#111; font-size:18px; }
 .oauth-github .oauth-mark { color:#fff; background:#24292f; }
-.oauth-gitlab .oauth-mark { color:#fff; background:#e65328; }
-.oauth-spotify .oauth-mark { color:#fff; background:#168a4a; font-size:12px; }
-.auth-social-hint { margin:0 0 10px; color:#8b95a9; text-align:center; font-size:8px; line-height:1.5; }
+.oauth-gitlab .oauth-mark { color:#fff; background:linear-gradient(145deg,#fca326,#e65328); }
+.oauth-spotify .oauth-mark { color:#fff; background:#168a4a; font-size:18px; }
+.oauth-copy { display:flex; min-width:0; flex:1; flex-direction:column; gap:4px; }
+.oauth-copy b { color:#283452; font-size:11px; font-weight:850; line-height:1.2; }
+.oauth-copy small { color:#8993a8; font-size:9px; font-weight:500; line-height:1.35; }
+.oauth-arrow { display:inline-grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border-radius:9px; color:#7d87a0; background:#f4f6fa; font-size:14px; transition:transform .18s ease,background .18s ease; }
+.oauth-button:hover:not(:disabled) .oauth-arrow { color:#4f45b4; background:#f0efff; transform:translate(2px,-2px); }
+.auth-social-hint { margin:9px 0 10px; color:#8993a8; text-align:center; font-size:8px; line-height:1.55; }
 .auth-divider { display:flex; align-items:center; gap:10px; margin:14px 0 5px; color:#a0a8b8; font-size:8px; font-weight:850; letter-spacing:.12em; }
 .auth-divider:before,.auth-divider:after { content:""; flex:1; height:1px; background:#eceef3; }
+.modal { max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain; }
+@media (max-width:480px) {
+  .modal { width:calc(100vw - 22px); max-width:460px; }
+  .modal-card { padding:20px; }
+  .oauth-button { min-height:56px; }
+}
 .auth-switch { display:block; width:100%; margin-top:13px; padding:8px 4px; border:0; background:transparent; color:#5b58b5; font-size:11px; font-weight:800; cursor:pointer; }
 .auth-switch:hover { color:#39358f; text-decoration:underline; }
 .tiny { margin-top:14px; font-size:8px; }
