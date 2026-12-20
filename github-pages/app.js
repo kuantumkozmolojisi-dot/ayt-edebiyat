@@ -9,7 +9,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const rel = (v) => Array.isArray(v) ? (v[0] || null) : v;
 const date = (v) => v ? new Intl.DateTimeFormat("tr-TR", { day:"numeric",month:"short",hour:"2-digit",minute:"2-digit" }).format(new Date(v)) : "";
-const state = { user:null, profile:null, page:"home", subjects:[], topics:[], quiz:null, questions:[], answers:{}, qIndex:0, conversation:null, peer:null, channel:null, expandedPost:null };
+const state = { user:null, profile:null, page:"home", authMode:"login", subjects:[], topics:[], quiz:null, questions:[], answers:{}, qIndex:0, conversation:null, peer:null, channel:null, expandedPost:null };
 const names = { home:"Genel Bakış",courses:"Dersler ve Konular",tests:"Soru Bankası",progress:"İlerlemem",messages:"Mesajlar",community:"Topluluk",notifications:"Bildirimler",profile:"Öğrenci Profilim" };
 
 function toast(message, error=false) {
@@ -45,8 +45,8 @@ async function loadProfile() {
 }
 function needLogin() {
   if (state.user) return true;
-  root.innerHTML=empty("Giriş yapmalısın","Bu özelliği kullanmak için e-posta bağlantısıyla giriş yap.");
-  $("#auth-dialog").showModal(); toast("Bu özellik için e-posta bağlantısıyla giriş yapmalısın.",true); return false;
+  root.innerHTML=empty("Giriş yapmalısın","Bu özelliği kullanmak için NetRota hesabına giriş yap.");
+  setAuthMode("login"); $("#auth-dialog").showModal(); toast("Bu özellik için giriş yapmalısın.",true); return false;
 }
 function nav(page) {
   if (!names[page]) return;
@@ -93,7 +93,7 @@ async function home() {
   root.innerHTML='<section class="hero"><div><div class="eyebrow">BUGÜN KENDİN İÇİN BİR ADIM</div><h1>'+(state.user?"Hoş geldin, "+esc(first)+".":"Hedefine giden rota burada başlar.")+'</h1><p>NetRota; konu öğrenme, soru çözme, ilerlemeni izleme ve diğer öğrencilerle birlikte çalışma alanın. İstediğin dersten başla, ritmini kendin belirle.</p><div class="hero-actions"><button class="gold-button" data-page="courses">Dersleri keşfet →</button><button class="secondary-button" data-page="tests">Soru çöz</button></div></div><div class="hero-visual"><div class="orbit"><div class="orbit-mark">N</div><span class="orbit-dot one">✦</span><span class="orbit-dot two">↗</span><span class="orbit-dot three">✓</span></div><span class="hero-note">Öğren · Uygula · İlerle</span></div></section>'+
   '<section class="stats-grid"><article class="stat-card"><div class="stat-top">Aktif ders</div><div class="stat-value">'+state.subjects.length+'</div><div class="stat-foot">Öğrenme alanı</div></article><article class="stat-card"><div class="stat-top">Konu başlığı</div><div class="stat-value">'+(results[1].count||0)+'</div><div class="stat-foot">Yayınlanmış konu</div></article><article class="stat-card"><div class="stat-top">Konu anlatımı</div><div class="stat-value">'+(results[2].count||0)+'</div><div class="stat-foot">Çalışmaya hazır içerik</div></article><article class="stat-card"><div class="stat-top">Test / deneme</div><div class="stat-value">'+(results[3].count||0)+'</div><div class="stat-foot">'+(state.user?attempts+" tamamladığın test":"Giriş yapınca geçmişin kaydedilir")+'</div></article></section>'+
   '<div class="section-head"><div><div class="section-kicker">KEŞFET</div><h2>Ders alanları</h2><p>İlgilendiğin dersi seçerek konulara geç.</p></div><button class="text-link" data-page="courses">Tüm dersler →</button></div><section class="course-grid">'+(cards||empty("Henüz ders eklenmemiş","Ders içerikleri yayımlandığında burada görünecek."))+'</section>'+
-  '<div class="section-head"><div><div class="section-kicker">ÖĞRENCİ ALANI</div><h2>Çalışma alanın</h2><p>'+(state.user?complete+" tamamlanmış konu · "+attempts+" test kaydı":"Çalışma geçmişini kaydetmek için e-posta bağlantısıyla giriş yap.")+'</p></div></div><section class="grid-2"><article class="panel"><h3>İlerlemeni takip et</h3><p class="panel-sub">Tamamladığın konular ve test sonuçların kişisel hesabında saklanır.</p><button class="primary-button" style="margin-top:14px" data-page="progress">İlerlememi gör</button></article><article class="panel"><h3>Birlikte öğren</h3><p class="panel-sub">Diğer öğrencilerle mesajlaş, topluluk gönderilerini oku ve fikir paylaş.</p><button class="secondary-button" style="margin-top:14px" data-page="community">Topluluğa katıl</button></article></section>';
+  '<div class="section-head"><div><div class="section-kicker">ÖĞRENCİ ALANI</div><h2>Çalışma alanın</h2><p>'+(state.user?complete+" tamamlanmış konu · "+attempts+" test kaydı":"Çalışma geçmişini kaydetmek için hesabına giriş yap.")+'</p></div></div><section class="grid-2"><article class="panel"><h3>İlerlemeni takip et</h3><p class="panel-sub">Tamamladığın konular ve test sonuçların kişisel hesabında saklanır.</p><button class="primary-button" style="margin-top:14px" data-page="progress">İlerlememi gör</button></article><article class="panel"><h3>Birlikte öğren</h3><p class="panel-sub">Diğer öğrencilerle mesajlaş, topluluk gönderilerini oku ve fikir paylaş.</p><button class="secondary-button" style="margin-top:14px" data-page="community">Topluluğa katıl</button></article></section>';
 }
 async function courses(subjectId) {
   const [s,t]=await Promise.all([
@@ -304,18 +304,69 @@ async function markRead() {
   const {error}=await supabase.from("notifications").update({is_read:true}).eq("user_id",state.user.id).eq("is_read",false);
   if(error) throw error; await notifications();
 }
+function setAuthMode(mode) {
+  state.authMode = mode === "signup" ? "signup" : "login";
+  const signup = state.authMode === "signup";
+  $("#auth-display-field").hidden = !signup;
+  $("#auth-password-confirm-field").hidden = !signup;
+  $("#auth-name").required = signup;
+  $("#auth-password-confirm").required = signup;
+  $("#auth-password").autocomplete = signup ? "new-password" : "current-password";
+  $("#auth-title").textContent = signup ? "Ücretsiz öğrenci hesabı oluştur" : "Öğrenci hesabına giriş yap";
+  $("#auth-copy").textContent = signup
+    ? "E-posta adresini ve güçlü bir şifre belirle. Kayıt tamamlanınca doğrulama bağlantısı beklemeden hesabını kullanabilirsin."
+    : "E-posta adresin ve şifrenle NetRota'ya giriş yap.";
+  $("#auth-submit").textContent = signup ? "Hesabımı oluştur" : "Giriş yap";
+  $("#auth-mode-toggle").dataset.authMode = signup ? "login" : "signup";
+  $("#auth-mode-toggle").textContent = signup ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Hemen kayıt ol";
+  $("#auth-message").textContent = signup
+    ? "Kayıt için e-posta doğrulaması kapalı olmalıdır. E-posta sahipliği doğrulanmayacağı için gerçek adresini kullan."
+    : "Hesabınla güvenli şekilde giriş yap.";
+}
 async function login(event) {
   if(event) event.preventDefault();
-  const f=$("#auth-form"),d=new FormData(f),email=String(d.get("email")||"").trim(),display=String(d.get("display_name")||"").trim();
-  if(!email) return;
-  const b=$("#auth-submit"),m=$("#auth-message"); b.disabled=true;b.textContent="Gönderiliyor…";
+  const f=$("#auth-form"),d=new FormData(f);
+  const email=String(d.get("email")||"").trim().toLowerCase();
+  const password=String(d.get("password")||"");
+  const display=String(d.get("display_name")||"").trim();
+  const confirm=String(d.get("password_confirm")||"");
+  const signup=state.authMode==="signup";
+  if(!email||!password) return;
+  const b=$("#auth-submit"),m=$("#auth-message");
+  b.disabled=true;b.textContent=signup?"Hesap oluşturuluyor…":"Giriş yapılıyor…";
   try {
-    const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true,data:display?{display_name:display}:{}}});
-    if(error) throw error;
-    m.textContent="Giriş bağlantısı e-posta adresine gönderildi. Gelen kutunu ve gereksiz posta klasörünü kontrol et.";
-    toast("Giriş bağlantısı gönderildi.");
-  } catch(e) { m.textContent=e.message||"Bağlantı gönderilemedi.";toast(m.textContent,true); }
-  finally { b.disabled=false;b.textContent="Giriş bağlantısı gönder"; }
+    if(signup) {
+      if(password.length<8) throw new Error("Şifren en az 8 karakter olmalı.");
+      if(password!==confirm) throw new Error("Şifreler birbiriyle eşleşmiyor.");
+      if(!display) throw new Error("Lütfen görünen adını yaz.");
+      const {data,error}=await supabase.auth.signUp({
+        email,
+        password,
+        options:{data:{display_name:display}}
+      });
+      if(error) throw error;
+      if(data.session) {
+        $("#auth-dialog").close();
+        toast("Hesabın oluşturuldu. NetRota'ya hoş geldin!");
+        await syncSession(data.session);
+      } else {
+        m.textContent="Kayıt isteği alındı ancak oturum açılmadı. Supabase'de Auth > Sign In / Providers > Email bölümünde Confirm email ayarını kapatmalısın.";
+        toast("Hesap oluşturuldu; e-posta doğrulama ayarı henüz kapalı değil.",true);
+      }
+    } else {
+      const {data,error}=await supabase.auth.signInWithPassword({email,password});
+      if(error) throw error;
+      $("#auth-dialog").close();
+      toast("Tekrar hoş geldin!");
+      await syncSession(data.session);
+    }
+  } catch(e) {
+    m.textContent=e.message||"İşlem tamamlanamadı.";
+    toast(m.textContent,true);
+  } finally {
+    b.disabled=false;
+    b.textContent=signup?"Hesabımı oluştur":"Giriş yap";
+  }
 }
 async function logout() {
   const {error}=await supabase.auth.signOut(); if(error) throw error;
@@ -328,6 +379,8 @@ async function syncSession(session) {
   await render();
 }
 document.addEventListener("click",async event=>{
+  const authModeButton=event.target.closest("[data-auth-mode]");
+  if(authModeButton){setAuthMode(authModeButton.dataset.authMode);return;}
   const page=event.target.closest("[data-page]");
   if(page){nav(page.dataset.page);return;}
   const close=event.target.closest("[data-close]");
@@ -378,10 +431,10 @@ document.addEventListener("change",async event=>{
     } catch(e){toast(e.message||"Fotoğraf yüklenemedi.",true);}
   }
 });
-$("#login-open").addEventListener("click",async()=>{if(state.user){try{await logout();}catch(e){toast(e.message,true);}}else $("#auth-dialog").showModal();});
+$("#login-open").addEventListener("click",async()=>{if(state.user){try{await logout();}catch(e){toast(e.message,true);}}else {setAuthMode("login");$("#auth-dialog").showModal();}});
 $("#mobile-menu").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
 root.addEventListener("click",async event=>{
-  if(event.target.id==="community-login")$("#auth-dialog").showModal();
+  if(event.target.id==="community-login"){setAuthMode("login");$("#auth-dialog").showModal();}
   if(event.target.id==="logout-button"){try{await logout();}catch(e){toast(e.message,true);}}
 });
 root.addEventListener("input",event=>{
@@ -391,6 +444,7 @@ root.addEventListener("input",event=>{
   }
 });
 async function boot() {
+  setAuthMode("login");
   if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY){root.innerHTML=empty("Supabase yapılandırması eksik","github-pages/config.js içindeki URL ve publishable anahtarı kontrol et.");setOnline(false,"Yapılandırma eksik");return;}
   try {
     const {data,error}=await supabase.auth.getSession();if(error)throw error;
