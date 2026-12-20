@@ -45,6 +45,7 @@ async function loadProfile() {
 }
 function needLogin() {
   if (state.user) return true;
+  root.innerHTML=empty("Giriş yapmalısın","Bu özelliği kullanmak için e-posta bağlantısıyla giriş yap.");
   $("#auth-dialog").showModal(); toast("Bu özellik için e-posta bağlantısıyla giriş yapmalısın.",true); return false;
 }
 function nav(page) {
@@ -324,7 +325,7 @@ async function syncSession(session) {
   const next=session?.user||null,changed=next?.id!==state.user?.id;state.user=next;
   if(changed||!state.profile) await loadProfile();
   updateProfileBar();setOnline(true,state.user?"Supabase'e bağlı":"Genel içerikler açık");
-  if(["home","progress","profile"].includes(state.page)) await render();
+  await render();
 }
 document.addEventListener("click",async event=>{
   const page=event.target.closest("[data-page]");
