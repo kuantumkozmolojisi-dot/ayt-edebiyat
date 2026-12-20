@@ -37,7 +37,7 @@ if (![indexPath, appPath, workerPath].every(existsSync)) {
 
 const indexHtml = readFileSync(indexPath, "utf8");
 const serviceWorker = readFileSync(workerPath, "utf8");
-const appVersion = "20261220-reader-v1";
+const appVersion = "20261220-reader-v2";
 if (!indexHtml.includes(`type="module" src="./app.js?v=${appVersion}"`)) {
   fail("index.html does not load the expected modular application entry.");
 }
