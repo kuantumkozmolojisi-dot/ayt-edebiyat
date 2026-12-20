@@ -1,0 +1,34 @@
+name: NetRota refactor checks
+
+on:
+  push:
+    branches: [refactor/netrota-pages-modules]
+    paths:
+      - "github-pages/**"
+      - "scripts/validate-netrota-pages-modules.mjs"
+      - ".github/workflows/netrota-refactor-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "github-pages/**"
+      - "scripts/validate-netrota-pages-modules.mjs"
+      - ".github/workflows/netrota-refactor-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate module graph
+        run: node scripts/validate-netrota-pages-modules.mjs
+      - name: Check JavaScript syntax
+        run: |
+          for file in github-pages/app.js github-pages/modules/*.js github-pages/sw.js; do
+            node --input-type=module --check < "$file"
+          done
