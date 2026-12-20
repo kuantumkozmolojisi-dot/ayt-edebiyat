@@ -63,16 +63,30 @@
   <dialog class="modal" id="auth-dialog">
     <form class="modal-card" id="auth-form">
       <button class="modal-close" type="button" data-close="auth-dialog" aria-label="Kapat">×</button>
-      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>Parola girmeden güvenli e-posta bağlantısı</small></span></div>
-      <h2>Öğrenci hesabına giriş yap</h2>
-      <p class="muted">E-posta adresine tek kullanımlık giriş bağlantısı gönderelim. Bağlantıya dokunduğunda hesabın açılır veya yeni öğrenci profilin oluşturulur.</p>
-      <label class="field-label" for="auth-name">Görünen ad <small>(ilk kayıt için)</small></label>
-      <input class="input" id="auth-name" name="display_name" maxlength="80" placeholder="Adın veya kullanıcı adın">
+      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>E-posta + şifre ile kolay hesap</small></span></div>
+      <h2 id="auth-title">Öğrenci hesabına giriş yap</h2>
+      <p class="muted" id="auth-copy">E-posta adresin ve şifrenle NetRota'ya giriş yap.</p>
+
+      <div id="auth-display-field" hidden>
+        <label class="field-label" for="auth-name">Görünen ad</label>
+        <input class="input" id="auth-name" name="display_name" maxlength="80" autocomplete="nickname" placeholder="Adın veya kullanıcı adın">
+      </div>
+
       <label class="field-label" for="auth-email">E-posta adresi</label>
       <input class="input" id="auth-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
-      <button class="primary-button full" id="auth-submit" type="submit">Giriş bağlantısı gönder</button>
-      <p class="form-note" id="auth-message" role="status">Şifre istenmez. Bağlantı yalnızca bu e-posta adresine gönderilir.</p>
-      <p class="tiny muted">Giriş işlemi Supabase Auth tarafından yönetilir. Parolanı bu sayfaya yazmazsın.</p>
+
+      <label class="field-label" for="auth-password">Şifre</label>
+      <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter">
+
+      <div id="auth-password-confirm-field" hidden>
+        <label class="field-label" for="auth-password-confirm">Şifreyi tekrar yaz</label>
+        <input class="input" id="auth-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Şifreni tekrar gir">
+      </div>
+
+      <button class="primary-button full" id="auth-submit" type="submit">Giriş yap</button>
+      <button class="auth-switch" id="auth-mode-toggle" type="button" data-auth-mode="signup">Hesabın yok mu? Hemen kayıt ol</button>
+      <p class="form-note" id="auth-message" role="status">Hesabınla güvenli şekilde giriş yap.</p>
+      <p class="tiny muted">Kayıt sırasında e-posta doğrulaması istenmez. Bu nedenle e-posta adresinin sana ait olduğu kontrol edilmez; şifre kurtarma için gerçek adresini kullan.</p>
     </form>
   </dialog>
 
