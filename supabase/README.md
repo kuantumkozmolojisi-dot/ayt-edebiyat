@@ -40,17 +40,36 @@ These are starter examples, not a full curriculum migration from the previous Ap
 
 ## Authentication
 
-The GitHub Pages client uses Supabase email magic links. It does not collect passwords. Supabase Auth creates the profile row through an `auth.users` trigger.
+The GitHub Pages client now uses email + password authentication:
 
-Before using real student accounts, set the Supabase Dashboard URL configuration:
+- Registration: `supabase.auth.signUp()` with display name, email and password.
+- Sign-in: `supabase.auth.signInWithPassword()`.
+- Password length enforced in the client: 8 characters minimum.
+- Supabase Auth stores and verifies passwords; the application does not store plaintext passwords.
+
+To allow students to register and enter without opening a confirmation email, configure Supabase Dashboard → Authentication → Sign In / Providers → Email:
+
+- Allow new users to sign up: ON
+- Confirm email: OFF
+
+The connected Supabase MCP exposes database and project inspection but not the hosted Auth configuration PATCH operation, so this provider setting has **not** been changed automatically from this session. Open the project setting here:
+https://supabase.com/dashboard/project/mmjthztnpnbilnpumnea/auth/providers
+
+With Confirm email disabled, Supabase returns a session directly after a successful email/password signup. With it enabled, signup may create the user but returns no session until confirmation; the NetRota UI displays this configuration warning. See the current Supabase docs:
+https://supabase.com/docs/guides/auth/general-configuration
+https://supabase.com/docs/guides/auth/passwords
+
+**Security consequence:** turning off Confirm email does not prove that the person owns the entered email address; Supabase treats the address as confirmed. Users can register with an address they do not control. Do not use the email field as verified identity until a separate verification step is introduced.
+
+Authentication URL settings:
 
 - Site URL: `https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/`
 - Redirect URL allow-list: `https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/`
 
 Never place `service_role`, `sb_secret_*`, or a database password in `github-pages/config.js`. Only the publishable key is used by the browser. RLS is the authorization boundary.
 
-## Important deployment state
+## Deployment
 
-The GitHub Actions build has succeeded and produced a Pages artifact. The deploy job has not yet completed successfully; the repository Pages source/permission setting must be enabled in GitHub repository Settings → Pages → Build and deployment → Source → GitHub Actions. After that, rerun the “Publish NetRota on GitHub Pages” workflow.
+GitHub Pages is published through the repository's `main` branch workflow. The feature branch workflow validates the static client and dispatches the main-branch deployment workflow. Latest confirmed Pages run before this auth update: #29, build and deploy both succeeded.
 
 The complete first migration was applied directly to the Supabase project. Keep future SQL changes under `supabase/migrations` and apply them through a reviewed migration workflow.
