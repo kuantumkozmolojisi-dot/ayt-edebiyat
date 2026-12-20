@@ -323,6 +323,33 @@ function setAuthMode(mode) {
     ? "Kayıt için e-posta doğrulaması kapalı olmalıdır. E-posta sahipliği doğrulanmayacağı için gerçek adresini kullan."
     : "Hesabınla güvenli şekilde giriş yap.";
 }
+const oauthProviders = {
+  x: { provider: "x", label: "X / Twitter" },
+  github: { provider: "github", label: "GitHub" },
+  gitlab: { provider: "gitlab", label: "GitLab" },
+  spotify: { provider: "spotify", label: "Spotify" }
+};
+async function startSocialLogin(providerKey) {
+  const provider = oauthProviders[providerKey];
+  if (!provider) return;
+  const buttons = [...document.querySelectorAll("[data-auth-provider]")];
+  const message = $("#auth-message");
+  buttons.forEach(button => { button.disabled = true; });
+  message.textContent = provider.label + " girişine yönlendiriliyorsun…";
+  try {
+    const redirectTo = window.location.origin + window.location.pathname;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: provider.provider,
+      options: { redirectTo }
+    });
+    if (error) throw error;
+  } catch (error) {
+    const detail = error?.message || "Bilinmeyen bir OAuth hatası.";
+    message.textContent = provider.label + " ile giriş başlatılamadı. Supabase Auth sağlayıcısının etkin ve Client ID / Secret bilgilerinin kayıtlı olduğunu kontrol et. (" + detail + ")";
+    toast(message.textContent, true);
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
 async function login(event) {
   if(event) event.preventDefault();
   const f=$("#auth-form"),d=new FormData(f);
@@ -381,6 +408,8 @@ async function syncSession(session) {
 document.addEventListener("click",async event=>{
   const authModeButton=event.target.closest("[data-auth-mode]");
   if(authModeButton){setAuthMode(authModeButton.dataset.authMode);return;}
+  const socialButton=event.target.closest("[data-auth-provider]");
+  if(socialButton){await startSocialLogin(socialButton.dataset.authProvider);return;}
   const page=event.target.closest("[data-page]");
   if(page){nav(page.dataset.page);return;}
   const close=event.target.closest("[data-close]");
