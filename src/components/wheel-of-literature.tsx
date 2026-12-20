@@ -8,7 +8,7 @@ import {
 import {
   getWheelQuestionAction,
   submitWheelAnswerAction,
-  useWheelFiftyFiftyAction
+  applyWheelFiftyFiftyAction
 } from "@/app/oyunlar/carki-felek/actions";
 import type { WheelCategoryFilter } from "@/app/oyunlar/carki-felek/actions";
 
@@ -222,12 +222,12 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
     }, SPIN_DURATION_MS + 120);
   }
 
-  async function useFiftyFifty() {
+  async function applyFiftyFifty() {
     if (!question || status !== "question" || fiftyFiftyUsed || busy) return;
     setBusy(true);
     setError("");
     try {
-      const result = await useWheelFiftyFiftyAction(question.id);
+      const result = await applyWheelFiftyFiftyAction(question.id);
       if (!result.ok) {
         setError(result.error ?? "Joker kullanılamadı.");
       } else {
@@ -426,7 +426,7 @@ export function WheelOfLiterature({ categories }: { categories: WheelCategory[] 
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-muted/55 p-3">
                   <div className="flex flex-wrap gap-2">
-                    <button type="button" disabled={fiftyFiftyUsed || busy} onClick={() => void useFiftyFifty()} className="inline-flex h-10 items-center gap-2 rounded-xl border bg-card px-3 text-xs font-extrabold transition hover:border-amber-300 disabled:opacity-40"><Lightbulb className="h-4 w-4 text-amber-500" /> 50:50 {fiftyFiftyUsed ? "kullanıldı" : "joker"}</button>
+                    <button type="button" disabled={fiftyFiftyUsed || busy} onClick={() => void applyFiftyFifty()} className="inline-flex h-10 items-center gap-2 rounded-xl border bg-card px-3 text-xs font-extrabold transition hover:border-amber-300 disabled:opacity-40"><Lightbulb className="h-4 w-4 text-amber-500" /> 50:50 {fiftyFiftyUsed ? "kullanıldı" : "joker"}</button>
                     <button type="button" disabled={passUsed || busy} onClick={usePass} className="inline-flex h-10 items-center gap-2 rounded-xl border bg-card px-3 text-xs font-extrabold transition hover:border-cyan-300 disabled:opacity-40"><Ticket className="h-4 w-4 text-cyan-600" /> Pas {passUsed ? "kullanıldı" : "hakkı"}</button>
                   </div>
                   <span className="text-[10px] font-semibold text-muted-foreground">Seri: {streak} doğru</span>

@@ -99,7 +99,7 @@ export async function getWheelQuestionAction(
   }
 }
 
-export async function useWheelFiftyFiftyAction(questionId: string) {
+export async function applyWheelFiftyFiftyAction(questionId: string) {
   if (!UUID_PATTERN.test(questionId)) return { ok: false as const, error: "Soru bilgisi geçersiz." };
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
