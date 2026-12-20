@@ -46,6 +46,12 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
+      - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://mmjthztnpnbilnpumnea.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_PqMHwSQ8Q50vCimyxtb-TA_pgyDUm3K
+          NEXT_PUBLIC_SITE_URL: https://netrota.vercel.app
+        run: npm run build
       - name: GitHub Pages module graph and syntax
         run: |
           node scripts/validate-netrota-pages-modules.mjs
