@@ -1,15 +1,15 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.50.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
 const cfg = window.NETROTA_CONFIG || {};
 const supabase = createClient(cfg.SUPABASE_URL || "", cfg.SUPABASE_PUBLISHABLE_KEY || "", {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" }
 });
 const root = document.getElementById("app-root");
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const rel = (v) => Array.isArray(v) ? (v[0] || null) : v;
 const date = (v) => v ? new Intl.DateTimeFormat("tr-TR", { day:"numeric",month:"short",hour:"2-digit",minute:"2-digit" }).format(new Date(v)) : "";
-const state = { user:null, profile:null, page:"home", authMode:"login", subjects:[], topics:[], quiz:null, questions:[], answers:{}, qIndex:0, conversation:null, peer:null, channel:null, expandedPost:null };
+const state = { user:null, profile:null, page:"home", authMode:"login", authStep:"email", subjects:[], topics:[], quiz:null, questions:[], answers:{}, qIndex:0, conversation:null, peer:null, channel:null, expandedPost:null };
 const names = { home:"Genel Bakış",courses:"Dersler ve Konular",tests:"Soru Bankası",progress:"İlerlemem",messages:"Mesajlar",community:"Topluluk",notifications:"Bildirimler",profile:"Öğrenci Profilim" };
 
 function toast(message, error=false) {
@@ -304,34 +304,88 @@ async function markRead() {
   const {error}=await supabase.from("notifications").update({is_read:true}).eq("user_id",state.user.id).eq("is_read",false);
   if(error) throw error; await notifications();
 }
+const NETROTA_PRODUCTION_URL = "https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/";
+const NETROTA_PRODUCTION = new URL(NETROTA_PRODUCTION_URL);
+const oauthProviders = {
+  github: { provider: "github", label: "GitHub" },
+  gitlab: { provider: "gitlab", label: "GitLab" },
+  spotify: { provider: "spotify", label: "Spotify" },
+  x: { provider: "x", label: "X" }
+};
+let authSessionReady = false;
+
 function setAuthMode(mode) {
   state.authMode = mode === "signup" ? "signup" : "login";
   const signup = state.authMode === "signup";
+  state.authStep = signup ? "signup" : "email";
   $("#auth-display-field").hidden = !signup;
+  $("#auth-password-field").hidden = !signup;
   $("#auth-password-confirm-field").hidden = !signup;
+  $("#auth-email").required = true;
   $("#auth-name").required = signup;
+  $("#auth-password").required = signup;
   $("#auth-password-confirm").required = signup;
   $("#auth-password").autocomplete = signup ? "new-password" : "current-password";
-  $("#auth-title").textContent = signup ? "Ücretsiz öğrenci hesabı oluştur" : "Öğrenci hesabına giriş yap";
+  $("#auth-password-back").hidden = true;
+  $("#auth-title").textContent = signup ? "Hesabını oluştur" : "Tekrar hoş geldin";
   $("#auth-copy").textContent = signup
-    ? "E-posta adresini ve güçlü bir şifre belirle. Kayıt tamamlanınca doğrulama bağlantısı beklemeden hesabını kullanabilirsin."
-    : "E-posta adresin ve şifrenle NetRota'ya giriş yap.";
-  $("#auth-submit").textContent = signup ? "Hesabımı oluştur" : "Giriş yap";
+    ? "Ücretsiz NetRota hesabını oluştur ve öğrenmeye başla."
+    : "NetRota hesabına giriş yaparak kaldığın yerden devam et.";
+  $("#auth-submit").textContent = signup ? "Kaydol" : "Devam";
+  $("#auth-footer-prompt").textContent = signup ? "Zaten hesabın var mı?" : "Hesabın yok mu?";
   $("#auth-mode-toggle").dataset.authMode = signup ? "login" : "signup";
-  $("#auth-mode-toggle").textContent = signup ? "Zaten hesabın var mı? Giriş yap" : "Hesabın yok mu? Hemen kayıt ol";
-  $("#auth-message").textContent = signup
-    ? "Kayıt için e-posta doğrulaması kapalı olmalıdır. E-posta sahipliği doğrulanmayacağı için gerçek adresini kullan."
-    : "Hesabınla güvenli şekilde giriş yap.";
+  $("#auth-mode-toggle").textContent = signup ? "Giriş yap" : "Kaydol";
+  $("#auth-message").textContent = "";
+  $("#auth-social-hint").textContent = "Sağlayıcı hesabında oturum açtıktan sonra otomatik olarak NetRota'ya döneceksin.";
+  $("#auth-password").value = "";
+  $("#auth-password-confirm").value = "";
 }
-const oauthProviders = {
-  x: { provider: "twitter", label: "X / Twitter" },
-  github: { provider: "github", label: "GitHub" },
-  gitlab: { provider: "gitlab", label: "GitLab" },
-  spotify: { provider: "spotify", label: "Spotify" }
-};
+function showLoginPasswordStep() {
+  state.authStep = "password";
+  $("#auth-password-field").hidden = false;
+  $("#auth-password").required = true;
+  $("#auth-password").autocomplete = "current-password";
+  $("#auth-password-back").hidden = false;
+  $("#auth-submit").textContent = "Giriş yap";
+  $("#auth-copy").textContent = "E-posta adresin hazır. Şifreni girerek NetRota'ya devam et.";
+  $("#auth-message").textContent = "";
+  $("#auth-password").focus();
+}
+function returnToEmailStep() {
+  state.authStep = "email";
+  $("#auth-password-field").hidden = true;
+  $("#auth-password").required = false;
+  $("#auth-password-back").hidden = true;
+  $("#auth-submit").textContent = "Devam";
+  $("#auth-copy").textContent = "NetRota hesabına giriş yaparak kaldığın yerden devam et.";
+  $("#auth-message").textContent = "";
+}
+function cleanOAuthParams(url) {
+  ["code", "sb_flow_id", "error", "error_code", "error_description", "netrota_oauth"].forEach(key => url.searchParams.delete(key));
+  history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+}
+function isCanonicalPagesOrigin() {
+  const currentPath = window.location.pathname.endsWith("/")
+    ? window.location.pathname
+    : window.location.pathname + "/";
+  return window.location.origin === NETROTA_PRODUCTION.origin &&
+    currentPath === NETROTA_PRODUCTION.pathname;
+}
 async function startSocialLogin(providerKey, activeButton) {
   const provider = oauthProviders[providerKey];
-  if (!provider) return;
+  if (!provider) {
+    toast("Bilinmeyen giriş sağlayıcısı.", true);
+    return;
+  }
+
+  // PKCE verifier must remain on the same origin as the callback.
+  // Move preview/local sessions to the published Pages app before starting OAuth.
+  if (!isCanonicalPagesOrigin()) {
+    const target = new URL(NETROTA_PRODUCTION_URL);
+    target.searchParams.set("netrota_oauth", providerKey);
+    window.location.assign(target.toString());
+    return;
+  }
 
   const buttons = [...document.querySelectorAll("[data-auth-provider]")];
   const message = $("#auth-message");
@@ -345,20 +399,19 @@ async function startSocialLogin(providerKey, activeButton) {
   activeButton?.classList.add("is-loading");
   const title = activeButton?.querySelector(".oauth-title");
   if (title) title.textContent = "Bağlanıyor…";
-  message.textContent = provider.label + " giriş isteği Supabase'e gönderiliyor…";
-  $("#auth-social-hint").textContent = "Güvenli bağlantı başlatılıyor. Birazdan sağlayıcı sayfasına yönlendirileceksin.";
+  message.textContent = provider.label + " bağlantısı hazırlanıyor…";
+  $("#auth-social-hint").textContent = "Supabase güvenli giriş isteğini başlatıyor. Ardından sağlayıcı hesabında oturum açacaksın.";
 
   try {
-    const redirectTo = window.location.origin + window.location.pathname;
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: provider.provider,
       options: {
-        redirectTo,
+        redirectTo: NETROTA_PRODUCTION_URL,
         skipBrowserRedirect: true
       }
     });
     if (error) throw error;
-    if (!data?.url) throw new Error("Supabase giriş adresi döndürmedi. Sağlayıcının etkinliğini ve OAuth Client ID / Secret ayarlarını kontrol et.");
+    if (!data?.url) throw new Error("Supabase giriş adresi döndürmedi. Sağlayıcının etkinlik ve OAuth Client ID / Secret ayarlarını kontrol et.");
 
     message.textContent = provider.label + " sayfasına yönlendiriliyorsun…";
     window.location.assign(data.url);
@@ -367,11 +420,11 @@ async function startSocialLogin(providerKey, activeButton) {
     const lower = raw.toLocaleLowerCase("en");
     let explanation = raw;
     if (lower.includes("provider") && (lower.includes("disabled") || lower.includes("not enabled"))) {
-      explanation = "Bu sağlayıcı Supabase Auth içinde etkin değil. Auth → Providers bölümünden etkinleştirip Client ID ve Client Secret bilgilerini kaydet.";
-    } else if (lower.includes("redirect") && (lower.includes("url") || lower.includes("not"))) {
-      explanation = "Geri dönüş adresi izin listesinde değil. Supabase Auth → URL Configuration bölümüne GitHub Pages adresini ekle.";
+      explanation = "Bu sağlayıcı Supabase Auth içinde etkin değil. Auth → Providers bölümünde sağlayıcıyı etkinleştir.";
+    } else if (lower.includes("redirect") || lower.includes("allow list")) {
+      explanation = "GitHub Pages dönüş adresi Supabase izin listesinde yok. Auth → URL Configuration bölümüne " + NETROTA_PRODUCTION_URL + " adresini ekle.";
     } else if (lower.includes("client") && (lower.includes("secret") || lower.includes("id"))) {
-      explanation = "OAuth Client ID / Client Secret bilgileri eksik veya hatalı görünüyor. Sağlayıcının ayarlarını kontrol et.";
+      explanation = "OAuth Client ID / Client Secret bilgileri eksik veya hatalı.";
     }
     message.textContent = provider.label + " ile giriş başlatılamadı: " + explanation;
     $("#auth-social-hint").textContent = "Giriş başlatılamadı. Yukarıdaki açıklamayı kontrol et.";
@@ -386,6 +439,7 @@ async function startSocialLogin(providerKey, activeButton) {
     console.error("NetRota OAuth start failed:", provider.provider, error);
   }
 }
+
 async function login(event) {
   if(event) event.preventDefault();
   const f=$("#auth-form"),d=new FormData(f);
