@@ -31,6 +31,7 @@ jobs:
           test -f github-pages/app.js
           test -f github-pages/styles.css
           test -f github-pages/.nojekyll
+          node --input-type=module --check < github-pages/app.js
           ! grep -R -E "service_role|sb_secret_" github-pages
       - name: Configure Pages
         uses: actions/configure-pages@v5
