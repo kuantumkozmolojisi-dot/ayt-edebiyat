@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout NetRota static client
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -36,7 +36,7 @@ jobs:
           ! grep -R -E 'service_role[[:space:]]*=[[:space:]]*[^ ]+|sb_secret_[A-Za-z0-9]{20,}' github-pages --include='*.js'
 
       - name: Dispatch deployment from the default branch
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.actions.createWorkflowDispatch({
