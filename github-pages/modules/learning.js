@@ -46,9 +46,9 @@ export async function showTopic(id) {
 }
 function sourcePanel(subjectName) {
   const subject = String(subjectName || "").trim();
-  const summaryUrl = "https://ogmmateryal.eba.gov.tr/yks-konu-anlatim?d=0&k=0&s=9&u=0";
-  const examUrl = "https://ogmmateryal.eba.gov.tr/yks-konu-anlatim?d=0&k=0&s=9&u=0";
-  return '<aside class="lesson-source-panel"><div class="source-panel-copy"><span class="source-kicker">RESMÎ MEB / OGM MATERYALLERİ</span><b>Bilgiyi resmî kaynakla karşılaştır</b><p>Bu bağlantılar MEB Ortaöğretim Genel Müdürlüğünün materyallerine gider. NetRota anlatımı, kaynakla birebir editoryal kontrol tamamlanmadan MEB onaylı olarak sunulmaz.</p></div><div class="source-panel-links"><a href="' + summaryUrl + '" target="_blank" rel="noopener noreferrer">YKS video ve PDF materyalleri ↗</a><a href="' + examUrl + '" target="_blank" rel="noopener noreferrer">YKS konu anlatımları ↗</a></div></aside>';
+  const summaryUrl = "https://ogmmateryal.eba.gov.tr/konu-ozetleri?ders=" + encodeURIComponent(subject) + "&sinif=12";
+  const examUrl = "https://ogmmateryal.eba.gov.tr/yks-konu-anlatim";
+  return '<aside class="lesson-source-panel"><div class="source-panel-copy"><span class="source-kicker">RESMÎ MEB / OGM MATERYALLERİ</span><b>Bilgiyi resmî kaynakla karşılaştır</b><p>Bu bağlantılar MEB Ortaöğretim Genel Müdürlüğünün materyallerine gider. NetRota anlatımı, kaynakla birebir editoryal kontrol tamamlanmadan MEB onaylı olarak sunulmaz.</p></div><div class="source-panel-links"><a href="' + summaryUrl + '" target="_blank" rel="noopener noreferrer">Ders konu özetleri ↗</a><a href="' + examUrl + '" target="_blank" rel="noopener noreferrer">YKS konu anlatımları ↗</a></div></aside>';
 }
 
 export async function showLesson(id) {

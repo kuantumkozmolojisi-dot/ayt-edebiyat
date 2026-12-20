@@ -41,6 +41,12 @@ const appVersion = "20261220-reader-v1";
 if (!indexHtml.includes(`type="module" src="./app.js?v=${appVersion}"`)) {
   fail("index.html does not load the expected modular application entry.");
 }
+if (!indexHtml.includes(`href="./styles.css?v=${appVersion}"`)) {
+  fail("index.html does not load the expected versioned stylesheet.");
+}
+if (!serviceWorker.includes(`./styles.css?v=${appVersion}`)) {
+  fail("The service worker does not precache the current versioned stylesheet.");
+}
 if (!serviceWorker.includes(`./app.js?v=${appVersion}`)) {
   fail("The service worker does not precache the current application entry.");
 }
