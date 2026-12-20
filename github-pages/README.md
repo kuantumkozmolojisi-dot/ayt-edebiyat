@@ -42,3 +42,8 @@ Authentication → URL Configuration altında Site URL ve Redirect URLs listesin
 ## Sınırlar
 
 Bu sürüm statik istemcidir; Next.js Server Actions, Route Handlers, middleware ve cookie tabanlı SSR kullanmaz. Mesajlaşma, profil, ilerleme ve topluluk işlemleri doğrudan Supabase istemci API'si ile yürür. İçerik düzenleme/yönetici araçları ayrıca RLS ve yönetici RPC'leriyle kısıtlanmalıdır.
+
+
+## Parola yenileme ve GitHub OAuth
+
+Giriş ekranındaki **Şifremi unuttum** bağlantısı Supabase'in güvenli parola yenileme e-postasını gönderir. GitHub OAuth, PKCE doğrulayıcısının aynı tarayıcı profilinde kalması için ayrı pencere açmadan tam sayfa yönlendirmesi yapar. Tarayıcı profilleri birbirinin oturum depolamasını paylaşmaz; NetRota PWA'sında ilk kez giriş yapılması gerekebilir.

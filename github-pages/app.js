@@ -310,8 +310,27 @@ const oauthProviders = {
   github: { provider: "github", label: "GitHub" }
 };
 let authSessionReady = false;
+let pendingPasswordRecovery = false;
+
+// Listen before the initial PKCE exchange so the PASSWORD_RECOVERY event is not missed.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    pendingPasswordRecovery = true;
+    if (authSessionReady) {
+      if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+      setRecoveryMode(true);
+    }
+    return;
+  }
+  if (!authSessionReady) return;
+  if (["SIGNED_IN", "SIGNED_OUT", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) {
+    queueMicrotask(() => void syncSession(session));
+  }
+});
 
 function setAuthMode(mode) {
+  // Always return to the normal login/signup form when changing modes.
+  setRecoveryMode(false);
   state.authMode = mode === "signup" ? "signup" : "login";
   const signup = state.authMode === "signup";
   state.authStep = signup ? "signup" : "email";
@@ -320,6 +339,7 @@ function setAuthMode(mode) {
   $("#auth-password-confirm-field").hidden = !signup;
   $("#auth-email").required = true;
   $("#auth-name").required = signup;
+  $("#auth-forgot-password").hidden = signup;
   $("#auth-password").required = signup;
   $("#auth-password-confirm").required = signup;
   $("#auth-password").autocomplete = signup ? "new-password" : "current-password";
@@ -333,12 +353,36 @@ function setAuthMode(mode) {
   $("#auth-mode-toggle").dataset.authMode = signup ? "login" : "signup";
   $("#auth-mode-toggle").textContent = signup ? "Giriş yap" : "Kaydol";
   $("#auth-message").textContent = "";
-  $("#auth-social-hint").textContent = isAndroidStandalonePwa()
-    ? "Android'de tarayıcı seçimi çıkarsa NetRota'yı ana ekrana eklediğin tarayıcıyı seç (ör. Chrome'dan yüklediysen Chrome). Farklı tarayıcılarda güvenlik oturumu paylaşılmayabilir."
-    : "Sağlayıcı hesabında oturum açtıktan sonra otomatik olarak NetRota'ya döneceksin.";
+  $("#auth-social-hint").textContent = "GitHub ile giriş, NetRota'yı açtığın aynı tarayıcıda tamamlanır. Tarayıcılar arasında oturum paylaşılmaz.";
   $("#auth-password").value = "";
   $("#auth-password-confirm").value = "";
 }
+
+function setRecoveryMode(enabled) {
+  const signup = state.authMode === "signup";
+  $("#auth-fields").hidden = enabled;
+  $("#auth-recovery-fields").hidden = !enabled;
+  $("#auth-divider").hidden = enabled;
+  $("#oauth-options").hidden = enabled;
+  $("#auth-social-hint").hidden = enabled;
+  $("#auth-footer").hidden = enabled;
+  $("#auth-legal").hidden = enabled;
+  $("#auth-forgot-password").hidden = enabled || signup;
+  $("#auth-title").textContent = enabled
+    ? "Yeni şifre belirle"
+    : signup ? "Hesabını oluştur" : "Tekrar hoş geldin";
+  $("#auth-copy").textContent = enabled
+    ? "NetRota hesabın için yeni ve güvenli bir şifre oluştur."
+    : signup
+      ? "Ücretsiz NetRota hesabını oluştur ve öğrenmeye başla."
+      : "NetRota hesabına giriş yaparak kaldığın yerden devam et.";
+  if (enabled) {
+    $("#auth-new-password").value = "";
+    $("#auth-new-password-confirm").value = "";
+  }
+  $("#auth-message").textContent = "";
+}
+
 function showLoginPasswordStep() {
   state.authStep = "password";
   $("#auth-password-field").hidden = false;
@@ -360,7 +404,7 @@ function returnToEmailStep() {
   $("#auth-message").textContent = "";
 }
 function cleanOAuthParams(url) {
-  ["code", "sb_flow_id", "error", "error_code", "error_description", "netrota_oauth"].forEach(key => url.searchParams.delete(key));
+  ["code", "sb_flow_id", "error", "error_code", "error_description", "netrota_oauth", "type"].forEach(key => url.searchParams.delete(key));
   history.replaceState({}, document.title, url.pathname + url.search + url.hash);
 }
 function isCanonicalPagesOrigin() {
@@ -370,12 +414,6 @@ function isCanonicalPagesOrigin() {
   return window.location.origin === NETROTA_PRODUCTION.origin &&
     currentPath === NETROTA_PRODUCTION.pathname;
 }
-function isAndroidStandalonePwa() {
-  const standalone = window.matchMedia?.("(display-mode: standalone)")?.matches ||
-    window.navigator.standalone === true;
-  return standalone && /Android/i.test(navigator.userAgent);
-}
-
 async function startSocialLogin(providerKey, activeButton) {
   const provider = oauthProviders[providerKey];
   if (!provider) {
@@ -383,8 +421,7 @@ async function startSocialLogin(providerKey, activeButton) {
     return;
   }
 
-  // PKCE verifier must remain in the same browser profile as the callback.
-  // Preview/local sessions are moved to the published Pages app first.
+  // PKCE verifier and callback must stay in the same browser profile.
   if (!isCanonicalPagesOrigin()) {
     const target = new URL(NETROTA_PRODUCTION_URL);
     target.searchParams.set("netrota_oauth", providerKey);
@@ -396,20 +433,6 @@ async function startSocialLogin(providerKey, activeButton) {
   const message = $("#auth-message");
   if (buttons.some(button => button.dataset.busy === "true")) return;
 
-  // On Android standalone PWAs, keep the installed app alive and open OAuth
-  // in a user-initiated secondary browsing context. On Chrome WebAPK this is
-  // normally a Custom Tab; both contexts can then refresh shared auth storage.
-  // The popup must be opened before the first await or Android may block it.
-  let authWindow = null;
-  if (isAndroidStandalonePwa()) {
-    try {
-      authWindow = window.open("about:blank", "_blank");
-      if (authWindow) authWindow.opener = null;
-    } catch (popupError) {
-      console.warn("NetRota OAuth secondary window could not be opened:", popupError);
-    }
-  }
-
   buttons.forEach(button => {
     button.disabled = true;
     button.dataset.busy = "true";
@@ -419,48 +442,27 @@ async function startSocialLogin(providerKey, activeButton) {
   const title = activeButton?.querySelector(".oauth-title");
   if (title) title.textContent = "Bağlanıyor…";
   message.textContent = provider.label + " bağlantısı hazırlanıyor…";
-  $("#auth-social-hint").textContent = isAndroidStandalonePwa()
-    ? "GitHub güvenli giriş sayfası ayrı pencerede açılacak. Tarayıcı seçilirse NetRota'yı yüklediğin tarayıcıyı seç ve girişten sonra uygulamaya geri dön."
-    : "Supabase güvenli giriş isteğini başlatıyor. Ardından sağlayıcı hesabında oturum açacaksın.";
+  $("#auth-social-hint").textContent =
+    "Güvenli giriş aynı tarayıcıda açılacak. Giriş tamamlanınca NetRota'ya otomatik döneceksin.";
 
   try {
-    const { data, error } = await supabase.auth.signInWithOAuth({
+    // Do not open a blank popup or ask Android to choose another browser.
+    // Supabase stores the PKCE verifier, then performs a top-level redirect.
+    const { error } = await supabase.auth.signInWithOAuth({
       provider: provider.provider,
       options: {
-        redirectTo: NETROTA_PRODUCTION_URL,
-        skipBrowserRedirect: true
+        redirectTo: NETROTA_PRODUCTION_URL
       }
     });
     if (error) throw error;
-    if (!data?.url) throw new Error("Supabase giriş adresi döndürmedi. Sağlayıcının etkinlik ve OAuth Client ID / Secret ayarlarını kontrol et.");
-
-    message.textContent = provider.label + " sayfası açılıyor…";
-    if (authWindow && !authWindow.closed) {
-      authWindow.location.replace(data.url);
-      buttons.forEach(button => {
-        button.disabled = false;
-        delete button.dataset.busy;
-        button.removeAttribute("aria-busy");
-        button.classList.remove("is-loading");
-      });
-      if (title) title.textContent = activeButton?.dataset.label || provider.label + " ile devam et";
-      $("#auth-social-hint").textContent = "Giriş yeni pencerede tamamlanınca bu NetRota ekranına geri dön. Oturum aynı tarayıcı profilinde otomatik yenilenecek.";
-      return;
-    }
-
-    // Fallback for browsers that block secondary windows.
-    window.location.assign(data.url);
   } catch (error) {
-    try {
-      if (authWindow && !authWindow.closed) authWindow.close();
-    } catch (_) {}
     const raw = error?.message || "Bilinmeyen bir OAuth hatası.";
     const lower = raw.toLocaleLowerCase("en");
     let explanation = raw;
     if (lower.includes("code verifier") || lower.includes("pkce") || lower.includes("verifier")) {
-      explanation = "GitHub dönüşü farklı bir tarayıcıda açılmış olabilir. NetRota'yı ana ekrana eklediğin tarayıcıyı seç; Chrome/Opera profilleri arasında güvenlik anahtarı paylaşılmaz.";
+      explanation = "Güvenlik doğrulaması farklı bir tarayıcıda veya profilde tamamlanmış. Giriş işlemini NetRota'yı açtığın aynı tarayıcı içinde yeniden başlat.";
     } else if (lower.includes("provider") && (lower.includes("disabled") || lower.includes("not enabled"))) {
-      explanation = "Bu sağlayıcı Supabase Auth içinde etkin değil. Auth → Providers bölümünde sağlayıcıyı etkinleştir.";
+      explanation = "GitHub sağlayıcısı Supabase Auth içinde etkin değil. Auth → Providers bölümünü kontrol et.";
     } else if (lower.includes("redirect") || lower.includes("allow list")) {
       explanation = "GitHub Pages dönüş adresi Supabase izin listesinde yok. Auth → URL Configuration bölümüne " + NETROTA_PRODUCTION_URL + " adresini ekle.";
     } else if (lower.includes("client") && (lower.includes("secret") || lower.includes("id"))) {
@@ -477,6 +479,69 @@ async function startSocialLogin(providerKey, activeButton) {
     });
     if (title) title.textContent = activeButton?.dataset.label || provider.label + " ile devam et";
     console.error("NetRota OAuth start failed:", provider.provider, error);
+  }
+}
+
+async function sendPasswordReset() {
+  const email = $("#auth-email").value.trim().toLowerCase();
+  const message = $("#auth-message");
+  const button = $("#auth-forgot-password");
+  if (!email) {
+    message.textContent = "Önce hesabına bağlı e-posta adresini yaz.";
+    $("#auth-email").focus();
+    return;
+  }
+
+  button.disabled = true;
+  const oldLabel = button.textContent;
+  button.textContent = "Bağlantı gönderiliyor…";
+  message.textContent = "Şifre yenileme e-postası hazırlanıyor…";
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: NETROTA_PRODUCTION_URL
+    });
+    if (error) throw error;
+    message.textContent = "Şifre yenileme bağlantısı gönderildiyse e-posta gelen kutunu ve spam klasörünü kontrol et.";
+    toast("Şifre yenileme isteği gönderildi. E-postanı kontrol et.");
+  } catch (error) {
+    message.textContent = error?.message || "Şifre yenileme isteği gönderilemedi.";
+    toast(message.textContent, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = oldLabel;
+  }
+}
+
+async function updateRecoveredPassword() {
+  const password = $("#auth-new-password").value;
+  const confirmation = $("#auth-new-password-confirm").value;
+  const button = $("#auth-recovery-submit");
+  const message = $("#auth-message");
+  if (password.length < 8) {
+    message.textContent = "Yeni şifren en az 8 karakter olmalı.";
+    $("#auth-new-password").focus();
+    return;
+  }
+  if (password !== confirmation) {
+    message.textContent = "Yeni şifreler birbiriyle eşleşmiyor.";
+    $("#auth-new-password-confirm").focus();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Şifre güncelleniyor…";
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) throw error;
+    $("#auth-dialog").close();
+    setRecoveryMode(false);
+    toast("Şifren yenilendi. NetRota hesabın açık.");
+  } catch (error) {
+    message.textContent = error?.message || "Şifre güncellenemedi.";
+    toast(message.textContent, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Şifreyi kaydet";
   }
 }
 
@@ -593,6 +658,11 @@ document.querySelectorAll("[data-auth-provider]").forEach(button => {
     await startSocialLogin(button.dataset.authProvider, button);
   });
 });
+
+$("#auth-forgot-password").addEventListener("click", () => void sendPasswordReset());
+$("#auth-recovery-submit").addEventListener("click", () => void updateRecoveredPassword());
+$("#auth-recovery-cancel").addEventListener("click", () => setAuthMode("login"));
+
 
 document.addEventListener("submit",async event=>{
   const f=event.target;
@@ -711,6 +781,7 @@ async function boot() {
       callbackUrl.searchParams.get("error");
     const code = callbackUrl.searchParams.get("code");
     const flowId = callbackUrl.searchParams.get("sb_flow_id");
+    const recoveryType = callbackUrl.searchParams.get("type") === "recovery";
 
     if (oauthError) {
       callbackError = oauthError;
@@ -736,6 +807,10 @@ async function boot() {
     await syncSession(session);
     authSessionReady = true;
     setOnline(true, state.user ? "NetRota hesabına bağlı" : "Genel içerikler açık");
+    if (recoveryType || pendingPasswordRecovery) {
+      setRecoveryMode(true);
+      if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+    }
 
     if (callbackError) {
       setAuthMode("login");
@@ -743,7 +818,7 @@ async function boot() {
       $("#auth-message").textContent = "Sosyal giriş tamamlanmadı: " + callbackError;
       $("#auth-social-hint").textContent = "Sağlayıcı hesabındaki izin veya geri dönüş ayarını kontrol et.";
       toast("Sosyal giriş tamamlanmadı: " + callbackError, true);
-    } else if (session?.user && code) {
+    } else if (session?.user && code && !recoveryType) {
       $("#auth-dialog").close();
       toast("Giriş başarılı. NetRota'ya hoş geldin!");
     }
@@ -771,13 +846,6 @@ async function boot() {
       await syncSession(data.session);
     } catch (_) {}
   }
-
-  supabase.auth.onAuthStateChange((event, session) => {
-    if (!authSessionReady) return;
-    if (["SIGNED_IN", "SIGNED_OUT", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) {
-      queueMicrotask(() => void syncSession(session));
-    }
-  });
 
   let sharedSessionRefreshRunning = false;
   const refreshFromSharedBrowser = async () => {

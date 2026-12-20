@@ -1,6 +1,6 @@
-const CACHE = "netrota-pages-shell-v4";
+const CACHE = "netrota-pages-shell-v5";
 const BASE = new URL("./", self.registration.scope);
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg"];
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js?v=20261220-auth-pwa-fix1", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE.pathname)) return;
 
   // Never cache OAuth callbacks, auth query parameters, or Supabase API traffic.
-  if (url.searchParams.has("code") || url.searchParams.has("error") || url.searchParams.has("sb_flow_id") ||
+  if (url.searchParams.has("code") || url.searchParams.has("error") || url.searchParams.has("sb_flow_id") || url.searchParams.has("type") ||
       url.hostname.endsWith("supabase.co")) return;
 
   const isShellAsset = /\.(?:html|js|css|svg|webmanifest)$/i.test(url.pathname);

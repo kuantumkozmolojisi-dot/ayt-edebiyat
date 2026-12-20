@@ -18,7 +18,7 @@
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => console.warn("NetRota çevrimdışı desteği başlatılamadı:", error)));
     }
   </script>
-  <script type="module" src="./app.js?v=20261220-install-app1"></script>
+  <script type="module" src="./app.js?v=20261220-auth-pwa-fix1"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -77,7 +77,7 @@
       <h1 id="auth-title">Tekrar hoş geldin</h1>
       <p class="auth-copy" id="auth-copy">NetRota hesabına giriş yaparak kaldığın yerden devam et.</p>
 
-      <div class="auth-fields">
+      <div class="auth-fields" id="auth-fields">
         <div id="auth-display-field" hidden>
           <label for="auth-name">Görünen ad</label>
           <input class="input" id="auth-name" name="display_name" maxlength="80" autocomplete="nickname" placeholder="Adın veya kullanıcı adın">
@@ -96,10 +96,24 @@
           <input class="input" id="auth-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Şifreni tekrar gir">
         </div>
         <button class="auth-primary" id="auth-submit" type="submit">Devam</button>
+        <button class="auth-back" id="auth-forgot-password" type="button" hidden>Şifremi unuttum</button>
       </div>
 
-      <div class="auth-divider"><span>veya</span></div>
-      <div class="oauth-grid" aria-label="Sosyal giriş seçenekleri">
+      <div class="auth-fields" id="auth-recovery-fields" hidden>
+        <div>
+          <label for="auth-new-password">Yeni şifre</label>
+          <input class="input" id="auth-new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="En az 8 karakter">
+        </div>
+        <div>
+          <label for="auth-new-password-confirm">Yeni şifreyi tekrar yaz</label>
+          <input class="input" id="auth-new-password-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Şifreni tekrar gir">
+        </div>
+        <button class="auth-primary" id="auth-recovery-submit" type="button">Şifreyi kaydet</button>
+        <button class="auth-back" id="auth-recovery-cancel" type="button">Giriş ekranına dön</button>
+      </div>
+
+      <div class="auth-divider" id="auth-divider"><span>veya</span></div>
+      <div class="oauth-grid" id="oauth-options" aria-label="Sosyal giriş seçenekleri">
         <button class="oauth-button oauth-github" type="button" data-auth-provider="github" data-label="GitHub ile devam et">
           <span class="oauth-mark" aria-hidden="true">GH</span>
           <span class="oauth-copy"><b class="oauth-title">GitHub ile devam et</b></span>
@@ -107,12 +121,12 @@
       </div>
       <p class="auth-social-hint" id="auth-social-hint" aria-live="polite">Sağlayıcı hesabında oturum açtıktan sonra otomatik olarak NetRota'ya döneceksin.</p>
 
-      <div class="auth-footer">
+      <div class="auth-footer" id="auth-footer">
         <span id="auth-footer-prompt">Hesabın yok mu?</span>
         <button class="auth-switch" id="auth-mode-toggle" type="button" data-auth-mode="signup">Kaydol</button>
       </div>
       <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
-      <p class="auth-legal">E-posta doğrulaması kapalıdır. Hesap güvenliği için sana ait bir e-posta adresi kullan.</p>
+      <p class="auth-legal" id="auth-legal">E-posta doğrulaması kapalıdır. Hesap güvenliği için sana ait bir e-posta adresi kullan.</p>
     </form>
   </dialog>
 
