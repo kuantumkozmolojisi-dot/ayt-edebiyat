@@ -1,6 +1,6 @@
-const CACHE = "netrota-pages-shell-v6";
+const CACHE = "netrota-pages-shell-v7";
 const BASE = new URL("./", self.registration.scope);
-const ASSETS = ["./", "./index.html", "./styles.css", "./app.js?v=20261220-chrome-pwa-auth2", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg"];
+const ASSETS = ["./", "./index.html", "./styles.css", "./app.js?v=20261220-modular-v1", "./config.js", "./modules/core.js", "./modules/ui.js", "./modules/learning.js", "./modules/profile.js", "./modules/messaging.js", "./modules/community.js", "./modules/notifications.js", "./modules/auth.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
