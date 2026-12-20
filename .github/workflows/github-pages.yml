@@ -1,50 +1,56 @@
-name: GitHub Pages
+name: Publish NetRota on GitHub Pages
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
-      - "pages-site/**"
-      - ".github/workflows/github-pages.yml"
-  pull_request:
-    paths:
-      - "pages-site/**"
       - ".github/workflows/github-pages.yml"
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: github-pages
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout NetRota static client
         uses: actions/checkout@v4
+        with:
+          ref: feature/netrota-pages-supabase-20261220
+          path: source
+          persist-credentials: false
+
+      - name: Validate static site files
+        run: |
+          test -f source/github-pages/index.html
+          test -f source/github-pages/config.js
+          test -f source/github-pages/app.js
+          test -f source/github-pages/styles.css
+          test -f source/github-pages/.nojekyll
+          node --input-type=module --check < source/github-pages/app.js
+          ! grep -R -E 'service_role[[:space:]]*=[[:space:]]*[^ ]+|sb_secret_[A-Za-z0-9]{20,}' source/github-pages --include='*.js'
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        working-directory: pages-site
-        run: npm install
-      - name: Build static site
-        working-directory: pages-site
-        run: npm run build
+
       - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-site/dist
+          path: source/github-pages
+
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
