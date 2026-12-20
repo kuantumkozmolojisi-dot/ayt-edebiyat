@@ -591,12 +591,90 @@ root.addEventListener("input",event=>{
 });
 async function boot() {
   setAuthMode("login");
-  if(!cfg.SUPABASE_URL||!cfg.SUPABASE_PUBLISHABLE_KEY){root.innerHTML=empty("Supabase yapılandırması eksik","github-pages/config.js içindeki URL ve publishable anahtarı kontrol et.");setOnline(false,"Yapılandırma eksik");return;}
+  if (!cfg.SUPABASE_URL || !cfg.SUPABASE_PUBLISHABLE_KEY) {
+    root.innerHTML = empty("Supabase yapılandırması eksik", "github-pages/config.js içindeki URL ve publishable anahtarı kontrol et.");
+    setOnline(false, "Yapılandırma eksik");
+    return;
+  }
+
+  const startupUrl = new URL(window.location.href);
+  const pendingProvider = startupUrl.searchParams.get("netrota_oauth");
+  if (pendingProvider) cleanOAuthParams(startupUrl);
+
   try {
-    const {data,error}=await supabase.auth.getSession();if(error)throw error;
-    await syncSession(data.session);await home();
-    supabase.auth.onAuthStateChange((_event,session)=>queueMicrotask(()=>void syncSession(session)));
-    setOnline(true,"Supabase'e bağlı");
-  } catch(e){console.error(e);setOnline(false,"Bağlantı sorunu");root.innerHTML=empty("Supabase bağlantısı kurulamadı",e.message||"Proje URL'sini ve publishable anahtarı kontrol et.");}
+    let session = null;
+    let callbackError = null;
+    const callbackUrl = new URL(window.location.href);
+    const oauthError = callbackUrl.searchParams.get("error_description") ||
+      callbackUrl.searchParams.get("error");
+    const code = callbackUrl.searchParams.get("code");
+    const flowId = callbackUrl.searchParams.get("sb_flow_id");
+
+    if (oauthError) {
+      callbackError = oauthError;
+      cleanOAuthParams(callbackUrl);
+      const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      session = data.session;
+    } else if (code) {
+      const { data, error } = await supabase.auth.exchangeCodeForSession(
+        code,
+        flowId ? { flowId } : undefined
+      );
+      cleanOAuthParams(callbackUrl);
+      if (error) throw error;
+      session = data.session;
+      if (!session) throw new Error("Sağlayıcı doğrulandı fakat NetRota oturumu oluşturulamadı.");
+    } else {
+      const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      session = data.session;
+    }
+
+    await syncSession(session);
+    authSessionReady = true;
+    setOnline(true, state.user ? "NetRota hesabına bağlı" : "Genel içerikler açık");
+
+    if (callbackError) {
+      setAuthMode("login");
+      if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+      $("#auth-message").textContent = "Sosyal giriş tamamlanmadı: " + callbackError;
+      $("#auth-social-hint").textContent = "Sağlayıcı hesabındaki izin veya geri dönüş ayarını kontrol et.";
+      toast("Sosyal giriş tamamlanmadı: " + callbackError, true);
+    } else if (session?.user && code) {
+      $("#auth-dialog").close();
+      toast("Giriş başarılı. NetRota'ya hoş geldin!");
+    }
+
+    if (pendingProvider && oauthProviders[pendingProvider]) {
+      setAuthMode("login");
+      if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+      const button = document.querySelector('[data-auth-provider="' + pendingProvider + '"]');
+      await startSocialLogin(pendingProvider, button);
+    } else if (pendingProvider) {
+      setAuthMode("login");
+      if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+      $("#auth-message").textContent = "Tanımlanmamış giriş sağlayıcısı.";
+    }
+  } catch (error) {
+    console.error("NetRota auth initialization/callback failed:", error);
+    authSessionReady = true;
+    setOnline(false, "Giriş doğrulanamadı");
+    setAuthMode("login");
+    if (!$("#auth-dialog").open) $("#auth-dialog").showModal();
+    $("#auth-message").textContent = error?.message || "Oturum doğrulanamadı. Sosyal giriş işlemini yeniden başlat.";
+    $("#auth-social-hint").textContent = "Giriş akışı tamamlanamadı. NetRota'nın yayın adresinden yeniden dene.";
+    try {
+      const { data } = await supabase.auth.getSession();
+      await syncSession(data.session);
+    } catch (_) {}
+  }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (!authSessionReady) return;
+    if (["SIGNED_IN", "SIGNED_OUT", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) {
+      queueMicrotask(() => void syncSession(session));
+    }
+  });
 }
 void boot();
