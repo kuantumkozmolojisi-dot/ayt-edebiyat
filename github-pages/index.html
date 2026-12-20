@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a38">
+  <meta name="description" content="NetRota — ücretsiz TYT ve AYT öğrenme, soru çözme ve öğrenci topluluğu platformu.">
+  <title>NetRota — Öğren, çöz, ilerle</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="NetRota ana sayfa">
+        <span class="brand-mark">N</span>
+        <span><strong>NetRota</strong><small>YKS öğrenme alanı</small></span>
+      </a>
+      <div class="side-label">ÇALIŞMA ALANI</div>
+      <nav class="nav-list" aria-label="Ana gezinme">
+        <button class="nav-item active" data-page="home"><span>⌂</span><b>Genel Bakış</b></button>
+        <button class="nav-item" data-page="courses"><span>▤</span><b>Dersler ve Konular</b></button>
+        <button class="nav-item" data-page="tests"><span>◫</span><b>Soru Bankası</b></button>
+        <button class="nav-item" data-page="progress"><span>↗</span><b>İlerlemem</b></button>
+      </nav>
+      <div class="side-label">ÖĞRENCİ TOPLULUĞU</div>
+      <nav class="nav-list" aria-label="Topluluk gezinme">
+        <button class="nav-item" data-page="messages"><span>✉</span><b>Mesajlar</b><i id="message-dot"></i></button>
+        <button class="nav-item" data-page="community"><span>◎</span><b>Topluluk</b></button>
+        <button class="nav-item" data-page="notifications"><span>♢</span><b>Bildirimler</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-spark">✦</span><b>Küçük adımlar, büyük netler.</b><p>Bugün bir konu öğren, birkaç soru çöz ve ilerlemeni kaydet.</p></div>
+        <button class="profile-mini" id="profile-mini" data-page="profile">
+          <span class="avatar" id="side-avatar">N</span>
+          <span class="profile-mini-text"><b id="side-name">Misafir öğrenci</b><small id="side-status">Oturum açılmadı</small></span>
+          <span class="profile-arrow">›</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Menüyü aç">☰</button>
+        <div class="breadcrumb"><span>NETROTA</span><b>/</b><strong id="page-title">Genel Bakış</strong></div>
+        <div class="top-actions">
+          <span class="connection-pill"><i></i><span id="connection-label">Bağlantı kontrol ediliyor</span></span>
+          <button class="icon-button" data-page="notifications" aria-label="Bildirimler">♢</button>
+          <button class="login-button" id="login-open">Giriş / Kayıt</button>
+        </div>
+      </header>
+
+      <section class="page-content" id="app-root">
+        <div class="loading-card"><span class="spinner"></span><b>NetRota hazırlanıyor…</b><p>Öğrenme alanın yükleniyor.</p></div>
+      </section>
+      <footer class="footer"><span>© 2026 NetRota</span><span>Ücretsiz öğrenme platformu · İçerikler zamanla genişletilir</span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="auth-dialog">
+    <form class="modal-card" id="auth-form">
+      <button class="modal-close" type="button" data-close="auth-dialog" aria-label="Kapat">×</button>
+      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>Parola girmeden güvenli e-posta bağlantısı</small></span></div>
+      <h2>Öğrenci hesabına giriş yap</h2>
+      <p class="muted">E-posta adresine tek kullanımlık giriş bağlantısı gönderelim. Bağlantıya dokunduğunda hesabın açılır veya yeni öğrenci profilin oluşturulur.</p>
+      <label class="field-label" for="auth-name">Görünen ad <small>(ilk kayıt için)</small></label>
+      <input class="input" id="auth-name" name="display_name" maxlength="80" placeholder="Adın veya kullanıcı adın">
+      <label class="field-label" for="auth-email">E-posta adresi</label>
+      <input class="input" id="auth-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
+      <button class="primary-button full" id="auth-submit" type="submit">Giriş bağlantısı gönder</button>
+      <p class="form-note" id="auth-message" role="status">Şifre istenmez. Bağlantı yalnızca bu e-posta adresine gönderilir.</p>
+      <p class="tiny muted">Giriş işlemi Supabase Auth tarafından yönetilir. Parolanı bu sayfaya yazmazsın.</p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="confirm-dialog"><div class="modal-card"><button class="modal-close" data-close="confirm-dialog">×</button><h2 id="confirm-title">Onay</h2><p id="confirm-body" class="muted"></p><div class="modal-actions"><button class="secondary-button" data-close="confirm-dialog">Vazgeç</button><button class="primary-button" id="confirm-yes">Onayla</button></div></div></dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
