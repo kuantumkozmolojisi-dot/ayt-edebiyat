@@ -1,7 +1,7 @@
 import { $, supabase, root, state } from "./context.js";
 import { toast, needLogin, updateProfileBar } from "./ui.js";
 import { nav, render } from "./router.js";
-import { showTopic, showLesson, startQuiz, showQuestion, submitQuiz } from "./learning.js";
+import { showTopic, showLesson, startQuiz, showQuestion, submitQuiz, openLessonReader, closeLessonReader, adjustReaderFont, toggleReaderTheme } from "./learning.js";
 import { profilePage, saveProfile } from "./student.js";
 import { openChat, sendMessage, toggleLike, comments, reportPost, markRead, addPost } from "./social.js";
 import { setAuthMode, returnToEmailStep } from "./auth-ui.js";
@@ -30,6 +30,11 @@ export function registerAppEvents() {
       else if(a==="previous"){state.qIndex=Math.max(0,state.qIndex-1);showQuestion();}
       else if(a==="next"){state.qIndex=Math.min(state.questions.length-1,state.qIndex+1);showQuestion();}
       else if(a==="submit-quiz") await submitQuiz();
+      else if(a==="open-reader") openLessonReader();
+      else if(a==="close-reader") closeLessonReader();
+      else if(a==="reader-font-down") adjustReaderFont(-2);
+      else if(a==="reader-font-up") adjustReaderFont(2);
+      else if(a==="reader-theme") toggleReaderTheme();
       else if(a==="start-chat") await openChat(id);
       else if(a==="open-chat"){const m=await supabase.from("conversation_members").select("user_id").eq("conversation_id",id).neq("user_id",state.user.id);if(m.error)throw m.error;if(!m.data?.[0])throw new Error("Konuşma üyesi bulunamadı.");await openChat(m.data[0].user_id,id);}
       else if(a==="like") await toggleLike(id);

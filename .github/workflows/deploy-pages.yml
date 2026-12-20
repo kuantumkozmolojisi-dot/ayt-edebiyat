@@ -6,6 +6,7 @@ on:
       - feature/netrota-pages-supabase-20261220
     paths:
       - "github-pages/**"
+      - "scripts/validate-github-pages.mjs"
       - ".github/workflows/deploy-pages.yml"
 
 permissions:

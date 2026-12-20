@@ -44,14 +44,83 @@ export async function showTopic(id) {
   const topic=rel(data[0].topics);
   root.innerHTML='<div class="page-heading"><div><div class="eyebrow">'+esc(rel(topic?.subjects)?.name||"DERS")+'</div><h1>'+esc(topic?.title||"Konu anlatımı")+'</h1><p>Konu anlatımlarını seçerek çalış.</p></div><button class="secondary-button" data-page="courses">← Konulara dön</button></div><section class="panel">'+data.map(l=>'<div class="lesson-row"><span class="topic-bullet">▤</span><div class="row-main"><b>'+esc(l.title)+'</b><small>'+esc(l.summary)+' · '+l.estimated_minutes+' dk</small></div><button class="primary-button" data-action="lesson" data-id="'+l.id+'">Oku</button></div>').join("")+'</section>';
 }
+function sourcePanel(subjectName) {
+  const subject = String(subjectName || "").trim();
+  const summaryUrl = "https://ogmmateryal.eba.gov.tr/konu-ozetleri?ders=" + encodeURIComponent(subject) + "&sinif=12";
+  const examUrl = "https://ogmmateryal.eba.gov.tr/yks-konu-anlatim";
+  return '<aside class="lesson-source-panel"><div class="source-panel-copy"><span class="source-kicker">RESMÎ MEB / OGM MATERYALLERİ</span><b>Bilgiyi resmî kaynakla karşılaştır</b><p>Bu bağlantılar MEB Ortaöğretim Genel Müdürlüğünün materyallerine gider. NetRota anlatımı, kaynakla birebir editoryal kontrol tamamlanmadan MEB onaylı olarak sunulmaz.</p></div><div class="source-panel-links"><a href="' + summaryUrl + '" target="_blank" rel="noopener noreferrer">Ders konu özetleri ↗</a><a href="' + examUrl + '" target="_blank" rel="noopener noreferrer">YKS konu anlatımları ↗</a></div></aside>';
+}
+
 export async function showLesson(id) {
   const {data:l,error}=await supabase.from("lessons").select("id,title,summary,content_markdown,key_points,estimated_minutes,topic_id,topics(title,subjects(name))").eq("id",id).eq("is_published",true).single();
   if(error) throw error;
   let progress=null;
   if(state.user) { const p=await supabase.from("lesson_progress").select("status").eq("user_id",state.user.id).eq("lesson_id",id).maybeSingle(); progress=p.data; }
   const t=rel(l.topics), points=Array.isArray(l.key_points)?l.key_points:[];
-  root.innerHTML='<div class="page-heading"><div><div class="eyebrow">'+esc(rel(t?.subjects)?.name||"DERS")+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.summary)+'</p></div><button class="secondary-button" data-action="topic-lessons" data-id="'+l.topic_id+'">← Konuya dön</button></div><article class="content-card"><span class="badge gold">'+l.estimated_minutes+' dakikalık çalışma</span><div class="lesson-content">'+markdown(l.content_markdown)+'</div>'+(points.length?'<div class="section-head"><div><div class="section-kicker">HIZLI TEKRAR</div><h2>Aklında kalması gerekenler</h2></div></div><div class="key-points">'+points.map(x=>'<div class="key-point">'+esc(x)+'</div>').join("")+'</div>':"")+'<div class="quiz-actions"><span class="badge '+(progress?.status==="completed"?"green":"gray")+'">'+(progress?.status==="completed"?"Tamamlandı":"Çalışma kaydı")+'</span><button class="primary-button" data-action="complete-lesson" data-id="'+l.id+'">'+(progress?.status==="completed"?"Tamamlandı ✓":"Konuyu tamamladım")+'</button></div></article>';
+  state.currentLesson=l;
+  state.currentLessonSubject=rel(t?.subjects)?.name||"DERS";
+  root.innerHTML='<div class="page-heading"><div><div class="eyebrow">'+esc(state.currentLessonSubject)+'</div><h1>'+esc(l.title)+'</h1><p>'+esc(l.summary)+'</p></div><button class="secondary-button" data-action="topic-lessons" data-id="'+l.topic_id+'">← Konuya dön</button></div>'+
+    '<div class="lesson-reader-launch"><div><b>Odaklanmış okuma</b><span>İçeriği dikkat dağıtmayan, tam ekran okuma alanında aç.</span></div><button class="primary-button" data-action="open-reader">⛶ Tam ekran oku</button></div>'+
+    '<article class="content-card"><span class="badge gold">'+l.estimated_minutes+' dakikalık çalışma</span><div class="lesson-content">'+markdown(l.content_markdown)+'</div>'+
+    (points.length?'<div class="section-head"><div><div class="section-kicker">HIZLI TEKRAR</div><h2>Aklında kalması gerekenler</h2></div></div><div class="key-points">'+points.map(x=>'<div class="key-point">'+esc(x)+'</div>').join("")+'</div>':"")+
+    '<div class="quiz-actions"><span class="badge '+(progress?.status==="completed"?"green":"gray")+'">'+(progress?.status==="completed"?"Tamamlandı":"Çalışma kaydı")+'</span><button class="primary-button" data-action="complete-lesson" data-id="'+l.id+'">'+(progress?.status==="completed"?"Tamamlandı ✓":"Konuyu tamamladım")+'</button></div></article>'+
+    sourcePanel(state.currentLessonSubject);
 }
+
+let readerFontSize = 19;
+
+export function openLessonReader() {
+  const lesson=state.currentLesson;
+  if(!lesson) { toast("Önce bir konu anlatımı açmalısın."); return; }
+  let dialog=document.getElementById("lesson-reader-dialog");
+  if(!dialog) {
+    dialog=document.createElement("dialog");
+    dialog.id="lesson-reader-dialog";
+    dialog.className="lesson-reader-dialog";
+    dialog.setAttribute("aria-label","Tam ekran konu okuma");
+    dialog.innerHTML='<div class="reader-shell"><header class="reader-toolbar"><div class="reader-heading"><span>NETROTA · OKUMA MODU</span><strong id="reader-title"></strong></div><div class="reader-controls"><button type="button" data-action="reader-font-down" aria-label="Yazıyı küçült">A−</button><span id="reader-font-label">19 px</span><button type="button" data-action="reader-font-up" aria-label="Yazıyı büyüt">A+</button><button type="button" data-action="reader-theme" aria-label="Gece modunu değiştir">☾</button><button type="button" class="reader-close" data-action="close-reader">Kapat ×</button></div></header><div class="reader-progress-track" aria-hidden="true"><span id="reader-progress"></span></div><div class="reader-scroll" id="reader-scroll"><article class="reader-document" id="reader-document"><p class="reader-summary" id="reader-summary"></p><div class="lesson-content" id="reader-content"></div><section id="reader-key-points"></section><div id="reader-source"></div></article></div></div>';
+    document.body.append(dialog);
+    const scroll=dialog.querySelector("#reader-scroll");
+    scroll.addEventListener("scroll",()=>{
+      const range=scroll.scrollHeight-scroll.clientHeight;
+      const progress=range>0?Math.min(100,Math.round(scroll.scrollTop/range*100)):100;
+      dialog.querySelector("#reader-progress").style.width=progress+"%";
+    },{passive:true});
+    dialog.addEventListener("click",event=>{if(event.target===dialog) closeLessonReader();});
+  }
+  dialog.classList.remove("reader-night");
+  dialog.querySelector("#reader-title").textContent=lesson.title;
+  dialog.querySelector("#reader-summary").textContent=lesson.summary||"";
+  dialog.querySelector("#reader-content").innerHTML=markdown(lesson.content_markdown);
+  const points=Array.isArray(lesson.key_points)?lesson.key_points:[];
+  dialog.querySelector("#reader-key-points").innerHTML=points.length?'<div class="reader-key-heading">Hızlı tekrar</div><div class="key-points">'+points.map(point=>'<div class="key-point">'+esc(point)+'</div>').join("")+'</div>':"";
+  dialog.querySelector("#reader-source").innerHTML=sourcePanel(state.currentLessonSubject);
+  dialog.querySelector("#reader-scroll").scrollTop=0;
+  dialog.querySelector("#reader-progress").style.width="0%";
+  readerFontSize=19;
+  dialog.querySelector("#reader-document").style.setProperty("--reader-font-size",readerFontSize+"px");
+  dialog.querySelector("#reader-font-label").textContent=readerFontSize+" px";
+  if(!dialog.open) dialog.showModal();
+}
+
+export function closeLessonReader() {
+  const dialog=document.getElementById("lesson-reader-dialog");
+  if(dialog?.open) dialog.close();
+}
+
+export function adjustReaderFont(delta) {
+  const dialog=document.getElementById("lesson-reader-dialog");
+  if(!dialog) return;
+  readerFontSize=Math.max(16,Math.min(28,readerFontSize+delta));
+  dialog.querySelector("#reader-document").style.setProperty("--reader-font-size",readerFontSize+"px");
+  dialog.querySelector("#reader-font-label").textContent=readerFontSize+" px";
+}
+
+export function toggleReaderTheme() {
+  const dialog=document.getElementById("lesson-reader-dialog");
+  if(dialog) dialog.classList.toggle("reader-night");
+}
+
 export function markdown(text) {
   const lines=esc(text||"").split(/\r?\n/); let html="",list=false;
   for(const line of lines) { const t=line.trim(); if(!t) { if(list){html+="</ul>";list=false;} continue; }
