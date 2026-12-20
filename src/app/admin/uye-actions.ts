@@ -13,7 +13,7 @@ export async function updateMemberDisplayName(formData: FormData) {
     throw new Error("Görünen ad 2 ile 40 karakter arasında olmalı.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { error } = await supabase.rpc("update_member_display_name", {
     p_user_id: userId,
     p_display_name: displayName
@@ -35,7 +35,7 @@ export async function deleteLegacyMember(userId: string) {
     return { ok: false as const, message: "Kendi yönetici hesabını buradan silemezsin." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError || !session?.access_token) {
     return { ok: false as const, message: "Yönetici oturumu doğrulanamadı. Tekrar giriş yap." };

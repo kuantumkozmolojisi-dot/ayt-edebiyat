@@ -27,7 +27,7 @@ function safeSummary(summary: string, forbidden: string[]) {
 }
 
 export default async function WorkDetectivePage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const current = await getCurrentUser();
   const { data } = await supabase
     .from("works")

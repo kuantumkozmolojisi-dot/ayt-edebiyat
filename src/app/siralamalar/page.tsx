@@ -9,7 +9,7 @@ export const metadata = { title: "Başarı Sıralaması" };
 type Props = { searchParams?: { period?: string; window?: string } };
 
 export default async function LeaderboardPage({ searchParams }: Props) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 

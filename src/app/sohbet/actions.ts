@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 export type ChatCursor = { created_at: string; id: string };
 
 export async function sendGlobalChatMessage(rawBody: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (userError || !user) throw new Error("Mesaj göndermek için giriş yapmalısın.");
   const body = String(rawBody ?? "").trim();
@@ -19,7 +19,7 @@ export async function sendGlobalChatMessage(rawBody: string) {
 }
 
 export async function loadOlderGlobalChatMessages(cursor: ChatCursor) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Sohbeti görüntülemek için giriş yapmalısın.");
   const { data, error } = await supabase.from("global_chat_messages").select("id, user_id, display_name, body, created_at")
@@ -34,7 +34,7 @@ export async function loadOlderGlobalChatMessages(cursor: ChatCursor) {
 }
 
 export async function deleteGlobalChatMessage(messageId: string) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (userError || !user) throw new Error("Mesaj silmek için giriş yapmalısın.");
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(messageId)) throw new Error("Geçersiz mesaj seçimi.");

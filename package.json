@@ -6,32 +6,39 @@
     "dev": "next dev",
     "build": "node scripts/validate-netrota-questions.mjs && node scripts/validate-spelling-guide.mjs && npm run validate:questions && next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src",
     "validate:questions": "node scripts/validate-question-bank.mjs && node scripts/validate-multisubject-question-bank.mjs",
     "validate:multisubject": "node scripts/validate-multisubject-question-bank.mjs",
     "typecheck": "tsc --noEmit",
-    "validate:netrota-questions": "node scripts/validate-netrota-questions.mjs"
+    "validate:netrota-questions": "node scripts/validate-netrota-questions.mjs",
+    "lint:fix": "eslint src --fix",
+    "validate:pages": "node scripts/validate-github-pages.mjs"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.45.4",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.1",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.446.0",
-    "next": "^14.2.15",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@types/node": "^22.7.4",
-    "@types/react": "^18.3.10",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
-    "typescript": "^5.6.2"
+    "typescript": "6.0.3",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

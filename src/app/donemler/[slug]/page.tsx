@@ -17,16 +17,18 @@ type Author = {
   works: Work[];
 };
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const period = await getPeriod(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const period = await getPeriod(slug);
   return {
     title: period?.name ?? "Edebiyat Dönemi",
     description: period?.summary ?? "Türk edebiyatı dönemleri, yazarları ve eserleri."
   };
 }
 
-export default async function PeriodDetailPage({ params }: { params: { slug: string } }) {
-  const [period, periodQuestions] = await Promise.all([getPeriod(params.slug), getPeriodQuestions(params.slug)]);
+export default async function PeriodDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [period, periodQuestions] = await Promise.all([getPeriod(slug), getPeriodQuestions(slug)]);
   if (!period) notFound();
 
   const authorOrder: Record<string, string[]> = {

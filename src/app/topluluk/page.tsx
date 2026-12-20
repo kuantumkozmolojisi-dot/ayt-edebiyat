@@ -8,7 +8,7 @@ import { PageHeading } from "@/components/page-heading";
 export const metadata = { title: "Çalışma Grupları" };
 
 export default async function CommunityPage({ searchParams }: { searchParams?: { error?: string } }) {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 

@@ -77,7 +77,7 @@ export default async function HomePage() {
     );
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const [attemptResult, progressResult, activityResult] = await Promise.all([
     supabase.from("attempts")
       .select("id, net, correct_count, wrong_count, blank_count, finished_at, quizzes(title, slug)", { count: "exact" })

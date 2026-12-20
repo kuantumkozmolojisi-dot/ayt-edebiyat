@@ -11,7 +11,7 @@ export default async function AdminWorksPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data } = await supabase.from("works").select("*").order("title").limit(50);
 
   return (

@@ -9,7 +9,7 @@ export async function updateProfileName(formData: FormData) {
     throw new Error("Adın 2 ile 40 karakter arasında olmalı.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Bu işlem için giriş yapmalısın.");
 

@@ -16,7 +16,7 @@ type Topic = { id: string; title: string; period_id: string; sort_order: number 
 function emptyCounts(): QuestionCount { return { all: 0, easy: 0, medium: 0, hard: 0 }; }
 
 export default async function DuelLobbyPage() {
-  const [current, supabase] = await Promise.all([getCurrentUser(), Promise.resolve(createSupabaseServerClient())]);
+  const [current, supabase] = await Promise.all([getCurrentUser(), createSupabaseServerClient()]);
   const [{ data: periodRows }, { data: topicRows }, { data: questionRows }, { data: historyRows }] = await Promise.all([
     supabase.from("periods").select("id, name, sort_order").eq("published", true).order("sort_order"),
     supabase.from("topics").select("id, title, period_id, sort_order").eq("published", true).order("sort_order"),

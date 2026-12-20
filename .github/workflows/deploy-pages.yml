@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout NetRota static client
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -32,11 +32,11 @@ jobs:
           test -f github-pages/app.js
           test -f github-pages/styles.css
           test -f github-pages/.nojekyll
-          node --input-type=module --check < github-pages/app.js
+          node scripts/validate-github-pages.mjs
           ! grep -R -E 'service_role[[:space:]]*=[[:space:]]*[^ ]+|sb_secret_[A-Za-z0-9]{20,}' github-pages --include='*.js'
 
       - name: Dispatch deployment from the default branch
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.actions.createWorkflowDispatch({

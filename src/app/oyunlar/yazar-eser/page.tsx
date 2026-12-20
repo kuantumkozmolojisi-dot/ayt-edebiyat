@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 export default async function AuthorWorkGamePage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const current = await getCurrentUser();
   const { data } = await supabase
     .from("works")

@@ -38,7 +38,7 @@ export async function getWheelQuestionAction(
     ? usedQuestionIds.filter((id) => typeof id === "string" && UUID_PATTERN.test(id)).slice(0, 10)
     : [];
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const selectFields = "id, body, option_a, option_b, option_c, option_d, option_e, correct_option, difficulty, source_title, source_url, topics(title), periods(name)";
 
   async function loadCandidates(useCategory: boolean) {
@@ -99,9 +99,9 @@ export async function getWheelQuestionAction(
   }
 }
 
-export async function useWheelFiftyFiftyAction(questionId: string) {
+export async function applyWheelFiftyFiftyAction(questionId: string) {
   if (!UUID_PATTERN.test(questionId)) return { ok: false as const, error: "Soru bilgisi geçersiz." };
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("questions")
     .select("correct_option")
@@ -127,7 +127,7 @@ export async function submitWheelAnswerAction(questionId: string, selectedOption
     return { ok: false as const, error: "Cevap seçeneği geçersiz." };
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("questions")
     .select("correct_option, explanation, option_explanations, source_title, source_url")
