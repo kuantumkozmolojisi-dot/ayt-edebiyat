@@ -1,6 +1,6 @@
-const CACHE = "netrota-pages-shell-v9";
+const CACHE = "netrota-pages-shell-v10";
 const BASE = new URL("./", self.registration.scope);
-const ASSETS = ["./", "./index.html", "./styles.css?v=20261220-reader-v2", "./app.js?v=20261220-reader-v2", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg", "./modules/context.js", "./modules/ui.js", "./modules/router.js", "./modules/learning.js", "./modules/student.js", "./modules/social.js", "./modules/auth-ui.js", "./modules/auth.js", "./modules/events.js", "./modules/pwa.js"];
+const ASSETS = ["./", "./index.html", "./styles.css?v=20261220-mobile-ui-v3", "./app.js?v=20261220-mobile-ui-v3", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg", "./modules/context.js", "./modules/ui.js", "./modules/router.js", "./modules/learning.js", "./modules/student.js", "./modules/social.js", "./modules/auth-ui.js", "./modules/auth.js", "./modules/events.js", "./modules/pwa.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
