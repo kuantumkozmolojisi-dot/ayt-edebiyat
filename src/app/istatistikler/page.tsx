@@ -30,7 +30,7 @@ export default async function StatisticsPage() {
   const current = await getCurrentUser();
   if (!current) redirect("/giris");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const today = turkeyDate(new Date());
 
   const [attemptResult, activityResult, answerResult, gameResult, bestGameResult] = await Promise.all([

@@ -1,0 +1,59 @@
+name: NetRota quality checks
+
+on:
+  push:
+    branches:
+      - refactor/netrota-maintenance-next16-20261220
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netrota-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Prepare public Supabase build configuration
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const source = fs.readFileSync("github-pages/config.js", "utf8");
+          const values = [
+            ["SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL"],
+            ["SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY"]
+          ];
+          for (const [from, to] of values) {
+            const match = source.match(new RegExp(from + ': "([^"]+)"'));
+            if (!match) throw new Error("Missing public Supabase build setting: " + from);
+            fs.appendFileSync(process.env.GITHUB_ENV, to + "=" + match[1] + String.fromCharCode(10));
+          }
+          NODE
+
+      - name: Validate modular GitHub Pages application
+        run: npm run validate:pages
+
+      - name: Type-check TypeScript
+        run: npm run typecheck
+
+      - name: Lint application source
+        run: npm run lint
+
+      - name: Build Next.js production application
+        run: npm run build

@@ -11,7 +11,7 @@ export default async function AdminQuestionsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("questions")
     .select("*")

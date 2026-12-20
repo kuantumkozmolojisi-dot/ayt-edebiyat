@@ -10,7 +10,7 @@ function inviteCode() {
 }
 
 async function requireUser() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
   return { supabase, user };

@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Geçersiz ziyaret kaydı." }, { status: 400 });
     }
 
-    const supabase = createSupabaseServerClient();
+    const supabase = await createSupabaseServerClient();
     const { error } = await supabase.rpc("record_site_visit", {
       p_visitor_id: visitorId,
       p_session_id: sessionId,

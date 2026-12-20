@@ -5,13 +5,15 @@ import { getWork } from "@/lib/queries";
 import { BookOpen } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const work = await getWork(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const work = await getWork(slug);
   return { title: work?.title ?? "Eser bulunamadı", description: work?.summary };
 }
 
-export default async function WorkPage({ params }: { params: { slug: string } }) {
-  const work = await getWork(params.slug);
+export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const work = await getWork(slug);
   if (!work) notFound();
 
   return (

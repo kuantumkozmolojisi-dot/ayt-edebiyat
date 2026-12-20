@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function FlashCardsPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const [{ data: periods }, { data: works }] = await Promise.all([
     supabase
       .from("periods")

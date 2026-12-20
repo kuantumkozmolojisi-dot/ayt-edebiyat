@@ -15,7 +15,7 @@ type CreateInput = {
 async function authenticatedClient() {
   const current = await getCurrentUser();
   if (!current) return { supabase: null, error: "Düello için önce hesabına giriş yapmalısın." };
-  return { supabase: createSupabaseServerClient(), error: null };
+  return { supabase: await createSupabaseServerClient(), error: null };
 }
 
 export async function createDuelAction(input: CreateInput) {
