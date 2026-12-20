@@ -10,8 +10,9 @@ The Supabase project was provisioned directly on 20 December 2026. Applied migra
 - `20261220071315_netrota_pages_compat_and_seed`
 - `20261220071442_netrota_conversation_rls_and_social_counters`
 - `20261220072350_netrota_grant_student_messaging_write`
+- `20261220072600_netrota_lock_down_anon_table_grants`
 
-The project has 23 application tables and RLS enabled on all 23. The security and health advisors currently return no lints.
+The project has 23 application tables and RLS enabled on all 23. The security and health advisors currently return no lints. Anonymous table privileges were explicitly reduced to published public catalogue/community reads; anonymous access to private messages, conversations, attempts, and student records is revoked.
 
 ## Application areas
 
