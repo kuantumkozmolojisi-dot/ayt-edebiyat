@@ -13,7 +13,7 @@ export default async function AdminMembersPage() {
   if (!current) redirect("/giris?next=/admin/uyeler");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("list_site_members");
   const members = (data ?? []) as ManagedMember[];
 

@@ -1,0 +1,54 @@
+name: NetRota Next.js 16 checks
+
+on:
+  push:
+    branches: [upgrade/netrota-next16]
+    paths:
+      - "src/**"
+      - "github-pages/**"
+      - "package.json"
+      - "proxy.ts"
+      - "middleware.ts"
+      - "eslint.config.mjs"
+      - "scripts/**"
+      - ".github/workflows/netrota-next16-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "github-pages/**"
+      - "package.json"
+      - "proxy.ts"
+      - "middleware.ts"
+      - "eslint.config.mjs"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate question banks and study content
+        run: |
+          node scripts/validate-netrota-questions.mjs
+          node scripts/validate-spelling-guide.mjs
+          npm run validate:questions
+      - name: TypeScript
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: GitHub Pages module graph and syntax
+        run: |
+          node scripts/validate-netrota-pages-modules.mjs
+          for file in github-pages/app.js github-pages/modules/*.js github-pages/sw.js; do
+            node --input-type=module --check < "$file"
+          done

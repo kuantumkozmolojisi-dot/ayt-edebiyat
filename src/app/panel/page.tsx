@@ -30,7 +30,7 @@ export default async function DashboardPage() {
   const current = await getCurrentUser();
   if (!current) redirect("/giris");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const userId = current.user.id;
   const today = turkeyDate(new Date());
   const activityStart = shiftDate(today, -83);

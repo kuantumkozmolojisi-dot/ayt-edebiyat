@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/page-heading";
 export const metadata = { title: "Genel Sohbet" };
 
 export default async function GeneralChatPage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris?next=/sohbet");
 

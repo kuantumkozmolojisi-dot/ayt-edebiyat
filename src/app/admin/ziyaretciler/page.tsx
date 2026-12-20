@@ -37,7 +37,7 @@ export default async function VisitorAnalyticsPage() {
   if (!current) redirect("/giris");
   if (current.profile?.role !== "admin") redirect("/panel");
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("get_site_analytics");
   const analytics = data as Analytics | null;
 

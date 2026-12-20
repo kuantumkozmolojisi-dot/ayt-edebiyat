@@ -10,7 +10,7 @@ export async function saveAuthorWorkGame(answers: SubmittedAnswer[]) {
     throw new Error("Oyun cevapları geçersiz.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { saved: false as const };
 

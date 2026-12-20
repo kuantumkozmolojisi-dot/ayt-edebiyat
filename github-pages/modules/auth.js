@@ -1,4 +1,4 @@
-import { cfg, supabase, root, state } from "./core.js";
+import { cfg, supabase, root, $, state } from "./core.js";
 import { toast, empty, setOnline, updateProfileBar, loadProfile, nav, render } from "./ui.js";
 import { home } from "./learning.js";
 

@@ -11,7 +11,7 @@ export async function toggleBookmark(kind: string, targetId: string) {
     throw new Error("Geçersiz favori kaydı.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Giriş yapmalısın.");
 
@@ -44,7 +44,7 @@ export async function saveQuizAttempt(
     throw new Error("Geçersiz test gönderimi.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   // Guests can complete and receive a score; only signed-in users get a saved history entry.
 
@@ -150,7 +150,7 @@ export async function checkWrongAnswerForReview(questionId: string, selectedOpti
     throw new Error("Geçersiz soru cevabı.");
   }
 
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("Yanlışlarını tekrar çözmek için giriş yapmalısın.");
 

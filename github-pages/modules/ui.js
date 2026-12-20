@@ -1,4 +1,4 @@
-import { supabase, root, esc, state, names } from "./core.js";
+import { supabase, root, $, esc, state, names } from "./core.js";
 import { home, courses, tests, progress } from "./learning.js";
 import { profilePage } from "./profile.js";
 import { messagesPage } from "./messaging.js";

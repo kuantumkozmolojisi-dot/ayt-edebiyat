@@ -116,7 +116,7 @@ function getValues(resource: Resource, formData: FormData) {
 export async function createResource(resource: Resource, formData: FormData) {
   await requireAdmin();
   assertResource(resource);
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const values = getValues(resource, formData);
 
   if (resource !== "questions" && !values.slug) {
@@ -133,7 +133,7 @@ export async function updateResource(resource: Resource, id: string, formData: F
   await requireAdmin();
   assertResource(resource);
   if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Geçersiz kayıt kimliği.");
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const values = getValues(resource, formData);
 
   const { error } = await supabase.from(resource).update(values).eq("id", id);
@@ -146,7 +146,7 @@ export async function deleteResource(resource: Resource, id: string) {
   await requireAdmin();
   assertResource(resource);
   if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Geçersiz kayıt kimliği.");
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
 
   const { error } = await supabase.from(resource).delete().eq("id", id);
   if (error) throw new Error(error.message);

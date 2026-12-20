@@ -9,11 +9,12 @@ export const metadata = {
   robots: { index: false, follow: false }
 };
 
-export default async function DuelResultPage({ params }: { params: { token: string } }) {
+export default async function DuelResultPage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
   const pattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  if (!pattern.test(params.token)) notFound();
+  if (!pattern.test(token)) notFound();
   const supabase = createSupabaseServerClient();
-  const { data, error } = await supabase.rpc("get_public_duel_result", { p_token: params.token });
+  const { data, error } = await supabase.rpc("get_public_duel_result", { p_token: token });
   if (error || !data) notFound();
   return <div className="mx-auto max-w-4xl space-y-6 pb-10"><DuelShareCard result={data}/></div>;
 }

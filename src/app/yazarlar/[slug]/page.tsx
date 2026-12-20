@@ -6,13 +6,15 @@ import { AUTHOR_HIGHLIGHTS } from "@/lib/author-highlights";
 import { Feather } from "lucide-react";
 import { PageHeading } from "@/components/page-heading";
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const author = await getAuthor(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const author = await getAuthor(slug);
   return { title: author?.name ?? "Yazar bulunamadı", description: author?.bio };
 }
 
-export default async function AuthorPage({ params }: { params: { slug: string } }) {
-  const author = await getAuthor(params.slug);
+export default async function AuthorPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const author = await getAuthor(slug);
   if (!author) notFound();
   const highlight = AUTHOR_HIGHLIGHTS[author.slug];
 

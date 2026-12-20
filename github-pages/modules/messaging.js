@@ -1,4 +1,4 @@
-import { supabase, root, esc, rel, date, state } from "./core.js";
+import { supabase, root, $, esc, rel, date, state } from "./core.js";
 import { empty, avatar, needLogin } from "./ui.js";
 
 export async function messagesPage() {

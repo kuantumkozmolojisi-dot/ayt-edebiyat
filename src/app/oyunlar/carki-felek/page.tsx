@@ -11,7 +11,7 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function WheelGamePage() {
-  const supabase = createSupabaseServerClient();
+  const supabase = await createSupabaseServerClient();
   const [{ data: periods }, { data: standaloneTopics }, { data: questions }] = await Promise.all([
     supabase.from("periods").select("id, name, slug, sort_order").eq("published", true).order("sort_order"),
     supabase.from("topics").select("id, title, slug, period_id, sort_order").eq("published", true).is("period_id", null).order("sort_order"),

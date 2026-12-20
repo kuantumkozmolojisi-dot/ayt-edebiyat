@@ -9,21 +9,21 @@ import { StudyGroupChat } from "./group-chat";
 export const metadata = { title: "Grup Detayı" };
 
 type Props = {
-  params: { id: string };
-  searchParams?: { period?: string; error?: string };
+  params: Promise<{ id: string }>;
+  searchParams?: Promise<{ period?: string; error?: string }>;
 };
 
 export default async function StudyGroupPage({ params, searchParams }: Props) {
-  const supabase = createSupabaseServerClient();
+  const [{ id }, query, supabase] = await Promise.all([params, searchParams ?? Promise.resolve({}), createSupabaseServerClient()]);
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/giris");
 
   const { data: group } = await supabase.from("study_groups")
     .select("id, name, description, invite_code, owner_id, created_at")
-    .eq("id", params.id).maybeSingle();
+    .eq("id", id).maybeSingle();
   if (!group) notFound();
 
-  const period = ["all", "week", "month"].includes(searchParams?.period ?? "")
+  const period = ["all", "week", "month"].includes(query.period ?? "")
     ? searchParams?.period ?? "all" : "all";
 
   const [{ data: members, error: membersError }, { data: leaderboard, error: leaderboardError }] = await Promise.all([
@@ -45,7 +45,7 @@ export default async function StudyGroupPage({ params, searchParams }: Props) {
   const periodLabel = period === "week" ? "Son 7 gün" : period === "month" ? "Son 30 gün" : "Tüm zamanlar";
   const totalAttempts = leaderboardRows.reduce((sum: number, row) => sum + Number(row.attempt_count || 0), 0);
   const totalCorrect = leaderboardRows.reduce((sum: number, row) => sum + Number(row.correct_total || 0), 0);
-  const errorMessage = searchParams?.error === "permission" ? "Bu işlem için grup kurucusu olmalısın."
+  const errorMessage = query.error === "permission" ? "Bu işlem için grup kurucusu olmalısın."
     : searchParams?.error === "remove" ? "Üye çıkarılamadı. Tekrar deneyebilirsin."
     : null;
 
