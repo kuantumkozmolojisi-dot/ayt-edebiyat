@@ -324,30 +324,66 @@ function setAuthMode(mode) {
     : "Hesabınla güvenli şekilde giriş yap.";
 }
 const oauthProviders = {
-  x: { provider: "x", label: "X / Twitter" },
+  x: { provider: "twitter", label: "X / Twitter" },
   github: { provider: "github", label: "GitHub" },
   gitlab: { provider: "gitlab", label: "GitLab" },
   spotify: { provider: "spotify", label: "Spotify" }
 };
-async function startSocialLogin(providerKey) {
+async function startSocialLogin(providerKey, activeButton) {
   const provider = oauthProviders[providerKey];
   if (!provider) return;
+
   const buttons = [...document.querySelectorAll("[data-auth-provider]")];
   const message = $("#auth-message");
-  buttons.forEach(button => { button.disabled = true; });
-  message.textContent = provider.label + " girişine yönlendiriliyorsun…";
+  if (buttons.some(button => button.dataset.busy === "true")) return;
+
+  buttons.forEach(button => {
+    button.disabled = true;
+    button.dataset.busy = "true";
+    button.setAttribute("aria-busy", "true");
+  });
+  activeButton?.classList.add("is-loading");
+  const title = activeButton?.querySelector(".oauth-title");
+  if (title) title.textContent = "Bağlanıyor…";
+  message.textContent = provider.label + " giriş isteği Supabase'e gönderiliyor…";
+  $("#auth-social-hint").textContent = "Güvenli bağlantı başlatılıyor. Birazdan sağlayıcı sayfasına yönlendirileceksin.";
+
   try {
     const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: provider.provider,
-      options: { redirectTo }
+      options: {
+        redirectTo,
+        skipBrowserRedirect: true
+      }
     });
     if (error) throw error;
+    if (!data?.url) throw new Error("Supabase giriş adresi döndürmedi. Sağlayıcının etkinliğini ve OAuth Client ID / Secret ayarlarını kontrol et.");
+
+    message.textContent = provider.label + " sayfasına yönlendiriliyorsun…";
+    window.location.assign(data.url);
   } catch (error) {
-    const detail = error?.message || "Bilinmeyen bir OAuth hatası.";
-    message.textContent = provider.label + " ile giriş başlatılamadı. Supabase Auth sağlayıcısının etkin ve Client ID / Secret bilgilerinin kayıtlı olduğunu kontrol et. (" + detail + ")";
+    const raw = error?.message || "Bilinmeyen bir OAuth hatası.";
+    const lower = raw.toLocaleLowerCase("en");
+    let explanation = raw;
+    if (lower.includes("provider") && (lower.includes("disabled") || lower.includes("not enabled"))) {
+      explanation = "Bu sağlayıcı Supabase Auth içinde etkin değil. Auth → Providers bölümünden etkinleştirip Client ID ve Client Secret bilgilerini kaydet.";
+    } else if (lower.includes("redirect") && (lower.includes("url") || lower.includes("not"))) {
+      explanation = "Geri dönüş adresi izin listesinde değil. Supabase Auth → URL Configuration bölümüne GitHub Pages adresini ekle.";
+    } else if (lower.includes("client") && (lower.includes("secret") || lower.includes("id"))) {
+      explanation = "OAuth Client ID / Client Secret bilgileri eksik veya hatalı görünüyor. Sağlayıcının ayarlarını kontrol et.";
+    }
+    message.textContent = provider.label + " ile giriş başlatılamadı: " + explanation;
+    $("#auth-social-hint").textContent = "Giriş başlatılamadı. Yukarıdaki açıklamayı kontrol et.";
     toast(message.textContent, true);
-    buttons.forEach(button => { button.disabled = false; });
+    buttons.forEach(button => {
+      button.disabled = false;
+      delete button.dataset.busy;
+      button.removeAttribute("aria-busy");
+      button.classList.remove("is-loading");
+    });
+    if (title) title.textContent = activeButton?.dataset.label || provider.label + " ile devam et";
+    console.error("NetRota OAuth start failed:", provider.provider, error);
   }
 }
 async function login(event) {
@@ -408,8 +444,6 @@ async function syncSession(session) {
 document.addEventListener("click",async event=>{
   const authModeButton=event.target.closest("[data-auth-mode]");
   if(authModeButton){setAuthMode(authModeButton.dataset.authMode);return;}
-  const socialButton=event.target.closest("[data-auth-provider]");
-  if(socialButton){await startSocialLogin(socialButton.dataset.authProvider);return;}
   const page=event.target.closest("[data-page]");
   if(page){nav(page.dataset.page);return;}
   const close=event.target.closest("[data-close]");
@@ -437,6 +471,16 @@ document.addEventListener("click",async event=>{
   } catch(e){console.error(e);toast(e.message||"İşlem tamamlanamadı.",true);}
   finally {b.disabled=false;}
 });
+// Bind OAuth buttons directly so their click never falls through to the email form.
+document.querySelectorAll("[data-auth-provider]").forEach(button => {
+  button.dataset.label = button.querySelector(".oauth-title")?.textContent?.trim() || button.textContent.trim();
+  button.addEventListener("click", async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    await startSocialLogin(button.dataset.authProvider, button);
+  });
+});
+
 document.addEventListener("submit",async event=>{
   const f=event.target;
   try {
