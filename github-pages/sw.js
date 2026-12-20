@@ -1,4 +1,4 @@
-const CACHE = "netrota-pages-shell-v2";
+const CACHE = "netrota-pages-shell-v3";
 const BASE = new URL("./", self.registration.scope);
 const ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./config.js", "./manifest.webmanifest", "./favicon.svg", "./icons/netrota.svg", "./icons/netrota-maskable.svg"];
 
