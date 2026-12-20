@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refactor/netrota-maintenance-next16-20261220
+      - fix/netrota-next16-lint
   pull_request:
   workflow_dispatch:
 
