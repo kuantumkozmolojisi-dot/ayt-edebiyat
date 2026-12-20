@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
 
 const cfg = window.NETROTA_CONFIG || {};
 const supabase = createClient(cfg.SUPABASE_URL || "", cfg.SUPABASE_PUBLISHABLE_KEY || "", {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" }
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce", storage: window.localStorage }
 });
 const root = document.getElementById("app-root");
 const $ = (s, el = document) => el.querySelector(s);
@@ -448,13 +448,24 @@ async function startSocialLogin(providerKey, activeButton) {
   try {
     // Do not open a blank popup or ask Android to choose another browser.
     // Supabase stores the PKCE verifier, then performs a top-level redirect.
-    const { error } = await supabase.auth.signInWithOAuth({
+    // Ask Supabase for the authorization URL without letting the SDK choose
+    // a popup or another browsing context. Navigate the current PWA window
+    // explicitly so the PKCE verifier remains in this Chrome profile.
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: provider.provider,
       options: {
-        redirectTo: NETROTA_PRODUCTION_URL
+        redirectTo: NETROTA_PRODUCTION_URL,
+        skipBrowserRedirect: true
       }
     });
     if (error) throw error;
+    if (!data?.url) throw new Error("GitHub yetkilendirme bağlantısı oluşturulamadı.");
+    const authorizationUrl = new URL(data.url);
+    const supabaseOrigin = new URL(cfg.SUPABASE_URL).origin;
+    if (authorizationUrl.origin !== supabaseOrigin || !authorizationUrl.pathname.startsWith("/auth/v1/authorize")) {
+      throw new Error("Güvenli olmayan veya beklenmeyen OAuth yönlendirmesi engellendi.");
+    }
+    window.location.replace(authorizationUrl.toString());
   } catch (error) {
     const raw = error?.message || "Bilinmeyen bir OAuth hatası.";
     const lower = raw.toLocaleLowerCase("en");
@@ -864,6 +875,18 @@ async function boot() {
     }
   };
   window.addEventListener("focus", () => void refreshFromSharedBrowser());
+  window.addEventListener("pageshow", () => {
+    // A cancelled OAuth attempt can restore the PWA from the back/forward cache.
+    document.querySelectorAll("[data-auth-provider]").forEach(button => {
+      button.disabled = false;
+      delete button.dataset.busy;
+      button.removeAttribute("aria-busy");
+      button.classList.remove("is-loading");
+      const title = button.querySelector(".oauth-title");
+      if (title) title.textContent = button.dataset.label || "GitHub ile devam et";
+    });
+    void refreshFromSharedBrowser();
+  });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) void refreshFromSharedBrowser();
   });
