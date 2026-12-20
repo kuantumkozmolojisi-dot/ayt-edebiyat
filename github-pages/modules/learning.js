@@ -42,7 +42,7 @@ export async function showTopic(id) {
   if(error) throw error;
   if(!data?.length) { toast("Bu konuya henüz anlatım eklenmemiş."); return; }
   const topic=rel(data[0].topics);
-  root.innerHTML='<div class="page-heading"><div><div class="eyebrow">'+esc(rel(topic?.subjects)?.name||"DERS")+'</div><h1>'+esc(topic?.title||"Konu anlatımı")+'</h1><p>Konu anlatımlarını seçerek çalış.</p></div><button class="secondary-button" data-page="courses">← Konulara dön</button></div><section class="panel">'+data.map(l=>'<div class="lesson-row"><span class="topic-bullet">▤</span><div class="row-main"><b>'+esc(l.title)+'</b><small>'+esc(l.summary)+' · '+l.estimated_minutes+' dk</small></div><button class="primary-button" data-action="lesson" data-id="'+l.id+'">Oku</button></div>').join("")+'</section>';
+  root.innerHTML='<div class="page-heading"><div><div class="eyebrow">'+esc(rel(topic?.subjects)?.name||"DERS")+'</div><h1>'+esc(topic?.title||"Konu anlatımı")+'</h1><p>Konu anlatımlarını seçerek çalış.</p></div><button class="secondary-button" data-page="courses">← Konulara dön</button></div><section class="panel">'+data.map(l=>'<div class="lesson-row"><span class="topic-bullet">▤</span><div class="row-main"><b>'+esc(l.title)+'</b><small>'+esc(l.summary)+' · '+l.estimated_minutes+' dk</small></div><div class="lesson-row-actions"><button class="reader-shortcut" data-action="lesson-reader" data-id="'+l.id+'">⛶ Tam ekran oku</button><button class="primary-button" data-action="lesson" data-id="'+l.id+'">Konuya gir</button></div></div>').join("")+'</section>';
 }
 function sourcePanel(subjectName) {
   const subject = String(subjectName || "").trim();

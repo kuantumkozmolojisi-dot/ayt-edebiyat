@@ -24,6 +24,7 @@ export function registerAppEvents() {
       else if(a==="subject"||a==="filter-subject"){state.subjectFilter=id;nav("courses");}
       else if(a==="topic-lessons") await showTopic(id);
       else if(a==="lesson") await showLesson(id);
+      else if(a==="lesson-reader"){await showLesson(id);openLessonReader();}
       else if(a==="complete-lesson"){if(needLogin()){const now=new Date().toISOString();const r=await supabase.from("lesson_progress").upsert({user_id:state.user.id,lesson_id:id,status:"completed",completion_percent:100,started_at:now,completed_at:now},{onConflict:"user_id,lesson_id"});if(r.error)throw r.error;toast("Konu ilerlemene kaydedildi.");await showLesson(id);}}
       else if(a==="start-quiz") await startQuiz(id);
       else if(a==="choose"){state.answers[state.questions[state.qIndex].id]=id;showQuestion();}
