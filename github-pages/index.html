@@ -11,14 +11,14 @@
   <meta name="description" content="NetRota — ücretsiz TYT ve AYT öğrenme, soru çözme ve öğrenci topluluğu platformu.">
   <title>NetRota — Öğren, çöz, ilerle</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261220-pwa-oauth2">
+  <link rel="stylesheet" href="./styles.css?v=20261220-install-app1">
   <script src="./config.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((error) => console.warn("NetRota çevrimdışı desteği başlatılamadı:", error)));
     }
   </script>
-  <script type="module" src="./app.js?v=20261220-pwa-oauth2"></script>
+  <script type="module" src="./app.js?v=20261220-install-app1"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -56,6 +56,7 @@
         <button class="mobile-menu" id="mobile-menu" aria-label="Menüyü aç">☰</button>
         <div class="breadcrumb"><span>NETROTA</span><b>/</b><strong id="page-title">Genel Bakış</strong></div>
         <div class="top-actions">
+          <button class="install-app-button" id="install-app-button" type="button"><span aria-hidden="true">↓</span> Uygulamayı yükle</button>
           <span class="connection-pill"><i></i><span id="connection-label">Bağlantı kontrol ediliyor</span></span>
           <button class="icon-button" data-page="notifications" aria-label="Bildirimler">♢</button>
           <button class="login-button" id="login-open">Giriş / Kayıt</button>
