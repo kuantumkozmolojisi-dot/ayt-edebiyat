@@ -7,9 +7,9 @@
   <meta name="description" content="NetRota — ücretsiz TYT ve AYT öğrenme, soru çözme ve öğrenci topluluğu platformu.">
   <title>NetRota — Öğren, çöz, ilerle</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=20261220-social-login-fix1">
+  <link rel="stylesheet" href="./styles.css?v=20261220-auth-repair2">
   <script src="./config.js"></script>
-  <script type="module" src="./app.js?v=20261220-social-login-fix1"></script>
+  <script type="module" src="./app.js?v=20261220-auth-repair2"></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -60,58 +60,61 @@
     </main>
   </div>
 
-  <dialog class="modal" id="auth-dialog">
-    <form class="modal-card" id="auth-form">
-      <button class="modal-close" type="button" data-close="auth-dialog" aria-label="Kapat">×</button>
-      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>E-posta veya sosyal hesapla giriş</small></span></div>
-      <h2 id="auth-title">Öğrenci hesabına giriş yap</h2>
-      <p class="muted" id="auth-copy">E-posta adresin ve şifrenle NetRota'ya giriş yap.</p>
+  <dialog class="modal auth-modal" id="auth-dialog" aria-labelledby="auth-title">
+    <form class="auth-screen" id="auth-form">
+      <button class="auth-close" type="button" data-close="auth-dialog" aria-label="Kapat">×</button>
+      <div class="auth-brand" aria-label="NetRota"><span>N</span></div>
+      <h1 id="auth-title">Tekrar hoş geldin</h1>
+      <p class="auth-copy" id="auth-copy">NetRota hesabına giriş yaparak kaldığın yerden devam et.</p>
 
+      <div class="auth-fields">
+        <div id="auth-display-field" hidden>
+          <label for="auth-name">Görünen ad</label>
+          <input class="input" id="auth-name" name="display_name" maxlength="80" autocomplete="nickname" placeholder="Adın veya kullanıcı adın">
+        </div>
+        <div id="auth-email-field">
+          <label for="auth-email">E-posta</label>
+          <input class="input" id="auth-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
+        </div>
+        <div id="auth-password-field" hidden>
+          <label for="auth-password">Şifre</label>
+          <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="En az 8 karakter">
+          <button class="auth-back" id="auth-password-back" type="button">← E-posta adresini değiştir</button>
+        </div>
+        <div id="auth-password-confirm-field" hidden>
+          <label for="auth-password-confirm">Şifreyi tekrar yaz</label>
+          <input class="input" id="auth-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Şifreni tekrar gir">
+        </div>
+        <button class="auth-primary" id="auth-submit" type="submit">Devam</button>
+      </div>
+
+      <div class="auth-divider"><span>veya</span></div>
       <div class="oauth-grid" aria-label="Sosyal giriş seçenekleri">
         <button class="oauth-button oauth-github" type="button" data-auth-provider="github">
           <span class="oauth-mark" aria-hidden="true">GH</span>
-          <span class="oauth-copy"><b class="oauth-title">GitHub ile devam et</b><small>GitHub hesabınla giriş yap</small></span>
-          <span class="oauth-arrow" aria-hidden="true">↗</span>
+          <span class="oauth-copy"><b class="oauth-title">GitHub ile devam et</b></span>
         </button>
         <button class="oauth-button oauth-gitlab" type="button" data-auth-provider="gitlab">
           <span class="oauth-mark" aria-hidden="true">GL</span>
-          <span class="oauth-copy"><b class="oauth-title">GitLab ile devam et</b><small>GitLab hesabınla giriş yap</small></span>
-          <span class="oauth-arrow" aria-hidden="true">↗</span>
+          <span class="oauth-copy"><b class="oauth-title">GitLab ile devam et</b></span>
         </button>
         <button class="oauth-button oauth-spotify" type="button" data-auth-provider="spotify">
           <span class="oauth-mark" aria-hidden="true">●</span>
-          <span class="oauth-copy"><b class="oauth-title">Spotify ile devam et</b><small>Spotify hesabınla giriş yap</small></span>
-          <span class="oauth-arrow" aria-hidden="true">↗</span>
+          <span class="oauth-copy"><b class="oauth-title">Spotify ile devam et</b></span>
         </button>
         <button class="oauth-button oauth-x" type="button" data-auth-provider="x">
           <span class="oauth-mark" aria-hidden="true">𝕏</span>
-          <span class="oauth-copy"><b class="oauth-title">X ile devam et</b><small>X / Twitter hesabınla giriş yap</small></span>
-          <span class="oauth-arrow" aria-hidden="true">↗</span>
+          <span class="oauth-copy"><b class="oauth-title">X ile devam et</b></span>
         </button>
       </div>
-      <p class="auth-social-hint" id="auth-social-hint" aria-live="polite">Bir hesap seçerek güvenli şekilde devam et. İlk sosyal girişte hesabın otomatik oluşturulabilir.</p>
-      <div class="auth-divider"><span>VEYA E-POSTA İLE</span></div>
+      <p class="auth-social-hint" id="auth-social-hint" aria-live="polite">Sağlayıcı hesabında oturum açtıktan sonra otomatik olarak NetRota'ya döneceksin.</p>
 
-      <div id="auth-display-field" hidden>
-        <label class="field-label" for="auth-name">Görünen ad</label>
-        <input class="input" id="auth-name" name="display_name" maxlength="80" autocomplete="nickname" placeholder="Adın veya kullanıcı adın">
+      <div class="auth-footer">
+        <span id="auth-footer-prompt">Hesabın yok mu?</span>
+        <button class="auth-switch" id="auth-mode-toggle" type="button" data-auth-mode="signup">Kaydol</button>
       </div>
-
-      <label class="field-label" for="auth-email">E-posta adresi</label>
-      <input class="input" id="auth-email" name="email" type="email" autocomplete="email" required placeholder="ornek@eposta.com">
-
-      <label class="field-label" for="auth-password">Şifre</label>
-      <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="En az 8 karakter">
-
-      <div id="auth-password-confirm-field" hidden>
-        <label class="field-label" for="auth-password-confirm">Şifreyi tekrar yaz</label>
-        <input class="input" id="auth-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Şifreni tekrar gir">
-      </div>
-
-      <button class="primary-button full" id="auth-submit" type="submit">Giriş yap</button>
-      <button class="auth-switch" id="auth-mode-toggle" type="button" data-auth-mode="signup">Hesabın yok mu? Hemen kayıt ol</button>
-      <p class="form-note" id="auth-message" role="status">Hesabınla güvenli şekilde giriş yap.</p>
-      <p class="tiny muted">Kayıt sırasında e-posta doğrulaması istenmez. Bu nedenle e-posta adresinin sana ait olduğu kontrol edilmez; şifre kurtarma için gerçek adresini kullan.</p>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-legal">E-posta doğrulaması kapalıdır. Hesap güvenliği için sana ait bir e-posta adresi kullan.</p>
     </form>
   </dialog>
 
