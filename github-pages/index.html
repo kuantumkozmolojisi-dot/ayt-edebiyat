@@ -63,9 +63,18 @@
   <dialog class="modal" id="auth-dialog">
     <form class="modal-card" id="auth-form">
       <button class="modal-close" type="button" data-close="auth-dialog" aria-label="Kapat">×</button>
-      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>E-posta + şifre ile kolay hesap</small></span></div>
+      <div class="modal-brand"><span class="brand-mark">N</span><span><b>NetRota'ya katıl</b><small>E-posta veya sosyal hesapla giriş</small></span></div>
       <h2 id="auth-title">Öğrenci hesabına giriş yap</h2>
       <p class="muted" id="auth-copy">E-posta adresin ve şifrenle NetRota'ya giriş yap.</p>
+
+      <div class="oauth-grid" aria-label="Sosyal giriş seçenekleri">
+        <button class="oauth-button oauth-x" type="button" data-auth-provider="x"><span class="oauth-mark">𝕏</span><span>X ile devam et</span></button>
+        <button class="oauth-button oauth-github" type="button" data-auth-provider="github"><span class="oauth-mark">GH</span><span>GitHub ile devam et</span></button>
+        <button class="oauth-button oauth-gitlab" type="button" data-auth-provider="gitlab"><span class="oauth-mark">GL</span><span>GitLab ile devam et</span></button>
+        <button class="oauth-button oauth-spotify" type="button" data-auth-provider="spotify"><span class="oauth-mark">●</span><span>Spotify ile devam et</span></button>
+      </div>
+      <p class="auth-social-hint" id="auth-social-hint">İlk sosyal girişinde hesabın otomatik oluşturulur.</p>
+      <div class="auth-divider"><span>VEYA E-POSTA İLE</span></div>
 
       <div id="auth-display-field" hidden>
         <label class="field-label" for="auth-name">Görünen ad</label>
