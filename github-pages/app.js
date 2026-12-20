@@ -307,10 +307,7 @@ async function markRead() {
 const NETROTA_PRODUCTION_URL = "https://kuantumkozmolojisi-dot.github.io/ayt-edebiyat/";
 const NETROTA_PRODUCTION = new URL(NETROTA_PRODUCTION_URL);
 const oauthProviders = {
-  github: { provider: "github", label: "GitHub" },
-  gitlab: { provider: "gitlab", label: "GitLab" },
-  spotify: { provider: "spotify", label: "Spotify" },
-  x: { provider: "x", label: "X" }
+  github: { provider: "github", label: "GitHub" }
 };
 let authSessionReady = false;
 
